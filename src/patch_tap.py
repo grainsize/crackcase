@@ -49,8 +49,11 @@ function pathStep(dt){ if(!PATH) return null;
 function arrive(){ const s=PATH&&PATH.spot; PATH=null; tapMark.visible=false; if(s){ player.yaw=Math.atan2(s.x-player.pos.x,s.z-player.pos.z); near=s; if(!paused&&!dq) interact(); } }
 /* 탭·클릭 처리 */
 let tapDown=null; const _ray=new T.Raycaster(), _ndc=new T.Vector2();
-canvas.addEventListener('pointerdown',e=>{ tapDown={x:e.clientX,y:e.clientY,t:performance.now()}; });
-canvas.addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null; if(!d||!started||paused||insp||cine||dq||fp) return; if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600) return; onTap(e.clientX,e.clientY); });
+canvas.addEventListener('pointerdown',e=>{ tapDown={x:e.clientX,y:e.clientY,t:performance.now()}; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinchD=Math.hypot(a[0]-b[0],a[1]-b[1]); pinchUsed=true; tapDown=null; } });
+const ptrs=new Map(); let pinchD=0, pinchUsed=false;
+canvas.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2&&pinchD){ const [a,b]=[...ptrs.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); qvD=Math.max(4.5,Math.min(18,qvD*pinchD/d)); pinchD=d; } });
+const ptrEnd=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinchD=0; }; canvas.addEventListener('pointerup',ptrEnd); canvas.addEventListener('pointercancel',ptrEnd);
+canvas.addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null; if(pinchUsed){ if(!ptrs.size) pinchUsed=false; return; } if(!d||!started||paused||insp||cine||dq||fp) return; if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600) return; onTap(e.clientX,e.clientY); });
 function onTap(cx,cy){ let best=null, bd=64;
   for(const s of spots){ if(!s.o.show()) continue; for(const hy of [0,1.2,2.5]){ v3.set(s.x,s.g.position.y+hy,s.z).project(camera); if(v3.z>1) continue; const sx=(v3.x+1)/2*innerWidth, sy=(1-v3.y)/2*innerHeight, dd=Math.hypot(sx-cx,sy-cy); if(dd<bd){ bd=dd; best=s; } } }
   if(best){ blip(700,.06,'sine',.06); goTo(best.x,best.z,best); return; }
@@ -65,10 +68,10 @@ function fixNpcPaths(){ if(npcFixed) return; npcFixed=true; try{ for(const c of 
   if(bad){ c.path=null; c.spd=0; continue; } if(out.length) { c.path=out; c.i=0; const s0=navNearest(...navCell(c.g.position.x,c.g.position.z)); if(s0){ const [x,z]=navXZ(...s0); c.g.position.x=x; c.g.position.z=z; } } } }catch(e){ console.warn('npc path',e); } }
 function navAfterBuild(){ NAV.dirty=true; if(bcState===2){ navBuild(); fixNpcPaths(); } }
 /* 쿼터뷰 카메라 */
-let qvYaw=Math.PI, qvT=Math.PI, qvD=12;
+let qvYaw=Math.PI, qvT=Math.PI, qvD=9.5, qvP=.6;
 function qvRot(k){ qvT+=k*Math.PI/2; blip(600,.05,'sine',.05); }
 function quarterCam(dt){ if(!player.g.visible) player.g.visible=true; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
-  const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,9):qvD, P=inS?1.05:.9;
+  const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,8):qvD, P=inS?Math.max(qvP,.85):qvP;
   v3.set(player.pos.x+Math.sin(qvYaw)*Math.cos(P)*D, player.pos.y+1+Math.sin(P)*D, player.pos.z+Math.cos(qvYaw)*Math.cos(P)*D);
   const k=1-Math.pow(.003,dt); camPos.lerp(v3,k); look.lerp(v3.set(player.pos.x,player.pos.y+.9,player.pos.z),k); fadeOccluders(); }
 /* 카메라와 주인공 사이를 가리는 물체는 반투명하게 */
@@ -96,8 +99,8 @@ _t("joyMode=!fp&&!paused&&Math.hypot(joy.x,joy.y)>.15; if(joyMode){ const fw=-jo
    "const kx=QV?((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)):0, kz=QV?((keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)):0, jx=joy.x+kx, jy=joy.y-kz; joyMode=!fp&&!paused&&(Math.hypot(jx,jy)>.15||!!pv); if(joyMode){ const fw=-jy, rt=jx, cs=Math.cos(camYaw), sn=Math.sin(camYaw); let wx=pv?pv[0]:-sn*fw+cs*rt, wz=pv?pv[1]:-cs*fw-sn*rt;")
 _t("const n=joyMode?Math.min(1,Math.hypot(joy.x,joy.y)):","const n=joyMode?(pv?pv[2]:Math.min(1,Math.hypot(jx,jy))):")
 _t("  else if(started&&fp){","  else if(started&&QV&&!fp){ quarterCam(dt); }\n  else if(started&&fp){")
-_t("if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006;","if(QV&&!fp){ drag.x=e.clientX; drag.y=e.clientY; return; } if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006;")
-_t("canvas.addEventListener('wheel', e=>{ camDist=","canvas.addEventListener('wheel', e=>{ qvD=Math.max(7,Math.min(18,qvD+e.deltaY*.01)); camDist=")
+_t("if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006;","if(QV&&!fp){ if(pinchD) return; qvT-=(e.clientX-drag.x)*.007; qvYaw=qvT; qvP=Math.max(.28,Math.min(1.25,qvP+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; return; } if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006;")
+_t("canvas.addEventListener('wheel', e=>{ camDist=","canvas.addEventListener('wheel', e=>{ qvD=Math.max(4.5,Math.min(18,qvD+e.deltaY*.01)); camDist=")
 _t("if(!bcState&&started){ buildBoxCols(); bcState=1; bcT=performance.now(); }","if(!bcState&&started){ buildBoxCols(); bcState=1; bcT=performance.now(); navAfterBuild(); }")
 _t("else if(bcState===1&&performance.now()-bcT>6000){ buildBoxCols(); bcState=2; }","else if(bcState===1&&performance.now()-bcT>6000){ buildBoxCols(); bcState=2; navAfterBuild(); }")
 if 'function openShed(){ ' in s: _t('function openShed(){ ','function openShed(){ NAV.dirty=true; ')
@@ -105,11 +108,11 @@ if 'function openShed(){ ' in s: _t('function openShed(){ ','function openShed()
 _t('<div id="tbtn" hidden><button id="tJump" type="button">점프</button><button id="tAct" type="button">조사</button></div>',
    '<div id="tbtn" hidden><button id="tJump" type="button" hidden>점프</button><button id="tRotL" type="button" aria-label="시점 왼쪽으로 돌리기">⟲</button><button id="tRotR" type="button" aria-label="시점 오른쪽으로 돌리기">⟳</button><button id="tAct" type="button">조사</button></div>')
 _t('</style>','''#stick{display:none!important}
-#tbtn{display:flex!important}
+#tbtn{display:flex!important} #tbtn[hidden]{display:none!important}
 @media (pointer:fine){ #tbtn{right:14px;bottom:14px;gap:8px} #tbtn button{width:46px;height:46px;font-size:1.05rem} #tbtn #tAct{display:none} }
 #tbtn #tRotL,#tbtn #tRotR{background:var(--glass);color:var(--ink);border:1px solid var(--brass);font-size:1.4rem}
 </style>''')
 _t("$('tJump').addEventListener('pointerdown',","$('tRotL').onclick=()=>qvRot(-1); $('tRotR').onclick=()=>qvRot(1); $('tJump').addEventListener('pointerdown',")
-s=re.sub(r'<div class="hud" id="keys" hidden>[^<]*</div>','<div class="hud" id="keys" hidden>클릭: 그곳으로 이동 · 사람·물건 클릭: 다가가서 조사 · WASD 직접 이동 · Q/R 시점 돌리기 · 휠 확대 · N 수첩 · H 힌트</div>',s,count=1)
+s=re.sub(r'<div class="hud" id="keys" hidden>[^<]*</div>','<div class="hud" id="keys" hidden>클릭: 그곳으로 이동 · 사람·물건 클릭: 다가가서 조사 · WASD 직접 이동 · 끌기: 시점 돌리기·기울이기 · 휠 확대 · N 수첩 · H 힌트</div>',s,count=1)
 s=re.sub(r"<p><b>키보드</b>:.*?</p><p><b>시점</b>:.*?</p><p><b>터치</b>:.*?</p>",
- "<p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 주인공이 알아서 길을 찾아 걸어갑니다. 사람이나 물건(노란 표식)을 탭하면 그 앞까지 가서 바로 조사하거나 말을 겁니다.</p><p><b>시점</b>: 카메라는 비스듬히 위에서 따라갑니다. ⟲ ⟳ 버튼(키보드 Q/R)으로 90도씩 돌리고, 마우스 휠로 확대합니다. 건물 안에 들어가면 앞쪽 벽이 반투명해집니다.</p><p><b>키보드</b>: WASD나 방향키로 직접 걸을 수도 있습니다. E 조사·대화, N 수첩, H 힌트.</p>",s,count=1,flags=re.S)
+ "<p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 주인공이 알아서 길을 찾아 걸어갑니다. 사람이나 물건(노란 표식)을 탭하면 그 앞까지 가서 바로 조사하거나 말을 겁니다.</p><p><b>시점</b>: 카메라는 비스듬히 뒤에서 따라갑니다. 화면을 끌면 좌우로 돌리고 위아래로 기울이며, 두 손가락(마우스 휠)으로 확대·축소합니다. ⟲ ⟳ 버튼(키보드 Q/R)은 90도씩 돌립니다. 건물 안에 들어가면 앞쪽 벽이 반투명해집니다.</p><p><b>키보드</b>: WASD나 방향키로 직접 걸을 수도 있습니다. E 조사·대화, N 수첩, H 힌트.</p>",s,count=1,flags=re.S)

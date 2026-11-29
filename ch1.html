@@ -150,7 +150,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 }
 @media (pointer:coarse){ #stick{width:132px;height:132px;left:16px;bottom:18px} }
 #stick{display:none!important}
-#tbtn{display:flex!important}
+#tbtn{display:flex!important} #tbtn[hidden]{display:none!important}
 @media (pointer:fine){ #tbtn{right:14px;bottom:14px;gap:8px} #tbtn button{width:46px;height:46px;font-size:1.05rem} #tbtn #tAct{display:none} }
 #tbtn #tRotL,#tbtn #tRotR{background:var(--glass);color:var(--ink);border:1px solid var(--brass);font-size:1.4rem}
 </style>
@@ -174,7 +174,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
   <button class="ghost" id="bSnd" type="button" aria-pressed="true">소리 켬</button>
 </div>
 <div class="hud" id="prompt" hidden></div>
-<div class="hud" id="keys" hidden>클릭: 그곳으로 이동 · 사람·물건 클릭: 다가가서 조사 · WASD 직접 이동 · Q/R 시점 돌리기 · 휠 확대 · N 수첩 · H 힌트</div>
+<div class="hud" id="keys" hidden>클릭: 그곳으로 이동 · 사람·물건 클릭: 다가가서 조사 · WASD 직접 이동 · 끌기: 시점 돌리기·기울이기 · 휠 확대 · N 수첩 · H 힌트</div>
 <div id="labels"></div>
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
@@ -244,7 +244,7 @@ function showNote(){
   openModal(`<div class="eb">조사 수첩</div><h2>소지품과 단서 ${inv.length}개</h2><ul class="clues">`+
     (inv.length?inv.map(k=>`<li><b>${ITEMS[k].n}</b><br>${ITEMS[k].d}</li>`).join(''):'<li>아직 모은 것이 없습니다.</li>')+`</ul><p class="src">지금 할 일: ${goalText()}</p><div class="row"><button data-close type="button">닫기</button></div>`); }
 function showHelp(){
-  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2><p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 주인공이 알아서 길을 찾아 걸어갑니다. 사람이나 물건(노란 표식)을 탭하면 그 앞까지 가서 바로 조사하거나 말을 겁니다.</p><p><b>시점</b>: 카메라는 비스듬히 위에서 따라갑니다. ⟲ ⟳ 버튼(키보드 Q/R)으로 90도씩 돌리고, 마우스 휠로 확대합니다. 건물 안에 들어가면 앞쪽 벽이 반투명해집니다.</p><p><b>키보드</b>: WASD나 방향키로 직접 걸을 수도 있습니다. E 조사·대화, N 수첩, H 힌트.</p><p><b>규칙</b>: 제한 시간 15분. 자물쇠를 틀리거나 힌트를 보면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 나무, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
+  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2><p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 주인공이 알아서 길을 찾아 걸어갑니다. 사람이나 물건(노란 표식)을 탭하면 그 앞까지 가서 바로 조사하거나 말을 겁니다.</p><p><b>시점</b>: 카메라는 비스듬히 뒤에서 따라갑니다. 화면을 끌면 좌우로 돌리고 위아래로 기울이며, 두 손가락(마우스 휠)으로 확대·축소합니다. ⟲ ⟳ 버튼(키보드 Q/R)은 90도씩 돌립니다. 건물 안에 들어가면 앞쪽 벽이 반투명해집니다.</p><p><b>키보드</b>: WASD나 방향키로 직접 걸을 수도 있습니다. E 조사·대화, N 수첩, H 힌트.</p><p><b>규칙</b>: 제한 시간 15분. 자물쇠를 틀리거나 힌트를 보면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 나무, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
 function showHint(){ if(finished) return;
   openModal(`<div class="eb">힌트</div><h2>힌트를 볼까요?</h2><p>힌트를 보면 1분이 줄어듭니다.</p><div class="row"><button id="hYes" type="button">1분 쓰고 보기</button><button class="ghost" data-close type="button">그만두기</button></div>`);
   $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hud();
@@ -521,7 +521,8 @@ function fracTex(){ const N=1024, c=document.createElement('canvas'); c.width=c.
   const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; }
 { const g=new T.Group(); box(.5,.9,.5,mWood,0,.45,-.5,g); box(.5,.9,.5,mWood,0,.45,.6,g);
   const a=cyl(.2,.2,1.5,mIron,0,1.12,0,g,24); a.rotation.x=Math.PI/2; const j=cyl(.14,.14,.25,mIron,0,1.12,-.87,g,24); j.rotation.x=Math.PI/2;
-  const ft=fracTex(), f=mesh(new T.CircleGeometry(.14,64), new T.MeshStandardMaterial({map:ft,roughness:.55,metalness:.3,emissive:0xffffff,emissiveMap:ft,emissiveIntensity:.12}),0,1.12,-1.0,g); f.rotation.y=Math.PI; f.castShadow=false; fracFace=f;
+  const _tl=new T.TextureLoader(), ft=_tl.load('img/frac1_c.jpg'), fn=_tl.load('img/frac1_n.png'), fr=_tl.load('img/frac1_r.jpg'); ft.encoding=T.sRGBEncoding; ft.anisotropy=fn.anisotropy=8;
+  const f=mesh(new T.CircleGeometry(.14,96), new T.MeshStandardMaterial({map:ft,normalMap:fn,normalScale:new T.Vector2(1.4,1.4),roughnessMap:fr,roughness:1,metalness:.55,emissive:0xffffff,emissiveMap:ft,emissiveIntensity:.06}),0,1.12,-1.0,g); f.rotation.y=Math.PI; f.castShadow=false; fracFace=f;
   const w=wheel(.5,M(0x7a2a22,{roughness:.55})); w.position.set(0,1.12,.55); w.rotation.y=0; g.add(w); g.position.set(-8,0,-7.3); g.rotation.y=-Math.PI/2; scene.add(g); }
 /* 천막, 탁자 */
 function tent(x,z,ry){ const g=new T.Group(); for(const a of[-1.8,1.8])for(const b of[-1.5,1.5]) cyl(.05,.05,2.4,mWood,a,1.2,b,g,6);
@@ -751,9 +752,9 @@ addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(e.cod
   if(e.code==='KeyE'||e.code==='Enter') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyV') toggleView(); if(e.code==='KeyH') showHint(); });
 addEventListener('keyup', e=>{ keys[e.code]=false; }); addEventListener('blur', ()=>{ keys={}; });
 let drag=null; canvas.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY,id:e.pointerId}; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
-canvas.addEventListener('pointermove', e=>{ if(!drag||e.pointerId!==drag.id) return; if(QV&&!fp){ drag.x=e.clientX; drag.y=e.clientY; return; } if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006; lastDrag=performance.now(); camPitch = Math.max(-.1,Math.min(1.1,camPitch+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; });
+canvas.addEventListener('pointermove', e=>{ if(!drag||e.pointerId!==drag.id) return; if(QV&&!fp){ if(pinchD) return; qvT-=(e.clientX-drag.x)*.007; qvYaw=qvT; qvP=Math.max(.28,Math.min(1.25,qvP+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; return; } if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006; lastDrag=performance.now(); camPitch = Math.max(-.1,Math.min(1.1,camPitch+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; });
 canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('pointercancel', ()=>drag=null);
-canvas.addEventListener('wheel', e=>{ qvD=Math.max(7,Math.min(18,qvD+e.deltaY*.01)); camDist=Math.max(3.5,Math.min(16,camDist+e.deltaY*.01)); e.preventDefault(); },{passive:false});
+canvas.addEventListener('wheel', e=>{ qvD=Math.max(4.5,Math.min(18,qvD+e.deltaY*.01)); camDist=Math.max(3.5,Math.min(16,camDist+e.deltaY*.01)); e.preventDefault(); },{passive:false});
 { const st=$('stick'), nub=st.firstElementChild; let id=null; const set=e=>{ const r=st.getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; nub.style.transform=`translate(${x*35}px,${y*35}px)`; };
   st.addEventListener('pointerdown', e=>{ id=e.pointerId; st.setPointerCapture(id); set(e); }); st.addEventListener('pointermove', e=>{ if(e.pointerId===id) set(e); });
   const end=()=>{ id=null; joy.x=joy.y=0; nub.style.transform=''; }; st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
@@ -855,8 +856,11 @@ function pathStep(dt){ if(!PATH) return null;
 function arrive(){ const s=PATH&&PATH.spot; PATH=null; tapMark.visible=false; if(s){ player.yaw=Math.atan2(s.x-player.pos.x,s.z-player.pos.z); near=s; if(!paused&&!dq) interact(); } }
 /* 탭·클릭 처리 */
 let tapDown=null; const _ray=new T.Raycaster(), _ndc=new T.Vector2();
-canvas.addEventListener('pointerdown',e=>{ tapDown={x:e.clientX,y:e.clientY,t:performance.now()}; });
-canvas.addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null; if(!d||!started||paused||insp||cine||dq||fp) return; if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600) return; onTap(e.clientX,e.clientY); });
+canvas.addEventListener('pointerdown',e=>{ tapDown={x:e.clientX,y:e.clientY,t:performance.now()}; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinchD=Math.hypot(a[0]-b[0],a[1]-b[1]); pinchUsed=true; tapDown=null; } });
+const ptrs=new Map(); let pinchD=0, pinchUsed=false;
+canvas.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2&&pinchD){ const [a,b]=[...ptrs.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); qvD=Math.max(4.5,Math.min(18,qvD*pinchD/d)); pinchD=d; } });
+const ptrEnd=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinchD=0; }; canvas.addEventListener('pointerup',ptrEnd); canvas.addEventListener('pointercancel',ptrEnd);
+canvas.addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null; if(pinchUsed){ if(!ptrs.size) pinchUsed=false; return; } if(!d||!started||paused||insp||cine||dq||fp) return; if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600) return; onTap(e.clientX,e.clientY); });
 function onTap(cx,cy){ let best=null, bd=64;
   for(const s of spots){ if(!s.o.show()) continue; for(const hy of [0,1.2,2.5]){ v3.set(s.x,s.g.position.y+hy,s.z).project(camera); if(v3.z>1) continue; const sx=(v3.x+1)/2*innerWidth, sy=(1-v3.y)/2*innerHeight, dd=Math.hypot(sx-cx,sy-cy); if(dd<bd){ bd=dd; best=s; } } }
   if(best){ blip(700,.06,'sine',.06); goTo(best.x,best.z,best); return; }
@@ -871,10 +875,10 @@ function fixNpcPaths(){ if(npcFixed) return; npcFixed=true; try{ for(const c of 
   if(bad){ c.path=null; c.spd=0; continue; } if(out.length) { c.path=out; c.i=0; const s0=navNearest(...navCell(c.g.position.x,c.g.position.z)); if(s0){ const [x,z]=navXZ(...s0); c.g.position.x=x; c.g.position.z=z; } } } }catch(e){ console.warn('npc path',e); } }
 function navAfterBuild(){ NAV.dirty=true; if(bcState===2){ navBuild(); fixNpcPaths(); } }
 /* 쿼터뷰 카메라 */
-let qvYaw=Math.PI, qvT=Math.PI, qvD=12;
+let qvYaw=Math.PI, qvT=Math.PI, qvD=9.5, qvP=.6;
 function qvRot(k){ qvT+=k*Math.PI/2; blip(600,.05,'sine',.05); }
 function quarterCam(dt){ if(!player.g.visible) player.g.visible=true; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
-  const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,9):qvD, P=inS?1.05:.9;
+  const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,8):qvD, P=inS?Math.max(qvP,.85):qvP;
   v3.set(player.pos.x+Math.sin(qvYaw)*Math.cos(P)*D, player.pos.y+1+Math.sin(P)*D, player.pos.z+Math.cos(qvYaw)*Math.cos(P)*D);
   const k=1-Math.pow(.003,dt); camPos.lerp(v3,k); look.lerp(v3.set(player.pos.x,player.pos.y+.9,player.pos.z),k); fadeOccluders(); }
 /* 카메라와 주인공 사이를 가리는 물체는 반투명하게 */
