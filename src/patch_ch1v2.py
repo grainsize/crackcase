@@ -74,3 +74,58 @@ s=_re.sub(r'<p>현장 곳곳을 뒤져.*?</p>',
 _v("$('bStart').onclick = ()=>{","{ const dz=$('diff'), mark=()=>dz.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.d===DIFF); b.setAttribute('aria-checked',b.dataset.d===DIFF); }); mark(); dz.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; DIFF=b.dataset.d; try{ localStorage.setItem('mt-diff',DIFF); }catch(_){} mark(); }; }\n$('bStart').onclick = ()=>{ hud();")
 s=s.replace("s:'제한 시간은 15분. 열쇠를 찾고, 자물쇠를 풀고, 원인을 밝혀라.'","s:'제한 시간은 30분. 사고 열차를 알아내고, 잠긴 문을 열고, 원인을 밝혀라.'")
 s=s.replace('<span id="timer">15:00</span>','<span id="timer">30:00</span>')
+
+# ===== v2.1: 모바일 HUD 축소, 아이콘 버튼, 조이스틱, 증거 아이콘 =====
+_IC={'list':'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+ 'hint':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ 'note':'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+ 'eye':'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ 'help':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+ 'snd':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/>'}
+_sv=lambda k:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+_IC[k]+'</svg>'
+_v('''  <a class="btnlink ghost" href="index.html">목록</a>
+  <button class="ghost" id="bHint" type="button">힌트</button>
+  <button class="ghost" id="bNote" type="button">수첩</button>
+  <button class="ghost" id="bView" type="button" aria-pressed="false">1인칭</button>
+  <button class="ghost" id="bHelp" type="button">조작법</button>
+  <button class="ghost" id="bSnd" type="button" aria-pressed="true">소리 켬</button>''',
+f'''  <a class="btnlink ghost ib" href="index.html" aria-label="사건 목록">{_sv('list')}<span class="bl">목록</span></a>
+  <button class="ghost ib" id="bHint" type="button" aria-label="힌트">{_sv('hint')}<span class="bl">힌트</span></button>
+  <button class="ghost ib" id="bNote" type="button" aria-label="수첩">{_sv('note')}<span class="bl">수첩</span></button>
+  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="시점 바꾸기">{_sv('eye')}<span class="bl">1인칭</span></button>
+  <button class="ghost ib" id="bHelp" type="button" aria-label="조작법">{_sv('help')}<span class="bl">조작법</span></button>
+  <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="소리">{_sv('snd')}<span class="bl">소리</span></button>''')
+_v("$('bSnd').textContent=soundOn?'소리 켬':'소리 끔';","$('bSnd').classList.toggle('muted',!soundOn);")
+_v("b.textContent=fp?'3인칭':'1인칭';","b.querySelector('.bl').textContent=fp?'3인칭':'1인칭';")
+_v('<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}','${typeof icon===\'function\'?icon(k,40):\'\'}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}')
+_v('#stick{display:none!important}','')
+s=s.replace("$('bNote').onclick","$('goal').onclick=()=>showNote('case'); $('bNote').onclick",1)
+V21=r"""
+#btns .ib{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px;min-width:52px;font-size:.72rem}
+#btns .ib svg{width:22px;height:22px}
+#bSnd .x{display:none} #bSnd.muted .x{display:inline} #bSnd.muted .w{display:none}
+#goal{cursor:pointer}
+.ev svg{background:#efe3c8;border-radius:6px;padding:4px;margin-bottom:2px}
+#mcard.paper .ev svg{background:rgba(255,255,255,.6)}
+#stick{width:120px!important;height:120px!important;opacity:.85}
+@media (pointer:fine){#stick{display:none!important}}
+@media (max-width:760px),(max-height:520px){
+ #btns{left:auto!important;right:6px!important;top:6px!important;gap:3px!important;padding:3px!important;justify-content:flex-end!important}
+ #btns .ib{flex:none!important;min-width:0!important;width:38px;height:38px;padding:0!important;border-radius:50%}
+ #btns .ib .bl{display:none}
+ #btns .ib svg{width:20px;height:20px}
+ #top{top:50px!important;left:6px!important;right:6px!important;max-width:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:6px 10px!important}
+ #top .eb,#top h2{display:none}
+ #top .tline{margin:0;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ #top .tline small{font-size:.62rem;white-space:nowrap}
+ #top #timer{font-size:1.2rem;line-height:1.1}
+ #goal{margin:0;font-size:.78rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #inv{margin:0;display:flex;flex-wrap:wrap;gap:3px;grid-column:2}
+ #inv .mslot{width:26px;height:26px} #inv .mslot svg{width:20px;height:20px}
+ #inv .chip.empty{display:none}
+ #keys{display:none!important}
+}
+@media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
+"""
+_v('</style>',V21+'</style>')
+_v("let qvYaw=Math.PI, qvT=Math.PI, qvD=9.5, qvP=.6;","let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?12.5:9.5), qvP=.6;")
