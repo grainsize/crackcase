@@ -5,7 +5,8 @@
       "firebase.json",
       "README.md",
       "**/.*",
-      "src/**"
+      "src/**",
+      "docs/**"
     ],
     "headers": [
       {

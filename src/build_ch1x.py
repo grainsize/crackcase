@@ -6,7 +6,10 @@ def rep(a,b):
 def between(a,b,new):
     global s
     i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[j:]
-R=lambda f: open('/home/claude/'+f,encoding='utf-8').read()
+import os
+def R(f):
+    v='/home/claude/'+f.replace('ch1x_','ch1v2_')
+    return open(v if os.path.exists(v) else '/home/claude/'+f,encoding='utf-8').read()
 CSS=""".claim{margin:10px 0;padding:12px 14px;border-left:3px solid #e04a3a;background:rgba(224,74,58,.08);font-family:'Noto Serif KR',serif;font-size:1.05rem}
 .evid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
 .ev{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}
@@ -78,12 +81,14 @@ rep("else if(started){ const cp=Math.cos(camPitch); v3.set(player.pos.x+Math.sin
 i=s.index('  /* 표식, 안내 */'); j=s.index("  if(composer) composer.render();",i)
 LOOP=r"""  /* 표식, 안내, 시간 (시간은 실제 흐른 시간으로 잰다) */
   const nowT=performance.now(), rdt=Math.min(1,(nowT-(tick.lastT||nowT))/1000); tick.lastT=nowT;
-  shedRoof.visible=!(insp||inShed(player.pos.x,player.pos.z));
+  shedRoof.visible=!(insp||inShed1(player.pos.x,player.pos.z)); officeRoof.visible=!(insp||inOffice(player.pos.x,player.pos.z));
+  { const dk=started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!flags.lampLit; $('dark').classList.toggle('on',dk); $('dark').classList.toggle('lit',started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!!flags.lampLit); shedLamp.intensity=flags.lampLit&&flags.shed?1.2:0; }
+  if(officeOpenT>=0&&officeOpenT<1){ officeOpenT=Math.min(1,officeOpenT+dt*1.2); officeDoor.rotation.y=-1.45*(1-Math.pow(1-officeOpenT,3)); }
   if(shedOpenT>=0&&shedOpenT<1){ shedOpenT=Math.min(1,shedOpenT+dt*1.2); shedDoor.rotation.y=1.45*(1-Math.pow(1-shedOpenT,3)); }
-  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.key.visible=!has('key')&&!flags.shed; }
-  if(toolOpenT>=1) toolLid.userData.key.visible=!has('key')&&!flags.shed;
+  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.key.visible=!flags.gotMatch; }
+  if(toolOpenT>=1) toolLid.userData.key.visible=!flags.gotMatch;
   if(chestOpenT>=0&&chestOpenT<1){ chestOpenT=Math.min(1,chestOpenT+dt*1.5); chestLid.rotation.x=-1.5*(1-Math.pow(1-chestOpenT,3)); }
-  lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.crank?dt*1.2:0;
+  lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.gearIn?dt*1.2:0;
   if(searching){ searching.t+=rdt; if(searching.t>=1.4){ const f=searching.fin; searching=null; paused=false; f(); } }
   if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('제한 시간이 지났다. 계속 조사할 수 있지만 점수가 깎인다.'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
   near=null; let best=2.4;

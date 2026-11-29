@@ -153,6 +153,65 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 #tbtn{display:flex!important} #tbtn[hidden]{display:none!important}
 @media (pointer:fine){ #tbtn{right:14px;bottom:14px;gap:8px} #tbtn button{width:46px;height:46px;font-size:1.05rem} #tbtn #tAct{display:none} }
 #tbtn #tRotL,#tbtn #tRotR{background:var(--glass);color:var(--ink);border:1px solid var(--brass);font-size:1.4rem}
+
+#mcard.paper,#mcard.slip,.book .page{background:radial-gradient(ellipse at 30% 20%,#f8efd9,#ead9b4 70%,#dcc597);color:#2b1e12;font-family:var(--display)}
+#mcard.paper{border:1px solid #b89b6a;border-top:4px solid #7a2a1a;box-shadow:0 14px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,80,30,.28)}
+#mcard.paper.wide{max-width:780px}
+#mcard.paper .eb,#mcard.slip .eb,.book .eb{color:#8a2418}
+#mcard.paper p,#mcard.slip p{font-family:var(--body)}
+#mcard.paper .src,#mcard.slip .src,.book .src{color:#6a5a44}
+#mcard.paper button,#mcard.slip button,.book .page button{background:#6b3a1e;border-color:#6b3a1e;color:#f6ecd6}
+#mcard.paper button.ghost,#mcard.slip button.ghost,.book .page button.ghost{background:transparent;color:#6b3a1e}
+#mcard.paper button:disabled,.book .page button:disabled{background:transparent;color:#9a8a70;border-color:#c8b48c}
+#mcard.paper .tt td,#mcard.paper .tt th{border-bottom:1px solid rgba(43,30,18,.25)}
+#mcard.paper .tt tr.hl td{background:rgba(138,36,24,.12);font-weight:700}
+#mcard.paper .fete{color:#8a2418}
+#mcard.paper .tag,#mcard.slip .tag{border-color:#8a2418;color:#8a2418}
+#mcard.paper .fb{background:rgba(255,255,255,.4);border-left-color:#6b8a4a}
+#mcard.paper a{color:#7a2a1a}
+#mcard.paper .ev{background:rgba(255,255,255,.45);border-color:#b89b6a;color:#2b1e12}
+#mcard.paper .ev b{color:#7a2a1a} #mcard.paper .ev small{color:#5a4a34}
+#mcard.paper .ev:hover{border-color:#7a2a1a;background:rgba(255,255,255,.7)}
+.got{display:flex;gap:14px;align-items:flex-start;margin:6px 0}
+.got svg{flex:none;background:rgba(255,255,255,.5);border:1px solid #c8b48c;border-radius:6px;padding:6px}
+.hand{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.75}
+#mcard.slip{max-width:440px;border:none;border-top:none;transform:rotate(-1.2deg);box-shadow:0 16px 40px rgba(0,0,0,.6);clip-path:polygon(0 2%,6% 0,14% 2%,22% 0,31% 2%,40% 0,50% 2%,60% 0,70% 2%,80% 0,90% 2%,100% 0,100% 100%,0 100%)}
+#mcard.book{background:linear-gradient(135deg,#4a2c1a,#2e1a0e);border:2px solid #1a0e06;border-top:3px solid #c9973a;padding:10px 12px 14px;max-width:720px;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.btabs{display:flex;gap:4px;padding:0 6px}
+.btab{background:#7a5a3a!important;border:none!important;color:#f1e4c8!important;border-radius:6px 6px 0 0!important;padding:6px 14px!important;font-family:var(--display);font-size:.9rem}
+.btab.on{background:#efe3c8!important;color:#2b1e12!important}
+.btab.x{margin-left:auto;background:transparent!important}
+.book .page{border-radius:3px;padding:16px 18px;min-height:320px;box-shadow:inset 0 0 50px rgba(120,80,30,.3)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{aspect-ratio:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px!important;border:1px solid #b89b6a!important;background:rgba(255,255,255,.45)!important;color:#2b1e12!important;font-size:.72rem;font-weight:600;line-height:1.2;text-align:center;border-radius:6px}
+.slot.empty{border-style:dashed!important;background:rgba(255,255,255,.15)!important}
+.slot.sel{outline:3px solid #8a2418;background:rgba(255,240,200,.8)!important}
+.ndetail{margin:12px 0 0;min-height:3em;font-size:.9rem}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:6px}
+.pin{background:#fffaf0;padding:14px 12px 10px;box-shadow:2px 4px 10px rgba(0,0,0,.28);transform:rotate(var(--r));position:relative;font-size:.84rem;line-height:1.5;font-family:var(--body)}
+.pin b{color:#7a2a1a;font-family:var(--display)}
+.pin:before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a4a,#8a1a10);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.mslot{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:5px;background:rgba(239,227,200,.92);border:1px solid #b89b6a}
+.match{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0}
+.match>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match small{color:var(--muted)}
+#hr{transition:transform .25s}
+.charts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chart{width:330px;max-width:100%;background:rgba(255,255,255,.4);border:1px solid #c8b48c;border-radius:4px;font-family:var(--body)}
+.chart text{fill:#2b1e12}
+.photos .tile svg{width:84px;height:84px;filter:sepia(.35)}
+.photos .tile span{font-size:.75rem}
+#mcard.lock{border-top-color:#9a7a2a;background:linear-gradient(160deg,#2a2e33,#14171a)}
+#dark{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 55%,rgba(0,0,0,.55),rgba(0,0,0,.97) 40%)}
+#dark.on{opacity:1}
+#dark.lit{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,190,90,.06),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%)}
+.mk.seen{width:auto;min-width:36px;padding:0 10px;border-radius:99px;white-space:nowrap}
+#mcard.slip h2{font-size:1.15rem}
+.diff{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.diff button{flex:1;min-width:150px;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 12px}
+.diff button b{display:block;color:var(--brass);font-family:var(--display)}
+.diff button small{color:var(--muted);font-weight:400}
+.diff button.on{border:2px solid var(--brass);background:rgba(226,178,87,.12)}
 </style>
 </head>
 <body>
@@ -161,7 +220,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 <div class="hud" id="top" hidden>
   <div class="eb">사건 01 · 1842년 5월 9일 새벽 뫼동</div>
   <h2>베르사유의 차축</h2>
-  <div class="tline"><span id="timer">15:00</span><small>남은 시간 · 실수 <b id="miss">0</b></small></div>
+  <div class="tline"><span id="timer">30:00</span><small>남은 시간 · 실수 <b id="miss">0</b></small></div>
   <div id="goal"></div>
   <div id="inv" class="inv"></div>
 </div>
@@ -189,10 +248,12 @@ body.cine #sub{bottom:calc(11vh + 16px)}
     <div class="eb">재료 탐정 · 사건 01</div>
     <h1>베르사유의 차축</h1>
     <p class="sub">1842년 5월 8일, 파리로 돌아가던 열차의 선두 기관차 차축이 부러졌습니다. 다음 날 새벽, 당신은 정부 조사위원회의 조사관으로 현장에 도착했습니다.</p>
-    <p>현장 곳곳을 뒤져 단서와 물건을 찾고, 자물쇠를 풀고, 부러진 차축을 직접 들여다보세요. 제한 시간은 15분입니다. 마지막에는 조사위원회 천막에서 청문회가 열립니다. 엉터리 주장이 나올 때마다 모은 증거를 내밀어 뒤집으세요.</p>
+    <p>승객의 증언과 운행표로 사고 열차를 알아내고, 잠긴 역무실과 금고를 열고, 캄캄한 증거 창고에서 부러진 차축을 직접 맞춰 보세요. 제한 시간은 30분. 마지막 청문회에서는 엉터리 주장마다 모은 증거를 내밀어 뒤집어야 합니다.</p>
+    <div class="diff" id="diff" role="radiogroup" aria-label="난이도"><button type="button" data-d="n" role="radio"><b>일반</b><small>환산표와 계수가 주어집니다. 처음 오신 분께.</small></button><button type="button" data-d="e" role="radio"><b>공학도</b><small>직접 계산하고 그래프를 읽습니다. 질문이 더 있습니다.</small></button></div>
     <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="index.html">사건 목록</a></div>
   </div>
 </div>
+<div id="dark"></div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -208,136 +269,269 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 
 <script>
 /* ================= 게임 상태 ================= */
-const TIME_LIMIT = 900;
-let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false;
+const TIME_LIMIT = 1800;
+let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false, DIFF = 'n';
+try{ DIFF = localStorage.getItem('mt-diff')==='e' ? 'e' : 'n'; }catch(e){}
 const $ = id => document.getElementById(id);
+const ENG = () => DIFF==='e';
 const ITEMS = {
-  key:{n:'창고 열쇠', d:'증거 창고 자물쇠에 맞는 쇠 열쇠.'},
+  matches:{n:'성냥갑', d:'기관사 공구함에 있던 황린 성냥. 몇 개비 남지 않았다.'},
+  lamp:{n:'기름 램프', d:'역무실 벽에 걸려 있던 손램프. 기름은 차 있는데 불이 꺼져 있다.'},
+  lamplit:{n:'켜진 램프', d:'불을 붙인 손램프. 어두운 곳을 밝힐 수 있다.'},
+  key:{n:'창고 열쇠', d:'역무실 금고에서 꺼낸 증거 창고 열쇠.'},
   lens:{n:'확대경', d:'기술자가 떨어뜨린 놋쇠 확대경. 렌즈는 멀쩡하다.'},
-  sketch:{n:'파단면 스케치', d:'물결 줄무늬가 한 점으로 모인다. 균열은 저널 어깨 모서리의 표면에서 시작해 안으로 자랐고, 남은 단면이 마지막에 한꺼번에 끊어졌다.'},
-  ledger:{n:'운행 장부', d:'이 차축은 몇 해 동안 약 3만 km를 문제없이 달렸다. 바퀴가 한 바퀴 돌 때마다 굽힘이 한 번 뒤집히니, 대략 천만 번이다.', recon:true},
-  memo:{n:'기술자의 의견서', d:'부러진 차축은 늘 지름이 갑자기 줄어드는 모서리에서 끊어졌다. 모서리를 큰 곡선으로 깎고, 차축이 달린 거리를 적어 두었다가 정해진 거리에서 바꾸자는 의견.', recon:true},
-  crank:{n:'회전 굽힘 메모', d:'휘어진 채 도는 축의 표면 한 점은 한 바퀴마다 당겨졌다가 눌린다. 하중은 크지 않아도 끝없이 반복된다.'}
+  ledger:{n:'운행 장부', d:'사고 열차 선두 기관차 Matthieu-Murray는 약 3만 km를 달렸다. 바퀴(지름 1.5 m)는 약 637만 번 돌았고, 바퀴가 한 번 돌 때마다 차축 표면의 굽힘도 한 번 뒤집힌다.', recon:true},
+  sketch:{n:'파단면 스케치', d:'시작점은 저널 어깨 모서리의 표면. 거기서 물결 줄무늬(비치 마크)가 퍼지며 균열이 자랐고, 단면의 약 1/5만 남았을 때 한 번에 끊어졌다.'},
+  memo:{n:'기술자 의견서', d:'부러진 차축은 늘 지름이 갑자기 줄어드는 모서리에서 끊어졌다. 차축마다 달린 거리를 적어 두었다가 정해진 거리에서 바꾸자는 의견.', recon:true},
+  gear:{n:'놋쇠 톱니바퀴', d:'서류함 바닥에 굴러다니던 톱니바퀴. 창고의 손잡이 모형에서 빠진 부품 같다.'},
+  crank:{n:'회전 굽힘 메모', d:'휘어진 채 도는 축의 표면 한 점은 한 바퀴마다 당겨졌다가 눌린다. 하중은 크지 않아도 끝없이 반복된다.'},
+  design:{n:'모서리 시험 기록', d:'같은 쇠라도 모서리가 날카로우면 응력이 몇 배로 몰려 견딤 한계를 넘는다. 큰 곡선(반지름 12 mm) 모서리만 한계 아래로 내려온다. 더 단단한 쇠로 바꿔도 날카로운 모서리는 버티지 못한다.', recon:true}
 };
+const ink='#2b1e12';
+const ICO = {
+  matches:`<rect x="7" y="14" width="26" height="16" rx="2" fill="#8a2418"/><rect x="10" y="17" width="20" height="10" fill="#e9dcc0"/><path d="M14 22h12" stroke="${ink}" stroke-width="1.5"/><rect x="24" y="5" width="2" height="12" fill="#c9a06a" transform="rotate(25 25 11)"/><circle cx="28" cy="6" r="2.2" fill="#b1361e"/>`,
+  lamp:`<path d="M14 9h12M20 5v4" stroke="${ink}" stroke-width="2" fill="none"/><path d="M13 12h14l-2 16H15z" fill="#d9e4e8" stroke="${ink}" stroke-width="1.6"/><rect x="11" y="28" width="18" height="6" rx="1.5" fill="#b08a3a" stroke="${ink}" stroke-width="1.4"/>`,
+  lamplit:`<circle cx="20" cy="20" r="15" fill="#ffd36b" opacity=".45"/><path d="M14 9h12M20 5v4" stroke="${ink}" stroke-width="2" fill="none"/><path d="M13 12h14l-2 16H15z" fill="#ffe7a8" stroke="${ink}" stroke-width="1.6"/><path d="M20 26c-3-3-2-6 0-9 2 3 3 6 0 9z" fill="#e2781e"/><rect x="11" y="28" width="18" height="6" rx="1.5" fill="#b08a3a" stroke="${ink}" stroke-width="1.4"/>`,
+  key:`<circle cx="12" cy="20" r="6" fill="none" stroke="${ink}" stroke-width="3"/><path d="M18 20h16M29 20v6M33 20v5" stroke="${ink}" stroke-width="3"/>`,
+  lens:`<circle cx="16" cy="16" r="9" fill="#cfe0ea" stroke="#9a7a2a" stroke-width="3"/><path d="M23 23l10 10" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round"/>`,
+  ledger:`<rect x="9" y="6" width="22" height="28" rx="2" fill="#5a2a1a" stroke="${ink}" stroke-width="1.4"/><rect x="12" y="6" width="2" height="28" fill="#3a1a0e"/><rect x="16" y="11" width="12" height="5" fill="#e9dcc0"/>`,
+  sketch:`<rect x="6" y="5" width="28" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><circle cx="20" cy="20" r="10" fill="none" stroke="${ink}" stroke-width="1.4"/><path d="M10 22a7 7 0 0 1 6-8M10 22a11 11 0 0 1 10-11" fill="none" stroke="#8a2418" stroke-width="1"/><circle cx="10.5" cy="22" r="1.5" fill="#8a2418"/>`,
+  memo:`<path d="M8 6h18l6 6v22H8z" fill="#f6efdd" stroke="${ink}" stroke-width="1.3"/><path d="M12 15h14M12 19h14M12 23h10" stroke="${ink}" stroke-width="1"/><circle cx="26" cy="29" r="4" fill="#a3261a"/>`,
+  gear:`<g fill="#c9a04a" stroke="${ink}" stroke-width="1.2"><circle cx="20" cy="20" r="9"/>${Array.from({length:10},(_,i)=>`<rect x="18" y="5" width="4" height="6" transform="rotate(${i*36} 20 20)"/>`).join('')}</g><circle cx="20" cy="20" r="3" fill="#f6efdd" stroke="${ink}"/>`,
+  crank:`<rect x="5" y="17" width="26" height="6" fill="#6a6a6a" stroke="${ink}"/><circle cx="18" cy="17" r="2.5" fill="#e04a3a"/><path d="M31 20h4v9" stroke="${ink}" stroke-width="2.5" fill="none"/><path d="M8 11c4-4 10-4 14 0" fill="none" stroke="#8a2418" stroke-width="1.4" marker-end=""/>`,
+  design:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><path d="M9 9v22h22" stroke="${ink}" stroke-width="1.2" fill="none"/><path d="M10 11 L20 22 L30 22" stroke="#8a2418" stroke-width="1.6" fill="none"/><path d="M10 25h20" stroke="${ink}" stroke-dasharray="2 2"/>`
+};
+const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
 const has = k => inv.includes(k);
-function give(k){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12);
-  openModal(`<div class="eb">획득</div>`+ks.map(x=>`<h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">재구성</span>':''}</h2><p>${ITEMS[x].d}</p>`).join('')+`<div class="row"><button data-close type="button">계속</button></div>`); }
-function goalText(){
-  if(!flags.witness) return '사고를 겪은 사람을 찾아 이야기를 들어 보세요.';
-  if(!has('key')&&!flags.shed) return '기관차 옆 공구함에서 창고 열쇠를 꺼내세요. 번호는 사고 열차의 출발 시각입니다.';
-  if(!flags.shed) return '열쇠로 증거 창고 문을 여세요.';
-  if(!has('lens')) return '파단면을 들여다볼 확대경이 필요합니다. 누가 잃어버렸을까요?';
-  if(!flags.origin) return '창고 안 차축의 파단면을 살피고, 균열이 시작된 곳을 짚으세요.';
-  if(!flags.chest) return '서기 천막의 서류함을 여세요. 자물쇠 그림에 순서가 있습니다.';
-  return '조사위원회 천막에서 청문회를 여세요. 엉뚱한 주장이 나올 때마다 알맞은 증거를 내밀어 뒤집어야 합니다.'; }
+function take(k){ inv=inv.filter(x=>x!==k); }
+function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
+  openModal(`<div class="eb">수첩에 붙임</div>`+ks.map(x=>`<div class="got">${icon(x,64)}<div><h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">재구성</span>':''}</h2><p>${ITEMS[x].d}</p></div></div>`).join('')+`<div class="row"><button data-close type="button">계속</button></div>`,'paper'); }
+
+/* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
+const STAGES = [
+ ['witness', ()=>flags.witness, '사고를 겪은 승객을 찾아 이야기를 들어 보세요.',
+   ['출발 지점 앞쪽, 팔에 붕대를 감은 승객에게 말을 거세요.','노란 표식이 있는 사람이나 물건을 탭하면 그 앞까지 걸어가 바로 조사합니다.']],
+ ['board', ()=>flags.board&&flags.alm, '사고 열차가 어느 것인지 알아내세요. 운행표와 해 지는 시각이 필요합니다.',
+   ['운행표는 출발 지점 게시판에, 해 지는 시각은 역무실 벽에 붙은 달력에 있습니다.','달력의 해 지는 시각에서 두 시간을 빼고, 그 무렵 기관차 두 대(●●)로 떠난 열차를 찾으세요.']],
+ ['office', ()=>flags.office, '역무실 문을 여세요. 자물쇠 번호는 사고 열차의 번호입니다.',
+   ['역무실은 출발 지점 오른쪽 뒤편, 돌로 지은 작은 건물입니다.','5월 8일 해 지는 시각은 19시 23분. 두 시간 전쯤 기관차 두 대로 떠난 열차는 17시 30분 열차, 번호는 527입니다.']],
+ ['safe', ()=>flags.safe, '역무실 금고를 여세요. 금고에 붙은 쪽지가 번호를 알려 줍니다.',
+   [()=>ENG()?'장부에서 선두 기관차의 달린 거리와 바퀴 지름을 찾으세요. 바퀴가 한 번 돌면 둘레(π×지름)만큼 갑니다.':'장부에서 선두 기관차의 달린 거리와 바퀴 지름을 찾고, 벽의 환산표에서 둘이 만나는 칸을 읽으세요.',
+    ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000번. 만 번 단위로 반올림하면 637입니다.':'Matthieu-Murray는 3만 km, 바퀴 1.5 m. 환산표의 그 칸은 637만 번, 금고 번호는 637입니다.']],
+ ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, '기관차 옆 공구함에서 불 붙일 것을 찾으세요. 번호는 사고 열차의 출발 시각입니다.',
+   ['공구함은 부서진 기관차 오른쪽 옆에 있습니다.','출발 시각 17시 30분, 네 자리로 1730입니다.']],
+ ['lamp', ()=>has('lamplit')||flags.lampLit, '창고 안은 캄캄합니다. 수첩에서 램프와 성냥을 함께 골라 불을 붙이세요.',
+   ['램프는 역무실 벽에 걸려 있습니다. 둘 다 가졌다면 수첩(N)의 소지품 칸에서 두 개를 차례로 누르세요.','수첩 → 소지품 → 기름 램프와 성냥갑을 차례로 누르고 [함께 쓰기].']],
+ ['shed', ()=>flags.shed, '금고에서 나온 열쇠로 증거 창고 문을 여세요.',
+   ['증거 창고는 선로 왼쪽, 불탄 객차 뒤편의 나무 창고입니다.','창고 문 앞에서 조사하면 열쇠가 자동으로 쓰입니다.']],
+ ['lens', ()=>has('lens')||flags.origin, '파단면을 들여다볼 확대경이 필요합니다. 철도 기술자가 무언가 잃어버렸다고 합니다.',
+   ['철도 기술자는 선로 뒤쪽 끝에 있습니다. 그가 확대경을 어디서 떨어뜨렸는지 들어 보세요.','불탄 객차 옆 잔해 더미를 뒤지면 확대경이 나옵니다.']],
+ ['axle', ()=>flags.origin, '창고 안 부러진 차축 두 조각을 맞춰 보고, 파단면에서 시작점·줄무늬·최종 파단부를 짚으세요.',
+   ['두 조각은 서로 거울에 비친 모양입니다. 홈(키 홈)과 녹 자국이 같은 자리에서 만나도록 돌려 보세요.','시작점은 줄무늬가 동심원처럼 모여드는 가장자리, 최종 파단부는 반대편의 거칠고 반짝이는 곳입니다.']],
+ ['chest', ()=>flags.chest, '서기 천막의 서류함을 여세요. 뚜껑의 사진 다섯 장을 부서진 순서대로 누르면 열립니다.',
+   ['파단면 스케치를 떠올리세요. 균열은 표면의 작은 점에서 시작해, 줄무늬를 남기며 자라고, 마지막에 거칠게 끊어집니다.','순서: 매끈한 모서리 → 작은 점 → 줄무늬 한두 겹 → 줄무늬가 단면 대부분 → 거친 면이 드러남.']],
+ ['crank', ()=>flags.crank, '창고의 손잡이 모형을 고쳐 돌려 보세요. 빠진 부품이 있습니다.',
+   ['서류함에서 나온 톱니바퀴를 창고의 회전 굽힘 모형에 끼우세요.','모형을 돌리며 빨간 점이 휜 바깥쪽(당김)과 안쪽(누름)을 오가는 것을 보세요.']],
+ ['design', ()=>has('design'), '시험소 천막에서 모서리 시험 기록을 읽고, 끊어지지 않았을 모서리 모양을 고르세요.',
+   [()=>ENG()?'바탕 응력 50 MPa에 응력집중계수 Kt를 곱한 값이 견딤 한계(110 MPa)보다 낮아야 합니다. Kt는 r/d로 그래프에서 읽습니다.':'각 모양의 Kt에 50을 곱해 보세요. 그 값이 그래프의 견딤 한계 110보다 낮아야 끝없이 돌아도 끊어지지 않습니다.',
+    '날카로운 모서리 2.9×50=145, 살짝 다듬은 모서리 2.4×50=120, 큰 곡선 1.5×50=75. 단단한 쇠는 한계가 130으로 올라도 145를 못 버팁니다. 답은 큰 곡선.']],
+ ['hear', ()=>finished, '조사위원회 천막에서 청문회를 여세요. 엉터리 주장마다 알맞은 증거를 내밀어 뒤집어야 합니다.',
+   ['주장과 정면으로 부딪치는 증거를 고르세요. 모자라면 잠시 휴정하고 더 조사해도 됩니다.','과속에는 스케치나 장부, 결정화에는 회전 굽힘 메모, 불량품에는 의견서, 단단한 쇠에는 모서리 시험 기록이 맞섭니다.']]];
+const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
+function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 /* ================= UI ================= */
 function hud(){
-  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<120);
+  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<180);
   $('miss').textContent = miss; $('goal').textContent = goalText();
-  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="chip">${ITEMS[k].n}</span>`).join('') : '<span class="chip empty">소지품 없음</span>'; }
-function openModal(html){ $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
+  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="mslot" title="${ITEMS[k].n}">${icon(k,24)}</span>`).join('') : '<span class="chip empty">소지품 없음</span>'; }
+function openModal(html, cls){ $('mcard').className='card'+(cls?' '+cls:''); $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
 function closeModal(){ $('modal').hidden = true; paused = false; $('gl').focus(); if(pendingPost){ sub(pendingPost,'조사관'); pendingPost=null; } }
 $('modal').addEventListener('click', e=>{ if(e.target.dataset.close!==undefined) closeModal(); });
 function penalty(sec, msg){ miss++; timeLeft=Math.max(0,timeLeft-sec); hud(); blip(160,.35,'sawtooth',.12); const c=$('mcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); if(msg){ const w=$('lockmsg'); if(w) w.textContent=msg; } }
-function showNote(){
-  openModal(`<div class="eb">조사 수첩</div><h2>소지품과 단서 ${inv.length}개</h2><ul class="clues">`+
-    (inv.length?inv.map(k=>`<li><b>${ITEMS[k].n}</b><br>${ITEMS[k].d}</li>`).join(''):'<li>아직 모은 것이 없습니다.</li>')+`</ul><p class="src">지금 할 일: ${goalText()}</p><div class="row"><button data-close type="button">닫기</button></div>`); }
-function showHelp(){
-  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2><p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 주인공이 알아서 길을 찾아 걸어갑니다. 사람이나 물건(노란 표식)을 탭하면 그 앞까지 가서 바로 조사하거나 말을 겁니다.</p><p><b>시점</b>: 카메라는 비스듬히 뒤에서 따라갑니다. 화면을 끌면 좌우로 돌리고 위아래로 기울이며, 두 손가락(마우스 휠)으로 확대·축소합니다. ⟲ ⟳ 버튼(키보드 Q/R)은 90도씩 돌립니다. 건물 안에 들어가면 앞쪽 벽이 반투명해집니다.</p><p><b>키보드</b>: WASD나 방향키로 직접 걸을 수도 있습니다. E 조사·대화, N 수첩, H 힌트.</p><p><b>규칙</b>: 제한 시간 15분. 자물쇠를 틀리거나 힌트를 보면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 나무, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
-function showHint(){ if(finished) return;
-  openModal(`<div class="eb">힌트</div><h2>힌트를 볼까요?</h2><p>힌트를 보면 1분이 줄어듭니다.</p><div class="row"><button id="hYes" type="button">1분 쓰고 보기</button><button class="ghost" data-close type="button">그만두기</button></div>`);
-  $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hud();
-    const H = !flags.witness?'출발 지점 앞쪽, 팔에 붕대를 감은 승객이 무언가 알고 있습니다.'
-      : !has('key')&&!flags.shed?'출발 지점의 운행표에서 분수 축제 직후, 해 지기 전에 떠난 열차를 찾으세요. 그 시각 네 자리가 공구함 번호입니다.'
-      : !flags.shed?'증거 창고는 선로 왼쪽, 불탄 객차 뒤편의 나무 창고입니다.'
-      : !has('lens')?'철도 기술자가 확대경을 잃어버렸다고 합니다. 불탄 객차 옆 잔해 더미를 뒤져 보세요.'
-      : !flags.origin?'물결 줄무늬는 균열이 멈칫거리며 자란 자국입니다. 줄무늬가 동심원처럼 모여드는 한 점을 찾으세요.'
-      : !flags.chest?'파괴는 작은 시작점에서 출발해, 줄무늬를 남기며 자라고, 마지막에 거칠게 끊어집니다.'
-      : '청문회에서는 상대 주장과 정면으로 부딪치는 증거를 고르세요. 증거가 모자라면 잠시 휴정하고 현장을 더 둘러봐도 됩니다. 수첩(N)에서 모은 단서를 다시 읽어 보세요.';
-    openModal(`<div class="eb">힌트</div><h2>${goalText()}</h2><p>${H}</p><div class="row"><button data-close type="button">닫기</button></div>`); }; }
 
-/* 자물쇠 1: 숫자 다이얼 */
+/* ===== 탐정 수첩 ===== */
+const COMBOS = { 'lamp+matches':'lamplit' };
+let noteTab='inv', noteSel=[];
+function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
+  const tabs=[['inv','소지품'],['clue','단서 판'],['case','사건 기록']];
+  let body='';
+  if(noteTab==='inv'){
+    const slots=inv.map(k=>`<button type="button" class="slot" data-k="${k}">${icon(k,42)}<span>${ITEMS[k].n}</span></button>`).join('')+Array.from({length:Math.max(0,8-inv.length)},()=>`<div class="slot empty"></div>`).join('');
+    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">물건을 누르면 자세히 볼 수 있습니다. 두 개를 차례로 누르면 함께 쓸 수 있습니다.</div><div class="row"><button type="button" id="nCombine" disabled>함께 쓰기</button></div>`;
+  } else if(noteTab==='clue'){
+    const cl=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k));
+    const facts=[]; if(flags.witness) facts.push(['승객의 증언','앞 기관차가 갑자기 주저앉았다. 기관차 두 대가 끌던 열차, 해 지기 두 시간쯤 전에 떠났다.']);
+    if(flags.board) facts.push(['운행표','15:30 Nº312 ●● / 17:00 Nº418 ● / 17:30 Nº527 ●● ★ / 18:00 Nº634 ●● ★ / 19:00 Nº709 ●']);
+    if(flags.alm) facts.push(['달력','5월 8일 해 뜨는 시각 4시 29분, 해 지는 시각 19시 23분.']);
+    if(flags.eng) facts.push(['기술자의 주장','진동 때문에 쇠가 \'결정화\'됐다고 한다. 정말일까?']);
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>아직 붙인 단서가 없습니다.</p>'}</div>`;
+  } else {
+    body=`<p class="hand">1842년 5월 8일 저녁, 베르사유에서 파리로 가던 축제 열차. 선두 기관차의 앞 차축이 부러져 열차가 주저앉고 불이 났다. 객실 문은 밖에서 잠겨 있었다.</p><p class="hand">지금 할 일: <b>${goalText()}</b></p><p class="src">난이도: ${ENG()?'공학도':'일반'} · 실수 ${miss}번 · 힌트 ${hints}번</p>`;
+  }
+  openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="수첩 닫기">✕</button></div><div class="page">${body}</div>`,'book');
+  $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
+  if(noteTab==='inv'&&$('slots')){
+    $('slots').onclick=e=>{ const b=e.target.closest('.slot[data-k]'); if(!b) return; const k=b.dataset.k;
+      if(noteSel.includes(k)) noteSel=noteSel.filter(x=>x!==k); else { noteSel.push(k); if(noteSel.length>2) noteSel.shift(); }
+      document.querySelectorAll('#slots .slot').forEach(s=>s.classList.toggle('sel',noteSel.includes(s.dataset.k)));
+      $('ndetail').innerHTML=noteSel.map(x=>`<b>${ITEMS[x].n}</b> ${ITEMS[x].d}`).join('<br>'); $('nCombine').disabled=noteSel.length!==2; blip(800,.03,'square',.04); };
+    $('nCombine').onclick=()=>{ const key=[...noteSel].sort().join('+'), out=COMBOS[key];
+      if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='이 둘은 함께 쓸 수 없을 것 같다.'; return; }
+      noteSel.forEach(take); if(out==='lamplit') flags.lampLit=true; blip(300,.5,'sawtooth',.03); give(out); }; } }
+function showHelp(){
+  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2><p><b>이동</b>: 가고 싶은 곳을 탭(클릭)하면 길을 찾아 걸어갑니다. 노란 표식을 탭하면 그 앞까지 가서 바로 조사합니다. 키보드 WASD도 됩니다.</p><p><b>시점</b>: 화면을 드래그하면 돌아가고 위아래로 끌면 높이가 바뀝니다. 두 손가락이나 휠로 가까이·멀리.</p><p><b>수첩(N)</b>: 소지품을 보고, 두 물건을 함께 쓰고, 단서 판을 확인합니다. <b>힌트(H)</b>: 조수의 쪽지. 볼 때마다 1분이 줄어듭니다.</p><p><b>규칙</b>: 제한 시간 30분. 자물쇠를 틀리면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 나무, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
+const hintSeen={};
+function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
+  const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
+  openModal(`<div class="eb">조수 르블랑의 쪽지</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'더 자세한 쪽지':'쪽지'}를 펼치면 1분이 줄어듭니다.</p><div class="row"><button id="hYes" type="button">${lv?'더 자세히 보기':'쪽지 펼치기'} (−1분)</button><button class="ghost" data-close type="button">닫기</button></div>`:'<div class="row"><button data-close type="button">닫기</button></div>'}`,'slip');
+  if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
+
+/* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
   const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}번째 숫자 올리기">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}번째 숫자 내리기">▼</button></div>`).join(''); };
-  openModal(`<div class="eb">자물쇠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">숫자 키로 바로 입력해도 됩니다.</p><div class="row"><button id="lkOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">물러나기</button></div>`);
+  openModal(`<div class="eb">자물쇠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">숫자 키로 바로 입력해도 됩니다.</p><div class="row"><button id="lkOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
   const kd=e=>{ if($('modal').hidden){ removeEventListener('keydown',kd); return; } if(/^Digit\d$/.test(e.code)){ v[cur]=+e.code.slice(5); cur=(cur+1)%n; blip(900,.03,'square',.04); draw(); } };
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'철컥. 열리지 않는다. (20초 줄어듦)'); }; }
-/* 자물쇠 2: 그림 순서 */
-const ICON={start:'<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#59646c"/><circle cx="8" cy="52" r="4" fill="#f1ece2"/><path d="M8 52 L14 46" stroke="#11181d" stroke-width="2"/></svg>',
-  grow:'<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#59646c"/>'+[14,22,30,38,46].map(r=>`<path d="M${8+r} 52 A${r} ${r} 0 0 0 8 ${52-r}" fill="none" stroke="#11181d" stroke-width="2"/>`).join('')+'</svg>',
-  final:'<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#cfd4d2"/>'+Array.from({length:40},(_,i)=>`<rect x="${(i*37)%56}" y="${(i*23)%56}" width="${3+i%4}" height="${3+i%3}" fill="#11181d" opacity=".55" transform="rotate(${i*31} ${(i*37)%56} ${(i*23)%56})"/>`).join('')+'</svg>'};
+
+/* ===== 문서 ===== */
+function timetable(){ flags.board=true; hud();
+  openModal(`<div class="eb">출발 지점 게시판</div><h2>운행표</h2><p>베르사유 좌안역 → 파리 · 1842년 5월 8일 일요일</p>
+   <table class="tt"><tr><th>열차</th><th>출발</th><th>기관차</th><th>비고</th></tr>${TRAINS.map(t=>`<tr><td>Nº ${t[0]}</td><td>${t[1].replace(' h ',':')}</td><td>${'●'.repeat(t[2])} ${t[2]}대</td><td class="fete">${t[3]?'★ 분수 축제 특별 열차':''}</td></tr>`).join('')}</table>
+   <p class="src">●● 는 기관차 두 대가 앞에서 끄는 열차입니다.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+function almanac(){ flags.alm=true; hud();
+  openModal(`<div class="eb">역무실 벽</div><h2>1842년 달력 · 5월</h2><table class="tt"><tr><th>날짜</th><th>해 뜸</th><th>해 짐</th></tr><tr><td>5월 7일</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>5월 8일</td><td>4:29</td><td>19:23</td></tr><tr><td>5월 9일</td><td>4:27</td><td>19:24</td></tr></table><p class="src">파리 지방시 기준.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+function ledgerDoc(){ flags.readLedger=true; hud();
+  openModal(`<div class="eb">역무실 책상</div><h2>기관차 운행 장부</h2><p>사고 열차 Nº 527 · 선두 <b>Matthieu-Murray</b>, 뒤 <b>Éclair</b></p>
+   <table class="tt"><tr><th>기관차</th><th>달린 거리</th><th>바퀴 지름</th></tr><tr><td>Matthieu-Murray</td><td>30,000 km</td><td>1.5 m</td></tr><tr><td>Éclair</td><td>20,000 km</td><td>1.8 m</td></tr><tr><td>Le Rapide</td><td>10,000 km</td><td>1.2 m</td></tr></table>
+   <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>장부의 숫자는 게임을 위해 만든 것입니다.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+function convTable(){
+  if(ENG()) return openModal(`<div class="eb">역무실 벽</div><h2>역장의 메모</h2><p class="hand">"바퀴가 한 번 돌면 바퀴 둘레(π × 지름)만큼 간다. 차축도 그만큼 돈다."</p><p class="hand">"금고 번호는 만 번 단위로 반올림해서."</p><p class="src">공학도 난이도에서는 환산표가 찢겨 있습니다. 직접 계산하세요.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper');
+  const D=[[1.2,[265,531,796]],[1.5,[212,424,637]],[1.8,[177,354,531]]];
+  openModal(`<div class="eb">역무실 벽</div><h2>바퀴 회전수 환산표</h2><p>달린 거리에 따라 바퀴가 돈 횟수 (단위: 만 번)</p><table class="tt"><tr><th>바퀴 지름</th><th>1만 km</th><th>2만 km</th><th>3만 km</th></tr>${D.map(([d,r])=>`<tr><td>${d} m</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+
+/* ===== 자물쇠: 사진 다섯 장 순서 ===== */
+function photo(st){ const cx=30,cy=30,R=24, ox=7, oy=34; let g=`<rect width="60" height="60" fill="#3b3126"/><defs><clipPath id="cp${st}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${R}" fill="#8b8378"/><g clip-path="url(#cp${st})">`;
+  const rr2=[0,0,9,20,36,44][st];
+  if(st>=2){ g+=`<circle cx="${ox}" cy="${oy}" r="${rr2}" fill="#5f5a52"/>`; for(let r=5;r<rr2;r+=st>=4?6:5) g+=`<circle cx="${ox}" cy="${oy}" r="${r}" fill="none" stroke="#2c2924" stroke-width=".8"/>`; }
+  if(st===5){ for(let i=0;i<46;i++){ const a=(i*47)%360*Math.PI/180, d=8+(i*13)%14; const x=cx+Math.cos(a)*d*.6+10, y=cy+Math.sin(a)*d*.6-8; g+=`<rect x="${x}" y="${y}" width="2.4" height="2.4" fill="${i%3?'#d8d4c8':'#f4f1e6'}" transform="rotate(${i*29} ${x} ${y})"/>`; } }
+  g+=`</g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1d1a16" stroke-width="2"/>`;
+  if(st===1) g+=`<path d="M5 40 L9 33" stroke="#1d1a16" stroke-width="1.4"/><circle cx="7" cy="34" r="1.6" fill="#c0392b"/>`;
+  if(st===0) g+=`<path d="M6 38 q1 -3 0 -6" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`; }
+const PHOTOS=[[0,'매끈한 모서리'],[1,'모서리의 작은 점'],[2,'줄무늬 한두 겹'],[4,'줄무늬가 단면 대부분'],[5,'거친 면이 드러남']];
 function seqLock(onOpen){
-  const tiles=[['final','거친 알갱이'],['start','작은 점'],['grow','겹친 줄무늬']]; let pick=[];
-  openModal(`<div class="eb">자물쇠</div><h2>서류함 그림 자물쇠</h2><p>뚜껑에 이렇게 새겨져 있다. "부서짐에는 순서가 있다. 처음부터 끝까지 차례로 누르시오."</p><div class="tiles" id="tiles">${tiles.map(([k,n])=>`<button type="button" class="tile" data-k="${k}">${ICON[k]}<span>${n}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">누른 순서: 없음</p><div class="row"><button class="ghost" id="tReset" type="button">다시 누르기</button><button class="ghost" data-close type="button">물러나기</button></div>`);
-  const upd=()=>{ $('lockmsg').textContent='누른 순서: '+(pick.length?pick.map(k=>tiles.find(t=>t[0]===k)[1]).join(' → '):'없음'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(b.dataset.k))); };
-  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(b.dataset.k)) return; pick.push(b.dataset.k); blip(700+pick.length*120,.06,'square',.06); upd();
-    if(pick.length===3){ if(pick.join()==='start,grow,final'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='순서가 틀렸다. (20초 줄어듦)'; } },10); } } };
+  const order=[3,0,4,1,2]; let pick=[];
+  openModal(`<div class="eb">서류함 자물쇠</div><h2>다게레오타입 다섯 장</h2><p>뚜껑에 은판 사진 다섯 장이 끼워져 있다. 다른 부러진 차축들을 찍은 것이다. "부서짐에는 순서가 있다. 처음부터 끝까지 차례로 누르시오."</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">누른 순서: 없음</p><div class="row"><button class="ghost" id="tReset" type="button">다시 누르기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='누른 순서: '+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'없음'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
+    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='딸깍, 걸린다. 순서가 틀렸다. (20초 줄어듦)'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
-/* 회전 굽힘 모형 */
+
+/* ===== 차축 두 조각 맞추기 ===== */
+function halfSVG(id){ return `<svg viewBox="-60 -60 120 120" width="150" height="150" aria-hidden="true"><g id="${id}"><circle r="50" fill="#6d665b" stroke="#2a241d" stroke-width="3"/>
+  <path d="M-50 0 A50 50 0 0 1 -20 -46 L-12 -30 A34 34 0 0 0 -34 0Z" fill="#8a5a2a" opacity=".7"/><rect x="38" y="-8" width="14" height="16" fill="#2a241d" transform="rotate(-50)"/>
+  <circle cx="-46" cy="14" r="5" fill="#c0392b"/><path d="M20 22 l16 6 l-4 10 z" fill="#d8d4c8"/></g></svg>`; }
+function matchGame(onDone){
+  let a=ENG()?135:90, fx=ENG()?-1:1;
+  openModal(`<div class="eb">창고 안 · 부러진 차축</div><h2>두 조각을 맞대 보세요</h2><p>왼쪽은 바퀴 쪽 조각, 오른쪽은 떨어져 나간 조각이다. 같은 차축이라면 홈, 녹 자국, 붉은 점이 꼭 같은 자리에서 만나야 한다.${ENG()?' 맞닿는 두 면은 서로 거울에 비친 모양이라는 것을 잊지 마세요.':''}</p>
+   <div class="match"><div>${halfSVG('hl')}<small>바퀴 쪽</small></div><div>${halfSVG('hr')}<small>떨어진 조각</small></div></div>
+   <div class="row" style="justify-content:center"><button type="button" class="ghost" id="mL">⟲ 45°</button><button type="button" class="ghost" id="mR">⟳ 45°</button>${ENG()?'<button type="button" class="ghost" id="mF">⇋ 뒤집기</button>':''}</div>
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">맞대 보기</button><button class="ghost" data-close type="button">물러나기</button></div>`);
+  const draw=()=>{ $('hr').setAttribute('transform',`scale(${fx},1) rotate(${a})`); }; draw();
+  $('mL').onclick=()=>{ a=(a-45+360)%360; blip(700,.03,'square',.04); draw(); }; $('mR').onclick=()=>{ a=(a+45)%360; blip(700,.03,'square',.04); draw(); };
+  if($('mF')) $('mF').onclick=()=>{ fx=-fx; blip(500,.05,'square',.04); draw(); };
+  $('mOk').onclick=()=>{ if(a===0&&fx===1){ blip(520,.1); blip(780,.3,'sine',.15,.08); closeModal(); flags.matched=true; sub('딱 맞는다. 두 조각은 같은 차축이다. 이제 파단면을 확대경으로 보자.','조사관'); setTimeout(onDone,900); }
+    else penalty(10,'어긋난다. 홈과 녹 자국이 같은 자리에 오지 않는다. (10초 줄어듦)'); }; }
+
+/* ===== 회전 굽힘 모형 ===== */
 function crankGame(){
-  openModal(`<div class="eb">창고 안 모형</div><h2>손잡이 달린 차축 모형</h2><p>기술자가 만든 모형이다. 축이 살짝 휜 채로 돌고, 표면의 빨간 점에 걸리는 힘이 바늘로 표시된다.</p>
-   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="회전하는 축의 단면"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">위쪽: 당김(인장)</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">아래쪽: 누름(압축)</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
+  if(!flags.gearIn){ if(!has('gear')) return say([['조사관','손잡이를 돌려도 축이 헛돈다. 톱니바퀴 하나가 빠져 있다.',420]]);
+    take('gear'); flags.gearIn=true; hud(); crankAxle.userData.gear.forEach(c=>c.visible=true); blip(400,.1,'square',.08); blip(600,.1,'square',.08,.1); }
+  openModal(`<div class="eb">창고 안 모형</div><h2>손잡이 달린 차축 모형</h2><p>톱니바퀴를 끼우자 축이 돈다. 축은 살짝 휜 채로 돌고, 표면의 빨간 점에 걸리는 힘이 바늘로 표시된다.</p>
+   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="회전하는 축의 단면"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">휜 바깥쪽: 당김(인장)</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">휜 안쪽: 누름(압축)</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
    <div class="gauge"><div id="gneedle"></div><span>인장</span><span>압축</span></div></div>
    <p id="lockmsg" class="src" role="status">손잡이를 돌려 보세요.</p><div class="row"><button id="cTurn" type="button">한 바퀴 돌리기</button><button class="ghost" data-close type="button">물러나기</button></div><div id="cQ"></div>`);
   let busy=false, turns=0;
-  $('cTurn').onclick=()=>{ if(busy) return; busy=true; let a=0; const t0=performance.now();
-    const f=now=>{ a=Math.min(1,(now-t0)/1600)*Math.PI*2; const x=100+70*Math.sin(a), y=100-70*Math.cos(a); const d=$('cdot'); if(!d) return; d.setAttribute('cx',x); d.setAttribute('cy',y);
+  $('cTurn').onclick=()=>{ if(busy) return; busy=true; const t0=performance.now();
+    const f=now=>{ const a=Math.min(1,(now-t0)/1600)*Math.PI*2; const x=100+70*Math.sin(a), y=100-70*Math.cos(a); const d=$('cdot'); if(!d) return; d.setAttribute('cx',x); d.setAttribute('cy',y);
       $('gneedle').style.transform=`translateY(${-Math.cos(a)*40}px)`; if(Math.abs(Math.sin(a*2))<.05) blip(Math.cos(a)>0?520:300,.04,'triangle',.04);
       if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`${turns}바퀴 돌렸다.`;
-        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>한 바퀴 도는 동안 빨간 점은?</legend><div class="row"><button type="button" class="ghost" data-a="0">계속 당겨지기만 한다</button><button type="button" class="ghost" data-a="1">한 번 당겨지고 한 번 눌린다</button><button type="button" class="ghost" data-a="2">아무 힘도 받지 않는다</button></div></fieldset>`; } };
+        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>한 바퀴 도는 동안 빨간 점은?</legend><div class="row"><button type="button" class="ghost" data-a="0">계속 당겨지기만 한다</button><button type="button" class="ghost" data-a="1">한 번 당겨지고 한 번 눌린다</button><button type="button" class="ghost" data-a="2">아무 힘도 받지 않는다</button></div></fieldset>`
+          +(ENG()?`<fieldset id="cQ2" hidden><legend>장부대로 바퀴가 637만 번 돌았다면, 어깨 모서리 표면은 당김을 몇 번 겪었을까?</legend><div class="row"><button type="button" class="ghost" data-b="0">약 318만 번</button><button type="button" class="ghost" data-b="1">약 637만 번</button><button type="button" class="ghost" data-b="2">약 1,274만 번</button></div></fieldset>`:''); } };
     requestAnimationFrame(f); };
-  $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'다시 돌려 보며 바늘을 보세요. (10초 줄어듦)'); }; }
-/* 최종 자물쇠 */
-const FINAL=[['원인',['진동 때문에 쇠가 결정화됐다','과속으로 한 번에 큰 힘이 걸렸다','처음부터 불량한 쇠였다','반복되는 하중으로 균열이 조금씩 자랐다'],3],
- ['시작점',['차축 중심부의 내부 결함','저널 어깨 모서리의 표면','두 바퀴 사이 한가운데 표면'],1],
- ['대책',['더 단단한 쇠로 바꾼다','속도를 절반으로 줄인다','모서리를 둥글게 깎고, 달린 거리를 적어 정해진 때 바꾼다'],2]];
-function finalLock(){
-  const v=[0,0,0];
-  const draw=()=>{ $('fdials').innerHTML=FINAL.map(([l,o],i)=>`<div class="fdial"><span class="fl">${l}</span><button type="button" data-i="${i}" data-d="-1" aria-label="${l} 이전">◀</button><b>${o[v[i]]}</b><button type="button" data-i="${i}" data-d="1" aria-label="${l} 다음">▶</button></div>`).join(''); };
-  openModal(`<div class="eb">조사위원회</div><h2>보고 상자</h2><p>상자에는 다이얼이 세 줄 달려 있다. 원인, 시작점, 대책이 모두 맞아야 열린다.</p><div id="fdials"></div><p id="lockmsg" class="src" role="status"></p><div class="row"><button id="fOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">더 조사하기</button></div>`);
-  draw(); $('fdials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i, n=FINAL[i][1].length; v[i]=(v[i]+(+b.dataset.d)+n)%n; blip(900,.03,'square',.04); draw(); };
-  $('fOpen').onclick=()=>{ const right=FINAL.filter((f,i)=>v[i]===f[2]).length; if(right===3){ finished=true; blip(520,.1); blip(660,.1,'sine',.15,.1); blip(880,.4,'sine',.15,.2); verdict(); } else penalty(30,`딸깍, 맞물린 다이얼은 ${right}줄뿐이다. (30초 줄어듦)`); }; }
+  $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.a!==undefined){ if(b.dataset.a==='1'){ if(ENG()){ $('cQ2').hidden=false; b.closest('fieldset').disabled=true; blip(700,.1); } else { closeModal(); flags.crank=true; give('crank'); } } else penalty(10,'다시 돌려 보며 바늘을 보세요. (10초 줄어듦)'); }
+    else if(b.dataset.b!==undefined){ if(b.dataset.b==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'한 바퀴에 당김은 한 번입니다. (10초 줄어듦)'); } }; }
+
+/* ===== 모서리 시험 기록 (S-N과 응력집중) ===== */
+const SHOULDERS=[['날카로운 모서리 (지금 차축)','r = 1 mm',2.9,110],['살짝 다듬은 모서리','r = 2 mm',2.4,110],['큰 곡선 모서리','r = 12 mm',1.5,110],['더 단단한 쇠 + 날카로운 모서리','r = 1 mm, 견딤 한계 130',2.9,130]];
+function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox="0 0 320 215" class="chart" aria-label="응력과 반복 횟수 그래프">`;
+  p+=`<path d="M40 25V190H300" stroke="${ink}" fill="none"/>`; for(let l=4;l<=8;l++) p+=`<text x="${X(l)}" y="205" font-size="10" text-anchor="middle">10<tspan dy="-4" font-size="7">${l}</tspan></text><path d="M${X(l)} 190v4" stroke="${ink}"/>`;
+  for(const s of[50,100,150,200,250]) p+=`<text x="34" y="${Y(s)+3}" font-size="9" text-anchor="end">${s}</text><path d="M40 ${Y(s)}h-3" stroke="${ink}"/>`;
+  const l0=Math.log10(2e7)-190/70; p+=`<path d="M${X(l0)} ${Y(300)} L${X(Math.log10(2e7))} ${Y(110)} L${X(8)} ${Y(110)}" stroke="#8a2418" stroke-width="2.2" fill="none"/>`;
+  p+=`<path d="M40 ${Y(110)}H300" stroke="#8a2418" stroke-dasharray="4 3" opacity=".6"/><text x="298" y="${Y(110)-5}" font-size="10" fill="#8a2418" text-anchor="end">견딤 한계 110</text>`;
+  p+=`<text x="170" y="22" font-size="10" text-anchor="middle">모서리의 최대 응력(MPa) — 끊어질 때까지 돈 횟수</text></svg>`; return p; }
+function ktChart(){ const pts=[[.005,3.4],[.0083,2.9],[.0167,2.4],[.03,2.0],[.05,1.75],[.1,1.5],[.15,1.4],[.2,1.35]], X=v=>40+v*1300, Y=k=>180-(k-1)*55;
+  let p=`<svg viewBox="0 0 320 210" class="chart" aria-label="응력집중계수 그래프"><path d="M40 20V180H300" stroke="${ink}" fill="none"/>`;
+  for(const v of[0,.05,.1,.15,.2]) p+=`<text x="${X(v)}" y="195" font-size="9" text-anchor="middle">${v}</text>`; for(const k of[1,1.5,2,2.5,3]) p+=`<text x="34" y="${Y(k)+3}" font-size="9" text-anchor="end">${k}</text><path d="M40 ${Y(k)}H300" stroke="${ink}" opacity=".12"/>`;
+  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d (모서리 반지름 ÷ 차축 지름)</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
+function designGame(){
+  if(!flags.crank) return say([['시험소 조수','이 기록은 축이 돌 때 표면이 어떻게 당겨지는지 아는 분께만 쓸모가 있습니다. 창고의 손잡이 모형부터 돌려 보시지요.',300]]);
+  if(has('design')) return say([['시험소 조수','기록은 이미 가져가셨습니다.',300]]);
+  const rows=SHOULDERS.map((s,i)=>`<button type="button" class="ev pick" data-i="${i}"><b>${'ABCD'[i]}. ${s[0]}</b><small>${s[1]}${ENG()?'':` · Kt ${s[2]}`}${i===3?'':' · 견딤 한계 110'}</small></button>`).join('');
+  openModal(`<div class="eb">시험소 천막</div><h2>모서리 시험 기록</h2><p class="hand">"같은 쇠 막대를 휘어 놓고 끝없이 돌렸다. 모서리에 걸리는 최대 응력이 붉은 점선 아래면 1억 번을 돌려도 끊어지지 않았다." 차축 어깨에 걸리는 바탕 굽힘 응력은 약 <b>50 MPa</b>, 차축 지름 d는 <b>120 mm</b>. 모서리가 날카로울수록 응력이 응력집중계수 <b>Kt</b>배로 몰린다.</p>
+   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>끝없이 돌아도 끊어지지 않을 차축은?</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">틀리면 20초가 줄어듭니다. ※ 1842년에는 이런 단위와 그래프가 없었지만 이해를 돕기 위해 오늘날 방식으로 그렸습니다. 값은 단순화했습니다. 실제로는 노치 민감도를 고려해 Kt보다 조금 작은 값(Kf)을 씁니다.</p><div class="row"><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
+    if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
+    else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa. 견딤 한계 ${s[3]}보다 크다. 언젠가 끊어진다. (20초 줄어듦)`); }; }
+
 function verdict(){
-  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*4-hints*6));
+  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));
   try{ const k='mt-score-1'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-1','1'); }catch(e){}
-  openModal(`<div class="eb">${score>=90?'수석 조사관':score>=70?'조사관':'수습 조사관'}</div><div class="score">${score}<span style="font-size:1rem;color:var(--muted)"> / 100점</span></div>
+  openModal(`<div class="eb">${score>=90?'수석 조사관':score>=70?'조사관':'수습 조사관'} · ${ENG()?'공학도':'일반'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100점</span></div>
     <p>걸린 시간 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (제한 시간 초과)':''} · 실수 ${miss}번 · 힌트 ${hints}번</p>
-    <div class="fb"><b>원인 · 피로</b><br>매끈한 면의 줄무늬는 균열이 오랜 시간 조금씩 자란 흔적이고, 거친 면은 남은 단면이 버티지 못해 한 번에 끊어진 자리입니다.</div>
-    <div class="fb"><b>시작점 · 저널 어깨 모서리</b><br>지름이 갑자기 바뀌는 모서리에는 응력이 몰립니다. 회전 굽힘에서는 표면 응력이 가장 크므로 균열은 표면에서 시작해 안으로 자랍니다.</div>
-    <div class="fb"><b>대책 · 둥근 모서리와 수명 관리</b><br>모서리를 둥글게 하면 응력집중이 줄고, 달린 거리를 관리하면 균열이 위험한 크기로 자라기 전에 바꿀 수 있습니다.</div>
-    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>당시에는 금속 피로라는 개념이 없었습니다. 많은 기술자가 진동이 쇠를 \'결정화\'시킨다고 믿었습니다. 그러나 쇠를 비롯한 금속은 처음부터 작은 결정립이 모인 결정질입니다. 부러진 면이 반짝인 것은 마지막에 한꺼번에 끊어진 자리에서 결정면이 드러났기 때문이고, 쇠의 구조가 바뀐 것이 아닙니다. 1843년 윌리엄 랭킨은 균열이 저널 목 둘레의 미세한 틈에서 시작해 중심으로 서서히 파고든다고 설명하고, 어깨를 큰 곡선으로 만들라고 제안했습니다.</p><p>프랑스 정부 조사위원회는 차축 수명을 시험으로 정하고 사용 거리를 관리해 교체하라고 권고했습니다. 승객을 객실에 가두는 관행도 사라졌습니다. 1856년부터 1870년까지 아우구스트 뵐러의 차축 시험에서 오늘날의 S-N 곡선이 나왔습니다.</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>자물쇠, 소지품, 대사, 운행 장부와 의견서의 내용은 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Sendeckyj (2006)</p>
-    <div class="row"><a class="btnlink" href="ch2.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`);
+    <div class="fb"><b>원인 · 피로</b><br>매끈한 면의 물결 줄무늬(비치 마크)는 균열이 오랜 시간 조금씩 자란 흔적이고, 거친 면은 남은 단면이 버티지 못해 한 번에 끊어진 자리입니다. 최종 파단부가 작을수록 걸린 힘은 작고 반복은 길었다는 뜻입니다.</div>
+    <div class="fb"><b>시작점 · 저널 어깨 모서리</b><br>지름이 갑자기 바뀌는 모서리에는 응력이 몰립니다(응력집중). 회전 굽힘에서는 표면 응력이 가장 크므로 균열은 표면에서 시작해 안으로 자랍니다.</div>
+    <div class="fb"><b>대책 · 모양과 관리</b><br>모서리를 큰 곡선으로 깎으면 모서리 응력이 견딤 한계 아래로 내려옵니다. 더 단단한 쇠만으로는 부족합니다. 달린 거리를 기록해 정해진 때 바꾸면 균열이 위험한 크기로 자라기 전에 막을 수 있습니다.</div>
+    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>당시에는 금속 피로라는 개념이 없었습니다. 많은 기술자가 진동이 쇠를 '결정화'시킨다고 믿었습니다. 그러나 쇠를 비롯한 금속은 처음부터 작은 결정립이 모인 결정질입니다. 부러진 면이 반짝인 것은 마지막에 한꺼번에 끊어진 자리에서 결정면이 드러났기 때문입니다. 1843년 윌리엄 랭킨은 균열이 저널 목 둘레의 날카로운 모서리에서 시작해 중심으로 서서히 파고든다고 설명하고, 어깨를 큰 곡선으로 만들라고 제안했습니다.</p><p>1850년대 말부터 1870년까지 아우구스트 뵐러가 발표한 차축 시험 결과에서 오늘날의 S-N 곡선(뵐러 곡선)과 '견딤 한계(피로 한도)' 개념이 나왔고, 응력집중계수 Kt 그래프는 20세기에 정리되었습니다. 게임 속 그래프는 그 생각을 1842년 현장으로 가져와 쉽게 그린 것입니다.</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>열차 번호, 운행표, 장부 숫자, 시험 기록의 값, 자물쇠와 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
+    <div class="row"><a class="btnlink" href="ch2.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
-/* 1화 청문회 대본 */
+/* 1화 청문회 대본 (확장판) */
 const HEAR={
  open:[['조사위원','지금부터 베르사유 철도 참사 조사 청문회를 엽니다. 철도 회사와 기술자 측 의견을 먼저 듣고, 조사관이 증거로 답하시오.',230]],
  rounds:[
   {who:'철도 회사 이사', p:200, sum:'기관사가 과속했소. 한순간 큰 힘이 걸려 차축이 부러진 거요.',
    claim:[['철도 회사 이사','유감스러운 일이지만 원인은 분명하오. 축제 손님을 싣고 서두르던 기관사가 속도를 냈고, 한순간에 큰 힘이 걸려 차축이 부러졌소.',200]],
-   ok:['sketch','ledger'], no:'그런 걸로는 과속이 아니었다는 증명이 안 되오.',
-   win:{sketch:[['조사관','차축 파단면입니다. 대부분이 매끈하고 물결 같은 줄무늬가 겹겹이 있습니다. 한순간에 부러졌다면 단면 전체가 거칠어야 합니다.',420],['조사관','이 줄무늬는 균열이 오랜 시간 조금씩 자란 흔적입니다. 거친 부분은 마지막 순간에 남은 단면뿐이에요.',420],['철도 회사 이사','으음… 그, 그건…',200]],
-        ledger:[['조사관','회사 운행 장부입니다. 이 차축은 몇 해 동안 3만 km를 달렸고, 굽힘이 천만 번 가까이 뒤집혔습니다. 그날 하루의 속도가 아니라 쌓인 횟수가 문제입니다.',420],['철도 회사 이사','으음… 장부를 그렇게 읽으면…',200]]}},
+   ok:['sketch'], no:'그런 걸로는 과속이 아니었다는 증명이 안 되오.',
+   win:{sketch:[['조사관','차축 파단면입니다. 대부분이 매끈하고 물결 같은 줄무늬가 겹겹이 있습니다. 한순간에 부러졌다면 단면 전체가 거칠어야 합니다.',420],['조사관','게다가 마지막에 끊어진 거친 부분은 단면의 1/5뿐입니다. 큰 힘이 걸렸다면 남은 단면이 훨씬 넓을 때 끊어졌겠지요.',420],['철도 회사 이사','으음… 그, 그건…',200]]}},
   {who:'철도 기술자', p:250, sum:'쇠가 오랜 진동에 결정화돼서 유리처럼 깨진 거요.',
    claim:[['철도 기술자','과속은 아니라 칩시다. 그렇다면 답은 하나요. 쇠가 오랜 진동에 \'결정화\'돼 버린 거요. 단면에 반짝이는 결정이 보이지 않소?',250]],
-   ok:['crank','ledger'], no:'그건 결정화 이야기와는 상관이 없지 않소?', lose:{sketch:'그 단면 반짝이는 것 보시오. 바로 결정화의 증거요!'},
-   win:{crank:[['조사관','먼저 바로잡겠습니다. 쇠는 처음부터 작은 결정립이 빽빽이 모인 결정질입니다. 새 차축도, 대장간에서 막 나온 쇠도 마찬가지예요. 진동이 쇠를 결정으로 바꾸는 일은 없습니다.',420],['조사관','회전 굽힘 모형으로 확인했습니다. 휘어진 채 도는 축의 표면 한 점은 한 바퀴마다 당겨졌다가 눌립니다. 쇠가 변한 게 아니라, 같은 쇠가 끝없이 반복해서 당겨진 겁니다.',420],['조사관','반짝이는 건 마지막에 한꺼번에 끊어진 부분에서 결정면이 드러났기 때문입니다. 원래 있던 결정이 보인 것뿐이에요.',420],['철도 기술자','쇠가 변한 게 아니라… 반복 때문이라고?',250]],
-        ledger:[['조사관','쇠는 원래 결정질이라 진동으로 결정이 될 수는 없습니다. 장부대로라면 굽힘이 천만 번 가까이 뒤집혔습니다. 쇠가 바뀐 게 아니라, 작은 힘이 천만 번 반복된 겁니다.',420],['철도 기술자','작은 힘도 반복되면… 흠.',250]]}},
+   ok:['crank'], no:'그건 결정화 이야기와는 상관이 없지 않소?', lose:{sketch:'그 단면 반짝이는 것 보시오. 바로 결정화의 증거요!'},
+   win:{crank:[['조사관','먼저 바로잡겠습니다. 쇠는 처음부터 작은 결정립이 빽빽이 모인 결정질입니다. 새 차축도 마찬가지예요. 진동이 쇠를 결정으로 바꾸는 일은 없습니다.',420],['조사관','회전 굽힘 모형으로 확인했습니다. 휘어진 채 도는 축의 표면 한 점은 한 바퀴마다 당겨졌다가 눌립니다. 쇠가 변한 게 아니라, 같은 쇠가 끝없이 반복해서 당겨진 겁니다.',420],['조사관','반짝이는 건 마지막에 한꺼번에 끊어진 부분에서 결정면이 드러났기 때문입니다.',420],['철도 기술자','쇠가 변한 게 아니라… 반복 때문이라고?',250]]}},
+  {who:'철도 회사 이사', p:200, sum:'그 차축은 몇 해밖에 안 썼소. 그렇게 빨리 지칠 리 없소.',
+   claim:[['철도 회사 이사','반복이라고 칩시다. 하지만 그 차축은 고작 몇 해 쓴 물건이오. 그 짧은 동안에 쇠가 지친다는 게 말이 되오?',200]],
+   ok:['ledger'], no:'그걸로 몇 번이나 반복됐는지 어떻게 아오?',
+   win:{ledger:[['조사관','역무실 장부입니다. 몇 해라도 3만 km를 달렸고, 지름 1.5 m 바퀴는 637만 번 돌았습니다. 차축 표면은 637만 번 당겨졌다가 눌린 겁니다.',420],['조사관','중요한 건 햇수가 아니라 반복 횟수입니다.',420],['철도 회사 이사','637만 번이라니…',200]]}},
   {who:'철도 회사 이사', p:200, sum:'그렇다면 처음부터 불량한 쇠였겠지. 어디서든 깨질 수 있었소.',
-   claim:[['철도 회사 이사','좋소, 반복이라 칩시다. 그래도 처음부터 속에 흠이 있던 불량품이었을 거요. 그럼 대장간 책임이지 우리 책임은 아니오.',200]],
+   claim:[['철도 회사 이사','좋소. 그래도 처음부터 속에 흠이 있던 불량품이었을 거요. 그럼 대장간 책임이지 우리 책임은 아니오.',200]],
    ok:['sketch','memo'], no:'그걸로 불량품이 아니라는 증명이 되오?',
    win:{sketch:[['조사관','줄무늬가 모이는 시작점은 단면 속이 아니라 바깥 표면, 지름이 갑자기 줄어드는 어깨 모서리입니다. 속에 숨은 흠에서 시작하지 않았어요.',420],['철도 회사 이사','모서리라니…',200]],
         memo:[['조사관','기술자들의 의견서입니다. 부러진 차축들은 늘 지름이 갑자기 줄어드는 같은 모서리에서 끊어졌습니다. 불량품이라면 아무 데서나 깨졌겠지요.',420],['철도 회사 이사','늘 같은 자리에서…',200]]}},
+  {who:'철도 기술자', p:250, sum:'그럼 더 단단한 쇠로 차축을 만들면 그만 아니오?',
+   claim:[['철도 기술자','반복과 모서리라, 인정하겠소. 그렇다면 해결책은 간단하오. 더 단단한 쇠로 만들면 되지 않소?',250]],
+   ok:['design'], no:'그건 단단한 쇠가 소용없다는 증거가 못 되오.',
+   win:{design:[['조사관','시험소의 모서리 시험 기록입니다. 날카로운 모서리에서는 응력이 약 3배로 몰려 145 MPa가 됩니다. 단단한 쇠의 견딤 한계 130으로도 못 버팁니다.',420],['조사관','모서리를 큰 곡선으로 깎으면 같은 쇠로도 75 MPa까지 내려가 한계 110 아래가 됩니다. 재료보다 모양이 먼저입니다.',420],['철도 기술자','쇠를 바꾸는 게 아니라… 모양을 바꾸라.',250]]}},
   {who:'조사위원', p:230, sum:'원인은 알았소. 그럼 앞으로 이런 일을 어떻게 막겠소?',
-   claim:[['조사위원','조사관의 설명은 잘 들었소. 마지막으로 묻겠소. 같은 일이 다시 일어나지 않게 하려면 어떻게 해야 하오?',230]],
-   ok:['memo'], ask:'대책이 적힌 증거를 내미세요.', no:'그것만으로는 대책이 되지 않소.',
-   win:{memo:[['조사관','의견서에 답이 있습니다. 모서리를 큰 곡선으로 깎아 힘이 몰리지 않게 하고, 차축이 달린 거리를 적어 두었다가 균열이 커지기 전에 정해진 때 바꾸는 겁니다.',420],['조사위원','더 단단한 쇠도, 느린 열차도 아니라… 모양과 관리로군.',230]]}}],
- end:[['조사위원','청문회 결론을 내리겠소. 차축은 과속도, 결정화도, 불량품도 아닌 반복 하중으로 자란 균열 때문에 부러졌소.',230],['철도 기술자','…쇠는 지친다. 우리가 그걸 몰랐군요.',250],['조사관','그 지침을 사람들은 훗날 피로라고 부르게 됩니다.',420]]};
+   claim:[['조사위원','조사관의 설명은 잘 들었소. 마지막으로 묻겠소. 모양을 고쳐도 실제 선로에서는 충격과 흠집 때문에 응력이 한계를 넘을 때가 있지 않소? 같은 일이 다시 일어나지 않게 하려면 무엇을 더 해야 하오?',230]],
+   ok:['memo'], ask:'모양 말고 더 해야 할 대책이 적힌 증거를 내미세요.', no:'그것만으로는 대책이 되지 않소.',
+   win:{memo:[['조사관','의견서에 답이 있습니다. 차축마다 달린 거리를 적어 두었다가, 균열이 위험한 크기로 자라기 전에 정해진 거리에서 바꾸는 겁니다.',420],['조사위원','모양을 고치고, 수명을 관리한다… 좋소.',230]]}}],
+ end:[['조사위원','청문회 결론을 내리겠소. 차축은 과속도, 결정화도, 불량품도 아닌 반복 하중으로 날카로운 모서리에서 자란 균열 때문에 부러졌소.',230],['철도 기술자','…쇠는 지친다. 우리가 그걸 몰랐군요.',250],['조사관','쇠가 지치는 이 현상을, 사람들은 훗날 피로라고 부르게 됩니다.',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -531,7 +725,8 @@ function tent(x,z,ry){ const g=new T.Group(); for(const a of[-1.8,1.8])for(const
 const tLog=tent(11.2,-22,-Math.PI/2), tRep=tent(11.2,-31,-Math.PI/2), tLab=tent(-11,-18.5,Math.PI/2);
 box(.3,.05,.4,M(0xf3ead2),-.4,1.02,-.6,tLog); box(.3,.08,.4,M(0x6e2a22),.3,1.03,-.6,tLog); box(.5,.03,.7,M(0xf3ead2),0,1.0,-.6,tRep);
 /* ===== 방탈출 소품: 증거 창고, 운행표, 공구함, 잔해 더미, 서류함, 보고 상자, 회전 굽힘 모형 ===== */
-const inShed=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3;
+const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>18&&x<24&&z>-46&&z<-41, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
+let shedLamp=null;
 const mPlank=new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=256; const x=c.getContext('2d'); x.fillStyle='#6a4e33'; x.fillRect(0,0,256,256);
   for(let i=0;i<8;i++){ x.fillStyle=`rgba(${rnd()<.5?30:120},${rnd()<.5?20:80},10,.25)`; x.fillRect(i*32,0,32,256); x.fillStyle='rgba(20,12,6,.7)'; x.fillRect(i*32,0,2,256); }
   for(let i=0;i<900;i++){ x.fillStyle=`rgba(20,12,6,${rr(.05,.2)})`; x.fillRect(rr(0,256),rr(0,256),rr(1,2),rr(6,30)); }
@@ -549,7 +744,7 @@ const shedRoof=new T.Group(), shedDoor=new T.Group(), doorCols=[];
   const d1=box(.14,.6,.08,M(0x3e2c1c),0,1.15,1.1,shedDoor); d1.rotation.x=.9;
   const lk=new T.Group(); lk.position.set(.12,1.15,2.0); shedDoor.add(lk); box(.06,.16,.13,mBrass,0,0,0,lk); mesh(new T.TorusGeometry(.045,.012,6,12,Math.PI),mIron,0,.08,0,lk).rotation.y=Math.PI/2; shedDoor.userData.lock=lk;
   for(const z of[-6.65,-6.2,-5.75,-5.3]){ const c={x:-3,z,r:.3}; colliders.push(c); doorCols.push(c); }
-  const lamp=new T.PointLight(0xffc880,1.1,11,2); lamp.position.set(-6.5,2.3,-6); g.add(lamp); const lb=mesh(new T.SphereGeometry(.09,8,6),M(0xfff0c0,{emissive:0xffc860,emissiveIntensity:2}),-6.5,2.3,-6,g); lb.castShadow=false;
+  const lamp=new T.PointLight(0xffc880,0,11,2); shedLamp=lamp; lamp.position.set(-6.5,2.3,-6); g.add(lamp); const lb=mesh(new T.SphereGeometry(.09,8,6),M(0x3a3028),-6.5,2.3,-6,g); lb.castShadow=false; shedLamp.userData.bulb=lb;
   box(1.8,.08,.9,mWood,-8,.95,-4.2,g); for(const a of[-.8,.8])for(const b of[-.35,.35]) box(.07,.95,.07,mWood,-8+a,.47,-4.2+b,g); col(-8,-4.2,.8); col(-8.8,-4.2,.6);
   box(1.6,.08,1,mWood,-8,.95,-7.3,g); }
 let shedOpenT=-1;
@@ -558,11 +753,14 @@ function openShed(){ NAV.dirty=true; shedOpenT=0; doorCols.forEach(c=>{ const i=
 const crankAxle=new T.Group();
 { const g=new T.Group(); g.position.set(-8,1.0,-4.2); scene.add(g); for(const s of[-1,1]){ box(.08,.4,.25,mIron,s*.55,.2,0,g); }
   crankAxle.position.set(0,.4,0); g.add(crankAxle); const a=cyl(.07,.07,1.3,mTyre,0,0,0,crankAxle,16); a.rotation.z=Math.PI/2; const dt=mesh(new T.SphereGeometry(.03,8,6),M(0xe04a3a,{emissive:0x801a10,emissiveIntensity:.6}),0,.07,0,crankAxle);
+  const gr=cyl(.16,.16,.05,mBrass,.62,0,0,crankAxle,12); gr.rotation.z=Math.PI/2; for(let i=0;i<12;i++){ const tt=box(.05,.06,.05,mBrass,.62,Math.cos(i*Math.PI/6)*.18,Math.sin(i*Math.PI/6)*.18,crankAxle); tt.rotation.x=i*Math.PI/6; } crankAxle.userData.gear=[gr]; crankAxle.children.slice(-12).forEach(c=>crankAxle.userData.gear.push(c)); crankAxle.userData.gear.forEach(c=>c.visible=false);
   const hd=box(.04,.3,.04,mIron,.7,-.12,0,crankAxle); const kn=cyl(.03,.03,.14,mOak,.75,-.26,0,crankAxle,8); kn.rotation.z=Math.PI/2; }
 /* 운행표 */
+const TRAINS=[['312','15 h 30',2,false],['418','17 h 00',1,false],['527','17 h 30',2,true],['634','18 h 00',2,true],['709','19 h 00',1,false]];
 const boardTex=(()=>{ const c=document.createElement('canvas'); c.width=512; c.height=384; const x=c.getContext('2d'); x.fillStyle='#e9e0c8'; x.fillRect(0,0,512,384); x.strokeStyle='#3a2a1a'; x.lineWidth=6; x.strokeRect(8,8,496,368);
-  x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 30px serif'; x.fillText('Rive Gauche  →  Paris',256,58); x.font='22px serif'; x.fillText('dimanche 8 mai 1842',256,92);
-  x.textAlign='left'; x.font='26px serif'; [['13 h 00',''],['15 h 00',''],['17 h 30','★'],['19 h 00',''],['21 h 30','★']].forEach(([h,s],i)=>{ x.fillText(h,90,148+i*44); if(s){ x.fillStyle='#8a2418'; x.fillText(s+' fête',300,148+i*44); x.fillStyle='#2a1d12'; } });
+  x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 28px serif'; x.fillText('Rive Gauche  →  Paris',256,50); x.font='20px serif'; x.fillText('dimanche 8 mai 1842',256,80);
+  x.textAlign='left'; x.font='bold 18px serif'; x.fillText('Nº      départ      loc.',60,118); x.font='22px serif';
+  TRAINS.forEach((t,i)=>{ const y=156+i*44; x.fillStyle='#2a1d12'; x.fillText(t[0],60,y); x.fillText(t[1],150,y); x.fillText('●'.repeat(t[2]),280,y); if(t[3]){ x.fillStyle='#8a2418'; x.fillText('★ fête',360,y); } });
   const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
 { const g=new T.Group(); g.position.set(4.6,0,-33.6); g.rotation.y=Math.PI*.92; scene.add(g); for(const s of[-1,1]) cyl(.05,.06,2.3,mWood,s*.7,1.15,0,g,8);
   box(1.7,1.3,.06,mWood,0,1.65,0,g); const p=mesh(new T.PlaneGeometry(1.55,1.16),new T.MeshStandardMaterial({map:boardTex,roughness:.9}),0,1.65,.035,g); p.castShadow=false; col(4.6,-33.6,.8); }
@@ -571,7 +769,7 @@ const toolLid=new T.Group();
 { const g=new T.Group(); g.position.set(3.9,0,8.2); g.rotation.y=.4; scene.add(g); const mBox=M(0x3c5a4a,{metalness:.4,roughness:.6});
   box(.9,.42,.5,mBox,0,.21,0,g); toolLid.position.set(0,.42,-.25); g.add(toolLid); box(.92,.06,.52,mBox,0,.03,.26,toolLid); box(.3,.04,.06,mIron,0,.08,.26,toolLid);
   const lk=new T.Group(); lk.position.set(0,.3,.27); g.add(lk); box(.16,.12,.05,mBrass,0,0,0,lk); for(let i=0;i<4;i++){ const w=cyl(.02,.02,.03,mIron,-.045+i*.03,-.01,.03,lk,8); w.rotation.x=Math.PI/2; } toolLid.userData.lock=lk;
-  const kk=new T.Group(); kk.position.set(.15,.43,0); g.add(kk); mesh(new T.TorusGeometry(.04,.012,6,12),mIron,0,0,0,kk).rotation.x=Math.PI/2; box(.14,.015,.025,mIron,.1,0,0,kk); kk.visible=false; toolLid.userData.key=kk;
+  const kk=new T.Group(); kk.position.set(.15,.45,0); g.add(kk); box(.14,.04,.09,M(0x8a2418),0,0,0,kk); box(.12,.042,.07,M(0xe9dcc0),0,.001,0,kk); kk.visible=false; toolLid.userData.key=kk;
   col(3.9,8.2,.6); }
 let toolOpenT=-1;
 function openToolbox(){ toolOpenT=0; toolLid.userData.lock.visible=false; }
@@ -586,6 +784,39 @@ const chestLid=new T.Group();
 let chestOpenT=-1;
 /* 보고 상자 (조사위원회 천막) */
 { const g=new T.Group(); g.position.set(0,.99,-.6); tRep.add(g); box(.7,.3,.45,M(0x2c3a4a,{roughness:.5,metalness:.3}),0,.15,0,g); for(let i=0;i<3;i++){ const d=cyl(.05,.05,.04,mBrass,-.2+i*.2,.2,.24,g,14); d.rotation.x=Math.PI/2; } }
+
+/* ===== 역무실 (잠긴 건물) ===== */
+const officeRoof=new T.Group(), officeDoor=new T.Group(), officeDoorCols=[], officeLamp=new T.Group();
+const mStone=M(0xb3a58c,{roughness:.95}), mTrim=M(0x4a3a2a,{roughness:.8});
+const tableTex=(()=>{ const c=document.createElement('canvas'); c.width=384; c.height=288; const x=c.getContext('2d'); x.fillStyle='#eee3c6'; x.fillRect(0,0,384,288); x.strokeStyle='#3a2a1a'; x.lineWidth=4; x.strokeRect(6,6,372,276);
+  x.fillStyle='#2a1d12'; x.font='bold 22px serif'; x.textAlign='center'; x.fillText('Tours de roue',192,40); x.font='16px serif'; for(let i=0;i<4;i++){ x.fillRect(40,70+i*48,304,1.5); } for(let i=0;i<4;i++) x.fillRect(40+i*101,70,1.5,144);
+  x.font='15px serif'; x.fillText('km →',90,96); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=340; const x=c.getContext('2d'); x.fillStyle='#e8dcbd'; x.fillRect(0,0,256,340); x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 26px serif'; x.fillText('ALMANACH',128,44); x.font='20px serif'; x.fillText('1842 · MAI',128,76);
+  x.font='17px serif'; [['7','4 h 30','19 h 21'],['8','4 h 29','19 h 23'],['9','4 h 27','19 h 24']].forEach((r,i)=>{ x.fillText(r[0]+' mai   ☀ '+r[1]+'   ☾ '+r[2],128,130+i*40); }); x.strokeStyle='#8a2418'; x.lineWidth=3; x.strokeRect(14,150,228,30);
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+{ const g=new T.Group(), H=3; g.position.set(21,gh(21,-43.5),-43.5); scene.add(g);
+  box(.22,H,5,mStone,3,H/2,0,g); box(6,H,.22,mStone,0,H/2,2.5,g); box(6,H,.22,mStone,0,H/2,-2.5,g);
+  for(const sz of[-1,1]) box(.22,H,1.8,mStone,-3,H/2,sz*1.6,g); box(.22,.6,1.4,mStone,-3,H-.3,0,g);
+  box(6.1,.04,5.1,M(0x6a5a48,{roughness:.9}),0,.02,0,g).userData.nocol=true;
+  for(const [x,z] of[[-3,-2.5],[-3,2.5],[3,-2.5],[3,2.5],[-3,-.7],[-3,.7]]) box(.28,H+.05,.28,mTrim,x,H/2,z,g);
+  const win=box(1.2,.9,.06,M(0x9fb7c4,{roughness:.15,metalness:.3,emissive:0x40382a,emissiveIntensity:.4}),0,1.8,2.62,g); win.userData.nocol=true; box(1.35,.08,.1,mTrim,0,1.33,2.64,g).userData.nocol=true;
+  const sign=new T.Mesh(new T.PlaneGeometry(1.8,.4),new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=360; c.height=80; const x=c.getContext('2d'); x.fillStyle='#24323a'; x.fillRect(0,0,360,80); x.fillStyle='#e9dcc0'; x.font='bold 34px serif'; x.textAlign='center'; x.fillText('BUREAU DE GARE',180,52); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })(),roughness:.8}));
+  sign.position.set(-3.13,H-.2,0); sign.rotation.y=-Math.PI/2; g.add(sign);
+  const alm=new T.Mesh(new T.PlaneGeometry(.6,.8),new T.MeshStandardMaterial({map:almTex,roughness:.9})); alm.position.set(-3.13,1.6,-1.6); alm.rotation.y=-Math.PI/2; g.add(alm);
+  officeRoof.position.set(0,H,0); g.add(officeRoof); for(const s2 of[-1,1]){ const r2=box(6.8,.14,3.1,M(0x5a3a2c,{roughness:.9}),0,.7,s2*1.35,officeRoof); r2.rotation.x=s2*.42; }
+  officeDoor.position.set(-3,0,-.7); officeDoor.userData.nocol=true; g.add(officeDoor); box(.08,2.35,1.4,mPlank,0,1.17,.7,officeDoor); box(.1,.12,1.3,mTrim,0,.5,.7,officeDoor); box(.1,.12,1.3,mTrim,0,1.9,.7,officeDoor);
+  const lk=new T.Group(); lk.position.set(-.08,1.15,1.2); officeDoor.add(lk); box(.06,.2,.16,mBrass,0,0,0,lk); for(let i=0;i<3;i++){ const w=cyl(.022,.022,.03,mIron,-.03,.0,-.04+i*.04,lk,8); w.rotation.z=Math.PI/2; } officeDoor.userData.lock=lk;
+  for(const z of[-44.1,-43.5,-42.9]){ const c={x:18,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
+  const il=new T.PointLight(0xffd9a0,.9,9,2); il.position.set(.5,2.4,0); g.add(il);
+  /* 책상과 장부 */ box(1.7,.08,.85,mWood,1.2,.9,1.6,g); for(const a of[-.75,.75])for(const b of[-.35,.35]) box(.07,.9,.07,mWood,1.2+a,.45,1.6+b,g);
+  box(.42,.07,.3,M(0x5a2a1a),1.0,.98,1.55,g); box(.4,.02,.28,M(0xe9dcc0),1.0,1.02,1.55,g); cyl(.03,.03,.1,M(0x1a1a1a),1.5,1.0,1.75,g,8);
+  /* 금고 */ box(.8,1.05,.75,M(0x2a2e33,{metalness:.6,roughness:.4}),2.45,.53,-1.75,g); const dial=cyl(.1,.1,.05,mBrass,2.03,.75,-1.75,g,20); dial.rotation.z=Math.PI/2; box(.04,.18,.05,mBrass,2.05,.45,-1.75,g);
+  /* 환산표 */ const tb=new T.Mesh(new T.PlaneGeometry(1.2,.9),new T.MeshStandardMaterial({map:tableTex,roughness:.9})); tb.position.set(-1.2,1.7,-2.37); g.add(tb);
+  /* 벽걸이 램프 */ officeLamp.position.set(-2,1.65,2.25); g.add(officeLamp); cyl(.09,.11,.04,mBrass,0,0,0,officeLamp,10); cyl(.07,.07,.2,M(0xd9e4e8,{transparent:true,opacity:.55,roughness:.1}),0,.12,0,officeLamp,10); cyl(.05,.09,.05,mBrass,0,.25,0,officeLamp,10); mesh(new T.TorusGeometry(.05,.01,6,10),mIron,0,.32,0,officeLamp);
+  box(.04,.04,.2,mIron,0,.4,.1,officeLamp);
+  /* 기관차 명판 */ const pl=new T.Mesh(new T.PlaneGeometry(.7,.35),new T.MeshStandardMaterial({color:0x8a6a2a,metalness:.7,roughness:.35})); pl.position.set(2.88,1.7,.9); pl.rotation.y=-Math.PI/2; g.add(pl); }
+let officeOpenT=-1;
+function openOffice(){ officeOpenT=0; officeDoorCols.forEach(c=>{ const i=colliders.indexOf(c); if(i>=0) colliders.splice(i,1); }); officeDoor.userData.lock.visible=false; try{ NAV.dirty=true; }catch(e){} blip(240,.5,'sawtooth',.08); }
 { const g=new T.Group(); box(.7,.12,.5,mIron,0,.06,0,g); for(const s of[-1,1]) cyl(.04,.04,1.8,mIron,s*.25,.95,0,g,8); box(.7,.12,.3,mIron,0,1.85,0,g); box(.6,.1,.25,mIron,0,1.2,0,g); cyl(.035,.035,.5,M(0x9aa0a6,{metalness:.9,roughness:.3}),0,.9,0,g,8); const h=mesh(new T.TorusGeometry(.22,.025,6,16),mBrass,.45,1.85,0,g); h.rotation.y=Math.PI/2; g.position.set(-10,0,-16.6); scene.add(g); col(-10,-16.6,.6);
   const k=new T.Group(); box(1.4,.08,.7,mWood,0,.9,0,k); for(const a of[-.6,.6])for(const b of[-.28,.28]) box(.07,.9,.07,mWood,a,.45,b,k);
   [0x7fb8d6,0xd6b77f,0x9ad67f].forEach((c,i)=>{ cyl(.06,.09,.22,M(c,{transparent:true,opacity:.7,roughness:.1}),-.4+i*.4,1.05,0,k,10); }); k.position.set(-8.8,0,-20.6); k.rotation.y=.4; scene.add(k); col(-8.8,-20.6,.8); }
@@ -704,35 +935,47 @@ npc(W(0x5f6a4e),-3,-30,0,[[-3.5,-30],[-4,-12],[-8.5,-24]],5.2); npc(W(0x6a5a68),
 npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,pants:0x3a3a3a,bark:['파리에서 전갈이 왔습니다!','비켜 주세요, 급합니다!'],model:'Casual.glb',rig:{hat:'cap',hatColor:0x2a2a2a,h:1.6}},3,-25,0,[[3.5,-26],[4,-9],[4.4,19],[4,-9]],4.6);    // 뛰어다니는 전령
 
 /* ================= 상호작용 대상 ================= */
-function timetable(){ flags.board=true; hud();
-  openModal(`<div class="eb">출발 지점 게시판</div><h2>운행표</h2><p>베르사유 좌안역 → 파리 · 1842년 5월 8일 일요일</p>
-   <table class="tt"><tr><th>출발</th><th>비고</th></tr><tr><td>13시 00분</td><td></td></tr><tr><td>15시 00분</td><td></td></tr><tr><td>17시 30분</td><td class="fete">★ 분수 축제 특별 열차</td></tr><tr><td>19시 00분</td><td></td></tr><tr><td>21시 30분</td><td class="fete">★ 분수 축제 특별 열차</td></tr></table>
-   <p class="src">5월 초 파리의 해는 저녁 7시 반 무렵에 집니다.</p><div class="row"><button data-close type="button">닫기</button></div>`); }
 const OBJS=[
  {id:'witness', t:'다친 승객', who:'다친 승객', verb:'이야기하기', pos:[7.2,-13.6], show:()=>true, done:()=>flags.witness,
-  act(){ say([['조사관','어제 그 열차에 타셨지요?',420],['다친 승객','앞에서 세 번째 객차였소. 기관차가 갑자기 앞으로 주저앉았지. 과속도, 충돌도 아니었소.',300],
-    ['다친 승객','참, 역장이 부러진 차축을 창고에 넣고 잠갔소. 열쇠는 기관차 옆 공구함에 넣었는데, 그 자물쇠 번호가 우리 열차 출발 시각이라더군.',300],
-    ['다친 승객','분수 축제가 끝나자마자, 해 지기 전에 떠난 열차였소.',300]], ()=>{ flags.witness=true; hud(); sub('출발 시각이라. 출발 지점 게시판에 운행표가 있었다.','조사관'); }); }},
- {id:'board', t:'운행표', who:'출발 지점 게시판', verb:'읽기', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&(has('key')||flags.shed), act(){ timetable(); }},
- {id:'toolbox', t:'공구함', who:'기관차 공구함', verb:'자물쇠 풀기', pos:[3.4,6.9], show:()=>true, done:()=>has('key')||flags.shed,
-  act(){ if(has('key')||flags.shed) return say([['조사관','이미 비어 있다.',420]]);
-    digitLock('기관차 공구함','네 자리 숫자 자물쇠가 채워져 있다. 사고 열차의 출발 시각이라고 했다.',4,'1730',()=>{ openToolbox(); setTimeout(()=>give('key'),700); }); }},
+  act(){ say([['조사관','어제 그 열차에 타셨지요?',420],['다친 승객','앞에서 세 번째 객차였소. 앞 기관차가 갑자기 앞으로 주저앉았지. 충돌 같은 건 없었소.',300],
+    ['다친 승객','기관차 두 대가 끄는 축제 열차였소. 해 지기 두 시간쯤 전에 떠났지. 번호는… 기억이 안 나는구려.',300],
+    ['다친 승객','역장이 부러진 차축을 창고에 넣고, 창고 열쇠는 역무실 금고에 넣었다더군. 역무실도 잠가 버렸고.',300],
+    ['다친 승객','창고 안은 창문도 없어 캄캄할 거요. 불 붙일 건 기관사 공구함에 있겠지. 기관사들은 공구함 번호를 늘 출발 시각으로 맞춰 둔다오.',300]],
+    ()=>{ flags.witness=true; hud(); sub('기관차 두 대, 해 지기 두 시간 전. 운행표와 해 지는 시각을 맞춰 보자.','조사관'); }); }},
+ {id:'board', t:'운행표', who:'출발 지점 게시판', verb:'읽기', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
+ {id:'alm', t:'달력', who:'역무실 벽의 달력', verb:'읽기', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
+ {id:'odoor', t:'역무실 문', who:'역무실 문', verb:'자물쇠 풀기', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
+  act(){ digitLock('역무실 문','세 자리 숫자 자물쇠. 문에 역장의 쪽지가 끼워져 있다. "사고 열차 번호로 맞춰 두었음."',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('문이 열렸다. 책상, 금고, 벽의 종이들.','조사관'); }); }},
+ {id:'olamp', t:'벽걸이 램프', who:'역무실 벽걸이 램프', verb:'떼어 내기', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
+  act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
+ {id:'desk', t:'운행 장부', who:'역장 책상', verb:'읽기', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
+ {id:'conv', get t(){ return ENG()?'역장 메모':'환산표'; }, who:'역무실 벽', verb:'읽기', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
+ {id:'safe', t:'금고', who:'역장 금고', verb:'자물쇠 풀기', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
+  act(){ if(flags.safe) return say([['조사관','금고는 비었다.',420]]);
+    digitLock('역장 금고','다이얼 위에 쪽지가 붙어 있다. "번호: 사고 열차 선두 기관차의 바퀴가 지금까지 돈 횟수. 만 번 단위, 세 자리."',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
+ {id:'toolbox', t:'공구함', who:'기관차 공구함', verb:'자물쇠 풀기', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
+  act(){ if(flags.gotMatch) return say([['조사관','이미 비어 있다.',420]]);
+    digitLock('기관차 공구함','네 자리 숫자 자물쇠가 채워져 있다. 기관사들은 출발 시각으로 맞춰 둔다고 했다.',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
  {id:'shed', t:'증거 창고', who:'증거 창고 문', verb:'열기', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
-  act(){ if(flags.shed) return; if(!has('key')) return say([['조사관','자물쇠가 단단히 채워져 있다. 열쇠가 있어야 한다.',420]]);
-    inv=inv.filter(k=>k!=='key'); flags.shed=true; openShed(); hud(); sub('문이 열렸다. 안에 차축 조각과 이상한 모형이 있다.','조사관'); }},
+  act(){ if(flags.shed) return; if(!has('key')) return say([['조사관','자물쇠가 단단히 채워져 있다. 열쇠는 역무실 금고에 있다고 했다.',420]]);
+    take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'문이 열렸다. 램프 불빛에 차축 조각과 모형이 보인다.':'문이 열렸다. 안은 캄캄해서 아무것도 보이지 않는다.','조사관'); }},
  {id:'engineer', t:'철도 기술자', who:'철도 기술자', verb:'이야기하기', pos:[-6.2,23.4], show:()=>true, done:()=>flags.eng,
   act(){ say([['조사관','차축이 왜 부러졌다고 보십니까?',420],['철도 기술자','뻔한 일이오. 쇠가 오랜 진동에 \'결정화\'돼서 유리처럼 깨진 거요. 단면 한쪽이 반짝이지 않소?',250],['조사관','(이상하다. 쇠는 원래 작은 결정들이 모인 결정질이다. 진동이 쇠를 결정으로 바꿀 수는 없다. 반짝이는 데는 다른 이유가 있을 거다.)',420],
     ['철도 기술자','직접 보고 싶다면 확대경이 있어야 할 거요. 그런데 내 확대경을 어젯밤 불탄 객차 옆에서 떨어뜨렸소. 찾으면 써도 좋소.',250]], ()=>{ flags.eng=true; hud(); }); }},
  {id:'debris', t:'잔해 더미', who:'불탄 객차 옆 잔해 더미', verb:'뒤지기', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
   act(){ if(has('lens')||flags.origin) return say([['조사관','더 나올 것은 없다.',420]]);
     searching={t:0, fin:()=>{ lensGlint.visible=false; give('lens'); }}; paused=true; keys={}; blip(300,.2,'triangle',.06); }},
- {id:'axle', t:'부러진 차축', who:'창고 안 차축 조각', verb:'들여다보기', pos:[-6.1,-7.3], show:()=>flags.shed, done:()=>flags.origin,
-  act(){ if(!has('lens')&&!flags.origin) return say([['조사관','그을음과 녹이 덮여 결이 흐릿하다. 확대경으로 가까이 들여다봐야겠다.',420]]); startInspect(); }},
- {id:'crank', t:'회전 굽힘 모형', who:'창고 안 모형', verb:'손잡이 돌리기', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank, act(){ crankGame(); }},
+ {id:'axle', t:'부러진 차축', who:'창고 안 차축 조각', verb:'맞춰 보기', pos:[-6.1,-7.3], show:()=>flags.shed, done:()=>flags.origin,
+  act(){ if(!flags.lampLit) return say([['조사관','너무 어두워 손끝도 보이지 않는다. 불을 밝혀야 한다.',420]]);
+    if(!flags.matched) return matchGame(()=>{ if(has('lens')) startInspect(); else say([['조사관','파단면은 그을음과 녹으로 흐릿하다. 확대경이 있어야 결이 보이겠다.',420]]); });
+    if(!has('lens')&&!flags.origin) return say([['조사관','그을음과 녹이 덮여 결이 흐릿하다. 확대경으로 가까이 들여다봐야겠다.',420]]); startInspect(); }},
+ {id:'crank', t:'회전 굽힘 모형', who:'창고 안 모형', verb:'손잡이 돌리기', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
+  act(){ if(!flags.lampLit) return say([['조사관','어두워서 무엇이 있는지 모르겠다.',420]]); crankGame(); }},
+ {id:'lab', t:'모서리 시험 기록', who:'시험소 조수', verb:'기록 보기', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
  {id:'clerk', t:'철도 회사 서기', who:'철도 회사 서기', verb:'이야기하기', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
-  act(){ say([['철도 회사 서기','서류함에는 회사 운행 장부와 기술자들 의견서가 들어 있습니다. 그림 자물쇠라 저도 못 엽니다.',330],['철도 회사 서기','부서짐의 순서를 아는 사람만 열 수 있다나요. 차축을 직접 들여다본 사람이라면 알겠지요.',330]], ()=>{ flags.clerk=true; hud(); }); }},
+  act(){ say([['철도 회사 서기','서류함에는 기술자들 의견서가 들어 있습니다. 시험소 부품도 하나 굴러들어 갔고요. 사진 자물쇠라 저도 못 엽니다.',330],['철도 회사 서기','부서짐의 순서를 아는 사람만 연다나요. 차축을 직접 들여다본 사람이라면 알겠지요.',330]], ()=>{ flags.clerk=true; hud(); }); }},
  {id:'chest', t:'서류함', who:'서기 천막의 서류함', verb:'자물쇠 풀기', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
-  act(){ if(flags.chest) return say([['조사관','서류는 이미 꺼냈다.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['ledger','memo']),600); }); }},
+  act(){ if(flags.chest) return say([['조사관','서류는 이미 꺼냈다.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['memo','gear']),600); }); }},
  {id:'final', t:'조사 청문회', who:'조사위원회 청문회장', verb:'청문회 열기', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
   act(){ if(finished) return verdict(); if(!flags.origin) return say([['조사위원','증거도 없이 보고할 셈이오? 차축 파단면부터 보고 오시오.',230]]);
     startHearing(); }}
@@ -760,7 +1003,8 @@ canvas.addEventListener('wheel', e=>{ qvD=Math.max(4.5,Math.min(18,qvD+e.deltaY*
   const end=()=>{ id=null; joy.x=joy.y=0; nub.style.transform=''; }; st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
   $('tRotL').onclick=()=>qvRot(-1); $('tRotR').onclick=()=>qvRot(1); $('tJump').addEventListener('pointerdown', ()=>{ keys.Space=true; setTimeout(()=>keys.Space=false,120); }); $('tAct').onclick=()=>{ if(dq) advance(); else if(!paused) interact(); }; }
 function interact(){ if(!near||searching||finished&&near.o.id!=='final') return; near.o.act(); }
-$('bStart').onclick = ()=>{ $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
+{ const dz=$('diff'), mark=()=>dz.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.d===DIFF); b.setAttribute('aria-checked',b.dataset.d===DIFF); }); mark(); dz.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; DIFF=b.dataset.d; try{ localStorage.setItem('mt-diff',DIFF); }catch(_){} mark(); }; }
+$('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
 
 
 /* ================= 도입 연출 ================= */
@@ -768,7 +1012,7 @@ const SHOTS=[
  {d:5.5, p0:[15,17,-56], p1:[10,10,-30], l0:[0,2,-6], l1:[0,2,8], s:'1842년 5월 9일 새벽, 프랑스 뫼동.'},
  {d:6, p0:[-9,3,5], p1:[-7.5,4.2,18], l0:[1,2,9], l1:[1.5,1.6,19.5], s:'어젯밤 이곳에서 베르사유발 파리행 열차가 탈선했다.'},
  {d:5.5, p0:[1.6,2.6,-10.5], p1:[.2,2.1,-8.2], l0:[-3,1.3,-6], l1:[-3,1.2,-6], s:'부러진 차축 조각은 역장이 증거 창고에 넣고 자물쇠를 채웠다.'},
- {d:5.5, p0:[5,2.1,-41.5], p1:[3.2,2.7,-40.5], l0:[2,1.5,-36], l1:[1.5,1.7,-28], s:'제한 시간은 15분. 열쇠를 찾고, 자물쇠를 풀고, 원인을 밝혀라.'}];
+ {d:5.5, p0:[5,2.1,-41.5], p1:[3.2,2.7,-40.5], l0:[2,1.5,-36], l1:[1.5,1.7,-28], s:'제한 시간은 30분. 사고 열차를 알아내고, 잠긴 문을 열고, 원인을 밝혀라.'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
 function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
@@ -776,31 +1020,34 @@ function endCine(){ if(!cine) return; cine=null; paused=false; document.body.cla
   ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); hud(); canvas.focus(); }
 $('skip').onclick = endCine;
 
-/* ================= 파단면 관찰 (확대경) ================= */
-const OBS=[['물결 줄무늬','매끈한 면 위에 물결 같은 줄무늬가 겹겹이 있다. 줄무늬는 모두 한쪽으로 모여드는 동심원처럼 휘어 있다.',[-.045,-.005]],
- ['매끈한 면','단면의 대부분이 어둡고 매끈하다. 맞닿은 두 면이 오래 서로 문질러진 것처럼 닳았다.',[.0,-.085]],
- ['거친 면','반대쪽 가장자리만 밝고 거칠다. 알갱이가 반짝이고 닳은 흔적이 없다.',[.1,.05]]];
-const PICK=[['가',[-.121,-.044]],['나',[0,0]],['다',[.07,.095]],['라',[-.02,-.1]]];
-const inspPts=OBS.map(o=>new T.Vector3(o[2][0],o[2][1],.003)).concat(PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003)));
+/* ================= 파단면 관찰 (확대경): 영역 짚기 ================= */
+const PICK=[['가',[-.121,-.044]],['나',[-.045,-.005]],['다',[.1,.05]],['라',[-.02,-.1]]];
+const IQ=[['균열은 어디에서 시작했을까?','줄무늬가 동심원처럼 모여드는 곳을 찾으세요.',[0],'시작점'],
+ ['마지막에 한꺼번에 끊어진 곳은?','닳은 흔적 없이 거칠고 반짝이는 곳입니다.',[2],'최종 파단부'],
+ ['운행과 멈춤이 바뀔 때마다 균열 앞 끝에 남은 물결 줄무늬(비치 마크)는?','매끈한 면 위에 겹겹이 휜 선이 보이는 곳입니다.',[1,3],'비치 마크']];
+const inspPts=PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003));
 const inspLight=new T.PointLight(0xfff0d8,1.1,3,2); inspLight.visible=false; scene.add(inspLight);
 let insp=null;
-const mks=OBS.map((o,k)=>[String(k+1),o[0]]).concat(PICK.map(p=>[p[0],'시작점 후보 '+p[0]])).map(([l,a],k)=>{ const b=document.createElement('button'); b.type='button'; b.className='mk'+(k>=3?' pick':''); b.textContent=l; b.hidden=true; b.setAttribute('aria-label',a); b.onclick=()=>inspClick(k); document.body.appendChild(b); return b; });
-function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=(insp&&(insp.phase===1?k<3:k>=3))?'1':''; m.classList.toggle('seen',insp&&k<3&&insp.seen.has(k)); }); }
-function inspClick(k){ if(!insp) return;
-  if(insp.phase===1&&k<3){ insp.seen.add(k); blip(520+k*90,.14); $('ititle').textContent=(k+1)+'. '+OBS[k][0]; $('itxt').textContent=OBS[k][1];
-    if(insp.seen.size===3){ $('idone').disabled=false; $('idone').textContent='시작점 고르기'; } inspSet(); return; }
-  if(insp.phase===2&&k>=3){ if(k===3){ flags.origin=true; blip(780,.3); endInspect(); give('sketch'); }
-    else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k-3][0]}는 아니다. 줄무늬가 어디로 모여드는지 다시 보자. (15초 줄어듦)`; } } }
-function startInspect(){ if(!fracFace) return; insp={phase:flags.origin?2:1,seen:new Set(),mx:0,my:0}; paused=true; keys={}; player.g.visible=false;
+const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','표시 '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
+function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=insp?'1':''; const lab=insp&&insp.ans[k]; m.textContent=PICK[k][0]+(lab?' · '+lab:''); m.classList.toggle('seen',!!lab); }); }
+function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+' 틀리면 15초가 줄어듭니다. 마우스를 움직이면 보는 각도가 바뀝니다.'; }
+function inspClick(k){ if(!insp||insp.q>=IQ.length) return; const q=IQ[insp.q];
+  if(q[2].includes(k)){ insp.ans[k]=q[3]; blip(620+insp.q*120,.16); insp.q++; inspSet();
+    if(insp.q<IQ.length) inspAsk(); else inspFinish(); }
+  else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k][0]}는 아니다. ${q[1]} (15초 줄어듦)`; } }
+function inspFinish(){ $('ititle').textContent='세 영역을 모두 짚었다'; $('itxt').textContent='시작점에서 줄무늬가 퍼지고, 반대편 1/5만 거칠게 끊어졌다.'; $('idone').textContent='스케치하기';
+  insp.doneAll=true; }
+function engQ(){ openModal(`<div class="eb">공학도 질문</div><h2>최종 파단부의 크기가 말해 주는 것</h2><p>최종 파단부(거친 면)는 단면의 약 1/5이다. 이것으로 알 수 있는 것은?</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>큰 힘이 짧게 걸렸다</b><small>남은 단면이 넓을 때 이미 버티지 못했다</small></button><button type="button" class="ev" data-a="1"><b>작은 힘이 오래 반복됐다</b><small>균열이 단면 대부분을 먹을 때까지 버텼다</small></button><button type="button" class="ev" data-a="2"><b>알 수 없다</b><small>크기와 힘은 관계가 없다</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
+  $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'다시 생각해 보세요. 남은 단면이 작다는 것은 그만큼 작은 단면으로도 버틸 만큼 힘이 작았다는 뜻입니다. (15초 줄어듦)'); }; }
+function startInspect(){ if(!fracFace) return; insp={q:flags.origin?3:0,ans:{},mx:0,my:0}; if(flags.origin) IQ.forEach((q,i)=>insp.ans[q[2][0]]=q[3]);
+  paused=true; keys={}; player.g.visible=false;
   ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
-  $('ititle').textContent='확대경으로 본 파단면'; $('itxt').textContent='번호가 붙은 세 곳을 눌러 살펴보세요. 마우스를 움직이면 보는 각도가 바뀝니다.'; $('idone').disabled=true; $('idone').textContent='세 곳을 모두 보세요';
-  if(insp.phase===2) toPick(); inspSet(); }
-function toPick(){ insp.phase=2; $('ititle').textContent='균열은 어디에서 시작했을까?'; $('itxt').textContent='가, 나, 다, 라 가운데 균열이 처음 생긴 곳을 누르세요. 틀리면 15초가 줄어듭니다.'; $('idone').disabled=false; $('idone').textContent='나가기'; inspSet(); }
-function endInspect(){ if(!insp) return; insp=null; paused=false; player.g.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
-  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus(); }
-$('idone').onclick = ()=>{ if(insp&&insp.phase===1&&insp.seen.size===3) toPick(); else endInspect(); };
+  $('idone').disabled=false; $('idone').textContent='나가기'; if(insp.q<3) inspAsk(); else { $('ititle').textContent='확대경으로 본 파단면'; $('itxt').textContent='이미 스케치를 마쳤다.'; } inspSet(); }
+function endInspect(){ if(!insp) return; const fin=insp.doneAll&&!flags.origin; insp=null; paused=false; player.g.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
+  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus();
+  if(fin){ flags.origin=true; blip(780,.3); if(ENG()) engQ(); else give('sketch'); } }
+$('idone').onclick = ()=>endInspect();
 addEventListener('pointermove', e=>{ if(insp){ insp.mx=e.clientX/innerWidth-.5; insp.my=e.clientY/innerHeight-.5; } });
-
 /* ================= 소리(코드로 합성, 파일 없음) ================= */
 let AC=null, master=null, soundOn=true, fireGain=null, noiseBuf=null, lastStep=0;
 function initSound(){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.5; master.connect(AC.destination);
@@ -1005,12 +1252,14 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
   fires.forEach((f,i)=>{ const k=.75+Math.sin(t*9+i*2)*.15+Math.sin(t*23+i)*.1; f.l.intensity=2.4*k; f.s.scale.set(2.6*k,2.4*k,1); });
   /* 표식, 안내, 시간 (시간은 실제 흐른 시간으로 잰다) */
   const nowT=performance.now(), rdt=Math.min(1,(nowT-(tick.lastT||nowT))/1000); tick.lastT=nowT;
-  shedRoof.visible=!(insp||inShed(player.pos.x,player.pos.z));
+  shedRoof.visible=!(insp||inShed1(player.pos.x,player.pos.z)); officeRoof.visible=!(insp||inOffice(player.pos.x,player.pos.z));
+  { const dk=started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!flags.lampLit; $('dark').classList.toggle('on',dk); $('dark').classList.toggle('lit',started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!!flags.lampLit); shedLamp.intensity=flags.lampLit&&flags.shed?1.2:0; }
+  if(officeOpenT>=0&&officeOpenT<1){ officeOpenT=Math.min(1,officeOpenT+dt*1.2); officeDoor.rotation.y=-1.45*(1-Math.pow(1-officeOpenT,3)); }
   if(shedOpenT>=0&&shedOpenT<1){ shedOpenT=Math.min(1,shedOpenT+dt*1.2); shedDoor.rotation.y=1.45*(1-Math.pow(1-shedOpenT,3)); }
-  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.key.visible=!has('key')&&!flags.shed; }
-  if(toolOpenT>=1) toolLid.userData.key.visible=!has('key')&&!flags.shed;
+  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.key.visible=!flags.gotMatch; }
+  if(toolOpenT>=1) toolLid.userData.key.visible=!flags.gotMatch;
   if(chestOpenT>=0&&chestOpenT<1){ chestOpenT=Math.min(1,chestOpenT+dt*1.5); chestLid.rotation.x=-1.5*(1-Math.pow(1-chestOpenT,3)); }
-  lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.crank?dt*1.2:0;
+  lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.gearIn?dt*1.2:0;
   if(searching){ searching.t+=rdt; if(searching.t>=1.4){ const f=searching.fin; searching=null; paused=false; f(); } }
   if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('제한 시간이 지났다. 계속 조사할 수 있지만 점수가 깎인다.'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
   near=null; let best=2.4;
