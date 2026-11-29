@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="noto/noto.css"><style>
+html,body{margin:0;overflow:hidden;background:#0d0b09}
+#c{position:relative;width:100vw;height:100vh;overflow:hidden;font-family:'Noto Serif KR',serif}
+.bg{position:absolute;inset:0;background:url(beauty_wreck.png) center/cover;filter:saturate(1.1) contrast(1.05)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.92) 0%,rgba(10,8,6,.65) 42%,rgba(10,8,6,.1) 75%),linear-gradient(0deg,rgba(10,8,6,.6),transparent 40%)}
+.frac{position:absolute;border-radius:50%;background:url(frac1_c.jpg) center/cover;box-shadow:0 0 0 calc(var(--u)*1.2) #b08a3a,0 0 0 calc(var(--u)*1.9) #3a2a14,0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.7)}
+.frac:after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),transparent 38%)}
+.handle{position:absolute;background:linear-gradient(90deg,#3a2414,#6b4426,#3a2414);border-radius:calc(var(--u)*1.5);transform-origin:top center}
+.t{position:absolute;color:#f3e6c8;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*2) rgba(0,0,0,.8)}
+.t h1{margin:0;font-weight:900;line-height:1;letter-spacing:.02em;font-size:calc(var(--u)*var(--ts))}
+.t p{margin:calc(var(--u)*1.2) 0 0;font-weight:700;letter-spacing:.32em;color:#e2b257;font-size:calc(var(--u)*var(--ts)*.22)}
+.t .rule{height:calc(var(--u)*.35);width:60%;background:linear-gradient(90deg,#e2b257,transparent);margin-top:calc(var(--u)*1.2)}
+</style></head><body><div id="c"><div class="bg"></div><div class="shade"></div><div class="handle" id="hd"></div><div class="frac" id="fr"></div><div class="t" id="tt"><h1>재료 탐정</h1><div class="rule"></div><p>MATERIAL DETECTIVE</p></div></div>
+<script>
+const q=new URLSearchParams(location.search), W=innerWidth, H=innerHeight, u=Math.min(W,H)/100, L=q.get('l');
+document.documentElement.style.setProperty('--u',u+'px');
+const fr=document.getElementById('fr'), tt=document.getElementById('tt'), hd=document.getElementById('hd'), bg=document.querySelector('.bg'), sh=document.querySelector('.shade');
+function place(fx,fy,fd,tx,ty,ts){ const d=fd*u; fr.style.cssText=`width:${d}px;height:${d}px;left:${fx*W/100-d/2}px;top:${fy*H/100-d/2}px`;
+  hd.style.cssText=`width:${d*.16}px;height:${d*.75}px;left:${fx*W/100+d*.28}px;top:${fy*H/100+d*.36}px;transform:rotate(-40deg)`;
+  tt.style.left=tx*W/100+'px'; tt.style.top=ty*H/100+'px'; tt.style.setProperty('--ts',ts); }
+if(L==='wide') place(74,46,62,6,30,15);
+if(L==='small'){ place(86,50,92,4,18,30); }
+if(L==='tall'){ place(50,36,66,8,70,15); sh.style.background='linear-gradient(0deg,rgba(10,8,6,.95) 10%,rgba(10,8,6,.55) 45%,rgba(10,8,6,.15) 75%)'; }
+if(L==='hero'){ tt.style.display='none'; place(78,52,78,0,0,1); sh.style.background='linear-gradient(90deg,rgba(10,8,6,.55),rgba(10,8,6,.05) 55%)'; }
+if(L==='logo'){ document.body.style.background='transparent'; bg.style.display='none'; sh.style.display='none'; fr.style.display='none'; hd.style.display='none'; tt.style.left='6%'; tt.style.top='22%'; tt.style.setProperty('--ts',30); }
+if(L==='bgpage'){ tt.style.display='none'; fr.style.display='none'; hd.style.display='none'; bg.style.filter='blur(6px) brightness(.55) saturate(.8)'; sh.style.display='none'; }
+if(L==='tall'&&false){}
+</script></body></html>

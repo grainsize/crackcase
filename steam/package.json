@@ -1,0 +1,9 @@
+{
+  "name": "material-detective-demo",
+  "productName": "MaterialDetective",
+  "version": "0.1.0",
+  "description": "재료 탐정 1화 무료 체험판",
+  "main": "main.js",
+  "author": "성효경TV",
+  "license": "UNLICENSED"
+}
