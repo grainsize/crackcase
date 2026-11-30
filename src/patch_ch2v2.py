@@ -1,13 +1,14 @@
 # 2화 v2 전용 패치
 import re as _re
 s=s.replace('<span id="timer">15:00</span>','<span id="timer">30:00</span>')
-s=_re.sub(r'(<p class="sub">)1943년 1월, 미국 서부의 한 조선소.*?(</p>)',r'\g<1>1943년 1월 밤, 미국 오리건주 포틀랜드의 조선소.\2',s,count=1)
+s=_re.sub(r'(<p class="sub">)1943년 1월, 미국 서부의 한 조선소.*?(</p>)',r'\g<1>1943년 1월 16일 밤, 미국 오리건주 포틀랜드 스완섬 조선소.\2',s,count=1)
 s=_re.sub(r'<p>부두와 갑판을 뒤져.*?</p>','<p>갑판 조각의 무늬로 균열의 출발점을 찾고, 강판 세 장을 여러 온도에서 충격 시험하고, 성분과 조직을 비교하고, 짐 없이도 배가 갈라진 힘을 계산하세요. 제한 시간은 30분. 마지막 청문회에서는 엉터리 주장마다 분석 결과를 내밀어 뒤집어야 합니다.</p>\n    <div class="diff" id="diff" role="radiogroup" aria-label="난이도"><button type="button" data-d="n" role="radio"><b>일반</b><small>그래프와 표에서 읽어 답합니다.</small></button><button type="button" data-d="e" role="radio"><b>공학도</b><small>결정립 번호와 임계 균열 길이를 계산합니다.</small></button></div>',s,count=1)
 s=s.replace("s:'제한 시간은 15분. 단서를 모으고, 자물쇠를 풀고, 배가 갈라진 이유를 밝혀라.'}","s:'제한 시간은 30분. 강판이 왜 유리처럼 깨졌는지 밝혀라.'}")
+s=s.replace('<h1>두 동강 난 리버티선</h1>','<h1>두 동강 난 스케넥터디호</h1>')
 # 현문 사다리: 부두 계선주가 사다리 아래를 막고, 착지대 난간이 사다리 끝을 막던 문제
 _v("lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4);","if(z>-42&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4);")
 _v("for(const z of[GW1,-23]) box(GWX1-8.1,.06,.06,mIron,(GWX1+8.1)/2,GWY+1,z,scene);","box(GWX0-8.1,.06,.06,mIron,(GWX0+8.1)/2,GWY+1,GW1,scene); box(GWX1-8.1,.06,.06,mIron,(GWX1+8.1)/2,GWY+1,-23,scene);")
-s=s.replace('사건 02 · 1943년 1월 새벽 조선소 의장 안벽','사건 02 · 1943년 1월 밤 · 포틀랜드 의장 안벽')
+s=s.replace('두 동강 난 리버티선','두 동강 난 스케넥터디호').replace('사건 02 · 1943년 1월 새벽 조선소 의장 안벽','사건 02 · 1943년 1월 16일 밤 · 스완섬 의장 안벽')
 # ===== 갈라진 면: 판자 같던 상자 대신 얇은 강판 단면(벽개면)과 빈 선체 속 =====
 _i=s.index("  const capAt=(zc,dir,jag)=>{"); _j=s.index("  /* 틈 안쪽의 늑골 */",_i)
 s=s[:_i]+r'''  const capAt=(zc,dir,jag)=>{ const pts=sectionPts(zc), sh=new T.Shape();
