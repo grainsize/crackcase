@@ -9,7 +9,10 @@ def rep(a,b):
 def between(a,b,new):
     global s
     i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[j:]
-R=lambda f: open('/home/claude/'+f,encoding='utf-8').read()
+import os
+def R(f):
+    v='/home/claude/'+f.replace('ch3x_','ch3v2_')
+    return open(v if os.path.exists(v) else '/home/claude/'+f,encoding='utf-8').read()
 L=(R('ch3x_logic.js')+R('ch3x_hear.js')+R('hearing_core.js')); D=R('case03_data.js'); L=L.replace('/* ================= 게임 상태 ================= */','/* ================= 게임 상태 ================= */\n'+D[D.index('function charpySVG'):D.index('function sonarSVG')])
 rep('</title>','</title>\n<script>try{ if(localStorage.getItem("mt-done-2")!=="1") location.replace("index.html#locked-3"); }catch(e){}</script>')
 rep('</style>',CSS+'</style>')
@@ -45,5 +48,7 @@ exec(open('/home/claude/patch_cam.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_play.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_mobile.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_ch3_wreck.py',encoding='utf-8').read())
+exec(open('/home/claude/patch_ui_v2.py',encoding='utf-8').read())
+exec(open('/home/claude/patch_ch3v2.py',encoding='utf-8').read())
 open('/home/claude/season/ch3.html','w',encoding='utf-8').write(s)
 print('ok',len(s))
