@@ -238,6 +238,30 @@ body.cine #sub{bottom:calc(11vh + 16px)}
  #keys{display:none!important}
 }
 @media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
+
+@media (pointer:coarse){
+ #stick{left:14px!important;bottom:16px!important;width:112px!important;height:112px!important}
+ #tbtn{right:12px!important;bottom:16px!important;display:grid!important;grid-template-columns:46px 46px;grid-template-rows:46px 76px;gap:8px 10px;align-items:end;justify-items:end}
+ #tbtn[hidden]{display:none!important}
+ #tbtn #tRotL,#tbtn #tRotR{width:46px!important;height:46px!important;font-size:1.1rem!important;opacity:.85}
+ #tbtn #tAct{grid-column:1/3;width:76px!important;height:76px!important;font-size:1.05rem}
+ #prompt{bottom:150px!important;max-width:calc(100vw - 40px);white-space:normal;text-align:center;font-size:.85rem;padding:7px 14px}
+ #prompt kbd{display:none}
+}
+
+#evid .ev{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+#evid .ev svg{grid-row:1/3}
+@media (max-width:760px){
+ #evid{grid-template-columns:1fr!important;gap:6px!important}
+ #evid .ev{padding:8px 10px!important}
+ #evid .ev svg{width:34px;height:34px}
+ #evid .ev small{font-size:.72rem}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important;gap:6px}
+ .slot{font-size:.62rem!important}
+ .slot svg{width:32px;height:32px}
+ .btab{padding:5px 10px!important;font-size:.82rem}
+ .book .page{padding:12px;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -565,7 +589,7 @@ function startHearing(){ hearIdx = Math.min(hearIdx, HEAR.rounds.length);
   if(hearIdx===0&&!flags.hearOpen){ flags.hearOpen=true; say(HEAR.open, ()=>hearRound()); } else hearRound(); }
 function hearRound(){ const r=HEAR.rounds[hearIdx]; if(!r) return hearEnd(); say(r.claim, ()=>hearPresent()); }
 function hearPresent(){ const r=HEAR.rounds[hearIdx];
-  const cards=inv.map(k=>`<button type="button" class="ev" data-k="${k}">${typeof icon==='function'?icon(k,40):''}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
+  const cards=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k)).map(k=>`<button type="button" class="ev" data-k="${k}">${typeof icon==='function'?icon(k,40):''}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
   openModal(`<div class="eb">청문회 · ${hearIdx+1} / ${HEAR.rounds.length}</div><h2>${r.who}의 주장</h2><blockquote class="claim">“${r.sum}”</blockquote><p>${r.ask||'이 주장을 뒤집을 증거를 내미세요.'}</p><div class="evid" id="evid">${cards||'<p class="src">가진 증거가 없습니다.</p>'}</div><p id="lockmsg" class="src" role="status">틀린 증거를 내밀면 20초가 줄어듭니다.</p><div class="row"><button class="ghost" data-close type="button">증거를 더 찾아오겠소 (잠시 휴정)</button></div>`);
   $('evid').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const k=b.dataset.k; $('modal').hidden=true;
     if(r.ok.includes(k)){ blip(880,.12,'square',.12); blip(1320,.3,'sine',.14,.1); const flash=$('fade'); flash.style.background='#fff'; flash.style.opacity='.85'; setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.style.background='',400); },120);
@@ -1292,7 +1316,9 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
   for(const s of spots){ const o=s.o, vis=o.show(), isDone=o.done(); s.g.visible=vis&&!isDone;
     s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);
     const d=Math.hypot(player.pos.x-s.x,player.pos.z-s.z); if(vis&&d<best){ best=d; near=s; }
-    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show0=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05; let show=show0;
+    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
+      if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`뒤지는 중<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
   else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd>${near.o.who} · ${near.o.verb}`; } else pr.hidden=true;
