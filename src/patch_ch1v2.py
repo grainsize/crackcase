@@ -128,7 +128,7 @@ V21=r"""
 @media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
 """
 _v('</style>',V21+'</style>')
-_v("let qvYaw=Math.PI, qvT=Math.PI, qvD=9.5, qvP=.6;","let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?12.5:9.5), qvP=.6;")
+_v("let qvYaw=Math.PI, qvT=Math.PI, qvD=9.5, qvP=.6;","let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?10:7.5), qvP=.36;")
 
 # ===== v2.2: 모바일 겹침 정리 =====
 _v("    s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px';",
@@ -170,3 +170,7 @@ _v("if(e.code==='KeyE'||e.code==='Enter') interact();","if(e.code==='KeyE'||e.co
 _v('</style>','#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>')
 s=s.replace("$('bNote').onclick","$('prompt').addEventListener('click',e=>{ e.stopPropagation(); if(typeof interact==='function') interact(); }); $('prompt').addEventListener('pointerdown',e=>e.stopPropagation()); $('bNote').onclick",1)
 s=s.replace('조사·사용 E','조사 E·Enter·클릭').replace('조사·대화 E','조사 E·Enter·클릭')
+
+# ===== 쿼터뷰를 더 낮게: 기본 21°, 실내 35° =====
+_v("D=inS?Math.min(qvD,8):qvD, P=inS?Math.max(qvP,.85):qvP;","D=inS?Math.min(qvD,6.5):qvD, P=inS?Math.max(qvP,.6):qvP;")
+_v("look.lerp(v3.set(player.pos.x,player.pos.y+.9,player.pos.z),k); fadeOccluders(); }","look.lerp(v3.set(player.pos.x,player.pos.y+1.3,player.pos.z),k); fadeOccluders(); }")
