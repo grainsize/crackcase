@@ -1,6 +1,6 @@
 import re
 s=open('/tmp/ch3_old.html',encoding='utf-8').read()
-b1=open('/home/claude/build_ch1x.py',encoding='utf-8').read()
+b1=open('/home/claude/v1bak/build_ch1x.py',encoding='utf-8').read()
 CSS=re.search(r'CSS="""(.*?)"""',b1,re.S).group(1)
 LOOP=re.search(r'LOOP=r"""(.*?)"""',b1,re.S).group(1)
 def rep(a,b):
@@ -44,5 +44,6 @@ for bad in ['ACTS','BUDGET','showAct(','done.has(','left -=','REPORT','showRepor
 exec(open('/home/claude/patch_cam.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_play.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_mobile.py',encoding='utf-8').read())
+exec(open('/home/claude/patch_ch3_wreck.py',encoding='utf-8').read())
 open('/home/claude/season/ch3.html','w',encoding='utf-8').write(s)
 print('ok',len(s))

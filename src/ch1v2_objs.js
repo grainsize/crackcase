@@ -36,6 +36,7 @@ const OBJS=[
  {id:'crank', t:'회전 굽힘 모형', who:'창고 안 모형', verb:'손잡이 돌리기', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
   act(){ if(!flags.lampLit) return say([['조사관','어두워서 무엇이 있는지 모르겠다.',420]]); crankGame(); }},
  {id:'lab', t:'모서리 시험 기록', who:'시험소 조수', verb:'기록 보기', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
+ {id:'growth', t:'균열 성장 기록', who:'시험소 천막의 기록', verb:'읽기', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
  {id:'clerk', t:'철도 회사 서기', who:'철도 회사 서기', verb:'이야기하기', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
   act(){ say([['철도 회사 서기','서류함에는 기술자들 의견서가 들어 있습니다. 시험소 부품도 하나 굴러들어 갔고요. 사진 자물쇠라 저도 못 엽니다.',330],['철도 회사 서기','부서짐의 순서를 아는 사람만 연다나요. 차축을 직접 들여다본 사람이라면 알겠지요.',330]], ()=>{ flags.clerk=true; hud(); }); }},
  {id:'chest', t:'서류함', who:'서기 천막의 서류함', verb:'자물쇠 풀기', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,

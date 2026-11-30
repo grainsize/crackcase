@@ -9,7 +9,10 @@ def rep(a,b):
 def between(a,b,new):
     global s
     i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[j:]
-R=lambda f: open('/home/claude/'+f,encoding='utf-8').read()
+import os
+def R(f):
+    v='/home/claude/'+f.replace('ch2x_','ch2v2_')
+    return open(v if os.path.exists(v) else '/home/claude/'+f,encoding='utf-8').read()
 L=(R('ch2x_logic.js')+R('ch2x_hear.js')+R('hearing_core.js'))
 rep('</title>','</title>\n<script>try{ if(localStorage.getItem("mt-done-1")!=="1") location.replace("index.html#locked-2"); }catch(e){}</script>')
 rep('</style>',CSS+'</style>')
@@ -31,11 +34,11 @@ rep("s:'해사위원회는 당신을 불렀다. 쓸 수 있는 조사 점수는 
 between('/* ================= 파단면 관찰 ================= */','/* ================= 소리',R('ch2x_insp.js'))
 rep("m.hidden=false; m.style.left=","m.hidden=!m.dataset.on; m.style.left=")
 # 루프: 1화 루프에서 창고·모형 부분을 빼고 2화 소품으로 바꾼다
-LOOP=LOOP.replace("  shedRoof.visible=!(insp||inShed(player.pos.x,player.pos.z));\n","")
+LOOP="\n".join(l for l in LOOP.split("\n") if not any(w in l for w in ("shedRoof","officeOpenT","$('dark')","shedLamp")))
 LOOP=re.sub(r"  if\(shedOpenT>=0.*?\n","",LOOP)
 LOOP=re.sub(r"  if\(toolOpenT>=0&&toolOpenT<1\).*?\n","  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.torch.visible=!has('torch'); }\n",LOOP)
 LOOP=re.sub(r"  if\(toolOpenT>=1\).*?\n","",LOOP)
-LOOP=LOOP.replace("lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.crank?dt*1.2:0;","clockGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3));")
+LOOP=LOOP.replace("lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.gearIn?dt*1.2:0;","clockGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3));")
 LOOP=LOOP.replace("let best=2.4;","let best=2.6;")
 for bad in['shedRoof','shedOpen','crankAxle','lensGlint','inShed']: assert bad not in LOOP, bad
 i=s.index('  /* 표식, 안내 */'); j=s.index("  if(composer) composer.render();",i); s=s[:i]+LOOP+s[j:]
@@ -44,5 +47,7 @@ for bad in ['ACTS','BUDGET','showAct(','done.has(','left -=','REPORT','showRepor
 exec(open('/home/claude/patch_cam.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_play.py',encoding='utf-8').read())
 exec(open('/home/claude/patch_mobile.py',encoding='utf-8').read())
+exec(open('/home/claude/patch_ui_v2.py',encoding='utf-8').read())
+exec(open('/home/claude/patch_ch2v2.py',encoding='utf-8').read())
 open('/home/claude/season/ch2.html','w',encoding='utf-8').write(s)
 print('ok',len(s))

@@ -15,6 +15,7 @@ const ITEMS = {
   memo:{n:'기술자 의견서', d:'부러진 차축은 늘 지름이 갑자기 줄어드는 모서리에서 끊어졌다. 차축마다 달린 거리를 적어 두었다가 정해진 거리에서 바꾸자는 의견.', recon:true},
   gear:{n:'놋쇠 톱니바퀴', d:'서류함 바닥에 굴러다니던 톱니바퀴. 창고의 손잡이 모형에서 빠진 부품 같다.'},
   crank:{n:'회전 굽힘 메모', d:'휘어진 채 도는 축의 표면 한 점은 한 바퀴마다 당겨졌다가 눌린다. 하중은 크지 않아도 끝없이 반복된다.'},
+  growth:{n:'균열 성장 기록', d:'균열 깊이가 4배가 되면 ΔK는 2배, 한 바퀴에 자라는 길이는 8배. 파리 법칙 지수 m ≈ 3. 0.5 mm에서 끊어질 때까지 약 400만 회, 그중 4분의 3이 균열이 5 mm도 안 될 때 지나갔다. 나머지 약 240만 회는 균열이 생겨나는 데 걸렸다.', recon:true},
   design:{n:'모서리 시험 기록', d:'같은 쇠라도 모서리가 날카로우면 응력이 몇 배로 몰려 견딤 한계를 넘는다. 큰 곡선(반지름 12 mm) 모서리만 한계 아래로 내려온다. 더 단단한 쇠로 바꿔도 날카로운 모서리는 버티지 못한다.', recon:true}
 };
 const ink='#2b1e12';
@@ -29,6 +30,7 @@ const ICO = {
   memo:`<path d="M8 6h18l6 6v22H8z" fill="#f6efdd" stroke="${ink}" stroke-width="1.3"/><path d="M12 15h14M12 19h14M12 23h10" stroke="${ink}" stroke-width="1"/><circle cx="26" cy="29" r="4" fill="#a3261a"/>`,
   gear:`<g fill="#c9a04a" stroke="${ink}" stroke-width="1.2"><circle cx="20" cy="20" r="9"/>${Array.from({length:10},(_,i)=>`<rect x="18" y="5" width="4" height="6" transform="rotate(${i*36} 20 20)"/>`).join('')}</g><circle cx="20" cy="20" r="3" fill="#f6efdd" stroke="${ink}"/>`,
   crank:`<rect x="5" y="17" width="26" height="6" fill="#6a6a6a" stroke="${ink}"/><circle cx="18" cy="17" r="2.5" fill="#e04a3a"/><path d="M31 20h4v9" stroke="${ink}" stroke-width="2.5" fill="none"/><path d="M8 11c4-4 10-4 14 0" fill="none" stroke="#8a2418" stroke-width="1.4" marker-end=""/>`,
+  growth:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><path d="M9 31L31 9" stroke="#8a2418" stroke-width="1.8"/><circle cx="13" cy="27" r="2" fill="${ink}"/><circle cx="20" cy="20" r="2" fill="${ink}"/><circle cx="27" cy="13" r="2" fill="${ink}"/>`,
   design:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><path d="M9 9v22h22" stroke="${ink}" stroke-width="1.2" fill="none"/><path d="M10 11 L20 22 L30 22" stroke="#8a2418" stroke-width="1.6" fill="none"/><path d="M10 25h20" stroke="${ink}" stroke-dasharray="2 2"/>`
 };
 const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
@@ -65,8 +67,10 @@ const STAGES = [
  ['design', ()=>has('design'), '시험소 천막에서 모서리 시험 기록을 읽고, 끊어지지 않았을 모서리 모양을 고르세요.',
    [()=>ENG()?'바탕 응력 50 MPa에 응력집중계수 Kt를 곱한 값이 견딤 한계(110 MPa)보다 낮아야 합니다. Kt는 r/d로 그래프에서 읽습니다.':'각 모양의 Kt에 50을 곱해 보세요. 그 값이 그래프의 견딤 한계 110보다 낮아야 끝없이 돌아도 끊어지지 않습니다.',
     '날카로운 모서리 2.9×50=145, 살짝 다듬은 모서리 2.4×50=120, 큰 곡선 1.5×50=75. 단단한 쇠는 한계가 130으로 올라도 145를 못 버팁니다. 답은 큰 곡선.']],
+ ['growth', ()=>has('growth'), '시험소 천막의 균열 성장 기록으로, 균열이 자라는 데 걸린 회전수를 구하세요.',
+   [()=>ENG()?'da/dN = C(ΔK)^m을 0.5 mm부터 50 mm까지 적분하세요. m=3이면 N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½).':'균열 깊이가 4배(10→40 mm)면 ΔK는 2배입니다. 그때 간격이 몇 배가 되는지 보세요.','m ≈ 3, 약 400만 회. 637만 회에서 빼면 약 240만 회가 균열이 생겨나는 데 걸렸습니다.']],
  ['hear', ()=>finished, '조사위원회 천막에서 청문회를 여세요. 엉터리 주장마다 알맞은 증거를 내밀어 뒤집어야 합니다.',
-   ['주장과 정면으로 부딪치는 증거를 고르세요. 모자라면 잠시 휴정하고 더 조사해도 됩니다.','과속에는 스케치나 장부, 결정화에는 회전 굽힘 메모, 불량품에는 의견서, 단단한 쇠에는 모서리 시험 기록이 맞섭니다.']]];
+   ['주장과 정면으로 부딪치는 증거를 고르세요. 모자라면 잠시 휴정하고 더 조사해도 됩니다.','과속에는 스케치, 결정화에는 회전 굽힘 메모, 몇 해밖에에는 장부, 불량품에는 의견서, 단단한 쇠에는 모서리 시험 기록, 대책에는 의견서나 균열 성장 기록이 맞섭니다.']]];
 const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
 function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -218,6 +222,26 @@ function designGame(){
   $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
     if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
     else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa. 견딤 한계 ${s[3]}보다 크다. 언젠가 끊어진다. (20초 줄어듦)`); }; }
+
+/* ===== 균열 성장 기록 (파리 법칙) ===== */
+const GROW=[[10,18.0,0.020],[20,25.4,0.057],[30,31.2,0.106],[40,36.0,0.163]];
+function growthGame(){
+  if(has('growth')) return say([['시험소 조수','성장 기록은 이미 가져가셨습니다.',300]]);
+  if(!flags.origin) return say([['시험소 조수','이 기록은 균열 시작점과 줄무늬를 직접 본 분께 보여 드리지요. 차축 파단면부터 보고 오십시오.',300]]);
+  const X=l=>40+(l-1.2)*260, Y=l=>190-(l+1.9)*150; let c=`<svg viewBox="0 0 330 215" class="chart" aria-label="균열 성장 속도와 응력 확대 범위"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
+  [15,20,30,40].forEach(k=>c+=`<text x="${X(Math.log10(k))}" y="204" font-size="9" text-anchor="middle">${k}</text>`); [0.01,0.03,0.1,0.3].forEach(v=>c+=`<text x="34" y="${Y(Math.log10(v))+3}" font-size="9" text-anchor="end">${v}</text>`);
+  GROW.forEach(g=>c+=`<circle cx="${X(Math.log10(g[1]))}" cy="${Y(Math.log10(g[2]))}" r="4" fill="#8a2418"/>`);
+  c+=`<text x="180" y="13" font-size="10" text-anchor="middle">줄무늬 간격 da/dN(µm/회) — ΔK(MPa√m), 로그 눈금</text></svg>`;
+  openModal(`<div class="eb">시험소 천막 · 오늘날의 눈</div><h2>균열 성장 기록</h2><p class="hand">"파단면의 매끈한 구역을 아주 크게 키워 보면, 바퀴가 한 번 돌 때마다 균열 끝이 한 칸씩 나아간 가는 줄(스트라이에이션)이 보인다. 깊이마다 그 간격을 재었다."</p>
+   <table class="tt"><tr><th>균열 깊이 a</th><th>ΔK${ENG()?' (직접 계산)':''}</th><th>줄무늬 간격</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
+   ${ENG()?'<p class="hand">ΔK = Y·Δσ·√(πa), Y ≈ 0.7, 모서리 응력 범위 Δσ ≈ 145 MPa(압축 쪽은 빼고 인장 쪽 σ_max만 셈).</p>':''}<div class="charts">${c}</div>
+   <label style="display:block;margin:6px 0">ΔK가 2배(10 → 40 mm)가 될 때 간격은 몇 배, 지수 m은? <select id="gm"><option value="">고르기</option><option value="0">2배, m ≈ 1</option><option value="1">4배, m ≈ 2</option><option value="2">8배, m ≈ 3</option></select></label>
+   <label style="display:block;margin:6px 0">균열이 0.5 mm에서 끊어질 무렵(약 50 mm)까지 자라는 데 걸린 회전수는?${ENG()?' (C = 3.5×10⁻¹² m/회, ΔK는 MPa√m)':' (조수의 계산표: 약 400만 회)'} <select id="gn"><option value="">고르기</option><option value="0">약 40만 회</option><option value="1">약 400만 회</option><option value="2">약 4,000만 회</option></select></label>
+   <label style="display:block;margin:6px 0">그렇다면 그 400만 회 가운데 가장 많은 회전이 지나간 때는? <select id="gw"><option value="">고르기</option><option value="0">균열이 5 mm도 안 되는 작은 때</option><option value="1">균열이 30 mm를 넘은 큰 때</option><option value="2">고르게 나뉜다</option></select></label>
+   <p id="lockmsg" class="src" role="status">※ 줄무늬는 전자현미경(1950년대 이후)으로 보이고, da/dN = C(ΔK)^m은 1960년대 파리(Paris)의 법칙입니다. 줄무늬 간격은 중간 ΔK 구간에서 대략 한 바퀴당 진전량과 같고, 0.1 µm보다 가는 줄무늬는 실제로 보기 어렵습니다. 값은 단순화했습니다.</p><div class="row"><button type="button" id="gOk">정리하기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='모두 골라 주세요.';
+    if(v.join()!=='2,1,0') return penalty(20,'다시 보세요. 간격의 비, 그리고 작은 균열이 아주 느리게 자란다는 점. (20초 줄어듦)');
+    closeModal(); give('growth'); }; }
 
 function verdict(){
   const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));

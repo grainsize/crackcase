@@ -163,3 +163,10 @@ _v('</style>',r"""
  .book .page{padding:12px;min-height:0}
 }
 </style>""")
+
+# ===== 조사 키: E·Enter·F, 안내 문구를 눌러도 조사 =====
+_v("pr.innerHTML=`<kbd>E</kbd>${near.o.who} · ${near.o.verb}`","pr.innerHTML=`<kbd>E</kbd><kbd class=\"k2\">Enter</kbd>${near.o.who} · ${near.o.verb}<span class=\"pclk\"> · 눌러서 조사</span>`")
+_v("if(e.code==='KeyE'||e.code==='Enter') interact();","if(e.code==='KeyE'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyF') interact();")
+_v('</style>','#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>')
+s=s.replace("$('bNote').onclick","$('prompt').addEventListener('click',e=>{ e.stopPropagation(); if(typeof interact==='function') interact(); }); $('prompt').addEventListener('pointerdown',e=>e.stopPropagation()); $('bNote').onclick",1)
+s=s.replace('조사·사용 E','조사 E·Enter·클릭').replace('조사·대화 E','조사 E·Enter·클릭')

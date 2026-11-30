@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>재료 탐정 2화 두 동강 난 리버티선</title>
+<title>재료 탐정 2화 두 동강 난 유조선</title>
 <meta name="description" content="1943년 겨울, 부두에서 두 동강 난 배. 추위 속 강철이 왜 유리처럼 깨졌는지 밝혀내세요.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="재료 탐정 · 성효경TV">
-<meta property="og:title" content="재료 탐정 2화 · 두 동강 난 리버티선"><meta property="og:description" content="1943년 겨울, 부두에서 두 동강 난 배. 추위 속 강철이 왜 유리처럼 깨졌는지 밝혀내세요.">
+<meta property="og:title" content="재료 탐정 2화 · 두 동강 난 유조선"><meta property="og:description" content="1943년 겨울, 부두에서 두 동강 난 배. 추위 속 강철이 왜 유리처럼 깨졌는지 밝혀내세요.">
 <meta property="og:image" content="https://crackcase.web.app/img/og2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://crackcase.web.app/ch2.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{ if(localStorage.getItem("mt-done-1")!=="1") location.replace("index.html#locked-2"); }catch(e){}</script>
@@ -153,28 +153,137 @@ body.cine #sub{bottom:calc(11vh + 16px)}
  #modal .card,#mcard{max-height:calc(100dvh - 24px);overflow:auto}
 }
 @media (pointer:coarse){ #stick{width:132px;height:132px;left:16px;bottom:18px} }
-</style>
+
+#mcard.paper,#mcard.slip,.book .page{background:radial-gradient(ellipse at 30% 20%,#f8efd9,#ead9b4 70%,#dcc597);color:#2b1e12;font-family:var(--display)}
+#mcard.paper{border:1px solid #b89b6a;border-top:4px solid #7a2a1a;box-shadow:0 14px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,80,30,.28)}
+#mcard.paper.wide{max-width:780px}
+#mcard.paper .eb,#mcard.slip .eb,.book .eb{color:#8a2418}
+#mcard.paper p,#mcard.slip p{font-family:var(--body)}
+#mcard.paper .src,#mcard.slip .src,.book .src{color:#6a5a44}
+#mcard.paper button,#mcard.slip button,.book .page button{background:#6b3a1e;border-color:#6b3a1e;color:#f6ecd6}
+#mcard.paper button.ghost,#mcard.slip button.ghost,.book .page button.ghost{background:transparent;color:#6b3a1e}
+#mcard.paper button:disabled,.book .page button:disabled{background:transparent;color:#9a8a70;border-color:#c8b48c}
+#mcard.paper .tt td,#mcard.paper .tt th{border-bottom:1px solid rgba(43,30,18,.25)}
+#mcard.paper .tt tr.hl td{background:rgba(138,36,24,.12);font-weight:700}
+#mcard.paper .fete{color:#8a2418}
+#mcard.paper .tag,#mcard.slip .tag{border-color:#8a2418;color:#8a2418}
+#mcard.paper .fb{background:rgba(255,255,255,.4);border-left-color:#6b8a4a}
+#mcard.paper a{color:#7a2a1a}
+#mcard.paper .ev{background:rgba(255,255,255,.45);border-color:#b89b6a;color:#2b1e12}
+#mcard.paper .ev b{color:#7a2a1a} #mcard.paper .ev small{color:#5a4a34}
+#mcard.paper .ev:hover{border-color:#7a2a1a;background:rgba(255,255,255,.7)}
+.got{display:flex;gap:14px;align-items:flex-start;margin:6px 0}
+.got svg{flex:none;background:rgba(255,255,255,.5);border:1px solid #c8b48c;border-radius:6px;padding:6px}
+.hand{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.75}
+#mcard.slip{max-width:440px;border:none;border-top:none;transform:rotate(-1.2deg);box-shadow:0 16px 40px rgba(0,0,0,.6);clip-path:polygon(0 2%,6% 0,14% 2%,22% 0,31% 2%,40% 0,50% 2%,60% 0,70% 2%,80% 0,90% 2%,100% 0,100% 100%,0 100%)}
+#mcard.book{background:linear-gradient(135deg,#4a2c1a,#2e1a0e);border:2px solid #1a0e06;border-top:3px solid #c9973a;padding:10px 12px 14px;max-width:720px;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.btabs{display:flex;gap:4px;padding:0 6px}
+.btab{background:#7a5a3a!important;border:none!important;color:#f1e4c8!important;border-radius:6px 6px 0 0!important;padding:6px 14px!important;font-family:var(--display);font-size:.9rem}
+.btab.on{background:#efe3c8!important;color:#2b1e12!important}
+.btab.x{margin-left:auto;background:transparent!important}
+.book .page{border-radius:3px;padding:16px 18px;min-height:320px;box-shadow:inset 0 0 50px rgba(120,80,30,.3)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{aspect-ratio:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px!important;border:1px solid #b89b6a!important;background:rgba(255,255,255,.45)!important;color:#2b1e12!important;font-size:.72rem;font-weight:600;line-height:1.2;text-align:center;border-radius:6px}
+.slot.empty{border-style:dashed!important;background:rgba(255,255,255,.15)!important}
+.slot.sel{outline:3px solid #8a2418;background:rgba(255,240,200,.8)!important}
+.ndetail{margin:12px 0 0;min-height:3em;font-size:.9rem}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:6px}
+.pin{background:#fffaf0;padding:14px 12px 10px;box-shadow:2px 4px 10px rgba(0,0,0,.28);transform:rotate(var(--r));position:relative;font-size:.84rem;line-height:1.5;font-family:var(--body)}
+.pin b{color:#7a2a1a;font-family:var(--display)}
+.pin:before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a4a,#8a1a10);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.mslot{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:5px;background:rgba(239,227,200,.92);border:1px solid #b89b6a}
+.match{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0}
+.match>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match small{color:var(--muted)}
+#hr{transition:transform .25s}
+.charts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chart{width:330px;max-width:100%;background:rgba(255,255,255,.4);border:1px solid #c8b48c;border-radius:4px;font-family:var(--body)}
+.chart text{fill:#2b1e12}
+.photos .tile svg{width:84px;height:84px;filter:sepia(.35)}
+.photos .tile span{font-size:.75rem}
+#mcard.lock{border-top-color:#9a7a2a;background:linear-gradient(160deg,#2a2e33,#14171a)}
+#dark{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 55%,rgba(0,0,0,.55),rgba(0,0,0,.97) 40%)}
+#dark.on{opacity:1}
+#dark.lit{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,190,90,.06),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%)}
+.mk.seen{width:auto;min-width:36px;padding:0 10px;border-radius:99px;white-space:nowrap}
+#mcard.slip h2{font-size:1.15rem}
+.diff{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.diff button{flex:1;min-width:150px;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 12px}
+.diff button b{display:block;color:var(--brass);font-family:var(--display)}
+.diff button small{color:var(--muted);font-weight:400}
+.diff button.on{border:2px solid var(--brass);background:rgba(226,178,87,.12)}
+
+#btns .ib{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px;min-width:52px;font-size:.72rem}
+#btns .ib svg{width:22px;height:22px}
+#bSnd .x{display:none} #bSnd.muted .x{display:inline} #bSnd.muted .w{display:none}
+#goal{cursor:pointer}
+.ev svg{background:#efe3c8;border-radius:6px;padding:4px;margin-bottom:2px}
+#mcard.paper .ev svg{background:rgba(255,255,255,.6)}
+#stick{width:120px!important;height:120px!important;opacity:.85}
+@media (pointer:fine){#stick{display:none!important}}
+@media (max-width:760px),(max-height:520px){
+ #btns{left:auto!important;right:6px!important;top:6px!important;gap:3px!important;padding:3px!important;justify-content:flex-end!important}
+ #btns .ib{flex:none!important;min-width:0!important;width:38px;height:38px;padding:0!important;border-radius:50%}
+ #btns .ib .bl{display:none}
+ #btns .ib svg{width:20px;height:20px}
+ #top{top:50px!important;left:6px!important;right:6px!important;max-width:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:6px 10px!important}
+ #top .eb,#top h2{display:none}
+ #top .tline{margin:0;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ #top .tline small{font-size:.62rem;white-space:nowrap}
+ #top #timer{font-size:1.2rem;line-height:1.1}
+ #goal{margin:0;font-size:.78rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #inv{margin:0;display:flex;flex-wrap:wrap;gap:3px;grid-column:2}
+ #inv .mslot{width:26px;height:26px} #inv .mslot svg{width:20px;height:20px}
+ #inv .chip.empty{display:none}
+ #keys{display:none!important}
+}
+@media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
+
+@media (pointer:coarse){
+ #stick{left:14px!important;bottom:16px!important;width:112px!important;height:112px!important}
+ #tbtn{right:12px!important;bottom:16px!important;display:grid!important;grid-template-columns:46px 46px;grid-template-rows:46px 76px;gap:8px 10px;align-items:end;justify-items:end}
+ #tbtn[hidden]{display:none!important}
+ #tbtn #tRotL,#tbtn #tRotR{width:46px!important;height:46px!important;font-size:1.1rem!important;opacity:.85}
+ #tbtn #tAct{grid-column:1/3;width:76px!important;height:76px!important;font-size:1.05rem}
+ #prompt{bottom:150px!important;max-width:calc(100vw - 40px);white-space:normal;text-align:center;font-size:.85rem;padding:7px 14px}
+ #prompt kbd{display:none}
+}
+
+#evid .ev{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+#evid .ev svg{grid-row:1/3}
+@media (max-width:760px){
+ #evid{grid-template-columns:1fr!important;gap:6px!important}
+ #evid .ev{padding:8px 10px!important}
+ #evid .ev svg{width:34px;height:34px}
+ #evid .ev small{font-size:.72rem}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important;gap:6px}
+ .slot{font-size:.62rem!important}
+ .slot svg{width:32px;height:32px}
+ .btab{padding:5px 10px!important;font-size:.82rem}
+ .book .page{padding:12px;min-height:0}
+}
+#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
 </head>
 <body>
 <canvas id="gl" tabindex="0" aria-label="3D 사고 현장: 조선소 부두와 갈라진 화물선"></canvas>
 
 <div class="hud" id="top" hidden>
-  <div class="eb">사건 02 · 1943년 1월 새벽 조선소 의장 안벽</div>
-  <h2>두 동강 난 리버티선</h2>
-  <div class="tline"><span id="timer">15:00</span><small>남은 시간 · 실수 <b id="miss">0</b></small></div>
+  <div class="eb">사건 02 · 1943년 1월 16일 밤 · 스완섬 의장 안벽</div>
+  <h2>두 동강 난 유조선</h2>
+  <div class="tline"><span id="timer">30:00</span><small>남은 시간 · 실수 <b id="miss">0</b></small></div>
   <div id="goal"></div>
   <div id="inv" class="inv"></div>
 </div>
 <div class="hud" id="btns" hidden>
-  <a class="btnlink ghost" href="index.html">목록</a>
-  <button class="ghost" id="bHint" type="button">힌트</button>
-  <button class="ghost" id="bNote" type="button">수첩</button>
-  <button class="ghost" id="bView" type="button" aria-pressed="false">1인칭</button>
-  <button class="ghost" id="bHelp" type="button">조작법</button>
-  <button class="ghost" id="bSnd" type="button" aria-pressed="true">소리 켬</button>
+  <a class="btnlink ghost ib" href="index.html" aria-label="사건 목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="bl">목록</span></a>
+  <button class="ghost ib" id="bHint" type="button" aria-label="힌트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="bl">힌트</span></button>
+  <button class="ghost ib" id="bNote" type="button" aria-label="수첩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="bl">수첩</span></button>
+  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="시점 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bl">1인칭</span></button>
+  <button class="ghost ib" id="bHelp" type="button" aria-label="조작법"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span class="bl">조작법</span></button>
+  <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span class="bl">소리</span></button>
 </div>
 <div class="hud" id="prompt" hidden></div>
-<div class="hud" id="keys" hidden>W/S 전진·후진 · A/D 방향 · V 1인칭 · 달리기 Shift · 점프 Space · 조사·사용 E · 수첩 N · 힌트 H · 시점 드래그</div>
+<div class="hud" id="keys" hidden>W/S 전진·후진 · A/D 방향 · V 1인칭 · 달리기 Shift · 점프 Space · 조사 E·Enter·클릭 · 수첩 N · 힌트 H · 시점 드래그</div>
 <div id="labels"></div>
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
@@ -187,9 +296,10 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 <div class="scrim" id="title">
   <div class="card">
     <div class="eb">재료 탐정 · 사건 02</div>
-    <h1>두 동강 난 리버티선</h1>
-    <p class="sub">1943년 1월, 미국 서부의 한 조선소. 의장 공사를 위해 부두에 묶여 있던 새 화물선이 한겨울 새벽 굉음과 함께 갈라졌습니다. 당신은 해사위원회의 조사관으로 현장에 왔습니다.</p>
-    <p>부두와 갑판을 뒤져 단서와 물건을 찾고, 자물쇠를 풀고, 갈라진 강판의 파단면을 직접 비춰 보세요. 제한 시간은 15분입니다. 마지막에는 조사위원회 사무실 앞에서 청문회가 열립니다. 엉터리 주장이 나올 때마다 모은 증거를 내밀어 뒤집으세요. 갈라진 틈과 부두 끝에서는 발밑을 조심하세요.</p>
+    <h1>두 동강 난 유조선</h1>
+    <p class="sub">1943년 1월 16일 밤, 미국 오리건주 포틀랜드 스완섬 조선소.</p>
+    <p>갑판 조각의 무늬로 균열의 출발점을 찾고, 강판 세 장을 여러 온도에서 충격 시험하고, 성분과 조직을 비교하고, 짐 없이도 배가 갈라진 힘을 계산하세요. 제한 시간은 30분. 마지막 청문회에서는 엉터리 주장마다 분석 결과를 내밀어 뒤집어야 합니다.</p>
+    <div class="diff" id="diff" role="radiogroup" aria-label="난이도"><button type="button" data-d="n" role="radio"><b>일반</b><small>그래프와 표에서 읽어 답합니다.</small></button><button type="button" data-d="e" role="radio"><b>공학도</b><small>결정립 번호와 임계 균열 길이를 계산합니다.</small></button></div>
     <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="index.html">사건 목록</a></div>
   </div>
 </div>
@@ -208,171 +318,301 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 
 <script>
 /* ================= 게임 상태 ================= */
-const TIME_LIMIT = 900;
-let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false;
+const TIME_LIMIT = 1800;
+let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false, DIFF = 'n';
+try{ DIFF = localStorage.getItem('mt-diff')==='e' ? 'e' : 'n'; }catch(e){}
 const $ = id => document.getElementById(id);
+const ENG = () => DIFF==='e';
 const ITEMS = {
-  clock:{n:'멈춘 벽시계', d:'선원실 벽에서 떨어진 시계. 유리가 깨졌고, 바늘이 5시 10분에 멈춰 있다. 굉음이 난 시각이다.'},
-  torch:{n:'손전등', d:'시험소 기사의 손전등. 새벽 어둠과 서리 속에서도 파단면을 비출 수 있다.'},
-  weather:{n:'기상 기록', d:'밤사이 기온이 계속 내려가 새벽 5시 무렵 영하 3도로 가장 추웠다. 전날 낮에는 영상 8도였다. 강물은 4도 안팎.', recon:true},
-  path:{n:'균열 경로', d:'균열은 3번 화물창 사각 모서리에서 출발해 갑판을 가로지르고, 양쪽 옆판을 타고 내려가 바닥판 앞에서 멈췄다. 용접선을 따라가지 않고 강판 한가운데를 가로질렀다.'},
-  weld:{n:'용접부 메모', d:'용접 비드에 기공과 언더컷이 몇 군데 있다. 이 배의 균열은 용접부에서 시작하지 않았지만, 용접 이음을 만나도 멈추지 않고 건너갔다. 다른 배들에서는 이런 결함이 균열의 시작점이 되기도 했다.'},
-  sketch:{n:'파단면 스케치', d:'V자 무늬의 꼭짓점이 모두 한쪽 끝, 3번 화물창 모서리 쪽을 가리킨다. 면은 평평하게 반짝이고 휜 흔적이 없다. 강판이 늘어나지 않고 단번에 깨졌다.'},
-  charpy:{n:'충격 시험 결과', d:'같은 강재가 영상 20도 이상에서는 크게 휘며 충격을 흡수했다. 영상 10도 아래로 내려가자 흡수 에너지가 급격히 줄었고, 0도 아래에서는 휘지 않고 반짝이는 면을 남기며 두 동강 났다.', recon:true},
-  tensile:{n:'인장 시험 결과', d:'상온에서 매끈한 봉 시편을 당기면 강도도 늘어남도 정상이다. 이 시험만으로는 강재의 문제가 드러나지 않는다.', recon:true},
-  rivet:{n:'리벳공의 말', d:'같은 제철소 강판으로 지은 리벳선은 금이 가도 판 하나에서 멈췄다. 판과 판 사이 이음매가 균열을 끊는다. 용접한 배는 통째로 한 장짜리 강판과 같다.'},
-  record:{n:'리벳선 비교 기록', d:'같은 강재로 지은 리벳 이음 선박에서는 선체를 가로지르는 균열이 보고되지 않았다. 용접 선박의 심각한 균열은 대부분 겨울, 찬 바다에서 일어났다.', recon:true},
-  design:{n:'설계 검토 메모', d:'화물창 입구의 각진 모서리에 응력이 몰린다. 모서리를 둥글게 깎고, 갑판과 옆판에 균열을 멈출 리벳 띠를 덧대자. 강재는 낮은 온도에서 충격 시험을 해서 고르자.', recon:true}
+  torch:{n:'손전등', d:'시험소 기사의 손전등. 어둠과 서리 속에서도 파단면을 비출 수 있다.'},
+  map:{n:'균열 지도', d:'갑판 조각들의 V자 무늬(셰브런)를 거꾸로 따라가면 62번 늑골, 화물창 입구 모서리에서 만난다. 균열은 갑판을 가로질러 양 옆판을 타고 내려가 바닥판 앞에서 멈췄다.'},
+  sketch:{n:'파단면 스케치', d:'셰브런 꼭짓점이 모두 시작점 쪽을 가리킨다. 면은 평평하고 결정면이 반짝이며 전단 립이 거의 없다. 휘지 않고 단번에 쪼개진 벽개 파괴다.'},
+  charpy:{n:'충격 천이 곡선', d:'20 J(15 ft·lb) 기준 천이온도: 갑판 D-62 약 41 ℃, 옆판 S-58 약 17 ℃, 바닥판 K-60 약 −12 ℃. 그날 밤 −3 ℃에서 갑판과 옆판은 유리처럼 깨지는 쪽, 바닥판만 질긴 쪽이었다.', recon:true},
+  cert:{n:'강재 성적서와 조직', d:'Mn/C 비가 낮고 페라이트 결정립이 굵을수록 천이온도가 높다. D-62는 Mn/C 2.0·ASTM 5번, S-58은 3.0·7번, K-60은 4.8·8번. 같은 규격 강재라도 판마다 달랐다.', recon:true},
+  kcalc:{n:'균열 끝 계산', d:'짐도 파도도 없었지만 선체 바탕 응력, 용접 잔류응력, 찬 갑판과 따뜻한 물의 온도 차, 각진 모서리가 겹쳐 결함 주변이 항복강도 가까이 당겨졌다. −3 ℃에서 임계 균열 길이는 약 5 mm, 화물창 모서리의 용접 결함은 10 mm였다.', recon:true},
+  record:{n:'리벳선·겨울 기록', d:'같은 강재로 지은 리벳 이음 선박에서는 선체를 가로지르는 균열이 거의 없었다. 용접 선박의 큰 균열은 대부분 기온과 수온이 낮은 겨울에 일어났다.', recon:true},
+  design:{n:'대책 검토서', d:'화물창 모서리를 둥글게, 갑판과 옆판에 균열을 멈출 리벳 띠(크랙 어레스터), 강재는 낮은 온도에서 충격 시험으로 골라 쓴다.'}
 };
+const TOOLS=['torch'];
+const COMBOS={};
+const CASE_TEXT='1943년 1월 16일 밤 11시 무렵, 미국 오리건주 포틀랜드 스완섬 조선소. 시운전을 마치고 부두에 묶여 있던 T2 유조선 스케넥터디호가 굉음과 함께 갑판부터 두 동강 났다. 짐도 없고 바다도 잔잔했다.';
+const HELP_MOVE='<p><b>이동</b>: WASD 또는 방향키, 달리기 Shift, 점프 Space. 휴대폰은 왼쪽 아래 조이스틱. 노란 표식 가까이에서 E·Enter를 누르거나 화면 아래 안내 문구를 클릭(휴대폰은 [조사]).</p><p><b>시점</b>: 화면을 드래그하면 돌아갑니다. 갑판에는 부두의 현문 사다리로 올라갑니다.</p>';
+function noteFacts(){ const f=[];
+  if(flags.witness) f.push(['당직 선원의 증언','밤 11시 무렵 대포 같은 굉음 한 번. 짐도 바람도 파도도 없었다. 배 가운데가 들려 올라가고 바닥판 하나로 꺾인 채 버텼다.']);
+  if(flags.weather) f.push(['항만 기온 기록','그날 밤 기온 약 −3 ℃, 강물 약 4 ℃. 바람은 약했다.']);
+  if(flags.tech) f.push(['시험소 기사','상온 인장 시험은 문제없다. 홈 낸 시편을 온도를 바꿔 쳐 보라.']);
+  if(flags.tensile) f.push(['상온 인장 시험','세 강판 모두 항복강도와 늘어남이 규격을 넘었다. 이 시험으로는 차이가 안 보인다.']);
+  return f; }
+const ink='#2b1e12';
+const ICO = {
+  torch:`<rect x="6" y="16" width="20" height="9" rx="2" fill="#3a3a3a" stroke="${ink}"/><path d="M26 14h6l2 13h-8z" fill="#b08a3a" stroke="${ink}"/><path d="M34 16l5-3M34 20h5M34 24l5 3" stroke="#e2a23a" stroke-width="1.6"/>`,
+  map:`<rect x="4" y="8" width="32" height="24" fill="#f6efdd" stroke="${ink}"/><path d="M8 20h24" stroke="${ink}" stroke-dasharray="2 2"/><path d="M14 13l4 3-4 3M20 13l4 3-4 3M26 13l4 3-4 3" fill="none" stroke="#8a2418" stroke-width="1.6"/><circle cx="31" cy="16" r="2" fill="#8a2418"/>`,
+  sketch:`<rect x="5" y="9" width="30" height="22" fill="#f6efdd" stroke="${ink}"/><path d="M9 20l6-6v12zM16 20l6-6v12zM23 20l6-6v12z" fill="none" stroke="#8a2418" stroke-width="1.3"/>`,
+  charpy:`<rect x="4" y="5" width="32" height="30" fill="#f6efdd" stroke="${ink}"/><path d="M8 30C16 30 18 29 21 20S26 10 33 10" fill="none" stroke="#8a2418" stroke-width="1.8"/><path d="M8 25h26" stroke="${ink}" stroke-dasharray="2 2"/>`,
+  cert:`<path d="M8 5h18l6 6v24H8z" fill="#f6efdd" stroke="${ink}"/><circle cx="17" cy="22" r="7" fill="#d9d2c2" stroke="${ink}"/><path d="M12 20l4-3 5 2 1 5-5 3-4-2zM16 17v-3" fill="none" stroke="${ink}" stroke-width=".8"/>`,
+  kcalc:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}"/><text x="9" y="18" font-size="9" font-family="serif" fill="${ink}">K=σ√πa</text><path d="M9 28h22" stroke="#8a2418" stroke-width="1.6"/><path d="M20 23v10" stroke="${ink}"/>`,
+  record:`<rect x="8" y="5" width="24" height="30" fill="#f6efdd" stroke="${ink}"/><circle cx="14" cy="12" r="1.6" fill="${ink}"/><circle cx="20" cy="12" r="1.6" fill="${ink}"/><circle cx="26" cy="12" r="1.6" fill="${ink}"/><path d="M12 20h16M12 25h16M12 30h10" stroke="${ink}"/>`,
+  design:`<path d="M6 30V12q0-4 4-4h20v22z" fill="#f6efdd" stroke="${ink}"/><path d="M6 20h24" stroke="#8a2418" stroke-width="2"/><circle cx="12" cy="20" r="1.3" fill="${ink}"/><circle cx="18" cy="20" r="1.3" fill="${ink}"/><circle cx="24" cy="20" r="1.3" fill="${ink}"/>`
+};
+const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
+
+const STAGES = [
+ ['witness', ()=>flags.witness, '부두의 당직 선원에게 그날 밤 이야기를 들어 보세요.',
+   ['현문 사다리 아래, 부두에 서 있는 선원입니다.','노란 표식 가까이 가서 E 또는 [조사].']],
+ ['weather', ()=>flags.weather, '항만 관리인에게 그날 밤 기온 기록을 받아 두세요.',
+   ['부두 남쪽 끝 관리소 앞에 있습니다.','기온과 물 온도는 뒤에서 충격 시험과 계산에 쓰입니다.']],
+ ['map', ()=>has('map'), '갑판에 흩어진 균열 조각의 V자 무늬로 균열이 시작한 늑골을 찾으세요.',
+   ['갑판으로 올라가 갈라진 틈 앞 조각 더미를 조사하세요. V자(셰브런)의 꼭짓점은 균열이 온 쪽, 곧 시작점을 가리킵니다.','화살표를 모두 거꾸로 이으면 62번 늑골, 3번 화물창 입구 모서리에서 만납니다.']],
+ ['torch', ()=>has('torch')||flags.origin, '시험소 공구함에서 손전등을 꺼내세요. 번호는 균열이 시작한 늑골 번호입니다.',
+   ['시험소는 부두 동쪽 천막입니다.','균열 지도에서 찾은 늑골 번호 62.']],
+ ['origin', ()=>flags.origin, '균열 시작부에서 잘라 온 시편을 손전등으로 비춰 보세요.',
+   ['시편은 선수 쪽 부두 끝 작업대에 있습니다.','V자 꼭짓점이 가리키는 끝이 시작점입니다.']],
+ ['charpy', ()=>has('charpy'), '시험소 충격 시험기로 세 강판을 여러 온도에서 쳐서 천이온도를 구하세요.',
+   ['각 강판마다 온도를 바꿔 서너 번 이상 쳐 보세요. 흡수 에너지가 20 J(점선)을 넘는 온도가 천이온도입니다.','갑판 D-62 약 41 ℃, 옆판 S-58 약 17 ℃, 바닥판 K-60 약 −12 ℃.']],
+ ['cert', ()=>has('cert'), '시험소 책상의 강재 성적서와 조직 사진을 비교해, 왜 판마다 천이온도가 다른지 밝히세요.',
+   [()=>ENG()?'붉은 시험선(0.5 mm)과 만나는 결정립계 수를 세어 평균 절편 길이를 구하고, G = −6.64 log₁₀(ℓ/mm) − 3.29로 결정립 번호를 구하세요.':'결정립이 굵을수록, Mn/C 비가 낮을수록 천이온도가 높습니다.','D-62: Mn/C 2.0, 결정립 굵음(ASTM 5) → 가장 취약. K-60: Mn/C 4.8, 가장 고움(ASTM 8) → 가장 질김.']],
+ ['chest', ()=>flags.chest, '갑판의 증거 서류함을 여세요. 가장 먼저 깨질 강판부터 차례로 누르면 열립니다.',
+   ['충격 천이 곡선이나 성적서를 떠올리세요. 천이온도가 높은 판일수록 먼저 깨집니다.','갑판 D-62 → 옆판 S-58 → 바닥판 K-60.']],
+ ['kcalc', ()=>has('kcalc'), '화물창 모서리의 용접 결함에서, 짐도 파도도 없는데 균열이 달린 이유를 계산하세요.',
+   [()=>ENG()?'임계 균열 길이 a_c = (1/π)(K_c / (Yσ))². Y=1.12, σ≈250 MPa, −3 ℃의 K_c≈35 MPa√m.':'그래프에서 −3 ℃의 임계 균열 길이를 읽고, 10 mm 용접 결함과 비교하세요.','a_c ≈ 5 mm < 10 mm. 추운 밤에는 이 결함만으로 균열이 달리기에 충분했습니다.']],
+ ['design', ()=>has('design'), '늙은 리벳공의 균열 정지 모형으로 용접 선체와 리벳 선체를 비교하고 대책을 고르세요.',
+   ['리벳 이음은 판과 판 사이에서 균열을 끊습니다. 용접 선체는 한 장짜리라 멈출 곳이 없습니다.','둥근 모서리, 크랙 어레스터 띠, 저온 충격 시험으로 고른 강재. 이 셋입니다.']],
+ ['hear', ()=>finished, '해사위원회 사무실 앞에서 청문회를 여세요. 엉터리 주장마다 알맞은 증거를 내미세요.',
+   ['모자라면 잠시 휴정하고 더 조사해도 됩니다.','용접공 탓엔 균열 지도·스케치, 과적·파도엔 균열 끝 계산, 인장 시험 합격엔 충격 천이 곡선, 같은 규격엔 성적서, 리벳으로 돌아가자엔 대책 검토서.']]];
 const has = k => inv.includes(k);
-function give(k){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12);
-  openModal(`<div class="eb">획득</div>`+ks.map(x=>`<h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">재구성</span>':''}</h2><p>${ITEMS[x].d}</p>`).join('')+`<div class="row"><button data-close type="button">계속</button></div>`); }
-function goalText(){
-  if(!flags.witness) return '부두의 당직 선원에게 어젯밤 일을 들어 보세요.';
-  if(!has('torch')&&!flags.toolbox) return has('clock') ? '시험소 공구함을 여세요. 번호는 굉음이 난 시각 네 자리입니다.' : '갑판으로 올라가 갈라진 틈 근처에서 선원실 벽시계를 찾으세요.';
-  if(!flags.origin) return '갈라진 틈 옆 시편 탁자에서 파단면을 손전등으로 비추고, 균열이 시작된 곳을 짚으세요.';
-  if(!flags.charpy) return '시험소의 진자 충격 시험기로 온도를 바꿔 가며 강재를 쳐 보세요.';
-  if(!flags.chest) return '갑판 위 조선소 감독 곁의 증거 서류함을 여세요. 균열이 지나간 길을 알아야 합니다.';
-  return '부두의 조사위원회 사무실 앞에서 청문회를 여세요. 감독과 제철소의 주장을 증거로 뒤집어야 합니다.'; }
+function take(k){ inv=inv.filter(x=>x!==k); }
+function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
+  openModal(`<div class="eb">수첩에 붙임</div>`+ks.map(x=>`<div class="got">${icon(x,64)}<div><h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">재구성</span>':''}</h2><p>${ITEMS[x].d}</p></div></div>`).join('')+`<div class="row"><button data-close type="button">계속</button></div>`,'paper'); }
+
+/* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
+const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
+function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 /* ================= UI ================= */
 function hud(){
-  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<120);
+  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<180);
   $('miss').textContent = miss; $('goal').textContent = goalText();
-  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="chip">${ITEMS[k].n}</span>`).join('') : '<span class="chip empty">소지품 없음</span>'; }
-function openModal(html){ $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
+  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="mslot" title="${ITEMS[k].n}">${icon(k,24)}</span>`).join('') : '<span class="chip empty">소지품 없음</span>'; }
+function openModal(html, cls){ $('mcard').className='card'+(cls?' '+cls:''); $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
 function closeModal(){ $('modal').hidden = true; paused = false; $('gl').focus(); if(pendingPost){ sub(pendingPost,'조사관'); pendingPost=null; } }
 $('modal').addEventListener('click', e=>{ if(e.target.dataset.close!==undefined) closeModal(); });
 function penalty(sec, msg){ miss++; timeLeft=Math.max(0,timeLeft-sec); hud(); blip(160,.35,'sawtooth',.12); const c=$('mcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); if(msg){ const w=$('lockmsg'); if(w) w.textContent=msg; } }
-function showNote(){
-  openModal(`<div class="eb">조사 수첩</div><h2>소지품과 단서 ${inv.length}개</h2><ul class="clues">`+
-    (inv.length?inv.map(k=>`<li><b>${ITEMS[k].n}</b><br>${ITEMS[k].d}</li>`).join(''):'<li>아직 모은 것이 없습니다.</li>')+`</ul><p class="src">지금 할 일: ${goalText()}</p><div class="row"><button data-close type="button">닫기</button></div>`); }
-function showHelp(){
-  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2><p><b>키보드</b>: W(↑) 전진, S(↓) 후진, A·D(←·→)로 방향 돌리기, Shift 달리기, Space 점프, E 조사·대화·사용, N 수첩, H 힌트.</p><p><b>시점</b>: 카메라가 등 뒤에서 따라갑니다. 화면을 드래그하면 둘러볼 수 있고, 다시 움직이면 정면으로 돌아옵니다. 휠로 거리를 조절합니다. V 키나 오른쪽 위 1인칭 버튼으로 주인공 눈높이 시점으로 바꿀 수 있습니다.</p><p><b>터치</b>: 왼쪽 아래 스틱을 미는 방향으로 걸어갑니다(끝까지 밀면 달리기). 화면을 손가락으로 끌면 둘러볼 수 있습니다, 오른쪽 아래 버튼으로 점프와 조사.</p><p><b>길</b>: 배 위로는 부두 가운데의 현문 사다리로 올라갑니다. 갈라진 틈과 부두 끝은 조심하세요.</p><p><b>규칙</b>: 제한 시간 15분. 자물쇠를 틀리거나 힌트를 보면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
-function showHint(){ if(finished) return;
-  openModal(`<div class="eb">힌트</div><h2>힌트를 볼까요?</h2><p>힌트를 보면 1분이 줄어듭니다.</p><div class="row"><button id="hYes" type="button">1분 쓰고 보기</button><button class="ghost" data-close type="button">그만두기</button></div>`);
-  $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hud();
-    const H = !flags.witness?'출발 지점 바로 앞, 불 피운 드럼통 옆에 남색 옷의 당직 선원이 서 있습니다.'
-      : !has('torch')&&!flags.toolbox&&!has('clock')?'부두 가운데 현문 사다리로 배에 오른 뒤, 선교 옆 갑판을 따라 뱃머리 쪽으로 가세요. 갈라진 틈 바로 앞 잔해 더미에서 무언가 반짝입니다.'
-      : !has('torch')&&!flags.toolbox?'멈춘 시계의 시각을 네 자리로 바꾸세요. 5시 10분이면 0510입니다. 공구함은 시험소 천막 옆, 인장 시험기 근처에 있습니다.'
-      : !flags.origin?'V자 무늬는 화살표처럼 균열이 출발한 쪽을 가리킵니다. 모든 V의 꼭짓점이 향하는 끝을 고르세요.'
-      : !flags.charpy?'따뜻한 온도와 영하의 온도에서 한 번씩 쳐 보세요. 사고 시각 기온은 부두 남쪽 끝 백엽상 옆 항만 관리인이 알고 있습니다.'
-      : !flags.chest?'갈라진 선체 옆면을 부두 끝에서 살펴보면 균열이 지나간 길을 알 수 있습니다. 시작점에서 출발해 멈춘 곳까지 차례로 누르세요.'
-      : '청문회에서는 상대 주장과 정면으로 부딪치는 증거를 고르세요. 증거가 모자라면 잠시 휴정하고 현장을 더 둘러봐도 됩니다. 수첩(N)에서 모은 단서를 다시 읽어 보세요.';
-    openModal(`<div class="eb">힌트</div><h2>${goalText()}</h2><p>${H}</p><div class="row"><button data-close type="button">닫기</button></div>`); }; }
 
-/* 자물쇠 1: 숫자 다이얼 */
+/* ===== 탐정 수첩 ===== */
+let noteTab='inv', noteSel=[];
+function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
+  const tabs=[['inv','소지품'],['clue','단서 판'],['case','사건 기록']];
+  let body='';
+  if(noteTab==='inv'){
+    const slots=inv.map(k=>`<button type="button" class="slot" data-k="${k}">${icon(k,42)}<span>${ITEMS[k].n}</span></button>`).join('')+Array.from({length:Math.max(0,8-inv.length)},()=>`<div class="slot empty"></div>`).join('');
+    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">물건을 누르면 자세히 볼 수 있습니다. 두 개를 차례로 누르면 함께 쓸 수 있습니다.</div><div class="row"><button type="button" id="nCombine" disabled>함께 쓰기</button></div>`;
+  } else if(noteTab==='clue'){
+    const cl=inv.filter(k=>!TOOLS.includes(k));
+    const facts=noteFacts();
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>아직 붙인 단서가 없습니다.</p>'}</div>`;
+  } else {
+    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">지금 할 일: <b>${goalText()}</b></p><p class="src">난이도: ${ENG()?'공학도':'일반'} · 실수 ${miss}번 · 힌트 ${hints}번</p>`;
+  }
+  openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="수첩 닫기">✕</button></div><div class="page">${body}</div>`,'book');
+  $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
+  if(noteTab==='inv'&&$('slots')){
+    $('slots').onclick=e=>{ const b=e.target.closest('.slot[data-k]'); if(!b) return; const k=b.dataset.k;
+      if(noteSel.includes(k)) noteSel=noteSel.filter(x=>x!==k); else { noteSel.push(k); if(noteSel.length>2) noteSel.shift(); }
+      document.querySelectorAll('#slots .slot').forEach(s=>s.classList.toggle('sel',noteSel.includes(s.dataset.k)));
+      $('ndetail').innerHTML=noteSel.map(x=>`<b>${ITEMS[x].n}</b> ${ITEMS[x].d}`).join('<br>'); $('nCombine').disabled=noteSel.length!==2; blip(800,.03,'square',.04); };
+    $('nCombine').onclick=()=>{ const key=[...noteSel].sort().join('+'), out=COMBOS[key];
+      if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='이 둘은 함께 쓸 수 없을 것 같다.'; return; }
+      noteSel.forEach(take); blip(300,.5,'sawtooth',.03); give(out); }; } }
+function showHelp(){
+  openModal(`<div class="eb">조작법</div><h2>현장을 돌아다니는 방법</h2>${HELP_MOVE}<p><b>수첩(N)</b>: 소지품을 보고, 두 물건을 함께 쓰고, 단서 판을 확인합니다. <b>힌트(H)</b>: 조수의 쪽지. 볼 때마다 1분이 줄어듭니다.</p><p><b>규칙</b>: 제한 시간 30분. 자물쇠를 틀리면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.</p><p class="src">인물, 나무, 소품 3D 모델: Quaternius (CC0). 엔진: three.js. 글꼴: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">닫기</button></div>`); }
+const hintSeen={};
+function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
+  const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
+  openModal(`<div class="eb">조수 르블랑의 쪽지</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'더 자세한 쪽지':'쪽지'}를 펼치면 1분이 줄어듭니다.</p><div class="row"><button id="hYes" type="button">${lv?'더 자세히 보기':'쪽지 펼치기'} (−1분)</button><button class="ghost" data-close type="button">닫기</button></div>`:'<div class="row"><button data-close type="button">닫기</button></div>'}`,'slip');
+  if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
+
+/* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
   const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}번째 숫자 올리기">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}번째 숫자 내리기">▼</button></div>`).join(''); };
-  openModal(`<div class="eb">자물쇠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">숫자 키로 바로 입력해도 됩니다.</p><div class="row"><button id="lkOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">물러나기</button></div>`);
+  openModal(`<div class="eb">자물쇠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">숫자 키로 바로 입력해도 됩니다.</p><div class="row"><button id="lkOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
   const kd=e=>{ if($('modal').hidden){ removeEventListener('keydown',kd); return; } if(/^Digit\d$/.test(e.code)){ v[cur]=+e.code.slice(5); cur=(cur+1)%n; blip(900,.03,'square',.04); draw(); } };
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'철컥. 열리지 않는다. (20초 줄어듦)'); }; }
-
-/* 자물쇠 2: 균열이 지나간 길 */
-const SHIP_ICON=k=>{ const hl='#e04a3a', base='<rect width="64" height="64" fill="#3a4148"/>';
-  const sec='<path d="M8 14 L56 14 L54 46 Q50 56 32 56 Q14 56 10 46 Z" fill="#6d757b" stroke="#c9ced1" stroke-width="1.2"/>';
-  if(k==='hatch') return `<svg viewBox="0 0 64 64">${base}<rect x="10" y="10" width="44" height="44" fill="#6d757b"/><rect x="20" y="20" width="24" height="24" fill="#20262b" stroke="#c9ced1"/><circle cx="20" cy="44" r="5" fill="none" stroke="${hl}" stroke-width="2.5"/></svg>`;
-  if(k==='deck') return `<svg viewBox="0 0 64 64">${base}${sec}<path d="M8 14 L56 14" stroke="${hl}" stroke-width="4"/></svg>`;
-  if(k==='side') return `<svg viewBox="0 0 64 64">${base}${sec}<path d="M8 14 L10 46 M56 14 L54 46" stroke="${hl}" stroke-width="4"/></svg>`;
-  return `<svg viewBox="0 0 64 64">${base}${sec}<path d="M12 50 Q32 60 52 50" stroke="${hl}" stroke-width="4" fill="none" stroke-dasharray="3 3"/></svg>`; };
+/* ===== 자물쇠: 순서 ===== */
+const PLATES=[['D-62','갑판 D-62','#c0392b'],['S-58','옆판 S-58','#d68910'],['K-60','바닥판 K-60','#2e86c1']];
+function plateSVG(i){ const c=PLATES[i][2]; return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#3a4148"/><path d="M8 18h48v28H8z" fill="#7c8790" stroke="#1d2328"/><path d="M8 18h48v6H8z" fill="${c}" opacity=".85"/><text x="32" y="40" fill="#f1ece2" font-size="11" text-anchor="middle" font-family="sans-serif">${PLATES[i][0]}</text></svg>`; }
 function seqLock(onOpen){
-  const tiles=[['side','옆판'],['bottom','바닥판 앞'],['hatch','화물창 모서리'],['deck','갑판']], ok='hatch,deck,side,bottom'; let pick=[];
-  openModal(`<div class="eb">자물쇠</div><h2>증거 서류함</h2><p>위원회가 채운 그림 자물쇠다. 뚜껑에 이렇게 적혀 있다. "균열이 지나간 길을 출발점부터 멈춘 곳까지 차례로 누르시오."</p><div class="tiles" id="tiles">${tiles.map(([k,n])=>`<button type="button" class="tile" data-k="${k}">${SHIP_ICON(k)}<span>${n}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">누른 순서: 없음</p><div class="row"><button class="ghost" id="tReset" type="button">다시 누르기</button><button class="ghost" data-close type="button">물러나기</button></div>`);
-  const upd=()=>{ $('lockmsg').textContent='누른 순서: '+(pick.length?pick.map(k=>tiles.find(t=>t[0]===k)[1]).join(' → '):'없음'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(b.dataset.k))); };
-  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(b.dataset.k)) return; pick.push(b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
-    if(pick.length===4){ if(pick.join()===ok){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='순서가 틀렸다. (20초 줄어듦)'; } },10); } } };
+  const order=[2,0,1]; let pick=[];
+  openModal(`<div class="eb">증거 서류함 자물쇠</div><h2>강판 세 장의 순서</h2><p>뚜껑에 "가장 먼저 깨질 판부터 누르시오."라는 위원회 쪽지가 붙어 있다.</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">누른 순서: 없음</p><div class="row"><button class="ghost" id="tReset" type="button">다시 누르기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='누른 순서: '+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'없음'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
+    if(pick.length===3){ if(pick.join()==='0,1,2'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='딸깍, 걸린다. 순서가 틀렸다. (20초 줄어듦)'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
 
-/* 진자 충격 시험 */
-const CP=[[-40,4],[-30,5],[-20,6],[-10,9],[0,14],[10,24],[20,42],[30,55],[40,60]];
-const cpE=t=>{ for(let i=1;i<CP.length;i++) if(t<=CP[i][0]){ const [a,ea]=CP[i-1],[b,eb]=CP[i]; return ea+(eb-ea)*(t-a)/(b-a); } return 60; };
-const CPT=[-30,-20,-10,-3,0,10,20,30];
+/* ===== 기온 기록 ===== */
+function weatherLog(){ flags.weather=true; hud();
+  openModal(`<div class="eb">항만 관리소</div><h2>1943년 1월 16일 기상 기록</h2><table class="tt"><tr><th>시각</th><th>기온</th><th>강물</th><th>바람</th></tr><tr><td>15시</td><td>+2 ℃</td><td>4 ℃</td><td>약함</td></tr><tr><td>19시</td><td>−1 ℃</td><td>4 ℃</td><td>약함</td></tr><tr class="hl"><td>23시</td><td>−3 ℃</td><td>4 ℃</td><td>약함</td></tr></table><p class="src">갑판은 찬 공기에, 물에 잠긴 선체는 4 ℃ 물에 닿아 있었다.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+
+/* ===== 셰브런 지도 ===== */
+const FRAMES=[50,52,54,56,58,60,62,64,66,68,70,72], ROWS=['갑판 좌','갑판 중','갑판 우'];
+const CHEV=[[2,1,0],[3,0,0],[4,2,0],[9,1,180],[10,0,180],[11,2,180],[5,1,0]];
+function chevronMap(){
+  if(has('map')) return say([['조사관','균열 지도는 이미 그렸다.',420]]);
+  const cw=44, X=i=>30+i*cw, Y=j=>40+j*46;
+  let p=`<svg viewBox="0 0 600 200" class="chart" style="width:100%;max-width:600px" aria-label="갑판 도면"><rect x="30" y="40" width="${cw*12}" height="138" fill="#e9e1cb" stroke="${ink}"/>`;
+  FRAMES.forEach((f,i)=>{ p+=`<text x="${X(i)+cw/2}" y="32" font-size="10" text-anchor="middle">${f}</text>`; if(i) p+=`<path d="M${X(i)} 40v138" stroke="${ink}" opacity=".2"/>`; });
+  for(let j=1;j<3;j++) p+=`<path d="M30 ${Y(j)}h${cw*12}" stroke="${ink}" opacity=".2"/>`;
+  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">3번 화물창 입구</text>`;
+  CHEV.forEach(([i,j,r])=>{ const cx=X(i)+cw/2, cy=Y(j)+23; p+=`<g transform="translate(${cx} ${cy}) rotate(${r})" stroke="#8a2418" stroke-width="2" fill="none"><path d="M-10 -8 L-2 0 L-10 8M-2 -8 L6 0 L-2 8"/></g>`; });
+  p+=`<g id="cells">`; FRAMES.forEach((f,i)=>{ for(let j=0;j<3;j++) p+=`<rect data-f="${f}" data-j="${j}" x="${X(i)}" y="${Y(j)}" width="${cw}" height="46" fill="transparent" style="cursor:pointer"/>`; }); p+=`</g></svg>`;
+  openModal(`<div class="eb">갑판 위 · 균열 조각</div><h2>셰브런으로 시작점 찾기</h2><p>갈라진 갑판 조각마다 V자 무늬가 있다. 벽개 균열이 달릴 때 생기는 이 무늬의 꼭짓점은 균열이 <b>온 쪽</b>을 가리킨다. 조각들이 놓였던 자리를 도면에 옮겼다. 균열이 시작한 칸을 누르세요.</p>${p}<p id="lockmsg" class="src" role="status">틀리면 15초가 줄어듭니다. 숫자는 늑골 번호입니다.</p><div class="row"><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('cells').onclick=e=>{ const r=e.target.closest('rect'); if(!r) return; const f=+r.dataset.f;
+    if(f===62||f===64){ r.setAttribute('fill','rgba(138,36,24,.3)'); blip(780,.3); setTimeout(()=>{ closeModal(); give('map'); },500); }
+    else penalty(15,`${f}번 늑골은 아니다. V의 꼭짓점이 향하는 쪽으로 거슬러 가 보자. (15초 줄어듦)`); }; }
+
+/* ===== 충격 시험 (여러 온도) ===== */
+const CPV={0:[5,55,48,16],1:[5,65,25,15],2:[6,80,-2,14]};
+const cpE=(k,T)=>{ const [l,u,t0,c]=CPV[k]; const n=[0,.6,-.8,1.1,-.4,.7,-1,.3,.9][((T+20)/10)|0]||0; return Math.max(2,l+(u-l)/2*(1+Math.tanh((T-t0)/c))+n); };
+const CPT=[-20,-10,0,10,20,30,40,50,60];
 function charpyGame(){
-  let ti=6, busy=false; const done=new Map();
-  const look=e=>e<12?'휘지 않고 두 동강. 면이 평평하게 반짝인다.':e<30?'조금 휘다가 깨졌다. 반짝이는 면과 회색 섬유질이 섞여 있다.':'크게 휘며 끊어졌다. 면은 회색 섬유질이고 가장자리가 비스듬히 늘어났다.';
-  const table=()=>[...done.entries()].sort((a,b)=>a[0]-b[0]).map(([t,e])=>`<tr><td>${t>0?'+':''}${t}°C</td><td>${Math.round(e)} J</td><td>${look(e)}</td></tr>`).join('');
-  openModal(`<div class="eb">시험소</div><h2>진자 충격 시험기<span class="tag">재구성</span></h2><p>선체에서 떼어 낸 강재에 홈(노치)을 낸 작은 시편이다. 드라이아이스를 넣은 알코올이나 따뜻한 물에 담가 온도를 맞춘 뒤 진자로 친다. 진자가 덜 올라갈수록 시편이 에너지를 많이 흡수한 것이다.</p>
-   <div class="crank"><svg id="cpsvg" viewBox="0 0 200 170" width="210" height="178" aria-label="진자 충격 시험기"><line x1="40" y1="160" x2="160" y2="160" stroke="#c9ced1"/><rect x="92" y="138" width="16" height="10" fill="#9aa1a6" id="cpspec"/><circle cx="100" cy="22" r="4" fill="#e2b257"/><g id="cparm"><line x1="100" y1="22" x2="100" y2="128" stroke="#c9ced1" stroke-width="3"/><circle cx="100" cy="132" r="12" fill="#59646c" stroke="#c9ced1"/></g><text x="100" y="12" font-size="10" text-anchor="middle" fill="#b5b9b8" id="cpE"></text></svg>
-   <div><div class="fdial" style="grid-template-columns:4rem auto 4.5rem auto"><span class="fl">온도</span><button type="button" id="cpL" aria-label="온도 내리기">◀</button><b id="cpT"></b><button type="button" id="cpR" aria-label="온도 올리기">▶</button></div><div class="row"><button id="cpGo" type="button">진자 놓기</button></div></div></div>
-   <table class="tt"><thead><tr><th>온도</th><th>흡수 에너지</th><th>부러진 모양</th></tr></thead><tbody id="cpTab"><tr><td colspan="3" class="src">아직 친 시편이 없습니다.</td></tr></tbody></table>
-   <p id="lockmsg" class="src" role="status">따뜻할 때와 추울 때를 모두 쳐 보세요.</p><div id="cQ"></div><div class="row"><button class="ghost" data-close type="button">물러나기</button></div>`);
-  const setT=()=>{ $('cpT').textContent=(CPT[ti]>0?'+':'')+CPT[ti]+'°C'; };
-  setT(); $('cpL').onclick=()=>{ if(!busy&&ti>0){ ti--; setT(); blip(900,.03,'square',.04); } }; $('cpR').onclick=()=>{ if(!busy&&ti<CPT.length-1){ ti++; setT(); blip(900,.03,'square',.04); } };
-  const arm=$('cparm'); arm.setAttribute('transform','rotate(130 100 22)');
-  $('cpGo').onclick=()=>{ if(busy) return; busy=true; const t=CPT[ti], e=cpE(t), up=130*(1-e/70)+10, t0=performance.now(); $('cpspec').setAttribute('fill','#9aa1a6'); $('cpspec').removeAttribute('transform');
-    const f=now=>{ const k=(now-t0)/1500; if(!$('cparm')) return;
-      let a; if(k<.45){ const u=k/.45; a=130*(1-u*u); } else if(k<1){ const u=(k-.45)/.55; a=-up*Math.sin(u*Math.PI/2); } else a=-up;
-      arm.setAttribute('transform',`rotate(${a} 100 22)`);
-      if(k>=.45&&!f.hit){ f.hit=true; blip(e<12?1400:260,e<12?.12:.3,e<12?'square':'sawtooth',.14); $('cpspec').setAttribute('fill',e<12?'#d7dde0':'#7d858a'); $('cpspec').setAttribute('transform',e<12?'translate(14 -6) rotate(30 100 143)':'rotate(-25 100 143)'); }
-      if(k<1.25) requestAnimationFrame(f); else { busy=false; done.set(t,e); $('cpE').textContent=`${Math.round(e)} J 흡수`; $('cpTab').innerHTML=table();
-        const cold=[...done.keys()].some(x=>x<=0), warm=[...done.keys()].some(x=>x>=20);
-        $('lockmsg').textContent= cold&&warm ? '두 온도의 차이가 보인다.' : cold ? '이번엔 따뜻한 온도에서도 쳐 보세요.' : '이번엔 영하에서도 쳐 보세요.';
-        if(cold&&warm&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>사고가 난 새벽 기온에서 선체 강판은 어떤 상태였을까?</legend><div class="row"><button type="button" class="ghost" data-a="0">크게 휘며 충격을 흡수하는 질긴 상태</button><button type="button" class="ghost" data-a="1">거의 휘지 않고 유리처럼 깨지는 상태</button><button type="button" class="ghost" data-a="2">온도와 상관없이 늘 같은 상태</button></div></fieldset>`; } };
-    requestAnimationFrame(f); };
-  $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); flags.charpy=true; give('charpy'); } else penalty(10,b.dataset.a==='0'?'사고 시각 기온을 확인하고 그 온도 근처의 결과를 보세요. (10초 줄어듦)':'표의 흡수 에너지를 다시 보세요. (10초 줄어듦)'); }; }
+  if(has('charpy')) return say([['조사관','천이 곡선은 이미 그렸다.',420]]);
+  flags.cp=flags.cp||{}; let plate=0, T=20;
+  const X=t=>40+(t+20)*3.4, Y=e=>200-e*2.1;
+  const chart=()=>{ let p=`<svg viewBox="0 0 330 220" class="chart" aria-label="충격 흡수 에너지와 온도"><path d="M40 20V200H320" stroke="${ink}" fill="none"/>`;
+    CPT.forEach(t=>p+=`<text x="${X(t)}" y="214" font-size="9" text-anchor="middle">${t}</text>`); [0,20,40,60,80].forEach(e=>p+=`<text x="34" y="${Y(e)+3}" font-size="9" text-anchor="end">${e}</text>`);
+    p+=`<path d="M40 ${Y(20)}H320" stroke="#8a2418" stroke-dasharray="4 3" opacity=".7"/><text x="318" y="${Y(20)-4}" font-size="9" text-anchor="end" fill="#8a2418">20 J (15 ft·lb)</text><path d="M${X(-3)} 20V200" stroke="#2e86c1" stroke-dasharray="2 3"/><text x="${X(-3)+3}" y="30" font-size="9" fill="#2e86c1">그날 밤 −3 ℃</text>`;
+    [0,1,2].forEach(k=>{ const pts=Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).map(s=>+s.split('@')[1]).sort((a,b)=>a-b);
+      if(pts.length>1) p+=`<path d="M${pts.map(t=>X(t)+' '+Y(cpE(k,t))).join(' L')}" stroke="${PLATES[k][2]}" stroke-width="1.6" fill="none"/>`;
+      pts.forEach(t=>p+=`<circle cx="${X(t)}" cy="${Y(cpE(k,t))}" r="3.4" fill="${PLATES[k][2]}"/>`); });
+    return p+`<text x="180" y="12" font-size="10" text-anchor="middle">흡수 에너지(J) — 시험 온도(℃)</text></svg>`; };
+  const draw=()=>{ $('cpPl').innerHTML=PLATES.map((p,i)=>`<button type="button" class="ghost${plate===i?' on':''}" data-p="${i}" style="border-color:${p[2]}">${p[1]}</button>`).join('');
+    $('cpT').textContent=(T>0?'+':'')+T+' ℃'; $('cpChart').innerHTML=chart();
+    const n=[0,1,2].map(k=>Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).length); $('cpQ').hidden=!(n.every(x=>x>=3)); };
+  openModal(`<div class="eb">시험소 · 진자 충격 시험기</div><h2>세 강판의 충격 천이 곡선</h2><p>각 강판에서 V 홈 시편을 잘라 왔다. 시편을 원하는 온도로 맞춰 진자로 치면 흡수 에너지가 나온다. 판마다 <b>세 번 이상</b> 쳐서 곡선을 그리세요.</p>
+   <div class="row" id="cpPl"></div><div class="row" style="align-items:center"><button type="button" class="ghost" id="cpDn">− 10 ℃</button><b id="cpT" style="min-width:70px;text-align:center"></b><button type="button" class="ghost" id="cpUp">+ 10 ℃</button><button type="button" id="cpHit">진자 떨어뜨리기</button></div>
+   <div id="cpChart" class="charts"></div><p id="lockmsg" class="src" role="status"></p>
+   <fieldset id="cpQ" hidden><legend>각 강판의 20 J 천이온도는?</legend>${PLATES.map((p,i)=>`<label style="display:block;margin:4px 0">${p[1]}: <select id="cpS${i}"><option value="">고르기</option>${['−20 ~ −10','−10 ~ 0','0 ~ 10','10 ~ 20','20 ~ 30','30 ~ 40','40 ~ 50','50 ~ 60'].map((o,j)=>`<option value="${j}">${o} ℃</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">공학도: 그날 밤(−3 ℃) 균열이 바닥판에서 멈춘 까닭으로 가장 알맞은 것은? <select id="cpE"><option value="">고르기</option><option value="0">바닥판이 더 두꺼워서</option><option value="1">바닥판은 −3 ℃가 천이온도(−12 ℃)보다 높아 흡수 에너지가 약 40 J나 되고, 균열 끝에서 소성 변형하며 에너지를 먹어서</option><option value="2">바닥판에는 바탕 응력이 전혀 없어서</option></select></label>`:''}
+   <div class="row"><button type="button" id="cpOk">답 확인</button></div></fieldset><div class="row"><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  draw();
+  $('cpPl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; plate=+b.dataset.p; draw(); };
+  $('cpDn').onclick=()=>{ T=Math.max(-20,T-10); draw(); }; $('cpUp').onclick=()=>{ T=Math.min(60,T+10); draw(); };
+  $('cpHit').onclick=()=>{ const E=cpE(plate,T); flags.cp[plate+'@'+T]=1; blip(140,.25,'square',.12); blip(E>20?320:900,.15,'triangle',.08,.18);
+    $('lockmsg').textContent=`${PLATES[plate][1]}, ${T} ℃: ${E.toFixed(0)} J. `+(E>35?'시편이 크게 휘며 회색 섬유질 면이 남았다.':E>15?'반쯤 휘고, 가운데는 반짝인다.':'휘지 않고 두 동강, 면이 온통 반짝인다.'); draw(); };
+  $('cpOk').onclick=()=>{ const ans=[6,3,0], got=[0,1,2].map(i=>$('cpS'+i).value);
+    if(got.some(v=>v==='')) return $('lockmsg').textContent='세 강판 모두 골라 주세요.';
+    const bad=got.map((v,i)=>+v!==ans[i]?PLATES[i][1]:null).filter(Boolean);
+    if(ENG()&&$('cpE').value!=='1') bad.push('바닥판이 멈춘 까닭');
+    if(bad.length) return penalty(20,`다시 보세요: ${bad.join(', ')}. 곡선이 20 J 점선을 지나는 온도를 읽으세요. (20초 줄어듦)`);
+    closeModal(); give('charpy'); }; }
 
-/* 기상 기록 */
-function weatherLog(){
-  openModal(`<div class="eb">항만 관리인의 백엽상 기록</div><h2>기온 기록<span class="tag">재구성</span></h2><p>1943년 1월, 사고 전날 낮부터 사고 날 아침까지.</p>
-   <table class="tt"><tr><th>시각</th><th>기온</th></tr><tr><td>전날 14시</td><td>+8°C</td></tr><tr><td>전날 18시</td><td>+3°C</td></tr><tr><td>전날 22시</td><td>0°C</td></tr><tr><td>00시</td><td>-1°C</td></tr><tr><td>02시</td><td>-2°C</td></tr><tr><td>04시</td><td>-2.5°C</td></tr><tr><td class="fete">05시</td><td class="fete">-3°C (가장 추움)</td></tr><tr><td>06시</td><td>-3°C</td></tr><tr><td>07시</td><td>-2°C</td></tr></table>
-   <p class="src">강물 온도는 4도 안팎. 바람 없음, 물결 잔잔.</p><div class="row"><button id="wTake" type="button">수첩에 옮겨 적기</button><button class="ghost" data-close type="button">닫기</button></div>`);
-  $('wTake').onclick=()=>{ flags.weather=true; give('weather'); }; }
+/* ===== 강재 성적서와 조직 ===== */
+const CERT=[['D-62',.24,.48,.012,.035,.008,'림드강','A',9,5],['S-58',.21,.63,.011,.030,.006,'림드강','B',18,7],['K-60',.17,.82,.010,.028,.005,'세미킬드강(Al)','C',25,8]];
+function certDoc(){
+  if(has('cert')) return say([['조사관','성적서와 조직 사진은 이미 정리했다.',420]]);
+  const rows=CERT.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(2)}</td><td>${c[2].toFixed(2)}</td><td>${c[3].toFixed(3)}</td><td>${c[4].toFixed(3)}</td><td>${c[5].toFixed(3)}</td><td>${c[6]}</td></tr>`).join('');
+  openModal(`<div class="eb">시험소 책상</div><h2>강재 성적서와 부식 조직 사진</h2><p>세 강판 모두 같은 선급 규격(인장 강도 기준)을 통과한 강재다. 성분(질량 %)과 나이탈로 부식한 조직 사진을 비교하세요. 밝은 것이 페라이트, 어두운 줄무늬가 펄라이트다.</p>
+   <table class="tt"><tr><th>강판</th><th>C</th><th>Mn</th><th>P</th><th>S</th><th>N</th><th>제강</th></tr>${rows}</table>
+   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} 조직 사진" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]} · 붉은 선 0.5 mm</figcaption></figure>`).join('')}</div>
+   <fieldset><legend>Mn/C 비가 가장 낮은 강판과 결정립이 가장 굵은 강판은?</legend>${['Mn/C 비 최저','결정립 최대'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}: <select id="ce${qi}"><option value="">고르기</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">공학도: D-62 사진의 붉은 선(0.5 mm)과 만나는 결정립계는 약 몇 개? ASTM 결정립 번호는? <select id="ceG"><option value="">고르기</option><option value="0">약 9개 → G ≈ 5</option><option value="1">약 18개 → G ≈ 7</option><option value="2">약 25개 → G ≈ 8</option></select></label>`:''}
+   <label style="display:block;margin:8px 0 4px">그렇다면 천이온도는 어느 쪽이 높을까? <select id="ceT"><option value="">고르기</option><option value="0">Mn/C 낮고 결정립 굵은 판</option><option value="1">Mn/C 높고 결정립 고운 판</option><option value="2">성분과 조직은 상관없다</option></select></label></fieldset>
+   <p id="lockmsg" class="src" role="status">틀리면 20초가 줄어듭니다.</p><div class="row"><button type="button" id="ceOk">정리하기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('ceOk').onclick=()=>{ const v=['ce0','ce1','ceT'].map(i=>$(i).value), g=ENG()?$('ceG').value:'0';
+    if(v.some(x=>x==='')||g==='') return $('lockmsg').textContent='모두 골라 주세요.';
+    if(v[0]!=='0'||v[1]!=='0'||v[2]!=='0'||g!=='0') return penalty(20,'다시 보세요. Mn/C는 Mn ÷ C, 결정립은 붉은 선을 가로지르는 경계가 적을수록 굵습니다. (20초 줄어듦)');
+    closeModal(); give('cert'); }; }
 
-/* 최종 자물쇠 */
-const FINAL=[['원인',['미숙한 용접공의 불량 용접','과적이나 파도 같은 큰 힘이 한 번에 걸렸다','반복 하중으로 균열이 오랫동안 조금씩 자랐다','추위에 취성이 된 강재에서 균열이 순식간에 달렸다'],3],
- ['시작점',['갑판 용접선 한가운데','3번 화물창의 각진 모서리','선저의 용골'],1],
- ['대책',['용접을 금지하고 리벳으로만 짓는다','강판을 두 배로 두껍게 한다','저온 충격 시험으로 강재를 고르고, 모서리를 둥글게 하고, 균열 정지 띠를 덧댄다','용접공을 모두 다시 교육한다'],2]];
-function finalLock(){
-  const v=[0,0,0];
-  const draw=()=>{ $('fdials').innerHTML=FINAL.map(([l,o],i)=>`<div class="fdial"><span class="fl">${l}</span><button type="button" data-i="${i}" data-d="-1" aria-label="${l} 이전">◀</button><b>${o[v[i]]}</b><button type="button" data-i="${i}" data-d="1" aria-label="${l} 다음">▶</button></div>`).join(''); };
-  openModal(`<div class="eb">해사위원회 조사위원회</div><h2>보고 상자</h2><p>상자에는 다이얼이 세 줄 달려 있다. 원인, 시작점, 대책이 모두 맞아야 열린다.</p><div id="fdials"></div><p id="lockmsg" class="src" role="status"></p><div class="row"><button id="fOpen" type="button">열어 보기</button><button class="ghost" data-close type="button">더 조사하기</button></div>`);
-  draw(); $('fdials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i, n=FINAL[i][1].length; v[i]=(v[i]+(+b.dataset.d)+n)%n; blip(900,.03,'square',.04); draw(); };
-  $('fOpen').onclick=()=>{ const right=FINAL.filter((f,i)=>v[i]===f[2]).length; if(right===3){ finished=true; blip(520,.1); blip(660,.1,'sine',.15,.1); blip(880,.4,'sine',.15,.2); verdict(); } else penalty(30,`딸깍, 맞물린 다이얼은 ${right}줄뿐이다. (30초 줄어듦)`); }; }
+/* ===== 인장 시험 ===== */
+function tensileTest(){ flags.tensile=true; hud();
+  openModal(`<div class="eb">시험소 · 인장 시험기</div><h2>상온 인장 시험</h2><table class="tt"><tr><th>강판</th><th>항복강도</th><th>인장강도</th><th>연신율</th></tr><tr><td>D-62</td><td>245 MPa</td><td>440 MPa</td><td>29 %</td></tr><tr><td>S-58</td><td>240 MPa</td><td>430 MPa</td><td>31 %</td></tr><tr><td>K-60</td><td>250 MPa</td><td>445 MPa</td><td>33 %</td></tr></table><p>세 판 모두 규격을 넘는다. 매끈한 시편을 상온에서 천천히 당기는 이 시험으로는 차이가 거의 드러나지 않는다.</p><p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>값은 게임을 위해 만든 것입니다.</p><div class="row"><button data-close type="button">닫기</button></div>`,'paper'); }
+
+/* ===== 균열 끝 계산 ===== */
+function kcalcGame(){
+  if(has('kcalc')) return say([['조사관','계산은 이미 마쳤다.',420]]);
+  if(!has('torch')) return say([['조사관','모서리 용접부가 어둡고 서리로 덮여 결함이 안 보인다. 불빛이 필요하다.',420]]);
+  if(!flags.weather) return say([['조사관','그날 밤 온도를 모르면 계산할 수 없다. 항만 관리인에게 기록부터 받자.',420]]);
+  const opts=[['선체 자체 무게와 부력 차이로 생긴 바탕 굽힘 응력 (약 68 MPa)',1],['용접이 식으며 남긴 잔류응력 (항복강도 가까이)',1],['찬 갑판과 4 ℃ 물에 잠긴 선체의 온도 차가 만든 열응력',1],['각진 화물창 모서리의 응력집중',1],['파도에 의한 굽힘',0],['화물 무게',0]];
+  const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
+  let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="임계 균열 길이와 온도"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
+  const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
+  ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">용접 결함 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62 강판의 임계 균열 길이(mm) — 온도(℃)</text></svg>`;
+  openModal(`<div class="eb">갑판 · 3번 화물창 모서리</div><h2>짐도 파도도 없는데 왜 달렸나</h2><p>손전등으로 비추자 모서리 용접 끝에 길이 약 <b>10 mm</b>의 균열 같은 결함(용입 불량)이 보인다. 그날 밤 배는 빈 채로 잔잔한 물에 묶여 있었다.</p>
+   <fieldset><legend>균열 끝을 당긴 것을 모두 고르세요</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
+   <div class="charts">${ENG()?'':ch}</div>
+   ${ENG()?`<p class="hand">결함 주변 국부 응력 σ ≈ 250 MPa, 가장자리 균열 Y = 1.12. D-62의 파괴인성 K_c: −3 ℃에서 약 35 MPa√m, 천이온도를 넘긴 +50 ℃에서 약 95 MPa√m. 임계 균열 길이 a_c = (1/π)(K_c/(Yσ))².</p>`:''}
+   <label style="display:block;margin:8px 0">−3 ℃에서 임계 균열 길이는? <select id="kcA"><option value="">고르기</option><option value="0">약 5 mm</option><option value="1">약 18 mm</option><option value="2">약 41 mm</option></select></label>
+   ${ENG()?`<label style="display:block;margin:4px 0">+50 ℃였다면? <select id="kcB"><option value="">고르기</option><option value="0">약 5 mm</option><option value="1">약 18 mm</option><option value="2">약 37 mm</option></select></label>`:''}
+   <p id="lockmsg" class="src" role="status">※ 응력 확대 계수 K와 임계 균열 길이는 1950년대 어윈 이후의 개념입니다. 1943년 조사단은 이 계산을 할 수 없었습니다. 값은 단순화했습니다.</p><div class="row"><button type="button" id="kcOk">계산 확인</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('kcOk').onclick=()=>{ const sel=opts.map((o,i)=>$('kc'+i).checked?1:0), okSel=sel.every((v,i)=>v===opts[i][1]);
+    const a=$('kcA').value, b=ENG()?$('kcB').value:'2'; if(a===''||b==='') return $('lockmsg').textContent='모두 골라 주세요.';
+    if(!okSel) return penalty(20,'다시 보세요. 그날 배는 비어 있었고 물은 잔잔했습니다. 그래도 남아 있던 힘은? (20초 줄어듦)');
+    if(a!=='0'||b!=='2') return penalty(20,'다시 계산해 보세요. (20초 줄어듦)');
+    closeModal(); give('kcalc'); }; }
+
+/* ===== 균열 정지 모형 ===== */
+function arrestGame(){
+  if(has('design')) return say([['늙은 리벳공','검토서는 이미 가져갔잖나.',220]]);
+  if(!has('charpy')) return say([['늙은 리벳공','모형을 보여 주기 전에, 강판이 추위에 어떻게 변하는지부터 알아 오게. 시험소 충격 시험기 말이야.',220]]);
+  const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'리벳 이음 선체':'용접 선체'}</text></svg>`;
+  const opts=[['화물창 입구 모서리를 둥글게 깎는다',1],['갑판과 옆판에 리벳으로 띠(크랙 어레스터)를 덧대 균열을 끊는다',1],['강재는 낮은 온도에서 충격 시험을 해 천이온도가 낮은 것을 쓴다(Mn/C↑, 결정립 미세화)',1],['인장 강도가 더 높은 강재로 바꾼다',0],['용접 비드를 더 두껍게 쌓는다',0],['겨울에는 배를 띄우지 않는다',0]];
+  openModal(`<div class="eb">늙은 리벳공의 모형</div><h2>균열은 어디서 멈추나</h2><p>"같은 강판이라도 리벳 이음은 판과 판 사이에서 균열이 끊기지. 용접한 배는 한 장짜리라 멈출 곳이 없어." 모형에 균열을 보내 보세요.</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">균열 보내기</button></div>
+   <fieldset><legend>대책으로 알맞은 것을 모두 고르세요</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">대책 정하기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
+  $('arGo').onclick=()=>{ const a=$('crk0'), b=$('crk1'); a.style.transition='stroke-dashoffset 1.4s linear'; a.style.strokeDashoffset='0'; b.style.transition='stroke-dashoffset .5s linear'; b.style.strokeDashoffset='118'; blip(200,1.2,'sawtooth',.04);
+    $('lockmsg').textContent='용접 선체는 끝까지 갈라지고, 리벳 선체는 첫 이음매에서 멈췄다. 실제 스케넥터디호도 질긴 바닥판(K-60) 앞에서 겨우 멈췄다.'; };
+  $('arOk').onclick=()=>{ const ok=opts.every((o,i)=>($('ar'+i).checked?1:0)===o[1]);
+    if(!ok) return penalty(20,'다시 고르세요. 강도를 올리거나 용접을 두껍게 해도 천이온도와 균열 정지는 해결되지 않습니다. (20초 줄어듦)');
+    closeModal(); give('design'); }; }
+
 function verdict(){
-  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*4-hints*6));
+  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));
   try{ const k='mt-score-2'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-2','1'); }catch(e){}
-  openModal(`<div class="eb">${score>=90?'수석 조사관':score>=70?'조사관':'수습 조사관'}</div><div class="score">${score}<span style="font-size:1rem;color:var(--muted)"> / 100점</span></div>
+  openModal(`<div class="eb">${score>=90?'수석 조사관':score>=70?'조사관':'수습 조사관'} · ${ENG()?'공학도':'일반'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100점</span></div>
     <p>걸린 시간 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (제한 시간 초과)':''} · 실수 ${miss}번 · 힌트 ${hints}번</p>
-    <div class="fb"><b>원인 · 저온 취성 파괴</b><br>이 강재는 기온이 내려가면 연성에서 취성으로 바뀝니다. 짐도 파도도 없었지만, 선체에는 용접할 때 남은 응력과 차가운 갑판과 따뜻한 물의 온도 차가 만든 응력이 걸려 있었습니다. 취성이 된 강재에는 그 정도 힘으로도 충분했고, 응력이 몰린 곳에서 생긴 균열이 멈출 곳 없이 선체를 가로질렀습니다. 반짝이는 평평한 면과 V자 무늬가 그 흔적입니다.</div>
-    <div class="fb"><b>시작점 · 3번 화물창의 각진 모서리</b><br>각진 모서리에는 응력이 몰립니다. 파단면의 V자 꼭짓점이 모두 그쪽을 가리켰습니다. 이 배에서는 용접부가 아니라 모서리에서 시작했지만, 실제로 많은 배에서는 용접 결함이 시작점이 되었습니다. 어느 쪽이든 노치가 있는 곳에서 취성 강재가 깨진 것입니다.</div>
-    <div class="fb"><b>대책 · 재료, 설계, 구조를 함께</b><br>낮은 온도에서도 질긴 강재를 충격 시험으로 고르고, 모서리를 둥글게 해 응력집중을 줄이고, 균열이 달리더라도 멈추도록 리벳 띠를 덧댑니다. 용접을 버리거나 판만 두껍게 하는 것은 답이 아닙니다.</div>
-    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>2차 대전 중 미국은 리버티선 2,710척을 지었습니다. 전쟁 중 심각한 취성 파괴가 1,500건 가까이 보고됐고, 리버티선 3척을 포함한 12척이 예고 없이 두 동강 났습니다.</p><p>가장 유명한 사진은 1943년 1월 16일 오리건주 포틀랜드 조선소 의장 안벽에서 갈라진 유조선 셰넥터디호입니다. 잔잔한 날씨에 묶여 있던 배가 굉음과 함께 거의 반으로 갈라졌고, 바닥판만 버텼습니다.</p><p>셰넥터디호의 균열은 갑판의 불량 용접부에서 시작했고, 처음에는 용접만 탓했습니다. 그러나 케임브리지 대학의 콘스턴스 티퍼는 같은 강재가 일정 온도 아래에서 갑자기 취성으로 바뀐다는 것을 보여, 근본 원인이 강재의 저온 취성임을 밝혔습니다. 용접 결함과 각진 모서리는 균열이 시작될 자리를 만들었고, 한 장으로 이어진 용접 선체는 균열이 멈출 곳을 없앴습니다. 리버티선의 심각한 균열 가운데 절반가량은 화물창 모서리에서 시작했다는 분석이 있습니다. 이후 화물창 모서리를 고치고 균열 정지 띠를 덧대는 보강이 이뤄졌습니다.</p><p>노치 충격 시험과 온도에 따른 취성 천이는 이미 알려져 있었지만, 이 사고들로 연성-취성 천이가 선박 강재를 고르는 핵심 기준이 되었고, 오늘날 파괴역학이 발전하는 계기가 되었습니다.</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>배와 인물, 대사, 자물쇠, 기상 기록, 충격·인장 시험 값은 여러 실제 사례를 바탕으로 게임용으로 만든 것입니다. 게임 속 배는 리버티선과 T2 유조선 사례를 섞어 만든 가상의 배이며, 사고 시각과 균열 시작점은 실제 셰넥터디호(밤 11시 무렵, 갑판 용접부)와 다릅니다. 자료: <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady</a> · <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.mdpi.com/2078-1547/7/2/20">Challenges 7(2):20, Liberty ship failures</a> · <a href="https://link.springer.com/article/10.1007/s11837-015-1668-1">JOM (2015), 리버티선 리벳 연구</a></p>
-    <div class="row"><a class="btnlink" href="ch3.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`);
+    <div class="fb"><b>원인 · 연성-취성 천이</b><br>체심입방 구조의 페라이트 강은 온도가 내려가면 어느 온도 아래에서 벽개 파괴로 바뀌어 에너지를 거의 먹지 않고 깨집니다. 균열이 시작한 갑판 강판의 천이온도는 그날 밤 기온보다 40 ℃ 넘게 높았습니다.</div>
+    <div class="fb"><b>재료 · 성분과 결정립</b><br>탄소가 많고 망간이 적은(Mn/C 낮은) 림드강, 굵은 페라이트 결정립은 천이온도를 끌어올립니다. 같은 인장 규격을 통과한 판들이라도 충격 인성은 크게 달랐습니다.</div>
+    <div class="fb"><b>하중 · 짐 없이도 충분했던 힘</b><br>선체 바탕 응력, 용접 잔류응력, 온도 차 열응력, 각진 모서리의 응력집중이 겹친 곳에 10 mm 용접 결함이 있었습니다. 추운 밤 그 강판의 임계 균열 길이는 그보다 작았습니다.</div>
+    <div class="fb"><b>구조 · 멈출 곳이 없던 선체</b><br>용접 선체는 한 장짜리라 균열이 판 경계에서 끊기지 않습니다. 둥근 모서리, 크랙 어레스터, 저온 충격 시험 규격이 그 뒤의 해답이 되었습니다.</div>
+    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>스케넥터디호는 1943년 1월 16일 밤 포틀랜드 스완섬 부두에서 갑판부터 갈라져, 바닥판 하나로 꺾인 채 가운데가 물 위로 들렸습니다. 그 무렵 기온은 약 −3 ℃, 물은 약 4 ℃였습니다. 전시 비상 계획으로 지은 용접 상선 4,694척 가운데 970척이 균열 사고를 겪었습니다(1946년 조사위원회 최종 보고).</p><p>미국 국립표준국(NBS)의 Williams 연구진은 파손 선박에서 떼어 낸 강판을 샤르피 시험해, 균열이 시작한 판은 15 ft·lb 천이온도가 높고, 균열이 멈춘 판은 낮다는 것을 밝혔습니다. 이것이 오늘날 선박용 강재의 저온 충격 시험 규격으로 이어졌습니다.</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>늑골 번호, 강판 번호, 성분·조직·시험값, 결함 크기와 계산값, 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
+    <div class="row"><a class="btnlink" href="ch3.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
-/* 2화 청문회 대본 */
+/* 2화 청문회 대본 (확장판) */
 const HEAR={
- open:[['조사위원','해사위원회 조사 청문회를 엽니다. 조선소와 제철소 측 주장을 듣고, 조사관이 증거로 답하시오.',230]],
+ open:[['조사위원','스케넥터디호 선체 파손 조사 청문회를 엽니다. 조선소와 선주, 제철소 측 의견을 먼저 듣고 조사관이 증거로 답하시오.',230]],
  rounds:[
   {who:'조선소 감독', p:250, sum:'몇 주 배운 용접공들이 대충 붙인 탓이오!',
-   claim:[['조선소 감독','두말할 것 없소. 몇 주 배운 용접공들이 대충 붙였고, 그 용접이 터진 거요. 용접공들을 다 갈아 치우면 끝날 일이오!',250]],
-   ok:['sketch','path','weld'], no:'그게 용접이 멀쩡했다는 증거가 되오?',
-   win:{sketch:[['조사관','파단면의 V자 무늬는 모두 3번 화물창의 각진 모서리를 가리킵니다. 균열은 용접부가 아니라 강판의 모서리에서 시작했습니다.',420],['조선소 감독','모, 모서리라고?',250]],
-        path:[['조사관','균열이 지나간 길입니다. 화물창 모서리에서 출발해 용접선을 따라가지 않고 강판 한가운데를 가로질렀어요. 용접이 터졌다면 용접선을 따라갔겠지요.',420],['조선소 감독','용접선을 따라가지 않았다…',250]],
-        weld:[['조사관','용접부에 결함이 있는 건 맞고, 결함은 균열이 시작될 자리가 될 수 있습니다. 하지만 이 배의 균열은 거기서 시작하지 않았고, 용접 이음을 만나도 멈추지 않고 그대로 건너갔습니다.',420],['조사관','용접공만 바꿔서 끝날 일이 아닙니다. 같은 결함이라도 왜 이렇게 쉽게 깨졌는지를 봐야 합니다.',420],['조선소 감독','그, 그래도 결함은 결함이오…',250]]}},
-  {who:'선주 대리인', p:300, sum:'그럼 그날 짐을 무리하게 싣거나 파도를 맞았겠지.',
-   claim:[['선주 대리인','용접이 아니라면 그날 큰 힘이 걸렸겠지요. 짐을 무리하게 실었거나 큰 파도를 맞았거나.',300]],
-   ok:['weather','clock'], no:'그걸로는 그날 바다가 어땠는지 알 수 없잖습니까.',
-   win:{weather:[['조사관','항만 관리인의 기록입니다. 그날 밤 바람은 없었고 물결은 잔잔했습니다. 배는 짐도 없이 부두에 묶여 있었고요.',420],['조사관','대신 기온이 밤새 내려가 새벽 5시에 영하 3도로 가장 추웠습니다.',420],['선주 대리인','잔잔한 바다에서… 저절로 깨졌단 말이오?',300],['조사관','저절로는 아닙니다. 선체에는 용접할 때 남은 응력과, 차가운 갑판과 4도 물에 잠긴 선체의 온도 차가 만든 응력이 걸려 있었습니다. 평소라면 버틸 힘이지만, 추위에 취성이 된 강재에는 그걸로 충분했습니다.',420]],
-        clock:[['조사관','선원실 벽시계는 새벽 5시 10분에 멈췄습니다. 배가 부두에 묶여 짐도 없이 쉬던 시각, 그리고 밤새 가장 추웠던 시각입니다.',420],['선주 대리인','하필 가장 추운 새벽에…',300]]}},
-  {who:'제철소 대표', p:200, sum:'우리 강재는 시험을 통과했소. 강재는 멀쩡하오.',
-   claim:[['제철소 대표','우리 강판은 모두 인장 시험을 통과했소. 강도도 늘어남도 규격대로요. 강재를 탓하는 건 말이 안 되오.',200]],
-   ok:['charpy'], no:'그건 강재 성능과는 상관이 없소.', lose:{tensile:'그것 보시오! 상온에서 당기면 아무 문제가 없잖소.'},
-   win:{charpy:[['조사관','상온에서 천천히 당기는 시험으로는 안 보입니다. 홈을 낸 시편을 진자로 쳐 봤습니다.',420],['조사관','영상 20도에서는 크게 휘며 충격을 흡수했지만, 영하로 내려가자 휘지도 않고 유리처럼 두 동강 났습니다. 그날 새벽은 영하 3도였습니다.',420],['제철소 대표','온도에 따라… 그렇게까지 달라진단 말이오?',200]]}},
-  {who:'조선소 감독', p:250, sum:'같은 강판으로 지은 리벳선은 멀쩡하오. 그러니 용접 탓이오!',
-   claim:[['조선소 감독','잠깐! 같은 제철소 강판으로 지은 리벳선은 멀쩡하오. 그러니 결국 용접 탓이 맞지 않소!',250]],
-   ok:['rivet','record'], no:'그걸로 리벳선 이야기를 어떻게 설명하겠소?',
-   win:{rivet:[['조사관','늙은 리벳공이 말했습니다. 리벳선은 금이 가도 판 하나에서 멈춘다고요. 판과 판 사이 이음매가 균열을 끊어 줍니다.',420],['조사관','용접한 배는 통째로 한 장짜리 강판입니다. 일단 달리기 시작한 균열을 멈출 곳이 없어요. 용접은 균열의 시작점이 될 수도 있지만, 그보다 큰 문제는 일단 달리기 시작한 균열에게 끊기지 않는 길을 이어 준 겁니다.',420],['조선소 감독','길을… 이어 줬다.',250]],
-        record:[['조사관','비교 기록입니다. 리벳선에서는 선체를 가로지르는 균열이 보고되지 않았습니다. 이음매가 균열을 끊어 주기 때문입니다. 용접선은 한 장짜리라 균열이 멈출 곳이 없어요.',420],['조선소 감독','멈출 곳이 없다…',250]]}},
-  {who:'조사위원', p:230, sum:'원인은 알겠소. 그럼 앞으로 어떻게 막겠소?',
-   claim:[['조사위원','전쟁 중에 배를 멈출 수는 없소. 용접을 포기하지 않고 이 일을 막을 방법이 있소?',230]],
-   ok:['design'], ask:'대책이 적힌 증거를 내미세요.', no:'그것만으로는 대책이 되지 않소.',
-   win:{design:[['조사관','설계 검토 메모에 답이 있습니다. 화물창 모서리를 둥글게 깎아 응력이 몰리지 않게 하고, 갑판과 옆판에 균열을 멈출 띠를 덧대고, 강재는 낮은 온도에서 충격 시험을 해서 고릅니다.',420],['조사위원','재료, 모양, 구조를 함께 고친다… 좋소.',230]]}}],
- end:[['조사위원','결론을 내리겠소. 배를 가른 것은 용접공 한 사람의 실수가 아니오. 추위에 취성이 된 강재, 응력이 몰린 모서리와 용접 결함, 그리고 균열을 멈출 곳 없는 선체가 함께 만든 일이오.',230],['조선소 감독','…용접만 탓할 일이 아니었군.',250],['조사관','이 사고들로 사람들은 천이온도의 무서움을 뼈저리게 배우게 됩니다.',420]]};
+   claim:[['조선소 감독','원인은 뻔하오. 몇 주 배운 용접공들이 대충 붙인 이음이 터진 거요.',250]],
+   ok:['map','sketch'], no:'그게 용접공 탓이 아니라는 증거가 되오?',
+   win:{map:[['조사관','갑판 조각의 V자 무늬를 거슬러 올라가면 62번 늑골, 화물창 입구의 각진 모서리에서 만납니다. 균열은 그 뒤 용접선을 따라가지 않고 강판 한가운데를 가로질렀습니다.',420],['조사관','용접 결함은 방아쇠였을 뿐, 균열을 끝까지 달리게 한 건 강판 자체였습니다.',420],['조선소 감독','강판 한가운데를…',250]],
+        sketch:[['조사관','파단면은 평평하고 반짝이며 전단 립이 거의 없습니다. 이음매가 벌어진 게 아니라 강판이 휘지도 않고 쪼개졌어요.',420],['조선소 감독','쪼개졌다고…',250]]}},
+  {who:'선주 대리인', p:200, sum:'그날 짐을 무리하게 싣거나 큰 힘이 걸렸겠지.',
+   claim:[['선주 대리인','배가 저절로 부러질 리 없소. 무언가 큰 힘이, 짐이든 너울이든 걸렸을 거요.',200]],
+   ok:['kcalc'], no:'그걸로는 큰 힘이 없었다는 증명이 안 되오.',
+   win:{kcalc:[['조사관','배는 비어 있었고 물은 잔잔했습니다. 그래도 선체 바탕 응력, 용접 잔류응력, 찬 갑판과 따뜻한 물의 온도 차, 각진 모서리가 겹쳐 결함 주변은 항복강도 가까이 당겨져 있었습니다.',420],['조사관','그날 밤 −3 ℃에서 그 강판이 견딜 수 있는 균열은 5 mm 남짓. 모서리엔 10 mm 결함이 있었습니다. 큰 힘은 필요 없었습니다.',420],['선주 대리인','힘이 필요 없었다…',200]]}},
+  {who:'제철소 대표', p:300, sum:'우리 강재는 인장 시험을 통과했소. 강재는 멀쩡하오.',
+   claim:[['제철소 대표','우리 강판은 규격 인장 시험을 모두 통과했소. 강도도 늘어남도 충분하오. 강재 탓은 말이 안 되오.',300]],
+   ok:['charpy'], no:'그건 인장 시험 결과를 뒤집지 못하오.',
+   win:{charpy:[['조사관','상온에서 천천히 당기는 시험으론 안 보입니다. 홈을 내고 온도를 바꿔 쳐 보니, 균열이 시작한 갑판 강판은 41 ℃ 아래에서 이미 20 J도 못 먹고 깨졌습니다.',420],['조사관','그날 밤은 −3 ℃. 이 강판은 유리나 다름없는 상태였습니다.',420],['제철소 대표','41도라니…',300]]}},
+  {who:'제철소 대표', p:300, sum:'같은 규격 강판이오. 하나가 약하면 다 약했어야지.',
+   claim:[['제철소 대표','그렇다면 왜 바닥판은 버텼소? 다 같은 규격이오. 강재 탓이라면 배 전체가 가루가 됐어야지.',300]],
+   ok:['cert'], no:'그건 판마다 다르다는 증거가 못 되오.', lose:{charpy:'곡선이 다르다는 건 알겠소. 왜 다른지를 말해 보시오.'},
+   win:{cert:[['조사관','규격은 인장 강도만 봤습니다. 성적서를 보면 갑판 강판은 탄소가 많고 망간이 적어 Mn/C가 2.0, 결정립도 굵었습니다. 바닥판은 4.8에 결정립이 가장 고왔고요.',420],['조사관','그래서 바닥판의 천이온도는 −12 ℃. 그날 밤에도 질겨서 균열을 붙잡았고, 배는 그 한 장으로 꺾인 채 버텼습니다.',420],['제철소 대표','성분과 결정립이…',300]]}},
+  {who:'조선소 감독', p:250, sum:'그럼 용접을 버리고 리벳으로 돌아가면 되지 않소.',
+   claim:[['조선소 감독','리벳선은 멀쩡했다면서요. 그럼 용접을 그만두고 리벳으로 돌아가면 끝 아니오?',250]],
+   ok:['design','record'], no:'그건 용접을 계속해도 된다는 증거가 못 되오.',
+   win:{design:[['조사관','리벳이 좋았던 건 판 경계에서 균열을 끊었기 때문입니다. 용접 선체에도 리벳 띠, 크랙 어레스터를 덧대면 같은 효과를 얻습니다.',420],['조사관','여기에 화물창 모서리를 둥글게 하고, 강재를 저온 충격 시험으로 고르면 됩니다. 빨리 짓는 용접의 장점은 살리면서요.',420],['조선소 감독','띠를 덧댄다…',250]],
+        record:[['조사관','기록을 보면 리벳선도 같은 강재였습니다. 리벳선이 버틴 건 판 사이 이음매가 균열을 끊었기 때문이지, 용접이 원인이라서가 아닙니다. 끊을 곳을 만들어 주면 됩니다.',420],['조선소 감독','끊을 곳이라…',250]]}},
+  {who:'조사위원', p:230, sum:'날씨 탓이라면 어쩔 수 없는 일 아니오?',
+   claim:[['조사위원','마지막으로 묻겠소. 결국 추운 날씨 탓이라면, 사람이 막을 수 있는 일이 아니지 않소?',230]],
+   ok:['charpy','design'], no:'그것만으로는 막을 수 있다는 증명이 되지 않소.',
+   win:{charpy:[['조사관','추위가 문제인 게 아니라, 쓰는 온도보다 천이온도가 높은 강재를 쓴 게 문제입니다. 바닥판처럼 천이온도가 낮은 강재는 그날 밤에도 버텼습니다.',420],['조사위원','강재를 온도로 고른다…',230]],
+        design:[['조사관','막을 수 있습니다. 쓰는 온도에서 충격 시험을 해 강재를 고르고, 모서리를 둥글게, 균열을 끊을 띠를 덧대면 됩니다.',420],['조사위원','좋소.',230]]}}],
+ end:[['조사위원','결론을 내리겠소. 스케넥터디호는 용접공의 잘못도, 과적도 아닌, 추운 밤 천이온도 아래로 내려간 강판이 각진 모서리의 결함에서 단번에 쪼개져 부러졌소.',230],['제철소 대표','…강재는 강도만이 아니었군요.',300],['조사관','강재는 온도와 함께 보아야 합니다. 이 교훈이 오늘날 선박 강재 규격이 되었습니다.',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -380,7 +620,7 @@ function startHearing(){ hearIdx = Math.min(hearIdx, HEAR.rounds.length);
   if(hearIdx===0&&!flags.hearOpen){ flags.hearOpen=true; say(HEAR.open, ()=>hearRound()); } else hearRound(); }
 function hearRound(){ const r=HEAR.rounds[hearIdx]; if(!r) return hearEnd(); say(r.claim, ()=>hearPresent()); }
 function hearPresent(){ const r=HEAR.rounds[hearIdx];
-  const cards=inv.map(k=>`<button type="button" class="ev" data-k="${k}"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
+  const cards=inv.filter(k=>!(typeof TOOLS!=='undefined'&&TOOLS.includes(k))).map(k=>`<button type="button" class="ev" data-k="${k}">${typeof icon==='function'?icon(k,40):''}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
   openModal(`<div class="eb">청문회 · ${hearIdx+1} / ${HEAR.rounds.length}</div><h2>${r.who}의 주장</h2><blockquote class="claim">“${r.sum}”</blockquote><p>${r.ask||'이 주장을 뒤집을 증거를 내미세요.'}</p><div class="evid" id="evid">${cards||'<p class="src">가진 증거가 없습니다.</p>'}</div><p id="lockmsg" class="src" role="status">틀린 증거를 내밀면 20초가 줄어듭니다.</p><div class="row"><button class="ghost" data-close type="button">증거를 더 찾아오겠소 (잠시 휴정)</button></div>`);
   $('evid').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const k=b.dataset.k; $('modal').hidden=true;
     if(r.ok.includes(k)){ blip(880,.12,'square',.12); blip(1320,.3,'sine',.14,.1); const flash=$('fade'); flash.style.background='#fff'; flash.style.opacity='.85'; setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.style.background='',400); },120);
@@ -400,7 +640,7 @@ function talkTick(dt){
   if(subT>0){ subT-=dt; if(subT<=0) $('sub').hidden=true; }
   else if(subQ.length&&$('modal').hidden&&started){ const [w,x]=subQ.shift(); $('sub').innerHTML=(w?'<b>'+w+'</b>':'')+x; $('sub').hidden=false; subT=Math.max(3.2,x.length*.12); } }
 $('dlg').onclick = advance;
-$('bNote').onclick = showNote; $('bHelp').onclick = showHelp; $('bHint').onclick = showHint;
+$('goal').onclick=()=>showNote('case'); $('prompt').addEventListener('click',e=>{ e.stopPropagation(); if(typeof interact==='function') interact(); }); $('prompt').addEventListener('pointerdown',e=>e.stopPropagation()); $('bNote').onclick = showNote; $('bHelp').onclick = showHelp; $('bHint').onclick = showHint;
 
 /* ================= 3D 세계 ================= */
 const T = THREE, canvas = $('gl');
@@ -519,15 +759,26 @@ function hullHalf(z0,z1,grp,isAft){
     zs.forEach((z,j)=>{ if(j%2===0){ const pc=box(.12,.12,1.3,mHull===null?mIron:mBulw,s*hb(z),dk(z)+1.1,z-ZB,grp); pc.castShadow=false; } }); }
   /* 끝막이: 선미 쪽과 갈라진 면 */
   const capAt=(zc,dir,jag)=>{ const pts=sectionPts(zc), sh=new T.Shape();
-    pts.forEach((p,i)=>{ const jx=jag&&i>0&&i<pts.length-1?rr(-.3,.3):0, jy=jag?rr(-.25,.25):0; i?sh.lineTo(p[0]*.97+jx,p[1]+jy):sh.moveTo(p[0]*.97,p[1]+jy); }); sh.closePath();
-    const cm=mesh(new T.ShapeGeometry(sh),jag?mDarkIn:mBulw,0,0,(zc-ZB)-dir*(jag?.14:0),grp); if(dir<0) cm.rotation.y=Math.PI; return pts; };
+    pts.forEach((p,i)=>{ i?sh.lineTo(p[0]*.97,p[1]):sh.moveTo(p[0]*.97,p[1]); }); sh.closePath();
+    const cm=mesh(new T.ShapeGeometry(sh),jag?mDarkIn:mBulw,0,0,(zc-ZB)-dir*(jag?2.2:0),grp); if(dir<0) cm.rotation.y=Math.PI; cm.castShadow=false; return pts; };
   if(isAft) capAt(z0,-1,false);
   const pts=capAt(isAft?z1:z0, isAft?1:-1, true), dir=isAft?1:-1, zc=(isAft?z1:z0)-ZB;
-  /* 찢어진 강판 가장자리 */
-  const im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mFresh,pts.length*2+40), d=new T.Object3D(); let k=0;
-  pts.forEach(p=>{ for(let q=0;q<2;q++){ d.position.set(p[0]+rr(-.15,.15),p[1]+rr(-.4,.4),zc+dir*rr(-.05,.22)); d.rotation.set(rr(-.4,.4),rr(-.3,.3),rr(-.6,.6)); d.scale.set(.05,rr(.4,1.2),rr(.15,.5)); d.updateMatrix(); im.setMatrixAt(k++,d.matrix); } });
-  for(let i=0;i<40;i++){ const x=rr(-hb(ZB),hb(ZB)); d.position.set(x,dk(ZB)+rr(-.05,.1),zc+dir*rr(-.05,.25)); d.rotation.set(rr(-.5,.5),rr(-.3,.3),rr(-.2,.2)); d.scale.set(rr(.3,.9),.05,rr(.15,.45)); d.updateMatrix(); im.setMatrixAt(k++,d.matrix); }
-  im.count=k; im.castShadow=true; grp.add(im);
+  /* 찢어진 강판: 선체 껍질 두께(약 2.5 cm)만큼의 단면이 지그재그로 이어진다 */
+  { let cx=0, cy=0; pts.forEach(p=>{ cx+=p[0]; cy+=p[1]; }); cx/=pts.length; cy/=pts.length;
+    const F=[], S=[], seg=[], TH=.03;
+    for(let i=0;i<pts.length;i++){ const a=pts[i], b=pts[(i+1)%pts.length], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.35));
+      for(let k=0;k<n;k++) seg.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); }
+    const Z=seg.map((p,i)=>zc+dir*(.12+.16*Math.sin(i*.9)+.12*Math.sin(i*2.3+1)+rr(-.05,.05)));
+    const IN=seg.map(p=>{ const dx=cx-p[0], dy=cy-p[1], l=Math.hypot(dx,dy)||1; return [p[0]+dx/l*TH, p[1]+dy/l*TH]; });
+    const q=(A,P,B,C,D)=>A.push(...P(B),...P(C),...P(D));
+    for(let i=0;i<seg.length;i++){ const j=(i+1)%seg.length, o1=[seg[i][0],seg[i][1],Z[i]], o2=[seg[j][0],seg[j][1],Z[j]], i1=[IN[i][0],IN[i][1],Z[i]], i2=[IN[j][0],IN[j][1],Z[j]];
+      const I=x=>x; F.push(...o1,...i1,...i2, ...o1,...i2,...o2);
+      const b1=[seg[i][0],seg[i][1],zc], b2=[seg[j][0],seg[j][1],zc], c1=[IN[i][0],IN[i][1],zc], c2=[IN[j][0],IN[j][1],zc];
+      S.push(...b1,...o1,...o2, ...b1,...o2,...b2, ...c1,...i2,...i1, ...c1,...c2,...i2); }
+    const gF=new T.BufferGeometry(); gF.setAttribute('position',new T.Float32BufferAttribute(F,3)); gF.computeVertexNormals();
+    const gS=new T.BufferGeometry(); gS.setAttribute('position',new T.Float32BufferAttribute(S,3)); gS.computeVertexNormals();
+    const face=new T.Mesh(gF,new T.MeshStandardMaterial({color:0xaeb4b8,metalness:.85,roughness:.28,side:T.DoubleSide})); face.castShadow=true; grp.add(face);
+    const skin=new T.Mesh(gS,new T.MeshStandardMaterial({color:0x5b6368,metalness:.35,roughness:.6,side:T.DoubleSide})); skin.castShadow=true; grp.add(skin); }
   /* 틈 안쪽의 늑골 */
   for(let i=-3;i<=3;i++) box(.18,dk(ZB)-1,.18,M(0x1b1f22),i*2.4,dk(ZB)/2,zc-dir*.5,grp); }
 hullHalf(ZS,ZB,HA,true); hullHalf(ZB,ZF,HF,false);
@@ -572,7 +823,7 @@ for(let i=0;i<6;i++){ const z=10.9-i*.09, x=-4.4-i*.05+rr(-.04,.04); const c=box
 { const L=Math.hypot(GW1-GW0,GWY-PIER), ang=Math.atan2(GWY-PIER,GW1-GW0), g=new T.Group(); g.position.set((GWX0+GWX1)/2,(PIER+GWY)/2,(GW0+GW1)/2); g.rotation.x=-ang; scene.add(g);
   box(GWX1-GWX0,.12,L,mWood,0,0,0,g); for(let i=0;i<Math.floor(L/.45);i++) box(GWX1-GWX0-.05,.05,.06,mIron,0,.08,-L/2+.2+i*.45,g);
   for(const s of[-1,1]){ box(.06,.06,L,mIron,s*(GWX1-GWX0)/2,1.0,0,g); for(let i=0;i<6;i++) box(.05,1,.05,mIron,s*(GWX1-GWX0)/2,.5,-L/2+i*L/5,g); }
-  box(GWX1-8.1,.14,3.2,mWood,(GWX1+8.1)/2,GWY-.07,-24.5,scene); for(const z of[GW1,-23]) box(GWX1-8.1,.06,.06,mIron,(GWX1+8.1)/2,GWY+1,z,scene);
+  box(GWX1-8.1,.14,3.2,mWood,(GWX1+8.1)/2,GWY-.07,-24.5,scene); box(GWX0-8.1,.06,.06,mIron,(GWX0+8.1)/2,GWY+1,GW1,scene); box(GWX1-8.1,.06,.06,mIron,(GWX1+8.1)/2,GWY+1,-23,scene);
   for(let i=0;i<3;i++) cyl(.1,.1,GWY-PIER+1.5,mIron,GWX1-.1,(GWY+PIER-1.5)/2,-25.8+i*1.3,scene,8); }
 
 /* 물: 잔물결 노멀맵이 천천히 흐른다 */
@@ -602,7 +853,7 @@ const concTex=canvasTex(512,512,(x,w,h)=>{ x.fillStyle='#8e8c87'; x.fillRect(0,0
 { const p=box(39,5.4,160,new T.MeshStandardMaterial({map:concTex,roughness:.95}),29.1,PIER-2.7,0,scene); p.castShadow=false;
   const im=new T.InstancedMesh(new T.CylinderGeometry(.22,.24,4.6,8),M(0x3a2d22,{roughness:1}),64), d=new T.Object3D(); for(let i=0;i<64;i++){ d.position.set(9.42,.4,-78+i*2.5); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } im.castShadow=true; scene.add(im);
   box(.3,.4,158,M(0x3a2d22),9.35,1.7,0,scene); for(const x of[13,23]) box(.22,.1,158,mIron,x,PIER+.05,0,scene);
-  for(let z=-72;z<=72;z+=12){ lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
+  for(let z=-72;z<=72;z+=12){ if(z>-42&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
 /* 계류줄 */
 for(const z of[-60,-36,30,48]){ const sz=z, a=V(10.25,PIER+.4,z), dz=z<0?6:-6, b=V(hb(sz)-.2,deckY(sz+dz)+1.1,worldZ(sz+dz)); rope(a,b,.05,mRope); }
 /* 겐트리 크레인 */
@@ -713,6 +964,12 @@ let chestOpenT=-1;
 /* 보고 상자 (조사위원회 사무실 앞) */
 { const x0=22.8, z0=-32.9, g=new T.Group(); g.position.set(x0,PIER,z0); scene.add(g); box(.8,.8,.8,mWood,0,.4,0,g);
   box(.7,.3,.45,M(0x2c3a4a,{roughness:.5,metalness:.3}),0,.95,0,g); for(let i=0;i<3;i++){ const d=cyl(.05,.05,.04,mBrass,-.2+i*.2,1.0,.24,g,14); d.rotation.x=Math.PI/2; } col(x0,z0,.6); }
+clockMesh.visible=false;
+/* 현문 착지대와 갑판 사이 난간을 터서 길을 연다 */
+{ scene.updateMatrixWorld(true); const bb=new T.Box3(); const kill=[];
+  scene.traverse(o=>{ if(!o.isMesh) return; bb.setFromObject(o); const cx=(bb.min.x+bb.max.x)/2, cz=(bb.min.z+bb.max.z)/2;
+    if(cx>8.2&&cx<9.4&&cz>-26.5&&cz<-22.5&&bb.min.y>GWY+.2&&bb.max.y<GWY+1.6&&(bb.max.x-bb.min.x)<.4) kill.push(o); });
+  kill.forEach(o=>{ o.visible=false; o.userData.nocol=true; }); }
 
 function worldTick(dt,t){
   waterN.offset.x+=dt*.004; waterN.offset.y+=dt*.0025;
@@ -831,44 +1088,34 @@ npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,bark:['워싱턴에서 전보가 �
 /* ================= 상호작용 대상 ================= */
 const OBJS=[
  {id:'witness', t:'당직 선원', who:'당직 선원', verb:'이야기하기', pos:[13.2,-34.4], show:()=>true, done:()=>flags.witness,
-  act(){ say([['조사관','어젯밤 당직이었다고 들었소. 무슨 일이 있었소?',420],['당직 선원','배는 부두에 가만히 묶여 있었습니다. 짐도 없고 바람도 없고 물도 잔잔했어요. 그런데 새벽에 대포 쏘는 것 같은 소리가 한 번 났습니다.',300],
-    ['당직 선원','삐걱거림 같은 예고는 전혀 없었어요. 갑판엔 서리가 하얗게 앉아 있었고요. 그 소리에 선원실 벽시계가 떨어져 갈라진 틈 쪽 갑판으로 굴러갔습니다.',300],
-    ['당직 선원','참, 시험소 기사가 손전등을 공구함에 넣어 두고 갔어요. 번호는 그 굉음이 난 시각으로 바꿨다는데, 정확히 몇 시였는지는 저도 모릅니다.',300]],
-    ()=>{ flags.witness=true; hud(); sub('굉음이 난 시각. 떨어진 벽시계가 알고 있겠다.','조사관'); }); }},
+  act(){ say([['조사관','어젯밤 당직이었다고 들었소. 무슨 일이 있었소?',420],['당직 선원','배는 빈 채로 부두에 묶여 있었습니다. 바람도 파도도 없었어요. 밤 11시쯤 대포 쏘는 것 같은 소리가 딱 한 번 났습니다.',300],
+    ['당직 선원','삐걱거림 같은 예고는 전혀 없었어요. 나가 보니 갑판이 가로로 갈라졌고, 배 가운데가 들려 올라가 바닥판 하나로 꺾인 채 버티고 있었습니다.',300],
+    ['당직 선원','갑판에 갈라진 조각들이 흩어져 있어요. 시험소 기사 말로는 조각 무늬를 보면 어디서 시작했는지 안다더군요. 손전등은 그 사람 공구함에 있습니다.',300]],
+    ()=>{ flags.witness=true; hud(); sub('예고 없이, 짐도 파도도 없이. 갑판 조각부터 보자.','조사관'); }); }},
  {id:'harbor', t:'항만 관리인', who:'항만 관리인', verb:'기온 기록 보기', pos:[16.6,-49.2], show:()=>true, done:()=>flags.weather,
-  act(){ if(flags.weather) return weatherLog(); say([['조사관','어젯밤 기온 기록을 볼 수 있겠소?',420],['항만 관리인','백엽상 온도계는 매일 밤 적어 둡니다. 어젯밤은 유난히 추웠지요.',330]], weatherLog); }},
+  act(){ if(flags.weather) return weatherLog(); say([['조사관','어젯밤 기온 기록을 볼 수 있겠소?',420],['항만 관리인','백엽상 온도계는 몇 시간마다 적어 둡니다. 어젯밤은 영하로 떨어졌지요.',330]], weatherLog); }},
  {id:'tech', t:'시험소 기사', who:'시험소 기사', verb:'이야기하기', pos:[25.4,-12.6], show:()=>true, done:()=>flags.tech,
-  act(){ say([['시험소 기사','선체에서 떼어 낸 강판으로 시편을 만들어 두었습니다. 상온에서 당겨 보면 아무 문제가 없어요.',330],
-    ['시험소 기사','그런데 홈을 낸 시편을 진자로 쳐 보면 이야기가 달라질지도 모릅니다. 온도를 바꿔 가며 직접 쳐 보세요.',330],
-    ['시험소 기사','아, 손전등은 공구함에 있어요. 번호는 오늘 새벽 일을 잊지 말자고 그 시각으로 바꿨습니다.',330]], ()=>{ flags.tech=true; hud(); }); }},
- {id:'debris', t:'갑판 잔해', who:'갈라진 틈 앞 잔해 더미', verb:'뒤지기', pos:[-1.7,6.7], show:()=>true, done:()=>has('clock')||flags.toolbox,
-  act(){ if(has('clock')||flags.toolbox) return say([['조사관','더 나올 것은 없다.',420]]);
-    searching={t:0, fin:()=>{ clockGlint.visible=false; clockMesh.visible=false; give('clock'); }}; paused=true; keys={}; blip(300,.2,'triangle',.06); }},
+  act(){ say([['시험소 기사','균열이 지나간 강판 세 장에서 시편을 떠 왔습니다. 갑판 D-62, 옆판 S-58, 바닥판 K-60.',330],
+    ['시험소 기사','상온에서 당겨 보면 셋 다 멀쩡해요. 그런데 홈을 낸 시편을 온도를 바꿔 가며 진자로 쳐 보면 이야기가 달라질 겁니다. 책상엔 제철소 성적서와 조직 사진도 있어요.',330],
+    ['시험소 기사','손전등은 공구함에 넣고 잠갔습니다. 번호는 균열이 시작한 늑골 번호예요. 그걸 모르는 사람이 파단면을 만지면 곤란하니까요.',330]], ()=>{ flags.tech=true; hud(); }); }},
+ {id:'map', t:'균열 조각', who:'갈라진 틈 앞 갑판 조각들', verb:'무늬 맞추기', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
  {id:'toolbox', t:'시험소 공구함', who:'시험소 공구함', verb:'자물쇠 풀기', pos:[27.9,-15.2], show:()=>true, done:()=>flags.toolbox,
   act(){ if(flags.toolbox) return say([['조사관','이미 비어 있다.',420]]);
-    digitLock('시험소 공구함','네 자리 숫자 자물쇠다. 굉음이 난 시각으로 바꿔 두었다고 했다.',4,'0510',()=>{ flags.toolbox=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('torch'); },700); }); }},
+    digitLock('시험소 공구함','두 자리 숫자 자물쇠다. 균열이 시작한 늑골 번호로 맞춰 두었다고 했다.',2,'62',()=>{ flags.toolbox=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('torch'); },700); }); }},
  {id:'specimen', t:'파단면 시편', who:'균열 시작부에서 잘라 온 시편', verb:'비춰 보기', pos:[14.7,13.2], show:()=>true, done:()=>flags.origin,
-  act(){ if(!has('torch')&&!flags.origin) return say([['조사관','너무 어둡고 서리까지 껴서 아무것도 안 보인다. 불빛이 있어야겠다.',420]]); startInspect(); }},
- {id:'path', t:'갈라진 옆면', who:'부두 끝에서 본 선체 옆면', verb:'균열 따라가기', pos:[10.4,8.4], show:()=>true, done:()=>has('path'),
-  act(){ if(has('path')) return say([['조사관','균열 경로는 이미 적어 두었다.',420]]);
-    say([['조사관','갈라진 옆면을 위에서 아래로 따라가 보자.',420],['조사관','갑판의 화물창 모서리에서 시작해 갑판을 건너고, 옆판을 타고 내려가 바닥판 앞에서 멈췄다. 용접선과는 상관없이 판 한가운데를 가로질렀다.',420]], ()=>give('path')); }},
- {id:'weld', t:'용접 이음', who:'균열 옆 갑판 용접 이음', verb:'살펴보기', pos:[-5.4,7.6], show:()=>true, done:()=>has('weld'),
-  act(){ if(has('weld')) return say([['조사관','용접부는 이미 보았다.',420]]);
-    say([['조사관','용접 비드에 구멍과 패인 자국이 몇 군데 있다. 급하게 지은 배다.',420],['조사관','그런데 균열은 여기서 시작하지 않았다. 용접 이음을 만나고도 멈추지 않고 그대로 건너갔다.',420]], ()=>give('weld')); }},
- {id:'charpy', t:'충격 시험기', who:'시험소의 진자 충격 시험기', verb:'시험하기', pos:[26.2,-9.4], show:()=>true, done:()=>flags.charpy, act(){ charpyGame(); }},
- {id:'tensile', t:'인장 시험기', who:'시험소의 인장 시험기', verb:'시험하기', pos:[26.2,-17.8], show:()=>true, done:()=>has('tensile'),
-  act(){ if(has('tensile')) return say([['조사관','상온 인장 시험은 이미 했다.',420]]);
-    searching={t:0, fin:()=>give('tensile')}; paused=true; keys={}; blip(220,.4,'sawtooth',.05); }},
- {id:'rivet', t:'늙은 리벳공', who:'은퇴한 리벳공', verb:'이야기하기', pos:[17.6,25.4], show:()=>true, done:()=>has('rivet'),
-  act(){ say([['조사관','예전에 리벳으로 배를 만드셨다고요?',420],['늙은 리벳공','사십 년을 했지. 같은 제철소 강판으로 지은 리벳선도 겨울 바다를 다니지만, 이렇게 두 동강 났다는 얘긴 못 들었네.',220],
-    ['늙은 리벳공','금이 가도 판 하나에서 멈춰. 판과 판 사이 이음매에서 끊기거든. 용접한 배는 통째로 한 장짜리 강판이나 마찬가지야.',220]], ()=>give('rivet')); }},
+  act(){ if(!has('torch')&&!flags.origin) return say([['조사관','어둡고 서리까지 껴서 아무것도 안 보인다. 불빛이 있어야겠다.',420]]); startInspect(); }},
+ {id:'charpy', t:'충격 시험기', who:'시험소의 진자 충격 시험기', verb:'시험하기', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
+ {id:'tensile', t:'인장 시험기', who:'시험소의 인장 시험기', verb:'시험하기', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
+ {id:'cert', t:'성적서·조직 사진', who:'시험소 책상', verb:'비교하기', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
+ {id:'kcalc', t:'화물창 모서리', who:'3번 화물창 모서리 용접부', verb:'결함 재기', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'rivet', t:'늙은 리벳공', who:'은퇴한 리벳공', verb:'모형 보기', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
  {id:'boss', t:'조선소 감독', who:'조선소 감독', verb:'이야기하기', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
   act(){ say([['조선소 감독','뻔하지 않소. 몇 주 배운 용접공들이 대충 붙인 탓이오. 다 갈아 치워야 하오.',250],['조사관','균열이 어디서 시작했는지는 확인하셨습니까?',420],
-    ['조선소 감독','…그건 위원회가 볼 일이오. 내 옆 서류함에 리벳선 기록과 설계 검토서가 있소. 위원회가 균열이 지나간 길을 아는 사람만 열 수 있게 잠가 두었다더군.',250]], ()=>{ flags.boss=true; hud(); }); }},
+    ['조선소 감독','…그건 위원회가 볼 일이오. 내 옆 서류함에 리벳선 기록이 있소. 위원회가 강판을 아는 사람만 열 수 있게 잠가 두었다더군.',250]], ()=>{ flags.boss=true; hud(); }); }},
  {id:'chest', t:'증거 서류함', who:'증거 서류함', verb:'자물쇠 풀기', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
-  act(){ if(flags.chest) return say([['조사관','서류는 이미 꺼냈다.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['record','design']),600); }); }},
+  act(){ if(flags.chest) return say([['조사관','서류는 이미 꺼냈다.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give('record'),600); }); }},
  {id:'final', t:'조사 청문회', who:'해사위원회 청문회장', verb:'청문회 열기', pos:[22.2,-31.4], show:()=>true, done:()=>finished,
-  act(){ if(finished) return verdict(); if(!flags.origin) return say([['조사위원','증거도 없이 보고할 셈이오? 균열 시작부의 파단면부터 보고 오시오.',230]]);
+  act(){ if(finished) return verdict(); if(!flags.origin||!has('map')) return say([['조사위원','증거도 없이 보고할 셈이오? 균열이 어디서 시작했는지부터 밝혀 오시오.',230]]);
     startHearing(); }}
 ];
 const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
@@ -883,7 +1130,7 @@ addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(e.cod
   if(insp){ if(e.code==='Escape') endInspect(); return; }
   if(dq){ if(['KeyE','Enter','Space'].includes(e.code)){ advance(); e.preventDefault(); } return; }
   if(paused) return; keys[e.code]=true; if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
-  if(e.code==='KeyE'||e.code==='Enter') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyV') toggleView(); if(e.code==='KeyH') showHint(); });
+  if(e.code==='KeyE'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyF') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyV') toggleView(); if(e.code==='KeyH') showHint(); });
 addEventListener('keyup', e=>{ keys[e.code]=false; }); addEventListener('blur', ()=>{ keys={}; });
 let drag=null; canvas.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY,id:e.pointerId}; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
 canvas.addEventListener('pointermove', e=>{ if(!drag||e.pointerId!==drag.id) return; if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006; lastDrag=performance.now(); camPitch = Math.max(-.1,Math.min(1.1,camPitch+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; });
@@ -894,7 +1141,8 @@ canvas.addEventListener('wheel', e=>{ camDist=Math.max(3.5,Math.min(16,camDist+e
   const end=()=>{ id=null; joy.x=joy.y=0; nub.style.transform=''; }; st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
   $('tJump').addEventListener('pointerdown', ()=>{ keys.Space=true; setTimeout(()=>keys.Space=false,120); }); $('tAct').onclick=()=>{ if(dq) advance(); else if(!paused) interact(); }; }
 function interact(){ if(!near||searching||finished&&near.o.id!=='final') return; near.o.act(); }
-$('bStart').onclick = ()=>{ $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
+{ const dz=$('diff'), mark=()=>dz.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.d===DIFF); b.setAttribute('aria-checked',b.dataset.d===DIFF); }); mark(); dz.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; DIFF=b.dataset.d; try{ localStorage.setItem('mt-diff',DIFF); }catch(_){} mark(); }; }
+$('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
 
 
 /* ================= 도입 연출 ================= */
@@ -902,7 +1150,7 @@ const SHOTS=[
  {d:6, p0:[-72,24,-48], p1:[-50,17,-14], l0:[0,4,6], l1:[2,5,10], s:'1943년 1월, 미국 서부의 한 조선소. 새벽 기온은 영하였다.'},
  {d:6, p0:[-30,2.6,-6], p1:[-22,4,3], l0:[0,5,10], l1:[0,6,10], s:'의장 공사 중이던 새 화물선이 잔잔한 물 위에서 거의 두 동강 났다.'},
  {d:6, p0:[-1,11.8,-1], p1:[-2.6,9.6,6.4], l0:[-4.4,7.3,10.9], l1:[-4.4,7.4,10.9], s:'당직 선원은 대포 소리 같은 굉음을 들었다고 했다. 예고는 없었다.'},
- {d:5.5, p0:[16,4.4,-51], p1:[15,4.6,-49], l0:[14,3.4,-44], l1:[12,4,-34], s:'제한 시간은 15분. 단서를 모으고, 자물쇠를 풀고, 배가 갈라진 이유를 밝혀라.'}];
+ {d:5.5, p0:[16,4.4,-51], p1:[15,4.6,-49], l0:[14,3.4,-44], l1:[12,4,-34], s:'제한 시간은 30분. 강판이 왜 유리처럼 깨졌는지 밝혀라.'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
 function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
@@ -945,7 +1193,7 @@ function initSound(){ try{ AC=new (window.AudioContext||window.webkitAudioContex
   const fr=AC.createBufferSource(); fr.buffer=noiseBuf; fr.loop=true; fr.playbackRate.value=.55; const ff=AC.createBiquadFilter(); ff.type='lowpass'; ff.frequency.value=340; fireGain=AC.createGain(); fireGain.gain.value=0; fr.connect(ff); ff.connect(fireGain); fireGain.connect(master); fr.start(); }catch(e){ AC=null; } }
 function blip(freq,dur,type='sine',vol=.2,when=0){ if(!AC||!soundOn) return; try{ const o=AC.createOscillator(), g=AC.createGain(), t0=AC.currentTime+when; o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(.001,t0+dur); o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur); }catch(e){} }
 function footstep(m){ if(!AC||!soundOn) return; try{ const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(), t0=AC.currentTime; s.buffer=noiseBuf; if(m){ f.type='bandpass'; f.frequency.value=1500+Math.random()*500; f.Q.value=2.5; } else { f.type='lowpass'; f.frequency.value=240+Math.random()*140; } g.gain.setValueAtTime(.4,t0); g.gain.exponentialRampToValueAtTime(.001,t0+.09); s.connect(f); f.connect(g); g.connect(master); s.start(t0,Math.random()*2,.1); }catch(e){} }
-$('bSnd').onclick = ()=>{ soundOn=!soundOn; if(master) master.gain.value=soundOn?.5:0; $('bSnd').textContent=soundOn?'소리 켬':'소리 끔'; $('bSnd').setAttribute('aria-pressed',soundOn); };
+$('bSnd').onclick = ()=>{ soundOn=!soundOn; if(master) master.gain.value=soundOn?.5:0; $('bSnd').classList.toggle('muted',!soundOn); $('bSnd').setAttribute('aria-pressed',soundOn); };
 
 /* ================= 루프 ================= */
 /* ===== 자동 충돌 상자 ===== */
@@ -998,7 +1246,7 @@ function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=play
 
 
 let fp=false, joyMode=false;
-function toggleView(){ fp=!fp; if(!fp){ player.g.visible=true; camYaw=player.yaw+Math.PI; } camPitch=.2; const b=$('bView'); if(b){ b.textContent=fp?'3인칭':'1인칭'; b.setAttribute('aria-pressed',fp); } }
+function toggleView(){ fp=!fp; if(!fp){ player.g.visible=true; camYaw=player.yaw+Math.PI; } camPitch=.2; const b=$('bView'); if(b){ b.querySelector('.bl').textContent=fp?'3인칭':'1인칭'; b.setAttribute('aria-pressed',fp); } }
 $('bView').onclick=()=>{ toggleView(); $('gl').focus(); };
 /* 카메라 가림 방지: 머리에서 카메라까지 사이에 물체가 있으면 그 앞으로 당긴다 */
 const _rc=new T.Raycaster(), _hd=new T.Vector3(), _dir=new T.Vector3(); let occl=null, occT=0, occK=1, occTgt=1;
@@ -1071,10 +1319,12 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
   for(const s of spots){ const o=s.o, vis=o.show(), isDone=o.done(); s.g.visible=vis&&!isDone;
     s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);
     const d=Math.hypot(player.pos.x-s.x,player.pos.z-s.z); if(vis&&d<best){ best=d; near=s; }
-    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show0=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05; let show=show0;
+    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
+      if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`뒤지는 중<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
-  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd>${near.o.who} · ${near.o.verb}`; } else pr.hidden=true;
+  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · 눌러서 조사</span>`; } else pr.hidden=true;
   if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
 initPost();
 try{ /* 금속에만 은은한 하늘 반사를 준다 */

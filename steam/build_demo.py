@@ -24,7 +24,7 @@ r('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.j
 r('<a class="btnlink ghost ib" href="index.html" aria-label="사건 목록">','<a class="btnlink ghost ib" href="ch1.html" aria-label="처음 화면">')
 r('<button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="index.html">사건 목록</a>','<button id="bStart" type="button">현장으로 들어가기</button><button class="ghost" type="button" onclick="window.close()">게임 끝내기</button>')
 r('<a class="btnlink" href="ch2.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a>','')
-r("<h3 style=\"margin-top:16px\">실제로는 어떻게 되었나</h3>","<div class=\"fb\" style=\"border-left-color:#8a2418\"><b>체험판은 여기까지입니다</b><br>정식판에서는 두 동강 난 리버티선, 타이타닉의 이음매, 보스턴 당밀 탱크 등 실제 사고 사건이 이어집니다. 스팀에서 찜해 두시면 출시 소식을 받을 수 있습니다.</div><h3 style=\"margin-top:16px\">실제로는 어떻게 되었나</h3>")
+r("<h3 style=\"margin-top:16px\">실제로는 어떻게 되었나</h3>","<div class=\"fb\" style=\"border-left-color:#8a2418\"><b>체험판은 여기까지입니다</b><br>정식판에서는 두 동강 난 전시 유조선, 타이타닉의 이음매, 보스턴 당밀 탱크 등 실제 사고 사건이 이어집니다. 스팀에서 찜해 두시면 출시 소식을 받을 수 있습니다.</div><h3 style=\"margin-top:16px\">실제로는 어떻게 되었나</h3>")
 s=re.sub(r'<meta property="og:[^>]*>\n?','',s)
 s=s.replace('<h1','<div class="demo-badge">무료 체험판</div><h1',1)
 s=s.replace('</style>','.demo-badge{display:inline-block;margin:0 0 6px;padding:2px 10px;border:1px solid var(--brass);border-radius:99px;color:var(--brass);font-size:.75rem;letter-spacing:.08em}</style>',1)
