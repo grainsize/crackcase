@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material Detective · Case Files</title>
+<meta name="description" content="Everything that breaks has a reason. Search historic accident scenes for clues, crack the locks, and reveal the truth at the hearing in this 3D materials-engineering escape game.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Material Detective · Sung Hyokyung TV">
+<meta property="og:title" content="Material Detective · Sung Hyokyung TV Season 1"><meta property="og:description" content="Every failure has a reason. A 3D escape-room game where you find clues at historic accident sites, crack locks, and reveal the truth at the hearing.">
+<meta property="og:image" content="https://crackcase.web.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://crackcase.web.app/case.en.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;900&family=Inter:wght@400;600;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}
+/* 게임 첫 화면과 같은 구성: 전면 그림 위에 사건 카드, 아래에 잠긴 증거 칸 */
+:root{--bg:#0b1014;--panel:rgba(14,19,24,.88);--ink:#f1ece2;--muted:#a9b0b2;--line:rgba(241,236,226,.16);--brass:#e2b257;--blue:#8fc0ea;
+  --display:"Noto Serif","Georgia","Noto Serif KR","Pretendard",serif;--body:"Inter","Segoe UI","Helvetica Neue","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden}
+#art{position:fixed;inset:-3%;background:#11181d center/cover no-repeat;animation:drift 38s ease-in-out infinite alternate;z-index:0}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2%,1%)}}
+#shade{position:fixed;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,11,14,.9) 0%,rgba(8,11,14,.55) 45%,rgba(8,11,14,.1) 100%),linear-gradient(0deg,rgba(8,11,14,.8),transparent 40%)}
+canvas#dust{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+main{position:relative;z-index:3;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(18px,6vw,80px)}
+.card{max-width:620px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:28px 30px;backdrop-filter:blur(6px)}
+.eb{font-size:.8rem;letter-spacing:.1em;color:var(--brass);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:8px 0 6px;text-wrap:balance}
+.meta{color:var(--muted);font-size:.92rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.75rem;padding:1px 9px;border-radius:99px;border:1px solid var(--blue);color:var(--blue)}
+.sub{margin:16px 0 8px}
+.mission{color:var(--muted);margin:0 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:10px 20px}
+.btn.ghost{background:transparent;color:var(--brass)}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{margin:12px 0 0;min-height:1.6em;color:var(--brass);font-weight:600}
+.ev{margin-top:22px;max-width:620px}
+.ev h2{font-size:.82rem;letter-spacing:.1em;color:var(--muted);font-weight:600;margin:0 0 8px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{aspect-ratio:1;border:1px dashed var(--line);border-radius:6px;background:rgba(14,19,24,.7);display:grid;place-items:center;color:var(--muted);font-family:var(--display);font-size:1.6rem}
+.nav{position:fixed;z-index:4;right:clamp(14px,3vw,32px);bottom:18px;display:flex;gap:8px}
+.nav a{font-size:.85rem;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 12px}
+.nav a:hover{border-color:var(--brass)}
+@media (prefers-reduced-motion:reduce){#art{animation:none}}
+</style>
+</head>
+<body>
+<div id="art"></div><div id="shade"></div><canvas id="dust" aria-hidden="true"></canvas>
+<main>
+  <div class="card">
+    <div class="eb" id="eb"></div>
+    <h1 id="title"></h1>
+    <div class="meta"><span id="when"></span><span class="tag" id="kw"></span></div>
+    <p class="sub" id="story"></p>
+    <p class="mission" id="mission"></p>
+    <div class="row"><button class="btn" id="enter" type="button">Enter the scene</button><a class="btn ghost" href="index.en.html">Case list</a></div>
+    <p id="msg" role="status"></p>
+  </div>
+  <div class="ev"><h2>Evidence file</h2><div class="slots"><div class="slot">?</div><div class="slot">?</div><div class="slot">?</div><div class="slot">?</div></div></div>
+</main>
+<nav class="nav" aria-label="Other cases"><a id="prev" href="#">◀ Previous case</a><a id="nextc" href="#">Next case ▶</a></nav>
+<script>
+const CASES=[
+ ['The Versailles Axle','1842 · Meudon, France','Fatigue','c1.jpg','ch1.en.html'],
+ ['The SS Schenectady Broken in Two','1943 · U.S. shipyard','Low-temperature brittleness','c2.jpg','ch2.en.html'],
+ ['Titanic’s seams','1912 · North Atlantic','Rivets and cold brittleness','c3.jpg','ch3.en.html'],
+ ['Boston Molasses Tank','1919 · Boston, USA','Stress concentration and brittleness','c4.svg',null,'At noon on January 15, 1919, a giant molasses tank beside Boston harbor burst with a roar. A brown wave swept the streets, snapped elevated-railway columns and killed 21 people. The tank had never been tested with water, and residents said they always saw molasses leaking out.','Examine the burst tank plate fragments and the seams around the manhole to find out why the tank burst on that day of all days.'],
+ ['de Havilland Comet','1954 · Mediterranean','Pressurization fatigue','c5.svg',null,'The Comet, the world’s first jet airliner, was the pride of the skies. But in 1954, two of them broke up in midair over the Mediterranean within months. It wasn’t the engines, the weather or the pilots.','Shuttle between fuselage pieces raised from the sea and a giant water-tank test rig, and find out what happened to the fuselage with every takeoff and landing.'],
+ ['F-111','1969 · USA','Initial flaws and damage tolerance','c6.svg',null,'In 1969, an F-111, a state-of-the-art swing-wing fighter, lost a wing in training and crashed. It had flown barely 100-odd hours. Far too early for fatigue.','Find what was hidden from the start in the fracture surface of a rotor part, and approach a new idea: design assuming flaws are there.'],
+ ['Silver Bridge','1967 · Ohio River, USA','Stress corrosion · corrosion fatigue','c7.svg',null,'At evening rush hour on December 15, 1967, the Silver Bridge over the Ohio River collapsed entirely in under a minute. 46 people lost their lives. The bridge hung from steel links joined like a chain: eyebars.','Fit together eyebar pieces raised from the riverbed and trace how a crack too small to see brought down a whole bridge.'],
+ ['Seongsu Bridge','1994 · Seoul','Weld defects and fatigue','c8.svg',null,'On the morning commute of October 21, 1994, a 48 m center span of Seoul’s Seongsu Bridge dropped straight into the Han River. A bus and cars fell with it; 32 people died. The bridge was only 15 years old.','Inspect the weld section at the broken vertical joint and dig through the inspection records to find the signals the bridge had been sending for years.'],
+ ['ICE Eschede','1998 · Germany','Fatigue inside the wheel','c9.svg',null,'On June 3, 1998, a German ICE high-speed train running at 200 km/h derailed near the village of Eschede and struck a bridge. 101 people died. It started with a single wheel.','Cut open the steel tire of a rubber-cushioned wheel built for ride comfort, and find the crack quietly growing inside.'],
+ ['Aloha Airlines Flight 243','1988 · Hawaii','Multiple fatigue cracks','c10.svg',null,'On April 28, 1988, part of the cabin roof of a Boeing 737 flying between the Hawaiian islands tore away at 7,000 m. The plane landed without its roof. It had flown nearly 90,000 short island hops.','Follow the fuselage seams to find out how humid sea air, short flights and countless rivet holes brought it down all at once.'],
+ ['Worcester swimming pool','1985 · Switzerland','Chloride stress corrosion','c11.svg',null,'On the evening of May 9, 1985, the concrete ceiling of an indoor pool in Uster, Switzerland, collapsed onto swimmers. Twelve people died. The ceiling hung from stainless steel rods said never to rust.','Amid the pool’s warm, humid air and chlorine smell, examine the anchor rods to learn how stainless steel snapped.'],
+ ['Bay Bridge anchor rods','2013 · San Francisco','Hydrogen embrittlement','c12.svg',null,'In 2013, on the new San Francisco–Oakland Bay Bridge, high-strength steel bolts tightened for earthquakes snapped one by one within days, before the bridge even opened. No extra load had been applied.','Examine the broken anchor rods and storage records, and trace the tiny atoms that seeped into the steel.'],
+ ['Alexander L. Kielland','1980 · North Sea','Fatigue at attachment welds','c13.svg',null,'On March 27, 1980, in a storm on the North Sea, a semi-submersible platform used as quarters for oil workers lost a leg and capsized. 123 people died.','Examine one small fitting added to an underwater brace and the weld around it, and uncover what millions of waves did to it.'],
+ ['JAL Flight 123','1985 · Japan','Poor repair and fatigue','c14.svg',null,'On August 12, 1985, a Boeing 747 out of Tokyo lost its tail fin 12 minutes after takeoff and crashed into a mountain. 520 people died. Seven years earlier, the plane had suffered a tail strike on the runway and been repaired.','Examine the repair marks and rivet rows on the aft pressure bulkhead to find the crack that grew quietly for 7 years.'],
+ ['Concorde','2000 · Paris','Chain failure from foreign object debris','c15.svg',null,'On July 25, 2000, the supersonic airliner Concorde, taking off from Paris Charles de Gaulle, crashed trailing flames. 113 people died. It began with a single strip of metal on the runway.','Examine the metal strip on the runway, the torn tire piece, and the fuel tank in turn, and link how a small fragment led to tragedy.']];
+const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const isDone=n=>get('mt-done-'+n)==='1';
+const isOpen=n=>n===1||isDone(n-1);
+
+const n=Math.min(15,Math.max(4,parseInt(new URLSearchParams(location.search).get('n'))||4)), c=CASES[n-1], nn=String(n).padStart(2,'0');
+if(!isOpen(n)) location.replace('index.en.html#locked-'+n);
+document.title='Material Detective '+n+' ep. '+c[0];
+document.getElementById('art').style.backgroundImage=`url(img/${c[3]})`;
+document.getElementById('eb').textContent='Material Detective · Case '+nn;
+document.getElementById('title').textContent=c[0];
+document.getElementById('when').textContent=c[1];
+document.getElementById('kw').textContent=c[2];
+document.getElementById('story').textContent=c[5];
+document.getElementById('mission').textContent=c[6];
+const msg=document.getElementById('msg');
+document.getElementById('enter').onclick=()=>{
+  const prev=CASES.slice(0,n-1).findIndex((x,i)=>x[4]&&!isDone(i+1));
+  msg.textContent = prev>=0 ? `Solve Episode ${prev+1}, “${CASES[prev][0]}”, first. Cases open in order from Episode 1.` : 'This site is still being prepared. It opens when the new episode airs on Sung Hyokyung TV.'; };
+const pv=document.getElementById('prev'), nx=document.getElementById('nextc');
+pv.href = n-1<=3 ? CASES[n-2][4] : 'case.en.html?n='+(n-1); pv.innerHTML='◀ '+(n-1)+' ep.';
+if(n<15){ nx.href='case.en.html?n='+(n+1); nx.innerHTML=(n+1)+' ▶'; } else nx.hidden=true;
+/* 먼지 입자 */
+const cv=document.getElementById('dust'), cx=cv.getContext('2d'), dpr=Math.min(devicePixelRatio,2); let P=[];
+function size(){ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; P=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.6+.4)*dpr,v:(Math.random()*.25+.05)*dpr,a:Math.random()*.5+.15})); }
+size(); addEventListener('resize',size);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) (function loop(){ cx.clearRect(0,0,cv.width,cv.height); for(const p of P){ p.y-=p.v; p.x+=Math.sin(p.y*.01)*.2; if(p.y<0){ p.y=cv.height; p.x=Math.random()*cv.width; } cx.fillStyle=`rgba(255,240,220,${p.a})`; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); } requestAnimationFrame(loop); })();
+</script>
+<div id="langsw" style="position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:4px;font:600 12px/1 system-ui,sans-serif"><a href="#" data-l="ko" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">한국어</a><a href="#" data-l="en" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:#e8d9b0;color:#222">English</a><a href="#" data-l="zh" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">中文</a><a href="#" data-l="ja" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">日本語</a></div>
+<script>(function(){var p=location.pathname.split('/').pop()||'index.html',b=p.replace(/\.(en|zh|ja)\.html$/,'.html').replace(/\.html$/,'');
+document.querySelectorAll('#langsw a').forEach(function(a){a.onclick=function(e){e.preventDefault();var l=a.dataset.l;try{localStorage.setItem('mt-lang',l)}catch(_){}location.href=b+(l==='ko'?'':'.'+l)+'.html'+location.search;};});})();</script>
+</body>
+</html>

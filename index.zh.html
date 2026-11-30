@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料侦探 第1季</title>
+<meta name="description" content="破损必有原因。在历史事故现场寻找线索、解开机关、在听证会上揭示真相的材料工程3D密室逃脱游戏。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="材料侦探 · Sung Hyokyung TV">
+<meta property="og:title" content="材料侦探 · 成孝庆TV 第1季"><meta property="og:description" content="断裂必有缘由。在历史事故现场寻找线索、破解机关，在听证会上揭示真相的3D密室逃脱游戏。">
+<meta property="og:image" content="https://crackcase.web.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://crackcase.web.app/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}
+/* 레이아웃: 위에 표제와 이어하기, 아래에 사건 파일 카드 격자. 배경에는 천천히 번지는 균열 */
+:root{
+  --bg:#0b1014; --panel:rgba(16,22,28,.86); --ink:#f1ece2; --muted:#a9b0b2; --line:rgba(241,236,226,.16);
+  --brass:#e2b257; --blue:#8fc0ea; --good:#7fd3a0;
+  --display:"Noto Serif SC","Songti SC","SimSun","Noto Serif KR","Pretendard",serif; --body:"Noto Sans SC","PingFang SC","Microsoft YaHei","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:44px 20px 60px}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;line-height:1.2;text-wrap:balance}
+.eb{font-size:.8rem;letter-spacing:.1em;color:var(--brass);font-weight:600}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+header h1{font-size:clamp(2.4rem,6vw,4rem);margin:6px 0 10px}
+header p{margin:0;max-width:60ch;color:var(--muted)}
+.cta{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:11px 22px}
+.btn.ghost{background:transparent;color:var(--brass)}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stat{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink)}
+@media (max-width:760px){header{grid-template-columns:minmax(0,1fr)}.cta{align-items:flex-start}}
+.sec{margin-top:40px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec h2{font-size:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.case{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;backdrop-filter:blur(4px)}
+a.case:hover{border-color:var(--brass);transform:translateY(-2px)}
+a.case{transition:transform .15s,border-color .15s}
+.thumb{aspect-ratio:16/8;background:#11181d center/cover no-repeat;position:relative}
+.thumb .no{position:absolute;left:12px;top:10px;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{font-size:1.08rem}
+.meta{font-size:.8rem;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.k{border-color:var(--blue);color:var(--blue)}
+.state{position:absolute;right:10px;top:10px;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;background:rgba(10,14,18,.8);border:1px solid var(--line)}
+.state.new{color:var(--brass);border-color:var(--brass)}
+.state.done{color:var(--good);border-color:var(--good)}
+.locked .thumb{filter:grayscale(.9)}
+.locked .thumb .lock{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;color:var(--ink);font-size:.86rem;font-weight:600;background:rgba(8,10,12,.62)}
+.locked .thumb .lock span{font-size:1.6rem}
+.locked h3{color:var(--muted)}
+.state.soon{color:var(--muted)}
+a.case.soon .thumb{filter:saturate(.8) brightness(.85)}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:5;background:#1b2229;border:1px solid var(--brass);color:var(--ink);padding:10px 18px;border-radius:6px;font-weight:600}
+footer{margin-top:44px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){a.case{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eb">Sung Hyokyung TV · 第1季</div>
+      <h1>材料侦探</h1>
+      <p>断裂必有原因。以调查员身份走进历史事故现场，寻找线索、打开锁、亲自观察断口，最后在听证会上出示证据，推翻错误主张。从疲劳、脆性断裂到应力腐蚀开裂，每个案件学一个材料概念。</p>
+    </div>
+    <div class="cta">
+      <a class="btn" id="cont" href="ch1.zh.html">从第1集开始</a>
+      <div class="stat" id="stat"></div>
+    </div>
+  </header>
+
+  <div class="sec"><h2>案件档案</h2><span class="stat">建议使用键盘和鼠标 · 支持触控操作</span></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <p>案件经过和解说的主要事实依据公开资料，台词和部分试验数值为游戏而重构。各案件的裁定画面注明了出处和重构范围。</p>
+    <p>引擎 three.js · 人物与道具3D模型 Quaternius (CC0) · 字体 Noto Serif KR, Pretendard (SIL Open Font License 1.1)</p>
+  </footer>
+</div>
+<script>
+const CASES=[
+ ['凡尔赛的车轴','1842 · 法国默东','疲劳','c1.jpg','ch1.zh.html'],
+ ['断成两截的斯克内克塔迪号','1943 · 美国造船厂','低温脆性','c2.jpg','ch2.zh.html'],
+ ['泰坦尼克号的接缝','1912 · 北大西洋','铆钉与低温脆性','c3.jpg','ch3.zh.html'],
+ ['波士顿糖蜜罐','1919 · 美国波士顿','应力集中与脆性','c4.svg',null,'1919年1月15日中午，波士顿港旁的巨型糖蜜罐轰然爆裂。褐色巨浪席卷街道，折断高架铁路的立柱，夺去21条生命。这个罐子从未注水试验过，居民们说总能看到糖蜜渗出来。','调查破裂罐体的钢板碎片和人孔周围的接缝，查明储罐为何偏偏在那天破裂。'],
+ ['德哈维兰彗星客机','1954 · 地中海','增压疲劳','c5.svg',null,'世界首款喷气客机“彗星”曾是天空的骄傲。但在1954年，两架飞机在几个月内相继于地中海上空解体。既不是发动机，也不是天气或飞行员的问题。','往返于从海里打捞的机身碎片和巨大的水槽试验场之间，查明每次起飞和降落时机身发生了什么。'],
+ ['F-111','1969 · 美国','初始缺陷与损伤容限','c6.svg',null,'1969年，可变后掠翼的新锐战斗机F-111在训练中失去一侧机翼坠毁。飞行时间仅一百多小时，说是疲劳也来得太早了。','在旋转轴部件的断口中找出一开始就隐藏的东西，并接近“假定存在缺陷来设计”的新思路。'],
+ ['银桥','1967 · 美国俄亥俄河','应力腐蚀·腐蚀疲劳','c7.svg',null,'1967年12月15日下班高峰，俄亥俄河上的银桥不到一分钟便整体垮塌，46人丧生。吊起桥身的，是像铁链一样串联的钢杆——眼杆。','拼合从河底打捞起的眼杆碎片，追踪一道肉眼几乎看不见的小裂纹如何让整座桥坍塌。'],
+ ['圣水大桥','1994 · 首尔','焊接缺陷与疲劳','c8.svg',null,'1994年10月21日早高峰，汉江圣水大桥中间48 m的桥面整段坠入江中。公交车和轿车一同坠落，32人遇难。这座桥通车才15年。','查看断裂竖杆连接处的焊缝截面，翻阅检查记录，找出大桥早已发出的信号。'],
+ ['ICE艾舍德','1998 · 德国','车轮内部疲劳','c9.svg',null,'1998年6月3日,一列时速200 km的德国ICE高速列车在埃舍德村附近脱轨,撞上桥梁。101人遇难。起因是一个车轮。','剖开为提升乘坐舒适性而夹装橡胶的车轮钢轮箍，找出在内部悄然扩展的裂纹。'],
+ ['阿罗哈航空243号班机','1988 · 夏威夷','多处疲劳裂纹','c10.svg',null,'1988年4月28日，一架往返夏威夷各岛之间的波音737在7,000米高空被掀掉了部分机顶。飞机在没有顶棚的情况下着陆。这架飞机已在短途海岛航线上起降近9万次。','沿着机身接缝追查，弄清潮湿海风、短途航班和无数铆钉孔是如何一并导致崩溃的。'],
+ ['伍斯特游泳池','1985 · 瑞士','氯化物应力腐蚀','c11.svg',null,'1985年5月9日傍晚，瑞士乌斯特一座室内游泳馆的混凝土天花板砸向泳客。12人遇难。吊挂天花板的，是号称不会生锈的不锈钢吊杆。','在泳池温暖潮湿的空气和消毒水气味中，调查固定杆，查明不锈钢是如何断裂的。'],
+ ['海湾大桥锚杆','2013 · 旧金山','氢脆','c12.svg',null,'2013年，在新建的旧金山-奥克兰海湾大桥上，为防震而拧紧的高强度钢螺栓在通车前短短几天内接连断裂。并没有施加任何额外载荷。','查看断裂的锚杆和保管记录，追踪渗入钢中的微小原子。'],
+ ['亚历山大·基兰号','1980 · 北海','附件焊缝疲劳','c13.svg',null,'1980年3月27日，暴风肆虐的北海上，一座用作石油工人宿舍的半潜式平台失去一条支腿后倾覆，123人遇难。','调查水下支撑杆上加装的一个小部件及其周围的焊缝,揭示海浪数百万次摇晃留下的后果。'],
+ ['日航123号班机','1985 · 日本','维修不当与疲劳','c14.svg',null,'1985年8月12日，一架从东京起飞的波音747在起飞12分钟后失去垂直尾翼，坠毁在山中。520人遇难。7年前，这架飞机曾发生机尾擦地事故并接受了修理。','查看后压力舱壁的修理痕迹和铆钉排，找出7年间悄然扩展的裂纹。'],
+ ['协和式客机','2000 · 巴黎','始于异物的连锁破坏','c15.svg',null,'2000年7月25日，超音速客机协和号从巴黎戴高乐机场起飞时拖着火焰坠毁，113人遇难。起因是跑道上掉落的一块金属片。','依次调查跑道上的金属条、撕裂的轮胎碎片和油箱，串联起一块小碎片如何酿成悲剧。']];
+const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const isDone=n=>get('mt-done-'+n)==='1';
+const isOpen=n=>n===1||isDone(n-1);
+const rank=s=>s>=90?'首席调查员':s>=60?'调查员':'见习调查员';
+let cleared=0, total=0, next=null;
+document.getElementById('grid').innerHTML=CASES.map((c,i)=>{ const n=i+1, nn=String(n).padStart(2,'0'), play=!!c[4];
+  const sc=+get('mt-score-'+n)||0, open=isOpen(n), done=play&&open&&isDone(n); if(done){ cleared++; total+=sc; } else if(play&&open&&!next) next=c[4];
+  if(!open) return `<div class="case locked" aria-label="案件 ${nn} ${c[0]}, ${n-1}集通关后解锁"><div class="thumb" style="background-image:url(img/${c[3]})"><span class="no">${nn}</span><div class="lock"><span>🔒</span>${n-1}集通关后解锁</div></div><div class="body"><h3>${c[0]}</h3><div class="meta">${c[1]}</div><div class="tags"><span class="tag">${c[2]}</span></div></div></div>`;
+  const href=play?c[4]:'case.zh.html?n='+n, st=play?(done?`<span class="state done">${sc}分 · ${rank(sc)}</span>`:'<span class="state new">可游玩</span>'):'<span class="state soon">制作中</span>';
+  return `<a class="case${play?'':' soon'}" href="${href}"><div class="thumb" style="background-image:url(img/${c[3]})"><span class="no">${nn}</span>${st}</div><div class="body"><h3>${c[0]}</h3><div class="meta">${c[1]}</div><div class="tags"><span class="tag${play?' k':''}">${c[2]}</span></div></div></a>`; }).join('');
+const cont=document.getElementById('cont');
+if(cleared>0){ cont.href=next||'ch1.zh.html'; cont.textContent=next?'继续下一个案件':'从头重新解谜'; }
+if(/^#locked-\d+$/.test(location.hash)){ const n=+location.hash.slice(8), t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); t.textContent=`${n-1}话须先破解，才能开启 ${n}集开放。`; document.body.appendChild(t); setTimeout(()=>t.remove(),4200); history.replaceState(null,'',location.pathname); }
+document.getElementById('stat').innerHTML=`已解决案件 <b>${cleared}</b> / 3 · 总分 <b>${total}</b>`;
+
+/* 배경: 천천히 번지는 취성 균열 */
+const cv=document.getElementById('bg'), cx=cv.getContext('2d'); let W,H,tips=[],dpr=Math.min(devicePixelRatio,2);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){ W=cv.width=innerWidth*dpr; H=cv.height=innerHeight*dpr; cx.fillStyle='#0b1014'; cx.fillRect(0,0,W,H); tips=[]; for(let i=0;i<5;i++) seed(); }
+function seed(){ const e=Math.random()*4|0, x=e===0?0:e===1?W:Math.random()*W, y=e===2?0:e===3?H:Math.random()*H; tips.push({x,y,a:Math.atan2(H/2-y,W/2-x)+(Math.random()-.5),w:2.2*dpr,life:400+Math.random()*500}); }
+function step(){ const nt=[]; for(const t of tips){ if(t.life--<=0||t.w<.3) continue; const nx=t.x+Math.cos(t.a)*2*dpr, ny=t.y+Math.sin(t.a)*2*dpr;
+    cx.strokeStyle=`rgba(226,178,87,${Math.min(.5,t.w*.18)})`; cx.lineWidth=t.w; cx.beginPath(); cx.moveTo(t.x,t.y); cx.lineTo(nx,ny); cx.stroke();
+    t.x=nx; t.y=ny; t.a+=(Math.random()-.5)*.5; t.w*=.9985; nt.push(t); if(Math.random()<.012&&nt.length<60) nt.push({x:t.x,y:t.y,a:t.a+(Math.random()<.5?-1:1)*(.4+Math.random()*.5),w:t.w*.6,life:t.life*.6}); }
+  tips=nt; if(tips.length<3) seed(); cx.fillStyle='rgba(11,16,20,.012)'; cx.fillRect(0,0,W,H); }
+addEventListener('resize',size); size();
+if(reduce){ for(let i=0;i<900;i++) step(); } else (function loop(){ for(let i=0;i<3;i++) step(); requestAnimationFrame(loop); })();
+</script>
+<div id="langsw" style="position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:4px;font:600 12px/1 system-ui,sans-serif"><a href="#" data-l="ko" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">한국어</a><a href="#" data-l="en" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">English</a><a href="#" data-l="zh" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:#e8d9b0;color:#222">中文</a><a href="#" data-l="ja" style="padding:5px 8px;border-radius:6px;text-decoration:none;background:rgba(0,0,0,.45);color:#eee">日本語</a></div>
+<script>(function(){var p=location.pathname.split('/').pop()||'index.html',b=p.replace(/\.(en|zh|ja)\.html$/,'.html').replace(/\.html$/,'');
+document.querySelectorAll('#langsw a').forEach(function(a){a.onclick=function(e){e.preventDefault();var l=a.dataset.l;try{localStorage.setItem('mt-lang',l)}catch(_){}location.href=b+(l==='ko'?'':'.'+l)+'.html'+location.search;};});})();</script>
+</body>
+</html>

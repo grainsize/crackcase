@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Material Detective Ep. 1: The Versailles Axle</title>
+<meta name="description" content="The 1842 Versailles train disaster. Find traces of fatigue cracking on the broken axle’s fracture surface.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Material Detective · Sung Hyokyung TV">
+<meta property="og:title" content="Material Detective Ep. 1 · The Versailles Axle"><meta property="og:description" content="The 1842 Versailles train disaster. Find traces of fatigue cracking on the broken axle’s fracture surface.">
+<meta property="og:image" content="https://crackcase.web.app/img/og1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://crackcase.web.app/ch1.en.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;900&family=Inter:wght@400;600;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}
+/* 한 화면 3D 게임. 새벽빛 사고 현장 위에 어두운 반투명 HUD, 황동색 강조 */
+:root{
+  --glass:rgba(14,20,26,.78); --glass2:rgba(14,20,26,.94); --ink:#f1ece2; --muted:#b5b9b8;
+  --line:rgba(241,236,226,.2); --brass:#e2b257; --blue:#8fc0ea; --good:#7fd3a0; --bad:#f29a85;
+  --display:"Noto Serif","Georgia","Noto Serif KR","Pretendard","Apple SD Gothic Neo",serif;
+  --body:"Inter","Segoe UI","Helvetica Neue","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#1a1410;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;line-height:1.25;text-wrap:balance}
+p{margin:0 0 10px}
+button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px;font-weight:600}
+button:hover:not(:disabled){filter:brightness(1.1)}
+button:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+button.ghost{background:transparent;color:var(--brass)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.hud{position:fixed;z-index:5;background:var(--glass);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#top{left:14px;top:14px;padding:10px 14px;max-width:min(330px,calc(100vw - 28px))}
+#top .eb{font-size:.74rem;letter-spacing:.08em;color:var(--brass);font-weight:600}
+#top h2{font-size:1.3rem}
+#pips{display:flex;gap:4px;margin:8px 0 2px}
+#pips i{width:22px;height:8px;border-radius:2px;background:var(--brass)}
+#pips i.u{background:var(--line)}
+#top small{color:var(--muted)}
+#goal{margin-top:6px;font-size:.88rem}
+#btns{right:14px;top:14px;display:flex;gap:8px;padding:8px}
+#btns button{padding:6px 12px}
+#prompt{left:50%;bottom:110px;transform:translateX(-50%);padding:10px 18px;font-weight:600;white-space:nowrap;border-color:var(--brass)}
+#prompt kbd{background:var(--brass);color:#1b1408;border-radius:3px;padding:1px 7px;margin-right:8px;font-family:inherit}
+#keys{left:14px;bottom:14px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
+.lbl{position:fixed;z-index:4;transform:translate(-50%,-100%);padding:2px 9px;border-radius:99px;background:var(--glass);border:1px solid var(--brass);font-size:.78rem;white-space:nowrap;pointer-events:none}
+.lbl.done{border-color:var(--line);color:var(--muted)}
+.scrim{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,12,.45)}
+.card{background:var(--glass2);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:22px 24px;max-width:640px;width:100%;max-height:calc(100% - 8px);overflow:auto}
+.card h2{font-size:1.65rem;margin-bottom:10px}
+.card h3{font-size:1.2rem}
+.card .eb{font-size:.76rem;letter-spacing:.08em;color:var(--brass);font-weight:600;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;border:1px solid var(--brass);color:var(--brass);margin-left:6px;vertical-align:middle;font-family:var(--body);font-weight:500}
+.fig{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0}
+.fig svg{width:200px;max-width:100%;height:auto;flex:none}
+.fig figcaption{flex:1;min-width:200px;font-size:.92rem}
+fieldset{border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:0 0 12px}
+legend{font-family:var(--body);font-weight:700;padding:0 6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 4px;border-radius:3px;cursor:pointer}
+label.opt:hover{background:rgba(255,255,255,.07)}
+label.opt input{margin-top:5px;accent-color:var(--brass)}
+.score{font-family:var(--display);font-weight:900;font-size:2.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.fb{margin:10px 0;padding:9px 12px;border-left:4px solid var(--good);background:rgba(255,255,255,.06);border-radius:0 3px 3px 0;font-size:.93rem}
+.fb.no{border-left-color:var(--bad)} .fb b{color:var(--good)} .fb.no b{color:var(--bad)}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clues li{padding:9px 12px;background:rgba(255,255,255,.07);border-radius:3px;font-size:.95rem}
+.clues li b{color:var(--brass)}
+.src{font-size:.82rem;color:var(--muted)} .src a{color:var(--blue)}
+#title .card{text-align:left;max-width:560px}
+#title h1{font-size:3.1rem;letter-spacing:-.01em}
+#title .sub{color:var(--muted);margin:10px 0 16px}
+#dlg{left:50%;bottom:22px;transform:translateX(-50%);width:min(780px,calc(100vw - 28px));padding:14px 22px 12px;z-index:8;cursor:pointer;border-color:var(--brass)}
+#dwho{font-family:var(--display);font-weight:900;font-size:1.3rem;line-height:1.2;color:var(--brass)}
+#dtxt{font-size:1.12rem;min-height:3.5em;margin-top:4px}
+#dnext{text-align:right;font-size:.8rem;color:var(--muted)}
+#sub{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:4;width:max-content;max-width:min(820px,92vw);text-align:center;font-size:1.22rem;padding:6px 18px;background:rgba(8,10,12,.62);border-radius:4px;pointer-events:none}
+#sub b{color:var(--brass);margin-right:8px}
+.lbl.bub{border-color:var(--line);background:rgba(241,236,226,.92);color:#1b1408;border-radius:10px;font-size:.86rem}
+@media (pointer:coarse){#sub{bottom:225px}}
+#lbT,#lbB{position:fixed;left:0;right:0;height:11vh;background:#000;z-index:7}
+#lbT{top:0} #lbB{bottom:0}
+#fade{position:fixed;inset:0;background:#000;z-index:6;pointer-events:none;opacity:0}
+#skip{position:fixed;right:18px;bottom:calc(11vh + 14px);z-index:9}
+#vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.8) 100%)}
+#insp{left:50%;bottom:22px;transform:translateX(-50%);width:min(780px,calc(100vw - 28px));padding:14px 22px;z-index:8;border-color:var(--brass)}
+#ititle{font-family:var(--display);font-weight:900;font-size:1.3rem;color:var(--brass)}
+#itxt{font-size:1.08rem;min-height:3.3em;margin-top:4px}
+.mk{position:fixed;z-index:8;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;padding:0;font-weight:700;border:2px solid #1b1408;box-shadow:0 0 0 3px rgba(226,178,87,.35)}
+.mk.seen{background:rgba(14,20,26,.8);color:var(--brass);border-color:var(--brass);box-shadow:none}
+body.cine #sub{bottom:calc(11vh + 16px)}
+#stick{position:fixed;z-index:6;left:22px;bottom:22px;width:120px;height:120px;border-radius:50%;background:var(--glass);border:1px solid var(--line);touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--brass);opacity:.9}
+#tbtn{position:fixed;z-index:6;right:22px;bottom:22px;display:flex;gap:10px}
+#tbtn button{width:64px;height:64px;border-radius:50%;padding:0}
+@media (pointer:coarse){#keys{display:none}#prompt{bottom:160px}}
+@media (pointer:fine){#stick,#tbtn{display:none}}
+.claim{margin:10px 0;padding:12px 14px;border-left:3px solid #e04a3a;background:rgba(224,74,58,.08);font-family:'Noto Serif KR',serif;font-size:1.05rem}
+.evid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.ev{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}
+.ev:hover,.ev:focus-visible{border-color:var(--brass);background:rgba(226,178,87,.12)}
+.ev b{color:var(--brass);font-size:.92rem}.ev small{color:var(--muted);font-size:.76rem;line-height:1.35}
+#fade{transition:opacity .35s}
+.btnlink{display:inline-block;font:inherit;font-weight:600;text-decoration:none;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px}
+.btnlink.ghost{background:transparent;color:var(--brass)}
+#btns .btnlink{padding:6px 12px}
+.tline{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+#timer{font-family:var(--display);font-weight:900;font-size:1.7rem;font-variant-numeric:tabular-nums;color:var(--brass)}
+#timer.low{color:var(--bad)}
+.inv{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(226,178,87,.16);border:1px solid rgba(226,178,87,.5)}
+.chip.empty{background:none;border-color:var(--line);color:var(--muted)}
+.dials{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0c1116;border:1px solid var(--line);border-radius:6px;padding:6px}
+.dial b{font-family:var(--display);font-size:2.2rem;width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.dial button,.fdial button{padding:2px 12px;background:transparent;color:var(--brass)}
+.fdial{display:grid;grid-template-columns:4.2rem auto 1fr auto;gap:8px;align-items:center;margin:8px 0;background:#0c1116;border:1px solid var(--line);border-radius:6px;padding:8px}
+.fdial b{font-weight:600;text-align:center;font-size:.95rem}
+.fl{color:var(--brass);font-weight:700;font-size:.85rem}
+.tiles{display:flex;gap:12px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0c1116;color:var(--ink);border:2px solid var(--line);padding:8px}
+.tile svg{width:76px;height:76px;border-radius:4px}
+.tile.on{border-color:var(--brass);opacity:.6}
+.crank{display:flex;gap:18px;align-items:center;justify-content:center;margin:10px 0}
+.gauge{position:relative;width:46px;height:120px;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:.72rem;padding:4px 0;color:var(--muted)}
+.gauge span:first-of-type{color:var(--bad)} .gauge span:last-of-type{color:var(--blue)}
+#gneedle{position:absolute;left:4px;right:4px;top:58px;height:3px;background:var(--brass);transition:none}
+.tt{border-collapse:collapse;width:100%;margin:8px 0}
+.tt td,.tt th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-variant-numeric:tabular-nums}
+.fete{color:var(--bad)}
+.mk.pick{background:#8fc0ea;color:#0b1014}
+.bar{display:inline-block;width:120px;height:8px;border:1px solid var(--line);border-radius:4px;margin-left:8px;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--brass)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .35s}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+
+@media (max-width:640px){
+ #btns{left:6px;right:6px;top:6px;gap:4px;padding:4px;justify-content:space-between}
+ #btns button,#btns .btnlink{flex:1 1 0;min-width:0;padding:7px 2px;font-size:.74rem;white-space:nowrap;text-align:center}
+ #top{top:52px;left:6px;padding:7px 10px;max-width:calc(100vw - 12px)}
+ #top .eb{font-size:.66rem} #top h2{font-size:1rem}
+ #goal{font-size:.8rem} .inv .chip{font-size:.7rem}
+ #dlg{bottom:8px;padding:10px 14px 8px;width:calc(100vw - 12px)} #dtxt{font-size:.95rem}
+ .lbl{font-size:.68rem;padding:1px 7px}
+ #modal .card,#mcard{max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media (pointer:coarse){ #stick{width:132px;height:132px;left:16px;bottom:18px} }
+
+#tbtn{display:flex!important} #tbtn[hidden]{display:none!important}
+@media (pointer:fine){ #tbtn{right:14px;bottom:14px;gap:8px} #tbtn button{width:46px;height:46px;font-size:1.05rem} #tbtn #tAct{display:none} }
+#tbtn #tRotL,#tbtn #tRotR{background:var(--glass);color:var(--ink);border:1px solid var(--brass);font-size:1.4rem}
+
+#mcard.paper,#mcard.slip,.book .page{background:radial-gradient(ellipse at 30% 20%,#f8efd9,#ead9b4 70%,#dcc597);color:#2b1e12;font-family:var(--display)}
+#mcard.paper{border:1px solid #b89b6a;border-top:4px solid #7a2a1a;box-shadow:0 14px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,80,30,.28)}
+#mcard.paper.wide{max-width:780px}
+#mcard.paper .eb,#mcard.slip .eb,.book .eb{color:#8a2418}
+#mcard.paper p,#mcard.slip p{font-family:var(--body)}
+#mcard.paper .src,#mcard.slip .src,.book .src{color:#6a5a44}
+#mcard.paper button,#mcard.slip button,.book .page button{background:#6b3a1e;border-color:#6b3a1e;color:#f6ecd6}
+#mcard.paper button.ghost,#mcard.slip button.ghost,.book .page button.ghost{background:transparent;color:#6b3a1e}
+#mcard.paper button:disabled,.book .page button:disabled{background:transparent;color:#9a8a70;border-color:#c8b48c}
+#mcard.paper .tt td,#mcard.paper .tt th{border-bottom:1px solid rgba(43,30,18,.25)}
+#mcard.paper .tt tr.hl td{background:rgba(138,36,24,.12);font-weight:700}
+#mcard.paper .fete{color:#8a2418}
+#mcard.paper .tag,#mcard.slip .tag{border-color:#8a2418;color:#8a2418}
+#mcard.paper .fb{background:rgba(255,255,255,.4);border-left-color:#6b8a4a}
+#mcard.paper a{color:#7a2a1a}
+#mcard.paper .ev{background:rgba(255,255,255,.45);border-color:#b89b6a;color:#2b1e12}
+#mcard.paper .ev b{color:#7a2a1a} #mcard.paper .ev small{color:#5a4a34}
+#mcard.paper .ev:hover{border-color:#7a2a1a;background:rgba(255,255,255,.7)}
+.got{display:flex;gap:14px;align-items:flex-start;margin:6px 0}
+.got svg{flex:none;background:rgba(255,255,255,.5);border:1px solid #c8b48c;border-radius:6px;padding:6px}
+.hand{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.75}
+#mcard.slip{max-width:440px;border:none;border-top:none;transform:rotate(-1.2deg);box-shadow:0 16px 40px rgba(0,0,0,.6);clip-path:polygon(0 2%,6% 0,14% 2%,22% 0,31% 2%,40% 0,50% 2%,60% 0,70% 2%,80% 0,90% 2%,100% 0,100% 100%,0 100%)}
+#mcard.book{background:linear-gradient(135deg,#4a2c1a,#2e1a0e);border:2px solid #1a0e06;border-top:3px solid #c9973a;padding:10px 12px 14px;max-width:720px;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.btabs{display:flex;gap:4px;padding:0 6px}
+.btab{background:#7a5a3a!important;border:none!important;color:#f1e4c8!important;border-radius:6px 6px 0 0!important;padding:6px 14px!important;font-family:var(--display);font-size:.9rem}
+.btab.on{background:#efe3c8!important;color:#2b1e12!important}
+.btab.x{margin-left:auto;background:transparent!important}
+.book .page{border-radius:3px;padding:16px 18px;min-height:320px;box-shadow:inset 0 0 50px rgba(120,80,30,.3)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{aspect-ratio:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px!important;border:1px solid #b89b6a!important;background:rgba(255,255,255,.45)!important;color:#2b1e12!important;font-size:.72rem;font-weight:600;line-height:1.2;text-align:center;border-radius:6px}
+.slot.empty{border-style:dashed!important;background:rgba(255,255,255,.15)!important}
+.slot.sel{outline:3px solid #8a2418;background:rgba(255,240,200,.8)!important}
+.ndetail{margin:12px 0 0;min-height:3em;font-size:.9rem}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:6px}
+.pin{background:#fffaf0;padding:14px 12px 10px;box-shadow:2px 4px 10px rgba(0,0,0,.28);transform:rotate(var(--r));position:relative;font-size:.84rem;line-height:1.5;font-family:var(--body)}
+.pin b{color:#7a2a1a;font-family:var(--display)}
+.pin:before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a4a,#8a1a10);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.mslot{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:5px;background:rgba(239,227,200,.92);border:1px solid #b89b6a}
+.match{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0}
+.match>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match small{color:var(--muted)}
+#hr{transition:transform .25s}
+.charts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chart{width:330px;max-width:100%;background:rgba(255,255,255,.4);border:1px solid #c8b48c;border-radius:4px;font-family:var(--body)}
+.chart text{fill:#2b1e12}
+.photos .tile svg{width:84px;height:84px;filter:sepia(.35)}
+.photos .tile span{font-size:.75rem}
+#mcard.lock{border-top-color:#9a7a2a;background:linear-gradient(160deg,#2a2e33,#14171a)}
+#dark{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 55%,rgba(0,0,0,.55),rgba(0,0,0,.97) 40%)}
+#dark.on{opacity:1}
+#dark.lit{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,190,90,.06),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%)}
+.mk.seen{width:auto;min-width:36px;padding:0 10px;border-radius:99px;white-space:nowrap}
+#mcard.slip h2{font-size:1.15rem}
+.diff{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.diff button{flex:1;min-width:150px;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 12px}
+.diff button b{display:block;color:var(--brass);font-family:var(--display)}
+.diff button small{color:var(--muted);font-weight:400}
+.diff button.on{border:2px solid var(--brass);background:rgba(226,178,87,.12)}
+
+#btns .ib{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px;min-width:52px;font-size:.72rem}
+#btns .ib svg{width:22px;height:22px}
+#bSnd .x{display:none} #bSnd.muted .x{display:inline} #bSnd.muted .w{display:none}
+#goal{cursor:pointer}
+.ev svg{background:#efe3c8;border-radius:6px;padding:4px;margin-bottom:2px}
+#mcard.paper .ev svg{background:rgba(255,255,255,.6)}
+#stick{width:120px!important;height:120px!important;opacity:.85}
+@media (pointer:fine){#stick{display:none!important}}
+@media (max-width:760px),(max-height:520px){
+ #btns{left:auto!important;right:6px!important;top:6px!important;gap:3px!important;padding:3px!important;justify-content:flex-end!important}
+ #btns .ib{flex:none!important;min-width:0!important;width:38px;height:38px;padding:0!important;border-radius:50%}
+ #btns .ib .bl{display:none}
+ #btns .ib svg{width:20px;height:20px}
+ #top{top:50px!important;left:6px!important;right:6px!important;max-width:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:6px 10px!important}
+ #top .eb,#top h2{display:none}
+ #top .tline{margin:0;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ #top .tline small{font-size:.62rem;white-space:nowrap}
+ #top #timer{font-size:1.2rem;line-height:1.1}
+ #goal{margin:0;font-size:.78rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #inv{margin:0;display:flex;flex-wrap:wrap;gap:3px;grid-column:2}
+ #inv .mslot{width:26px;height:26px} #inv .mslot svg{width:20px;height:20px}
+ #inv .chip.empty{display:none}
+ #keys{display:none!important}
+}
+@media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
+
+@media (pointer:coarse){
+ #stick{left:14px!important;bottom:16px!important;width:112px!important;height:112px!important}
+ #tbtn{right:12px!important;bottom:16px!important;display:grid!important;grid-template-columns:46px 46px;grid-template-rows:46px 76px;gap:8px 10px;align-items:end;justify-items:end}
+ #tbtn[hidden]{display:none!important}
+ #tbtn #tRotL,#tbtn #tRotR{width:46px!important;height:46px!important;font-size:1.1rem!important;opacity:.85}
+ #tbtn #tAct{grid-column:1/3;width:76px!important;height:76px!important;font-size:1.05rem}
+ #prompt{bottom:150px!important;max-width:calc(100vw - 40px);white-space:normal;text-align:center;font-size:.85rem;padding:7px 14px}
+ #prompt kbd{display:none}
+}
+
+#evid .ev{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+#evid .ev svg{grid-row:1/3}
+@media (max-width:760px){
+ #evid{grid-template-columns:1fr!important;gap:6px!important}
+ #evid .ev{padding:8px 10px!important}
+ #evid .ev svg{width:34px;height:34px}
+ #evid .ev small{font-size:.72rem}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important;gap:6px}
+ .slot{font-size:.62rem!important}
+ .slot svg{width:32px;height:32px}
+ .btab{padding:5px 10px!important;font-size:.82rem}
+ .book .page{padding:12px;min-height:0}
+}
+#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D accident scene"></canvas>
+
+<div class="hud" id="top" hidden>
+  <div class="eb">Case 01 · Dawn, May 9, 1842, Meudon</div>
+  <h2>The Versailles Axle</h2>
+  <div class="tline"><span id="timer">30:00</span><small>Time left · Mistakes <b id="miss">0</b></small></div>
+  <div id="goal"></div>
+  <div id="inv" class="inv"></div>
+</div>
+<div class="hud" id="btns" hidden>
+  <a class="btnlink ghost ib" href="index.en.html" aria-label="Case list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="bl">List</span></a>
+  <button class="ghost ib" id="bHint" type="button" aria-label="Hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="bl">Hint</span></button>
+  <button class="ghost ib" id="bNote" type="button" aria-label="Notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="bl">Notebook</span></button>
+  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="Change view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bl">1st person</span></button>
+  <button class="ghost ib" id="bHelp" type="button" aria-label="Controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span class="bl">Controls</span></button>
+  <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span class="bl">Sound</span></button>
+</div>
+<div class="hud" id="prompt" hidden></div>
+<div class="hud" id="keys" hidden>Click: move there · Click people/objects: approach & examine · WASD to walk · Drag: rotate/tilt view · Wheel to zoom · N Notebook · H Hint</div>
+<div id="labels"></div>
+<div id="sub" hidden role="status"></div>
+<div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
+<button class="ghost" id="skip" type="button" hidden>Skip (E)</button>
+<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>Check all three spots</button></div></div>
+<div class="hud" id="dlg" hidden><div id="dwho"></div><div id="dtxt"></div><div id="dnext">E or click for next ▶</div><script>if(matchMedia("(pointer:coarse)").matches) document.getElementById("dnext").textContent="Tap the screen for next ▶";</script></div>
+<div id="stick" hidden><i></i></div>
+<div id="tbtn" hidden><button id="tJump" type="button" hidden>Jump</button><button id="tRotL" type="button" aria-label="Rotate view left">⟲</button><button id="tRotR" type="button" aria-label="Rotate view right">⟳</button><button id="tAct" type="button">Examine</button></div>
+
+<div class="scrim" id="title">
+  <div class="card">
+    <div class="eb">Material Detective · Case 01</div>
+    <h1>The Versailles Axle</h1>
+    <p class="sub">On May 8, 1842, the axle of the lead locomotive on a train returning to Paris snapped. At dawn the next day, you arrived on site as an investigator for the government commission.</p>
+    <p>Identify the wrecked train from passenger testimony and the timetable, open the locked station office and safe, and fit the broken axle together yourself in the pitch-dark evidence shed. Time limit: 30 minutes. At the final hearing, overturn every false claim with the evidence you’ve gathered.</p>
+    <div class="diff" id="diff" role="radiogroup" aria-label="Difficulty"><button type="button" data-d="n" role="radio"><b>Standard</b><small>Conversion tables and coefficients provided. For newcomers.</small></button><button type="button" data-d="e" role="radio"><b>Engineer</b><small>You calculate and read graphs yourself. More questions.</small></button></div>
+    <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="index.en.html">Case list</a></div>
+  </div>
+</div>
+<div id="dark"></div>
+<div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/CopyShader.js"></script>
+<script src="js/LuminosityHighPassShader.js"></script>
+<script src="js/ACESFilmicToneMappingShader.js"></script>
+<script src="js/GammaCorrectionShader.js"></script>
+<script src="js/EffectComposer.js"></script>
+<script src="js/RenderPass.js"></script>
+<script src="js/ShaderPass.js"></script>
+<script src="js/UnrealBloomPass.js"></script>
+
+<script>
+/* ================= 게임 상태 ================= */
+const TIME_LIMIT = 1800;
+let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false, DIFF = 'n';
+try{ DIFF = localStorage.getItem('mt-diff')==='e' ? 'e' : 'n'; }catch(e){}
+const $ = id => document.getElementById(id);
+const ENG = () => DIFF==='e';
+const ITEMS = {
+  matches:{n:'Matchbox', d:'White phosphorus matches from the driver’s toolbox. Only a few left.'},
+  lamp:{n:'Oil lamp', d:'A hand lamp from the station office wall. Full of oil, but unlit.'},
+  lamplit:{n:'Lit lamp', d:'A lit hand lamp. It can light up dark places.'},
+  key:{n:'Shed key', d:'The evidence shed key, taken from the station office safe.'},
+  lens:{n:'Magnifier', d:'A brass magnifier dropped by an engineer. The lens is intact.'},
+  ledger:{n:'Operations ledger', d:'The lead locomotive, Matthieu-Murray, had run about 30,000 km. Its wheels (1.5 m diameter) had turned about 6.37 million times, and each turn reverses the bending at the axle surface once.', recon:true},
+  sketch:{n:'Fracture surface sketch', d:'Crack origin: the surface at the journal shoulder corner. Beach marks spread out from there as the crack grew, and with only about 1/5 of the section left, it snapped at once.'},
+  memo:{n:'Engineer’s report', d:'Broken axles always failed at a corner where the diameter suddenly steps down. Proposal: log each axle’s mileage and replace it at a set distance.', recon:true},
+  gear:{n:'Brass gear', d:'A gear rolling at the bottom of the cabinet. Looks like the part missing from the crank model in the shed.'},
+  crank:{n:'Rotating bending note', d:'A point on the surface of a bent, spinning axle is pulled, then pushed, every turn. The load is not large, but it repeats endlessly.'},
+  growth:{n:'Crack growth record', d:'When crack depth quadruples, ΔK doubles and growth per turn rises 8-fold. Paris law exponent m ≈ 3. About 4 million cycles from 0.5 mm to failure, three quarters of them while the crack was under 5 mm. The remaining ~2.4 million cycles went into initiating the crack.', recon:true},
+  design:{n:'Shoulder test records', d:'Even in the same iron, a sharp corner multiplies stress several times, exceeding the endurance limit. Only the large-radius (12 mm) corner stays below the limit. Even a harder iron can’t save a sharp corner.', recon:true}
+};
+const ink='#2b1e12';
+const ICO = {
+  matches:`<rect x="7" y="14" width="26" height="16" rx="2" fill="#8a2418"/><rect x="10" y="17" width="20" height="10" fill="#e9dcc0"/><path d="M14 22h12" stroke="${ink}" stroke-width="1.5"/><rect x="24" y="5" width="2" height="12" fill="#c9a06a" transform="rotate(25 25 11)"/><circle cx="28" cy="6" r="2.2" fill="#b1361e"/>`,
+  lamp:`<path d="M14 9h12M20 5v4" stroke="${ink}" stroke-width="2" fill="none"/><path d="M13 12h14l-2 16H15z" fill="#d9e4e8" stroke="${ink}" stroke-width="1.6"/><rect x="11" y="28" width="18" height="6" rx="1.5" fill="#b08a3a" stroke="${ink}" stroke-width="1.4"/>`,
+  lamplit:`<circle cx="20" cy="20" r="15" fill="#ffd36b" opacity=".45"/><path d="M14 9h12M20 5v4" stroke="${ink}" stroke-width="2" fill="none"/><path d="M13 12h14l-2 16H15z" fill="#ffe7a8" stroke="${ink}" stroke-width="1.6"/><path d="M20 26c-3-3-2-6 0-9 2 3 3 6 0 9z" fill="#e2781e"/><rect x="11" y="28" width="18" height="6" rx="1.5" fill="#b08a3a" stroke="${ink}" stroke-width="1.4"/>`,
+  key:`<circle cx="12" cy="20" r="6" fill="none" stroke="${ink}" stroke-width="3"/><path d="M18 20h16M29 20v6M33 20v5" stroke="${ink}" stroke-width="3"/>`,
+  lens:`<circle cx="16" cy="16" r="9" fill="#cfe0ea" stroke="#9a7a2a" stroke-width="3"/><path d="M23 23l10 10" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round"/>`,
+  ledger:`<rect x="9" y="6" width="22" height="28" rx="2" fill="#5a2a1a" stroke="${ink}" stroke-width="1.4"/><rect x="12" y="6" width="2" height="28" fill="#3a1a0e"/><rect x="16" y="11" width="12" height="5" fill="#e9dcc0"/>`,
+  sketch:`<rect x="6" y="5" width="28" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><circle cx="20" cy="20" r="10" fill="none" stroke="${ink}" stroke-width="1.4"/><path d="M10 22a7 7 0 0 1 6-8M10 22a11 11 0 0 1 10-11" fill="none" stroke="#8a2418" stroke-width="1"/><circle cx="10.5" cy="22" r="1.5" fill="#8a2418"/>`,
+  memo:`<path d="M8 6h18l6 6v22H8z" fill="#f6efdd" stroke="${ink}" stroke-width="1.3"/><path d="M12 15h14M12 19h14M12 23h10" stroke="${ink}" stroke-width="1"/><circle cx="26" cy="29" r="4" fill="#a3261a"/>`,
+  gear:`<g fill="#c9a04a" stroke="${ink}" stroke-width="1.2"><circle cx="20" cy="20" r="9"/>${Array.from({length:10},(_,i)=>`<rect x="18" y="5" width="4" height="6" transform="rotate(${i*36} 20 20)"/>`).join('')}</g><circle cx="20" cy="20" r="3" fill="#f6efdd" stroke="${ink}"/>`,
+  crank:`<rect x="5" y="17" width="26" height="6" fill="#6a6a6a" stroke="${ink}"/><circle cx="18" cy="17" r="2.5" fill="#e04a3a"/><path d="M31 20h4v9" stroke="${ink}" stroke-width="2.5" fill="none"/><path d="M8 11c4-4 10-4 14 0" fill="none" stroke="#8a2418" stroke-width="1.4" marker-end=""/>`,
+  growth:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><path d="M9 31L31 9" stroke="#8a2418" stroke-width="1.8"/><circle cx="13" cy="27" r="2" fill="${ink}"/><circle cx="20" cy="20" r="2" fill="${ink}"/><circle cx="27" cy="13" r="2" fill="${ink}"/>`,
+  design:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}" stroke-width="1.2"/><path d="M9 9v22h22" stroke="${ink}" stroke-width="1.2" fill="none"/><path d="M10 11 L20 22 L30 22" stroke="#8a2418" stroke-width="1.6" fill="none"/><path d="M10 25h20" stroke="${ink}" stroke-dasharray="2 2"/>`
+};
+const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
+const has = k => inv.includes(k);
+function take(k){ inv=inv.filter(x=>x!==k); }
+function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
+  openModal(`<div class="eb">Pinned to notebook</div>`+ks.map(x=>`<div class="got">${icon(x,64)}<div><h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">Reconstructed</span>':''}</h2><p>${ITEMS[x].d}</p></div></div>`).join('')+`<div class="row"><button data-close type="button">Continue</button></div>`,'paper'); }
+
+/* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
+const STAGES = [
+ ['witness', ()=>flags.witness, 'Find a passenger who lived through the accident and hear their story.',
+   ['Talk to the passenger with a bandaged arm, in front of the start.','Tap a person or object with a yellow marker to walk up and examine it right away.']],
+ ['board', ()=>flags.board&&flags.alm, 'Identify which train crashed. You need the timetable and the sunset time.',
+   ['The timetable is on the board at the departure point; sunset time is on the calendar on the station office wall.','Subtract two hours from sunset on the calendar, and find the train that left around then with two locomotives (●●).']],
+ ['office', ()=>flags.office, 'Open the station office door. The lock code is the wrecked train’s number.',
+   ['The station office is a small stone building behind and to the right of the start.','Sunset on May 8 was 19:23. The train that left about two hours earlier with two locomotives was the 17:30 train, number 527.']],
+ ['safe', ()=>flags.safe, 'Open the station office safe. The note on the safe gives the code.',
+   [()=>ENG()?'Find the lead locomotive’s distance run and wheel diameter in the ledger. One wheel turn covers the circumference (π × diameter).':'Find the lead locomotive’s distance run and wheel diameter in the ledger, then read the cell where they meet on the wall chart.',
+    ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000 turns. Rounded to the nearest ten thousand: 637.':'The Matthieu-Murray: 30,000 km, wheels 1.5 m. That cell in the conversion table is 6.37 million turns; the safe code is 637.']],
+ ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, 'Find something to light a fire in the toolbox by the locomotive. The code is the accident train’s departure time.',
+   ['The toolbox is on the right side of the wrecked locomotive.','Departure 17:30, which is 1730 in four digits.']],
+ ['lamp', ()=>has('lamplit')||flags.lampLit, 'It’s pitch dark in the shed. Select the lamp and matches together from your Notebook to light it.',
+   ['The lamp hangs on the station office wall. Once you have both, tap the two in turn in the Notebook (N) item slots.','Notebook → Items → tap the oil lamp and matchbox, then [Combine].']],
+ ['shed', ()=>flags.shed, 'Open the evidence shed door with the key from the safe.',
+   ['The evidence shed is the wooden shed left of the tracks, behind the burnt carriages.','Inspect at the storeroom door and the key is used automatically.']],
+ ['lens', ()=>has('lens')||flags.origin, 'You need a magnifier to examine the fracture surface. A railway engineer says he lost something.',
+   ['The railway engineer is at the far end of the track. Ask him where he dropped his magnifier.','Search the debris beside the burnt carriage to find the magnifier.']],
+ ['axle', ()=>flags.origin, 'Fit the two broken axle pieces in the shed together, then mark the origin, lines and final fracture zone on the fracture surface.',
+   ['The two pieces are mirror images. Rotate them so the keyway and rust marks meet at the same spot.','The origin is at the edge where the lines converge like concentric circles; the final fracture zone is the rough, shiny area opposite.']],
+ ['chest', ()=>flags.chest, 'Open the file box in the clerk’s tent. Press the five photos on the lid in the order things broke.',
+   ['Recall the fracture surface sketch. The crack starts at a tiny spot on the surface, grows leaving bands, and finally snaps off roughly.','Order: smooth edge → tiny spot → one or two bands → bands cover most of the section → rough surface appears.']],
+ ['crank', ()=>flags.crank, 'Repair the handle model in the storeroom and turn it. A part is missing.',
+   ['Fit the gear from the cabinet into the rotating bending model in the shed.','Rotate the model and watch the red dot move between the outer side of the bend (tension) and the inner side (compression).']],
+ ['design', ()=>has('design'), 'Read the corner test records in the test tent and choose the corner shape that would not have broken.',
+   [()=>ENG()?'Base stress 50 MPa times the stress concentration factor Kt must stay below the endurance limit (110 MPa). Read Kt from the graph using r/d.':'Multiply each shape’s Kt by 50. The result must be below the graph’s endurance limit of 110 for the axle to turn forever without breaking.',
+    'Sharp corner 2.9×50=145, slightly rounded 2.4×50=120, large radius 1.5×50=75. Harder iron raises the limit to 130, still short of 145. The answer is the large radius.']],
+ ['growth', ()=>has('growth'), 'Use the crack growth record in the test tent to find how many revolutions the crack took to grow.',
+   [()=>ENG()?'Integrate da/dN = C(ΔK)^m from 0.5 mm to 50 mm. With m=3, N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½).':'If crack depth is 4× (10→40 mm), ΔK is 2×. See how many times the spacing grows then.','m ≈ 3, about 4 million cycles. Subtract from 6.37 million: about 2.4 million cycles were needed for the crack to form.']],
+ ['hear', ()=>finished, 'Hold the hearing in the commission tent. Overturn each false claim with the right evidence.',
+   ['Choose evidence that directly contradicts the claim. If you lack it, you may recess and investigate further.','Speeding: the sketch. Crystallization: the rotating bending memo. Only a few years: the ledger. Defective part: the expert opinions. Harder iron: the corner test record. Remedy: the opinions or the crack growth record.']]];
+const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
+function goalText(){ return curStage()[2]; }
+const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+/* ================= UI ================= */
+function hud(){
+  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<180);
+  $('miss').textContent = miss; $('goal').textContent = goalText();
+  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="mslot" title="${ITEMS[k].n}">${icon(k,24)}</span>`).join('') : '<span class="chip empty">No items</span>'; }
+function openModal(html, cls){ $('mcard').className='card'+(cls?' '+cls:''); $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
+function closeModal(){ $('modal').hidden = true; paused = false; $('gl').focus(); if(pendingPost){ sub(pendingPost,'Investigator'); pendingPost=null; } }
+$('modal').addEventListener('click', e=>{ if(e.target.dataset.close!==undefined) closeModal(); });
+function penalty(sec, msg){ miss++; timeLeft=Math.max(0,timeLeft-sec); hud(); blip(160,.35,'sawtooth',.12); const c=$('mcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); if(msg){ const w=$('lockmsg'); if(w) w.textContent=msg; } }
+
+/* ===== 탐정 수첩 ===== */
+const COMBOS = { 'lamp+matches':'lamplit' };
+let noteTab='inv', noteSel=[];
+function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
+  const tabs=[['inv','Items'],['clue','Clue board'],['case','Case file']];
+  let body='';
+  if(noteTab==='inv'){
+    const slots=inv.map(k=>`<button type="button" class="slot" data-k="${k}">${icon(k,42)}<span>${ITEMS[k].n}</span></button>`).join('')+Array.from({length:Math.max(0,8-inv.length)},()=>`<div class="slot empty"></div>`).join('');
+    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">Click an item to examine it. Click two in turn to use them together.</div><div class="row"><button type="button" id="nCombine" disabled>Combine</button></div>`;
+  } else if(noteTab==='clue'){
+    const cl=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k));
+    const facts=[]; if(flags.witness) facts.push(['Passenger’s testimony','The lead locomotive suddenly collapsed. A train hauled by two locomotives, departed about two hours before sunset.']);
+    if(flags.board) facts.push(['Timetable','15:30 Nº312 ●● / 17:00 Nº418 ● / 17:30 Nº527 ●● ★ / 18:00 Nº634 ●● ★ / 19:00 Nº709 ●']);
+    if(flags.alm) facts.push(['Calendar','May 8: sunrise 4:29, sunset 19:23.']);
+    if(flags.eng) facts.push(['The engineer’s claim','Vibration made the iron \'Crystallization\' — so they say. Really?']);
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>No clues linked yet.</p>'}</div>`;
+  } else {
+    body=`<p class="hand">Evening of May 8, 1842: a festival train from Versailles to Paris. The lead locomotive’s front axle broke, the train piled up and caught fire. The carriage doors were locked from outside.</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
+  }
+  openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="Close notebook">✕</button></div><div class="page">${body}</div>`,'book');
+  $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
+  if(noteTab==='inv'&&$('slots')){
+    $('slots').onclick=e=>{ const b=e.target.closest('.slot[data-k]'); if(!b) return; const k=b.dataset.k;
+      if(noteSel.includes(k)) noteSel=noteSel.filter(x=>x!==k); else { noteSel.push(k); if(noteSel.length>2) noteSel.shift(); }
+      document.querySelectorAll('#slots .slot').forEach(s=>s.classList.toggle('sel',noteSel.includes(s.dataset.k)));
+      $('ndetail').innerHTML=noteSel.map(x=>`<b>${ITEMS[x].n}</b> ${ITEMS[x].d}`).join('<br>'); $('nCombine').disabled=noteSel.length!==2; blip(800,.03,'square',.04); };
+    $('nCombine').onclick=()=>{ const key=[...noteSel].sort().join('+'), out=COMBOS[key];
+      if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='These two don’t seem to work together.'; return; }
+      noteSel.forEach(take); if(out==='lamplit') flags.lampLit=true; blip(300,.5,'sawtooth',.03); give(out); }; } }
+function showHelp(){
+  openModal(`<div class="eb">Controls</div><h2>How to move around the scene</h2><p><b>Move</b>: tap (click) where you want to go and you’ll walk there. Tap a yellow marker to go right up and examine it. WASD keys work too.</p><p><b>View</b>: drag to rotate, drag up/down to change height. Two fingers or wheel to zoom in/out.</p><p><b>Notebook (N)</b>: view items, combine two items, and check the clue board. <b>Hint (H)</b>: assistant’s note. Each look costs 1 minute.</p><p><b>Rules</b>: 30-minute time limit. Wrong lock answers cost time. You can keep going after time runs out, but your score drops.</p><p class="src">3D models of characters, trees and props: Quaternius (CC0). Engine: three.js. Fonts: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">Close</button></div>`); }
+const hintSeen={};
+function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
+  const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
+  openModal(`<div class="eb">Assistant Leblanc’s note</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'More detailed note':'Note'}: opening it costs 1 minute.</p><div class="row"><button id="hYes" type="button">${lv?'Show more detail':'Open the note'} (−1 min)</button><button class="ghost" data-close type="button">Close</button></div>`:'<div class="row"><button data-close type="button">Close</button></div>'}`,'slip');
+  if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
+
+/* ===== 자물쇠: 숫자 다이얼 ===== */
+function digitLock(title, desc, n, ok, onOpen){
+  let v=Array(n).fill(0);
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1} digit up">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}: digit down">▼</button></div>`).join(''); };
+  openModal(`<div class="eb">Lock</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">You can also type numbers directly.</p><div class="row"><button id="lkOpen" type="button">Open</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
+  draw(); let cur=0;
+  $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
+  const kd=e=>{ if($('modal').hidden){ removeEventListener('keydown',kd); return; } if(/^Digit\d$/.test(e.code)){ v[cur]=+e.code.slice(5); cur=(cur+1)%n; blip(900,.03,'square',.04); draw(); } };
+  addEventListener('keydown',kd);
+  $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'Clunk. It won’t open. (−20 s)'); }; }
+
+/* ===== 문서 ===== */
+function timetable(){ flags.board=true; hud();
+  openModal(`<div class="eb">Departure point notice board</div><h2>Timetable</h2><p>Versailles Rive Gauche → Paris · Sunday, May 8, 1842</p>
+   <table class="tt"><tr><th>Train</th><th>Start</th><th>Locomotive</th><th>Notes</th></tr>${TRAINS.map(t=>`<tr><td>Nº ${t[0]}</td><td>${t[1].replace(' h ',':')}</td><td>${'●'.repeat(t[2])} ${t[2]} engines</td><td class="fete">${t[3]?'★ Fountain Festival Special':''}</td></tr>`).join('')}</table>
+   <p class="src">●● marks a train pulled by two locomotives at the front.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
+function almanac(){ flags.alm=true; hud();
+  openModal(`<div class="eb">Station office wall</div><h2>1842 calendar · May</h2><table class="tt"><tr><th>Date</th><th>Sunrise</th><th>Sunset</th></tr><tr><td>May 7</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>May 8</td><td>4:29</td><td>19:23</td></tr><tr><td>May 9</td><td>4:27</td><td>19:24</td></tr></table><p class="src">Paris local time.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
+function ledgerDoc(){ flags.readLedger=true; hud();
+  openModal(`<div class="eb">Station office desk</div><h2>Locomotive log</h2><p>Wrecked train Nº 527 · lead <b>Matthieu-Murray</b>, aft <b>Éclair</b></p>
+   <table class="tt"><tr><th>Locomotive</th><th>Distance run</th><th>Wheel diameter</th></tr><tr><td>Matthieu-Murray</td><td>30,000 km</td><td>1.5 m</td></tr><tr><td>Éclair</td><td>20,000 km</td><td>1.8 m</td></tr><tr><td>Le Rapide</td><td>10,000 km</td><td>1.2 m</td></tr></table>
+   <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>The numbers in the ledger were made up for the game.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
+function convTable(){
+  if(ENG()) return openModal(`<div class="eb">Station office wall</div><h2>Stationmaster’s note</h2><p class="hand">"One turn of the wheel covers its circumference (π × diameter). The axle turns once too."</p><p class="hand">"Round the safe code to units of 10,000."</p><p class="src">On Engineer difficulty the conversion chart is torn. Calculate it yourself.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper');
+  const D=[[1.2,[265,531,796]],[1.5,[212,424,637]],[1.8,[177,354,531]]];
+  openModal(`<div class="eb">Station office wall</div><h2>Wheel revolution conversion chart</h2><p>Wheel revolutions by distance run (unit: 10,000)</p><table class="tt"><tr><th>Wheel diameter</th><th>10,000 km</th><th>20,000 km</th><th>30,000 km</th></tr>${D.map(([d,r])=>`<tr><td>${d} m</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
+
+/* ===== 자물쇠: 사진 다섯 장 순서 ===== */
+function photo(st){ const cx=30,cy=30,R=24, ox=7, oy=34; let g=`<rect width="60" height="60" fill="#3b3126"/><defs><clipPath id="cp${st}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${R}" fill="#8b8378"/><g clip-path="url(#cp${st})">`;
+  const rr2=[0,0,9,20,36,44][st];
+  if(st>=2){ g+=`<circle cx="${ox}" cy="${oy}" r="${rr2}" fill="#5f5a52"/>`; for(let r=5;r<rr2;r+=st>=4?6:5) g+=`<circle cx="${ox}" cy="${oy}" r="${r}" fill="none" stroke="#2c2924" stroke-width=".8"/>`; }
+  if(st===5){ for(let i=0;i<46;i++){ const a=(i*47)%360*Math.PI/180, d=8+(i*13)%14; const x=cx+Math.cos(a)*d*.6+10, y=cy+Math.sin(a)*d*.6-8; g+=`<rect x="${x}" y="${y}" width="2.4" height="2.4" fill="${i%3?'#d8d4c8':'#f4f1e6'}" transform="rotate(${i*29} ${x} ${y})"/>`; } }
+  g+=`</g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1d1a16" stroke-width="2"/>`;
+  if(st===1) g+=`<path d="M5 40 L9 33" stroke="#1d1a16" stroke-width="1.4"/><circle cx="7" cy="34" r="1.6" fill="#c0392b"/>`;
+  if(st===0) g+=`<path d="M6 38 q1 -3 0 -6" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`; }
+const PHOTOS=[[0,'Smooth edge'],[1,'Tiny dot at the corner'],[2,'One or two striations'],[4,'Striations cover most of the section'],[5,'Rough face exposed']];
+function seqLock(onOpen){
+  const order=[3,0,4,1,2]; let pick=[];
+  openModal(`<div class="eb">File box lock</div><h2>Five daguerreotypes</h2><p>Five daguerreotypes are tucked into the lid, showing other broken axles. "Breaking happens in order. Press them from first to last."</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">Order pressed: none</p><div class="row"><button class="ghost" id="tReset" type="button">Press again</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='Order pressed: '+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'None'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
+    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='Click, it jams. Wrong order. (−20 s)'; } },10); } } };
+  $('tReset').onclick=()=>{ pick=[]; upd(); }; }
+
+/* ===== 차축 두 조각 맞추기 ===== */
+function halfSVG(id){ return `<svg viewBox="-60 -60 120 120" width="150" height="150" aria-hidden="true"><g id="${id}"><circle r="50" fill="#6d665b" stroke="#2a241d" stroke-width="3"/>
+  <path d="M-50 0 A50 50 0 0 1 -20 -46 L-12 -30 A34 34 0 0 0 -34 0Z" fill="#8a5a2a" opacity=".7"/><rect x="38" y="-8" width="14" height="16" fill="#2a241d" transform="rotate(-50)"/>
+  <circle cx="-46" cy="14" r="5" fill="#c0392b"/><path d="M20 22 l16 6 l-4 10 z" fill="#d8d4c8"/></g></svg>`; }
+function matchGame(onDone){
+  let a=ENG()?135:90, fx=ENG()?-1:1;
+  openModal(`<div class="eb">Inside the shed · Broken axle</div><h2>Fit the two pieces together</h2><p>Left is the wheel-side piece, right is the piece that broke off. If it’s the same axle, the groove, rust marks and red dot must meet at exactly the same spot.${ENG()?' Remember: the two mating faces are mirror images of each other.':''}</p>
+   <div class="match"><div>${halfSVG('hl')}<small>Wheel side</small></div><div>${halfSVG('hr')}<small>Fallen fragment</small></div></div>
+   <div class="row" style="justify-content:center"><button type="button" class="ghost" id="mL">⟲ 45°</button><button type="button" class="ghost" id="mR">⟳ 45°</button>${ENG()?'<button type="button" class="ghost" id="mF">⇋ Flip</button>':''}</div>
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">Fit together</button><button class="ghost" data-close type="button">Step back</button></div>`);
+  const draw=()=>{ $('hr').setAttribute('transform',`scale(${fx},1) rotate(${a})`); }; draw();
+  $('mL').onclick=()=>{ a=(a-45+360)%360; blip(700,.03,'square',.04); draw(); }; $('mR').onclick=()=>{ a=(a+45)%360; blip(700,.03,'square',.04); draw(); };
+  if($('mF')) $('mF').onclick=()=>{ fx=-fx; blip(500,.05,'square',.04); draw(); };
+  $('mOk').onclick=()=>{ if(a===0&&fx===1){ blip(520,.1); blip(780,.3,'sine',.15,.08); closeModal(); flags.matched=true; sub('A perfect fit. The two pieces are the same axle. Now let’s examine the fracture surface with the magnifier.','Investigator'); setTimeout(onDone,900); }
+    else penalty(10,'They don’t match. The groove and the rust mark don’t line up. (−10 s)'); }; }
+
+/* ===== 회전 굽힘 모형 ===== */
+function crankGame(){
+  if(!flags.gearIn){ if(!has('gear')) return say([['Investigator','The crank turns but the shaft spins idle. A gear is missing.',420]]);
+    take('gear'); flags.gearIn=true; hud(); crankAxle.userData.gear.forEach(c=>c.visible=true); blip(400,.1,'square',.08); blip(600,.1,'square',.08,.1); }
+  openModal(`<div class="eb">Model in the shed</div><h2>Axle model with a handle</h2><p>With the gear fitted, the axle turns. It spins slightly bent, and a needle shows the force on the red dot on its surface.</p>
+   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="Cross-section of a rotating axle"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">Outer side of bend: tension</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">Inner side of bend: compression</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
+   <div class="gauge"><div id="gneedle"></div><span>Tension</span><span>Compression</span></div></div>
+   <p id="lockmsg" class="src" role="status">Turn the handle.</p><div class="row"><button id="cTurn" type="button">Turn one revolution</button><button class="ghost" data-close type="button">Step back</button></div><div id="cQ"></div>`);
+  let busy=false, turns=0;
+  $('cTurn').onclick=()=>{ if(busy) return; busy=true; const t0=performance.now();
+    const f=now=>{ const a=Math.min(1,(now-t0)/1600)*Math.PI*2; const x=100+70*Math.sin(a), y=100-70*Math.cos(a); const d=$('cdot'); if(!d) return; d.setAttribute('cx',x); d.setAttribute('cy',y);
+      $('gneedle').style.transform=`translateY(${-Math.cos(a)*40}px)`; if(Math.abs(Math.sin(a*2))<.05) blip(Math.cos(a)>0?520:300,.04,'triangle',.04);
+      if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`${turns} turns done.`;
+        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>During one turn, the red dot…?</legend><div class="row"><button type="button" class="ghost" data-a="0">It is only ever pulled</button><button type="button" class="ghost" data-a="1">Pulled once, pushed once</button><button type="button" class="ghost" data-a="2">It bears no load at all</button></div></fieldset>`
+          +(ENG()?`<fieldset id="cQ2" hidden><legend>If the wheels turned 6.37 million times per the ledger, how many times was the shoulder corner surface pulled in tension?</legend><div class="row"><button type="button" class="ghost" data-b="0">about 3.18 million turns</button><button type="button" class="ghost" data-b="1">About 6.37 million times</button><button type="button" class="ghost" data-b="2">About 12.74 million times</button></div></fieldset>`:''); } };
+    requestAnimationFrame(f); };
+  $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.a!==undefined){ if(b.dataset.a==='1'){ if(ENG()){ $('cQ2').hidden=false; b.closest('fieldset').disabled=true; blip(700,.1); } else { closeModal(); flags.crank=true; give('crank'); } } else penalty(10,'Turn it again and watch the needle. (−10 s)'); }
+    else if(b.dataset.b!==undefined){ if(b.dataset.b==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'One pull per revolution. (−10 s)'); } }; }
+
+/* ===== 모서리 시험 기록 (S-N과 응력집중) ===== */
+const SHOULDERS=[['Sharp corner (current axle)','r = 1 mm',2.9,110],['Slightly rounded corner','r = 2 mm',2.4,110],['Large curved corner','r = 12 mm',1.5,110],['Harder iron + sharp corner','r = 1 mm, endurance limit 130',2.9,130]];
+function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox="0 0 320 215" class="chart" aria-label="Stress vs. cycles graph">`;
+  p+=`<path d="M40 25V190H300" stroke="${ink}" fill="none"/>`; for(let l=4;l<=8;l++) p+=`<text x="${X(l)}" y="205" font-size="10" text-anchor="middle">10<tspan dy="-4" font-size="7">${l}</tspan></text><path d="M${X(l)} 190v4" stroke="${ink}"/>`;
+  for(const s of[50,100,150,200,250]) p+=`<text x="34" y="${Y(s)+3}" font-size="9" text-anchor="end">${s}</text><path d="M40 ${Y(s)}h-3" stroke="${ink}"/>`;
+  const l0=Math.log10(2e7)-190/70; p+=`<path d="M${X(l0)} ${Y(300)} L${X(Math.log10(2e7))} ${Y(110)} L${X(8)} ${Y(110)}" stroke="#8a2418" stroke-width="2.2" fill="none"/>`;
+  p+=`<path d="M40 ${Y(110)}H300" stroke="#8a2418" stroke-dasharray="4 3" opacity=".6"/><text x="298" y="${Y(110)-5}" font-size="10" fill="#8a2418" text-anchor="end">Endurance limit 110</text>`;
+  p+=`<text x="170" y="22" font-size="10" text-anchor="middle">Max stress at the corner (MPa) vs. cycles to failure</text></svg>`; return p; }
+function ktChart(){ const pts=[[.005,3.4],[.0083,2.9],[.0167,2.4],[.03,2.0],[.05,1.75],[.1,1.5],[.15,1.4],[.2,1.35]], X=v=>40+v*1300, Y=k=>180-(k-1)*55;
+  let p=`<svg viewBox="0 0 320 210" class="chart" aria-label="Stress concentration factor graph"><path d="M40 20V180H300" stroke="${ink}" fill="none"/>`;
+  for(const v of[0,.05,.1,.15,.2]) p+=`<text x="${X(v)}" y="195" font-size="9" text-anchor="middle">${v}</text>`; for(const k of[1,1.5,2,2.5,3]) p+=`<text x="34" y="${Y(k)+3}" font-size="9" text-anchor="end">${k}</text><path d="M40 ${Y(k)}H300" stroke="${ink}" opacity=".12"/>`;
+  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d (corner radius ÷ axle diameter)</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
+function designGame(){
+  if(!flags.crank) return say([['Lab assistant','This record is only useful to someone who knows how the surface is pulled as the axle turns. Try turning the handle model in the shed first.',300]]);
+  if(has('design')) return say([['Lab assistant','You’ve already taken the records.',300]]);
+  const rows=SHOULDERS.map((s,i)=>`<button type="button" class="ev pick" data-i="${i}"><b>${'ABCD'[i]}. ${s[0]}</b><small>${s[1]}${ENG()?'':` · Kt ${s[2]}`}${i===3?'':' · endurance limit 110'}</small></button>`).join('');
+  openModal(`<div class="eb">Test tent</div><h2>Shoulder test records</h2><p class="hand">"We bent identical iron bars and spun them endlessly. If the peak stress at the corner stayed below the red dashed line, they didn’t break even after 100 million turns." Base bending stress at the axle shoulder is about <b>50 MPa</b>, axle diameter d is <b>120 mm</b>. The sharper the corner, the more the stress is raised by the stress concentration factor <b>Kt</b>× concentrated.</p>
+   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>Which axle won’t break even if it turns forever?</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">A wrong answer costs 20 seconds. ※ Such units and graphs did not exist in 1842; they are drawn in modern form to aid understanding. Values are simplified. In practice, a value slightly below Kt (Kf) is used to account for notch sensitivity.</p><div class="row"><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
+  $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
+    if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
+    else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa. Endurance limit ${s[3]} is larger. It will break someday. (−20 s)`); }; }
+
+/* ===== 균열 성장 기록 (파리 법칙) ===== */
+const GROW=[[10,18.0,0.020],[20,25.4,0.057],[30,31.2,0.106],[40,36.0,0.163]];
+function growthGame(){
+  if(has('growth')) return say([['Lab assistant','You’ve already taken the growth record.',300]]);
+  if(!flags.origin) return say([['Lab assistant','I’ll show these records to whoever has seen the crack origin and lines firsthand. Examine the axle fracture surface first.',300]]);
+  const X=l=>40+(l-1.2)*260, Y=l=>190-(l+1.9)*150; let c=`<svg viewBox="0 0 330 215" class="chart" aria-label="Crack growth rate vs. stress intensity range"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
+  [15,20,30,40].forEach(k=>c+=`<text x="${X(Math.log10(k))}" y="204" font-size="9" text-anchor="middle">${k}</text>`); [0.01,0.03,0.1,0.3].forEach(v=>c+=`<text x="34" y="${Y(Math.log10(v))+3}" font-size="9" text-anchor="end">${v}</text>`);
+  GROW.forEach(g=>c+=`<circle cx="${X(Math.log10(g[1]))}" cy="${Y(Math.log10(g[2]))}" r="4" fill="#8a2418"/>`);
+  c+=`<text x="180" y="13" font-size="10" text-anchor="middle">Striation spacing da/dN (µm/cycle) vs. ΔK (MPa√m), log scale</text></svg>`;
+  openModal(`<div class="eb">Test lab tent · Through today’s eyes</div><h2>Crack growth record</h2><p class="hand">"Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth."</p>
+   <table class="tt"><tr><th>Crack depth a</th><th>ΔK${ENG()?'  (calculate)':''}</th><th>Striation spacing</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
+   ${ENG()?'<p class="hand">ΔK = Y·Δσ·√(πa), Y ≈ 0.7, corner stress range Δσ ≈ 145 MPa (compression ignored; tensile σ_max only).</p>':''}<div class="charts">${c}</div>
+   <label style="display:block;margin:6px 0">When ΔK doubles (10 → 40 mm), how many times larger is the spacing, and what is exponent m? <select id="gm"><option value="">Select</option><option value="0">2×, m ≈ 1</option><option value="1">4×, m ≈ 2</option><option value="2">8×, m ≈ 3</option></select></label>
+   <label style="display:block;margin:6px 0">Turns needed for the crack to grow from 0.5 mm to breaking (about 50 mm)?${ENG()?' (C = 3.5×10⁻¹² m/cycle, ΔK in MPa√m)':' (Assistant’s tally: about 4 million cycles)'} <select id="gn"><option value="">Select</option><option value="0">about 400,000 cycles</option><option value="1">About 4 million cycles</option><option value="2">About 40 million cycles</option></select></label>
+   <label style="display:block;margin:6px 0">Then, of those 4 million cycles, when did the most turns pass? <select id="gw"><option value="">Select</option><option value="0">While the crack was still under 5 mm</option><option value="1">Once the crack is large, past 30 mm</option><option value="2">Evenly split</option></select></label>
+   <p id="lockmsg" class="src" role="status">※ Striations are visible only by electron microscope (from the 1950s), and da/dN = C(ΔK)^m is the Paris law of the 1960s. In the mid-ΔK range, striation spacing roughly equals growth per cycle; striations finer than 0.1 µm are hard to see. Values are simplified.</p><div class="row"><button type="button" id="gOk">Summarize</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
+  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='Select all that apply.';
+    if(v.join()!=='2,1,0') return penalty(20,'Look again: the ratio of spacings, and the fact that a small crack grows very slowly. (−20 s)');
+    closeModal(); give('growth'); }; }
+
+function verdict(){
+  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));
+  try{ const k='mt-score-1'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-1','1'); }catch(e){}
+  openModal(`<div class="eb">${score>=90?'Chief Investigator':score>=70?'Investigator':'Trainee Investigator'} · ${ENG()?'Engineer':'Standard'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100 pts</span></div>
+    <p>Time taken ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (time limit exceeded)':''} · Mistakes ${miss} · Hints ${hints}</p>
+    <div class="fb"><b>Cause · fatigue</b><br>The ripple lines on the smooth area (beach marks) show the crack grew little by little over a long time; the rough area is where the remaining section couldn’t hold and broke at once. The smaller the final fracture zone, the smaller the load and the longer the cycling.</div>
+    <div class="fb"><b>Crack origin · journal shoulder corner</b><br>Stress gathers at a corner where the diameter changes abruptly (stress concentration). In rotating bending the surface stress is highest, so cracks start at the surface and grow inward.</div>
+    <div class="fb"><b>Remedy · Shape and maintenance</b><br>Cut the corner to a large curve and the corner stress drops below the endurance limit. Harder iron alone is not enough. Log the distance run and replace on schedule, and the crack is stopped before it grows dangerous.</div>
+    <h3 style="margin-top:16px">What actually happened</h3><p>There was no concept of metal fatigue then. Many engineers believed vibration caused 'Crystallization' in the iron. But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>From the axle tests August Wöhler published from the late 1850s to 1870 came today’s S-N curve (Wöhler curve) and 'Endurance limit (fatigue limit)' concept emerged, and stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Train numbers, timetable, ledger figures, test record values, locks and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
+    <div class="row"><a class="btnlink" href="ch2.en.html">Next case</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
+  $('again').onclick=()=>location.reload(); }
+/* 1화 청문회 대본 (확장판) */
+const HEAR={
+ open:[['Board member','The inquiry hearing into the Versailles railway disaster is now open. We will first hear the railway company and the engineers, then the Investigator will answer with evidence.',230]],
+ rounds:[
+  {who:'Railway director', p:200, sum:'The driver was speeding. A sudden great force snapped the axle.',
+   claim:[['Railway director','A regrettable affair, but the cause is clear. The driver, hurrying with festival passengers, put on speed, a sudden great force fell on it, and the axle broke.',200]],
+   ok:['sketch'], no:'That doesn’t prove the train wasn’t speeding.',
+   win:{sketch:[['Investigator','This is the axle fracture surface. Most of it is smooth, with layer upon layer of wave-like marks. If it had snapped all at once, the whole section would be rough.',420],['Investigator','Besides, the rough final break is only 1/5 of the section. Had a huge force acted, it would have snapped while far more section remained.',420],['Railway director','Uh… w-well, that…',200]]}},
+  {who:'Railway engineer', p:250, sum:'Years of vibration crystallized the iron, so it broke like glass.',
+   claim:[['Railway engineer','Say it wasn’t speeding. Then there’s only one answer. From long vibration, the iron has \'Crystallization\'. Can’t you see the shiny crystals on the fracture?',250]],
+   ok:['crank'], no:'That has nothing to do with the crystallization theory, does it?', lose:{sketch:'See how that section glitters? That’s proof of crystallization!'},
+   win:{crank:[['Investigator','First, a correction. Iron is crystalline from the start, a dense mass of tiny grains. A new axle is the same. Vibration does not turn iron into crystals.',420],['Investigator','We confirmed it with the rotating bending model. A point on the surface of a bent, spinning axle is pulled and then pushed every revolution. The iron didn’t change; the same iron was simply pulled over and over without end.',420],['Investigator','The shine is because crystal facets were exposed where it all broke at once at the end.',420],['Railway engineer','The iron didn’t change… it was the repetition?',250]]}},
+  {who:'Railway director', p:200, sum:'That axle was only a few years old. It couldn’t tire out so fast.',
+   claim:[['Railway director','Repetition, fine. But that axle was only a few years old. Iron gets tired in so short a time? Nonsense.',200]],
+   ok:['ledger'], no:'And how does that tell you how many times it repeated?',
+   win:{ledger:[['Investigator','The station ledger. Over a few years it ran 30,000 km, and its 1.5 m wheels turned 6.37 million times. The axle surface was pulled and pushed 6.37 million times.',420],['Investigator','What matters isn’t years but number of cycles.',420],['Railway director','6.37 million times…',200]]}},
+  {who:'Railway director', p:200, sum:'Then it must have been bad iron from the start. It could have broken anywhere.',
+   claim:[['Railway director','Fine. But it must have been defective, flawed inside from the start. Then it’s the forge’s fault, not ours.',200]],
+   ok:['sketch','memo'], no:'Does that prove it wasn’t a defective part?',
+   win:{sketch:[['Investigator','The crack origin where the marks converge is not inside the section but on the outer surface, at the shoulder corner where the diameter suddenly drops. It did not start from a hidden internal flaw.',420],['Railway director','A corner…?',200]],
+        memo:[['Investigator','This is the engineers’ report. The broken axles always snapped at the same corner where the diameter suddenly drops. If they were defective, they’d have broken anywhere.',420],['Railway director','Always in the same spot…',200]]}},
+  {who:'Railway engineer', p:250, sum:'Then why not just make the axle of harder iron?',
+   claim:[['Railway engineer','Repetition and corners, I’ll grant you. Then the fix is simple. Why not just make it of harder iron?',250]],
+   ok:['design'], no:'That’s no proof that hard iron is useless.',
+   win:{design:[['Investigator','The test house’s corner test records. At a sharp corner, stress concentrates about threefold, reaching 145 MPa. Even hard iron, with an endurance limit of 130, can’t hold.',420],['Investigator','Machine the corner to a large radius and the same iron drops to 75 MPa, below the limit of 110. Shape comes before material.',420],['Railway engineer','Don’t change the iron… change the shape.',250]]}},
+  {who:'Board member', p:230, sum:'We know the cause. So how will we prevent this from now on?',
+   claim:[['Board member','We’ve heard the Investigator out. One last question. Even with a better shape, won’t shocks and scratches on the real line sometimes push stress past the limit? What more must be done so this never happens again?',230]],
+   ok:['memo','growth'], ask:'Present evidence listing measures beyond the shape.', no:'That alone is no remedy.',
+   win:{memo:[['Investigator','The memorandum has the answer. Log each axle’s mileage and replace it at a set distance, before any crack can grow to a dangerous size.',420],['Board member','Fix the shape and manage the service life… Very well.',230]],
+        growth:[['Investigator','Crack growth records show about 4 million cycles from 0.5 mm to failure, and three quarters of them passed while the crack was under 5 mm.',420],['Investigator','Catch it while it’s small and there’s plenty of time. Pull the axles at set distances, inspect the corners, and replace any with a crack.',420],['Board member','Catch them while small… Very well.',230]]}}],
+ end:[['Board member','I shall give the hearing’s verdict. The axle broke not from speed, nor crystallization, nor a defect, but from a crack grown at a sharp corner under repeated loading.',230],['Railway engineer','…Iron gets tired. We never knew that.',250],['Investigator','This tiring of iron is what people would later come to call fatigue.',420]]};
+
+/* ================= 청문회: 증거 제시 ================= */
+let hearIdx = 0;
+function startHearing(){ hearIdx = Math.min(hearIdx, HEAR.rounds.length);
+  if(hearIdx===0&&!flags.hearOpen){ flags.hearOpen=true; say(HEAR.open, ()=>hearRound()); } else hearRound(); }
+function hearRound(){ const r=HEAR.rounds[hearIdx]; if(!r) return hearEnd(); say(r.claim, ()=>hearPresent()); }
+function hearPresent(){ const r=HEAR.rounds[hearIdx];
+  const cards=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k)).map(k=>`<button type="button" class="ev" data-k="${k}">${typeof icon==='function'?icon(k,40):''}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
+  openModal(`<div class="eb">Hearing · ${hearIdx+1} / ${HEAR.rounds.length}</div><h2>${r.who}’s claim</h2><blockquote class="claim">“${r.sum}”</blockquote><p>${r.ask||'Present evidence to overturn this claim.'}</p><div class="evid" id="evid">${cards||'<p class="src">No evidence in hand.</p>'}</div><p id="lockmsg" class="src" role="status">Presenting wrong evidence costs 20 seconds.</p><div class="row"><button class="ghost" data-close type="button">I’ll find more evidence (brief recess)</button></div>`);
+  $('evid').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const k=b.dataset.k; $('modal').hidden=true;
+    if(r.ok.includes(k)){ blip(880,.12,'square',.12); blip(1320,.3,'sine',.14,.1); const flash=$('fade'); flash.style.background='#fff'; flash.style.opacity='.85'; setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.style.background='',400); },120);
+      say([['Investigator','Objection!',420]].concat(r.win[k]||r.win._), ()=>{ hearIdx++; hearRound(); }); }
+    else { miss++; timeLeft=Math.max(0,timeLeft-20); hud(); blip(160,.35,'sawtooth',.12);
+      say([[r.who,(r.lose&&r.lose[k])||r.no||'What has that to do with this? Think again.',r.p||250]], ()=>hearPresent()); } }; }
+function hearEnd(){ finished=true; hud(); blip(520,.1); blip(660,.1,'sine',.15,.1); blip(880,.4,'sine',.15,.2); say(HEAR.end, verdict); }
+/* 대사와 자막 */
+let dq=null, di=0, dchar=0, ddone=null, dtimer=0, subQ=[], subT=0, pendingPost=null;
+function showLine(){ $('dwho').textContent=dq[di][0]; dchar=0; $('dtxt').textContent=''; }
+function say(lines, fin){ dq=lines; di=0; ddone=fin; paused=true; keys={}; $('dlg').hidden=false; $('keys').hidden=true; $('sub').hidden=true; subT=0; showLine(); }
+function advance(){ if(!dq) return; const l=dq[di]; if(dchar<l[1].length){ dchar=l[1].length; $('dtxt').textContent=l[1]; return; }
+  di++; if(di>=dq.length){ const f=ddone; dq=null; $('dlg').hidden=true; $('keys').hidden=false; paused=false; if(f) f(); } else showLine(); }
+function sub(text, who){ subQ.push([who,text]); }
+function talkTick(dt){
+  if(dq){ const l=dq[di]; if(dchar<l[1].length){ dtimer+=dt; while(dtimer>.03&&dchar<l[1].length){ dtimer-=.03; dchar++; if(dchar%3===0&&l[1][dchar-1]!==' ') blip((l[2]||420)*(.94+Math.random()*.12),.035,'triangle',.05); } $('dtxt').textContent=l[1].slice(0,dchar); } return; }
+  if(subT>0){ subT-=dt; if(subT<=0) $('sub').hidden=true; }
+  else if(subQ.length&&$('modal').hidden&&started){ const [w,x]=subQ.shift(); $('sub').innerHTML=(w?'<b>'+w+'</b>':'')+x; $('sub').hidden=false; subT=Math.max(3.2,x.length*.12); } }
+$('dlg').onclick = advance;
+$('goal').onclick=()=>showNote('case'); $('prompt').addEventListener('click',e=>{ e.stopPropagation(); if(typeof interact==='function') interact(); }); $('prompt').addEventListener('pointerdown',e=>e.stopPropagation()); $('bNote').onclick = showNote; $('bHelp').onclick = showHelp; $('bHint').onclick = showHint;
+
+/* ================= 3D 세계 ================= */
+const T = THREE, canvas = $('gl');
+const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
+const MOBILE=matchMedia('(pointer:coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));
+renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.72;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.fog = new T.FogExp2(0xd99a70, 0.0085);
+const camera = new T.PerspectiveCamera(55, 1, 0.1, 600);
+let composer = null;
+function resize(){ const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio(); renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); if(composer) composer.setSize(w*pr,h*pr); }
+addEventListener('resize', resize); resize();
+function initPost(){ try{ if(typeof MOBILE!=='undefined'&&MOBILE) return; if(!(T.EffectComposer&&T.UnrealBloomPass&&T.ACESFilmicToneMappingShader&&T.GammaCorrectionShader&&T.ShaderPass&&T.RenderPass)) return;
+  const pr=renderer.getPixelRatio(), w=innerWidth*pr, h=innerHeight*pr, RT=renderer.capabilities.isWebGL2?T.WebGLMultisampleRenderTarget:T.WebGLRenderTarget;
+  const rt=new RT(w,h,{type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+  const c=new T.EffectComposer(renderer,rt); c.addPass(new T.RenderPass(scene,camera)); c.addPass(new T.UnrealBloomPass(new T.Vector2(w,h),.5,.75,1.1));
+  const tm=new T.ShaderPass(T.ACESFilmicToneMappingShader); tm.uniforms.exposure.value=.68; c.addPass(tm); c.addPass(new T.ShaderPass(T.GammaCorrectionShader));
+  renderer.toneMapping=T.NoToneMapping; renderer.outputEncoding=T.LinearEncoding; skyMat.uniforms.lin.value=1; composer=c; }catch(e){ composer=null; console.warn('Post-processing skipped',e); } }
+
+let seed = 11; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647, rr = (a,b)=>a+rnd()*(b-a);
+const M = (c,o={}) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.85, metalness:0}, o));
+function mesh(g,m,x=0,y=0,z=0,p){ const o=new T.Mesh(g,m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; if(p)p.add(o); return o; }
+const box=(w,h,d,m,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+const cyl=(a,b,h,m,x,y,z,p,s=14)=>mesh(new T.CylinderGeometry(a,b,h,s),m,x,y,z,p);
+
+/* 하늘 */
+const sunDir = new T.Vector3(-0.45,0.26,0.86).normalize();
+const skyMat = new T.ShaderMaterial({side:T.BackSide, fog:false, depthWrite:false,
+  uniforms:{sun:{value:sunDir},lin:{value:0}},
+  vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 d;uniform vec3 sun;uniform float lin;void main(){float h=clamp(d.y,0.,1.);
+   vec3 c=mix(vec3(1.,.66,.40),vec3(.36,.50,.72),pow(h,.42)); c=mix(c,vec3(.14,.22,.42),pow(h,1.4)*.7);
+   float s=max(dot(normalize(d),sun),0.); c+=vec3(1.,.55,.2)*pow(s,6.)*.5+vec3(1.,.9,.7)*pow(s,400.)*3.;
+   if(d.y<0.)c=mix(vec3(.88,.60,.42),c,exp(d.y*8.)); if(lin>.5)c=pow(c,vec3(2.2))*1.25; gl_FragColor=vec4(c,1.);}`});
+scene.add(new T.Mesh(new T.SphereGeometry(450,32,16), skyMat));
+scene.add(new T.HemisphereLight(0x9db9dd, 0x4a3828, 0.55));
+const sun = new T.DirectionalLight(0xffb878, 2.0); sun.castShadow = true; sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
+Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:160}); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.04;
+scene.add(sun, sun.target);
+
+/* 지형: 절개 구간. 가운데는 평지, 양쪽은 비탈 */
+function gh(x,z){ const ax=Math.abs(x); let h = ax>10 ? Math.min(7.5,(ax-10)*0.6) : 0;
+  if(ax>2.6) h += (Math.sin(x*1.3+z*.7)+Math.sin(z*.31-x*.5))*0.06*Math.min(1,(ax-2.6)); return h; }
+{ const g = new T.PlaneGeometry(90,170,90,170); g.rotateX(-Math.PI/2); const p=g.attributes.position, col=[]; const c=new T.Color();
+  for(let i=0;i<p.count;i++){ const x=p.getX(i), z=p.getZ(i), ax=Math.abs(x); p.setY(i, gh(x,z));
+    if(ax<2.4) c.setHex(0x4a4038); else if(ax<10) c.setHex(0x5e4b34).lerp(new T.Color(0x4f6230), Math.min(1,(ax-2.4)/9)*rr(.3,.9)); else c.setHex(0x3c6126).lerp(new T.Color(0x5c7c30), rnd());
+    c.offsetHSL(0,0,rr(-.03,.03)); col.push(c.r,c.g,c.b); }
+  g.setAttribute('color', new T.Float32BufferAttribute(col,3)); g.computeVertexNormals();
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors:true, roughness:1})); m.receiveShadow=true; scene.add(m); }
+const fallbackTrees = new T.Group();
+/* 풀, 나무 */
+{ const n=5200, im=new T.InstancedMesh(new T.ConeGeometry(.035,.26,3), M(0x6f9040), n), d=new T.Object3D(), c=new T.Color();
+  for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
+  im.receiveShadow=true; scene.add(im);
+  const nt=90, tr=new T.InstancedMesh(new T.CylinderGeometry(.18,.28,3,6), M(0x4a3626), nt), lf=new T.InstancedMesh(new T.IcosahedronGeometry(1.6,0), M(0x4f7d3a,{flatShading:true}), nt*3);
+  for(let i=0;i<nt;i++){ const s=rnd()<.5?-1:1, x=s*rr(17,40), z=rr(-82,82), y=gh(x,z), k=rr(.8,1.7); d.rotation.set(0,rr(0,6),0); d.scale.set(k,k,k); d.position.set(x,y+1.5*k,z); d.updateMatrix(); tr.setMatrixAt(i,d.matrix);
+    for(let j=0;j<3;j++){ d.position.set(x+rr(-.9,.9)*k,y+(3.2+j*.9)*k,z+rr(-.9,.9)*k); const q=k*rr(.7,1.1); d.scale.set(q,q*.85,q); d.rotation.set(rr(0,3),rr(0,3),0); d.updateMatrix(); lf.setMatrixAt(i*3+j,d.matrix); lf.setColorAt(i*3+j,c.setHSL(rr(.22,.3),rr(.35,.55),rr(.22,.36))); } }
+  tr.castShadow=lf.castShadow=true; fallbackTrees.add(tr,lf); scene.add(fallbackTrees); }
+/* 선로 */
+const mIron=M(0x2b2d30,{metalness:.7,roughness:.45}), mWood=M(0x5b4530), mBrass=M(0xc9973a,{metalness:.8,roughness:.35}), mChar=M(0x1c1917,{roughness:1}), mCanvas=M(0xe6dcc6,{side:T.DoubleSide}), mRed=M(0x9c2f25);
+box(.09,.14,170,mIron,-.72,.2,0,scene); box(.09,.14,170,mIron,.72,.2,0,scene);
+{ const n=230, im=new T.InstancedMesh(new T.BoxGeometry(2.3,.14,.24), mWood, n), d=new T.Object3D(); for(let i=0;i<n;i++){ d.position.set(0,.07,-85+i*.74); d.rotation.y=rr(-.03,.03); d.updateMatrix(); im.setMatrixAt(i,d.matrix);} im.receiveShadow=true; scene.add(im); }
+
+let fracFace=null;
+const colliders = []; const col = (x,z,r)=>colliders.push({x,z,r});
+function wheelS(r,m=mIron){ const g=new T.Group(); mesh(new T.TorusGeometry(r,.07,8,22),m,0,0,0,g); const h=cyl(.14,.14,.2,m,0,0,0,g); h.rotation.x=Math.PI/2;
+  for(let i=0;i<6;i++){ const s=box(.05,r*2,.05,m,0,0,0,g); s.rotation.z=i*Math.PI/6; } g.rotation.y=Math.PI/2; return g; }
+/* ----- 1840년대 기관차: 도형을 합쳐 만든 세부 모델 ----- */
+const mTyre=M(0x70757c,{metalness:.9,roughness:.32}), mCopper=M(0xb5683c,{metalness:.85,roughness:.3}), mOak=M(0x6b4a2c,{roughness:.8});
+function mergeG(list){ let n=0; const gs=list.map(g=>{ const q=g.index?g.toNonIndexed():g; n+=q.attributes.position.count; return q; }), P=new Float32Array(n*3), N=new Float32Array(n*3); let o=0;
+  for(const g of gs){ P.set(g.attributes.position.array,o*3); N.set(g.attributes.normal.array,o*3); o+=g.attributes.position.count; }
+  const out=new T.BufferGeometry(); out.setAttribute('position',new T.BufferAttribute(P,3)); out.setAttribute('normal',new T.BufferAttribute(N,3)); return out; }
+function wheel(r,paint,drive){ const g=new T.Group(), iron=[], col=[], ns=r>.7?16:r>.55?12:10;
+  iron.push(new T.TorusGeometry(r,.05,8,44)); const fl=new T.TorusGeometry(r+.035,.022,6,44); fl.translate(0,0,-.045); iron.push(fl);
+  col.push(new T.TorusGeometry(r-.075,.045,8,44));
+  for(let i=0;i<ns;i++){ const sp=new T.CylinderGeometry(.02,.034,r-.17,6); sp.translate(0,(r-.17)/2+.1,0); sp.rotateZ(i*2*Math.PI/ns); col.push(sp); }
+  const hub=new T.CylinderGeometry(.12,.15,.2,18); hub.rotateX(Math.PI/2); col.push(hub); const cap=new T.CylinderGeometry(.065,.065,.3,12); cap.rotateX(Math.PI/2); iron.push(cap);
+  if(drive){ const pin=new T.CylinderGeometry(.035,.035,.16,8); pin.rotateX(Math.PI/2); pin.translate(r*.42,0,.1); iron.push(pin); const boss=new T.CylinderGeometry(.09,.11,.07,12); boss.rotateX(Math.PI/2); boss.translate(r*.42,0,.04); col.push(boss); }
+  mesh(mergeG(iron),mTyre,0,0,0,g); mesh(mergeG(col),paint||mIron,0,0,0,g); g.rotation.y=Math.PI/2; return g; }
+function laggingTex(hex){ const c=document.createElement('canvas'); c.width=512; c.height=64; const x=c.getContext('2d'), k=new T.Color(hex); x.fillStyle='#'+k.getHexString(); x.fillRect(0,0,512,64);
+  for(let i=0;i<32;i++){ x.fillStyle=`rgba(${rnd()<.5?255:0},${rnd()<.5?255:0},${rnd()<.5?255:0},${rr(.02,.09)})`; x.fillRect(i*16,0,16,64); x.fillStyle='rgba(0,0,0,.45)'; x.fillRect(i*16,0,1.5,64); x.fillStyle='rgba(255,255,255,.1)'; x.fillRect(i*16+1.5,0,1,64); }
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; }
+function lathe(pts,m,x,y,z,p,seg=24){ return mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),seg),m,x,y,z,p); }
+function rivets(list,p){ const im=new T.InstancedMesh(new T.SphereGeometry(.017,6,5),mIron,list.length), d=new T.Object3D(); list.forEach((q,i)=>{ d.position.set(q[0],q[1],q[2]); d.updateMatrix(); im.setMatrixAt(i,d.matrix); }); im.castShadow=false; p.add(im); }
+function buffers(g,z,dir){ box(1.95,.3,.16,mRed,0,.95,z,g); for(const s of[-1,1]){ const a=cyl(.085,.1,.26,mIron,s*.6,.95,z+dir*.2,g,12); a.rotation.x=Math.PI/2; const h=cyl(.17,.17,.05,mOak,s*.6,.95,z+dir*.35,g,16); h.rotation.x=Math.PI/2; }
+  const hk=mesh(new T.TorusGeometry(.07,.018,6,12),mIron,0,.9,z+dir*.14,g); hk.rotation.y=Math.PI/2; }
+function loco(c){ const g=new T.Group(), R=c.r, L=c.len, by=c.by, paint=M(c.color,{metalness:.2,roughness:.5}), wp=M(c.wheel||0x7a2a22,{roughness:.55,metalness:.1}), rv=[];
+  const lag=new T.MeshStandardMaterial({map:laggingTex(c.color),roughness:.55,metalness:.15});
+  const b=cyl(R,R,L,lag,0,by,0,g,32); b.rotation.x=Math.PI/2;
+  for(let i=0;i<5;i++) mesh(new T.TorusGeometry(R+.008,.02,6,40),mBrass,0,by,-L/2+.1+i*(L-.2)/4,g);
+  /* 연실, 문, 굴뚝 */
+  const sz=L/2+.27, sr=R+.05, sb=cyl(sr,sr,.56,mIron,0,by,sz,g,32); sb.rotation.x=Math.PI/2;
+  const dr=sr*.97, door=mesh(new T.SphereGeometry(dr,28,8,0,6.3,0,.95),mIron,0,by,sz+.28-dr*Math.cos(.95),g); door.rotation.x=Math.PI/2;
+  for(const k of[-1,1]) box(sr*1.1,.045,.03,mTyre,-sr*.25,by+k*sr*.3,sz+.36,g); const hd=cyl(.035,.035,.14,mBrass,0,by,sz+.44,g,10); hd.rotation.x=Math.PI/2; box(.26,.03,.03,mBrass,0,by,sz+.5,g).rotation.z=.6;
+  for(let i=0;i<30;i++){ const a=i/30*6.283; rv.push([Math.cos(a)*(sr+.004),by+Math.sin(a)*(sr+.004),sz+.24],[Math.cos(a)*(sr+.004),by+Math.sin(a)*(sr+.004),sz-.24]); }
+  lathe([[.27,0],[.2,.1],[.16,.3],[.145,c.ch]],mIron,0,by+sr-.04,sz,g); lathe([[.145,0],[.19,.13],[.24,.2],[.21,.25],[.15,.23]],mCopper,0,by+sr-.04+c.ch,sz,g);
+  for(const s of[-1,1]){ const cv=cyl(.17,.17,.06,mIron,s*.3,.98,sz+.3,g,18); cv.rotation.x=Math.PI/2; mesh(new T.TorusGeometry(.17,.015,6,20),mBrass,s*.3,.98,sz+.33,g); }
+  /* 증기 돔, 화실 */
+  lathe([[.31,0],[.26,.06],[.26,.42],[.21,.58],[.1,.68],[0,.7]],mBrass,0,by+R-.05,c.domeZ,g);
+  const fz=-L/2-.45, ft=by+R*.45; box(1.26,ft-.72,.95,paint,0,(ft+.72)/2,fz,g); mesh(new T.TorusGeometry(R+.02,.03,6,40),mBrass,0,by,-L/2+.01,g);
+  const hs=lathe([[.64,0],[.64,.16],[.58,.42],[.44,.68],[.24,.85],[.07,.93],[0,.94]],mCopper,0,ft,fz,g,28); hs.scale.set(1,1,.8);
+  for(const s of[-1,1]){ cyl(.03,.035,.3,mBrass,s*.09,ft+1.05,fz,g,8); } box(.05,.02,.5,mIron,0,ft+1.2,fz-.1,g);
+  for(let i=0;i<9;i++){ for(const s of[-1,1]) rv.push([s*.635,.85+i*(ft-.95)/8,fz+.44],[s*.635,.85+i*(ft-.95)/8,fz-.44]); }
+  const fd=cyl(.19,.19,.04,mIron,0,1.45,fz-.49,g,18); fd.rotation.x=Math.PI/2; box(.04,.32,.03,mBrass,.25,by+.2,fz-.5,g).rotation.z=-.5;
+  /* 대틀, 발판, 난간 */
+  for(const s of[-1,1]){ box(.05,.3,L+2.5,mIron,s*.52,.9,-.25,g); const hr=cyl(.016,.016,L*.92,mBrass,s*(R+.1),by+.18,0,g,6); hr.rotation.x=Math.PI/2;
+    for(let i=0;i<3;i++){ const st=cyl(.012,.012,.12,mBrass,s*(R+.05),by+.16,-L*.4+i*L*.4,g,5); st.rotation.z=Math.PI/2; } }
+  box(1.75,.06,.85,mOak,0,1.08,fz-.9,g);
+  for(const s of[-1,1]){ for(const z of[fz-.52,fz-1.3]) cyl(.02,.02,.85,mIron,s*.84,1.53,z,g,6); const tr=cyl(.02,.02,.8,mBrass,s*.84,1.95,fz-.91,g,6); tr.rotation.x=Math.PI/2; }
+  buffers(g,L/2+1.0,1);
+  box(.16,.22,.16,mIron,0,1.24,L/2+1.0,g); const ln=cyl(.055,.055,.02,M(0xfff0c0,{emissive:0xffc860,emissiveIntensity:.5}),0,1.24,L/2+1.09,g,12); ln.rotation.x=Math.PI/2;
+  /* 차축, 바퀴, 판스프링 */
+  c.axles.forEach((a,i)=>{ const miss=i===0&&c.missingFront;
+    for(const s of[-1,1]){ if(miss&&s<0) continue; const w=wheel(a.r,wp,a.drive); w.position.set(s*.72,a.r,a.z); w.rotation.y=s*Math.PI/2; g.add(w);
+      box(.06,.5,.24,mIron,s*.52,a.r+.18,a.z,g); box(.11,.17,.19,mBrass,s*.58,a.r,a.z,g);
+      [.72,.6,.48,.36].forEach((len,k)=>box(.055,.02,len,mTyre,s*.52,a.r+.42+k*.022,a.z,g));
+      if(a.drive){ const sp=mesh(new T.TorusGeometry(a.r+.1,.028,6,28,Math.PI),mBrass,s*.74,a.r,a.z,g); sp.rotation.y=Math.PI/2; } }
+    if(miss){ const st=cyl(.07,.07,.34,mTyre,.5,a.r,a.z,g,14); st.rotation.z=Math.PI/2; const ff=mesh(new T.CircleGeometry(.07,16),M(0xcfd4d2,{roughness:.6,metalness:.3}),.329,a.r,a.z,g); ff.rotation.y=-Math.PI/2; ff.castShadow=false; }
+    else { const ax=cyl(.07,.07,1.44,mTyre,0,a.r,a.z,g,14); ax.rotation.z=Math.PI/2; } });
+  rivets(rv,g); return g; }
+function tender(color){ const g=new T.Group(), paint=M(color,{metalness:.2,roughness:.5}), wp=M(0x7a2a22,{roughness:.55});
+  box(1.5,.22,2.7,mIron,0,.78,0,g); box(1.62,.72,2.5,paint,0,1.26,0,g); box(1.72,.06,2.6,mBrass,0,1.64,0,g); box(1.3,.3,1.6,mChar,0,1.55,-.2,g);
+  for(let i=0;i<22;i++){ const k=mesh(new T.DodecahedronGeometry(rr(.09,.17),0),M(0x25262a,{roughness:.9,flatShading:true}),rr(-.55,.55),1.72+rr(0,.14),rr(-.9,.5),g); k.rotation.set(rr(0,3),rr(0,3),0); }
+  box(.5,.3,.3,mOak,.45,1.82,1.0,g); const bh=cyl(.02,.02,.7,mIron,-.6,1.95,1.1,g,6); mesh(new T.TorusGeometry(.12,.018,6,14),mIron,-.6,2.3,1.1,g).rotation.x=Math.PI/2;
+  for(const z of[-.8,.8]){ for(const s of[-1,1]){ const w=wheel(.46,wp); w.position.set(s*.72,.46,z); w.rotation.y=s*Math.PI/2; g.add(w); box(.11,.17,.19,mBrass,s*.58,.46,z,g); [.6,.48,.36].forEach((len,k)=>box(.055,.02,len,mTyre,s*.6,.72+k*.022,z,g)); }
+    const ax=cyl(.06,.06,1.44,mTyre,0,.46,z,g,12); ax.rotation.z=Math.PI/2; }
+  buffers(g,-1.4,-1); return g; }
+function carriage(c,burnt){ const g=new T.Group(), m=burnt?mChar:M(c,{roughness:.6});
+  if(burnt){ box(2.1,.2,5,mChar,0,.9,0,g); for(const x of[-1,1])for(const z of[-2.3,-.8,.8,2.3]) if(rnd()<.7) box(.12,rr(.6,1.7),.12,mChar,x,1.6,z,g).rotation.z=rr(-.3,.3);
+  } else { box(2.2,1.7,5,m,0,1.85,0,g); box(2.4,.14,5.2,M(0x2c2a28),0,2.78,0,g); for(const x of[-1.11,1.11])for(let i=0;i<4;i++) box(.04,.6,.75,M(0x1a2228,{metalness:.6,roughness:.2}),x,2.1,-1.8+i*1.2,g); box(2.24,.1,5.02,M(0xd8b24a),0,1.5,0,g); box(2.1,.2,5.2,mIron,0,.9,0,g); }
+  for(const z of[-1.6,1.6])for(const s of[-1,1]){ const w=wheelS(.45); w.position.set(s*.72,.45,z); g.add(w);} return g; }
+/* 잔해 배치 */
+const lead = loco({len:2.5,r:.58,by:1.72,ch:1.8,domeZ:.15,color:0x24503a,wheel:0x7a2a22,missingFront:true,axles:[{z:1.05,r:.5},{z:-.68,r:.8,drive:true}]}); lead.position.set(1.7,-.25,20.5); lead.rotation.set(.1,.5,.38); scene.add(lead); col(1.7,20.5,2.4); col(2.6,22.4,1.6); col(.8,18.6,1.8);
+const second = loco({len:3.3,r:.62,by:1.8,ch:1.7,domeZ:.45,color:0x1f3d5c,wheel:0x23492e,axles:[{z:1.5,r:.5},{z:.05,r:.86,drive:true},{z:-1.25,r:.5}]}); second.position.set(.5,.95,13.8); second.rotation.set(-.24,-.12,-.08); scene.add(second); col(.5,13.8,2.3); col(.4,16,1.8); col(.6,11.4,1.9);
+{ const t1=tender(0x24503a); t1.position.set(.1,.35,17.2); t1.rotation.set(.12,.8,-.5); scene.add(t1); const t2=tender(0x1f3d5c); t2.position.set(.5,.55,10.3); t2.rotation.set(-.12,-.22,.16); scene.add(t2);
+  for(let i=0;i<26;i++) mesh(new T.DodecahedronGeometry(rr(.07,.15),0),M(0x25262a,{roughness:.9,flatShading:true}),rr(-2.6,-.4),.08,rr(16,19.5),scene).rotation.set(rr(0,3),rr(0,3),0); }
+[[.9,1.5,8.2,.3,.5,.5],[-1.6,.5,4.6,-.1,-.7,-.3],[1.3,2.1,3.2,.5,1.1,.2],[.2,.2,-1.5,0,.25,.12],[1.7,.9,-5.4,-.12,-.2,.05]].forEach(([x,y,z,a,b,c])=>{ const g=carriage(0,true); g.position.set(x,y,z); g.rotation.set(a,b,c); scene.add(g); col(x,z,2.1); col(x+Math.sin(b)*1.8,z+Math.cos(b)*1.8,1.5); col(x-Math.sin(b)*1.8,z-Math.cos(b)*1.8,1.5); });
+for(let i=0;i<11;i++){ const z=-16.5-i*5.5, g=carriage([0x2f5a3c,0x7a2f28,0x2c4a6e][i%3]); g.position.set(0,0,z); if(i===0) g.rotation.set(0,.06,.05); scene.add(g); col(0,z,1.6); col(0,z+1.9,1.5); col(0,z-1.9,1.5); }
+for(let i=0;i<40;i++){ const b=box(rr(.2,1.4),rr(.08,.3),rr(.1,.5),rnd()<.6?mChar:mWood,rr(-6,6),.1,rr(-6,24),scene); b.rotation.set(rr(-.2,.2),rr(0,6),rr(-.2,.2)); b.position.y=gh(b.position.x,b.position.z)+.1; }
+/* 증거: 차축 조각 */
+function fracTex(){ const N=1024, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'), R=N/2, S=R/.14;
+  const ox=R+(-.1269)*S, oy=R-(-.0462)*S, RF=.205*S;
+  x.fillStyle='#2a3036'; x.fillRect(0,0,N,N); x.save(); x.beginPath(); x.arc(R,R,R-2,0,7); x.clip();
+  x.fillStyle='#c4c9c8'; x.fillRect(0,0,N,N);
+  for(let i=0;i<3400;i++){ const px=rr(0,N), py=rr(0,N); if(Math.hypot(px-ox,py-oy)<RF+6) continue; const z=rr(4,15), g=Math.floor(rr(40,255)); x.fillStyle=`rgba(${g},${g},${Math.min(255,g+8)},${rr(.25,.8)})`; x.beginPath(); for(let k=0;k<4;k++){ const b=k*1.57+rnd(); x.lineTo(px+z*Math.cos(b),py+z*Math.sin(b)); } x.fill(); }
+  for(let i=0;i<500;i++){ const px=rr(0,N), py=rr(0,N); if(Math.hypot(px-ox,py-oy)<RF+6) continue; x.fillStyle='rgba(255,255,255,.9)'; x.fillRect(px,py,2,2); }
+  const g=x.createRadialGradient(ox,oy,0,ox,oy,RF); g.addColorStop(0,'#3e464c'); g.addColorStop(1,'#596268'); x.fillStyle=g; x.beginPath(); x.arc(ox,oy,RF,0,7); x.fill();
+  for(let i=0;i<1200;i++){ const a=rr(0,6.28), r=Math.sqrt(rnd())*RF; x.fillStyle=`rgba(${rnd()<.5?20:150},${rnd()<.5?24:160},${rnd()<.5?28:168},${rr(.04,.1)})`; x.fillRect(ox+Math.cos(a)*r,oy+Math.sin(a)*r,rr(2,8),rr(1,3)); }
+  for(let k=1;k<=16;k++){ const r=RF*Math.pow(k/16,.85); x.strokeStyle=`rgba(10,14,18,${.35+.35*(k%3===0)})`; x.lineWidth=k%3===0?3.5:2; x.beginPath(); x.arc(ox,oy,r,0,7); x.stroke();
+    x.strokeStyle='rgba(170,180,186,.22)'; x.lineWidth=1.5; x.beginPath(); x.arc(ox,oy,r-4,0,7); x.stroke(); }
+  for(let i=0;i<14;i++){ const a=Math.atan2(R-oy,R-ox)+rr(-1.2,1.2); x.strokeStyle='rgba(10,14,18,.5)'; x.lineWidth=2; x.beginPath(); x.moveTo(ox+Math.cos(a)*8,oy+Math.sin(a)*8); x.lineTo(ox+Math.cos(a)*rr(40,90),oy+Math.sin(a)*rr(40,90)); x.stroke(); }
+  x.restore(); x.strokeStyle='rgba(8,12,16,.85)'; x.lineWidth=6; x.beginPath(); x.arc(R,R,R-3,0,7); x.stroke();
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; }
+{ const g=new T.Group(); box(.5,.9,.5,mWood,0,.45,-.5,g); box(.5,.9,.5,mWood,0,.45,.6,g);
+  const a=cyl(.2,.2,1.5,mIron,0,1.12,0,g,24); a.rotation.x=Math.PI/2; const j=cyl(.14,.14,.25,mIron,0,1.12,-.87,g,24); j.rotation.x=Math.PI/2;
+  const _tl=new T.TextureLoader(), ft=_tl.load('img/frac1_c.jpg'), fn=_tl.load('img/frac1_n.png'), fr=_tl.load('img/frac1_r.jpg'); ft.encoding=T.sRGBEncoding; ft.anisotropy=fn.anisotropy=8;
+  const f=mesh(new T.CircleGeometry(.14,96), new T.MeshStandardMaterial({map:ft,normalMap:fn,normalScale:new T.Vector2(1.4,1.4),roughnessMap:fr,roughness:1,metalness:.55,emissive:0xffffff,emissiveMap:ft,emissiveIntensity:.06}),0,1.12,-1.0,g); f.rotation.y=Math.PI; f.castShadow=false; fracFace=f;
+  const w=wheel(.5,M(0x7a2a22,{roughness:.55})); w.position.set(0,1.12,.55); w.rotation.y=0; g.add(w); g.position.set(-8,0,-7.3); g.rotation.y=-Math.PI/2; scene.add(g); }
+/* 천막, 탁자 */
+function tent(x,z,ry){ const g=new T.Group(); for(const a of[-1.8,1.8])for(const b of[-1.5,1.5]) cyl(.05,.05,2.4,mWood,a,1.2,b,g,6);
+  const r=mesh(new T.ConeGeometry(3,1.3,4),mCanvas,0,3.05,0,g); r.rotation.y=Math.PI/4; r.scale.set(1,1,.86); box(3.6,2.3,.04,mCanvas,0,1.25,-1.52,g);
+  box(2.2,.08,.9,mWood,0,.95,-.6,g); for(const a of[-1,1])for(const b of[-.95,-.25]) box(.08,.95,.08,mWood,a,.47,b,g); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g); col(x-Math.sin(ry)*-.6,z+Math.cos(ry)*-.6,1.3); return g; }
+const tLog=tent(11.2,-22,-Math.PI/2), tRep=tent(11.2,-31,-Math.PI/2), tLab=tent(-11,-18.5,Math.PI/2);
+box(.3,.05,.4,M(0xf3ead2),-.4,1.02,-.6,tLog); box(.3,.08,.4,M(0x6e2a22),.3,1.03,-.6,tLog); box(.5,.03,.7,M(0xf3ead2),0,1.0,-.6,tRep);
+/* ===== 방탈출 소품: 증거 창고, 운행표, 공구함, 잔해 더미, 서류함, 보고 상자, 회전 굽힘 모형 ===== */
+const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>18&&x<24&&z>-46&&z<-41, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
+let shedLamp=null;
+const mPlank=new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=256; const x=c.getContext('2d'); x.fillStyle='#6a4e33'; x.fillRect(0,0,256,256);
+  for(let i=0;i<8;i++){ x.fillStyle=`rgba(${rnd()<.5?30:120},${rnd()<.5?20:80},10,.25)`; x.fillRect(i*32,0,32,256); x.fillStyle='rgba(20,12,6,.7)'; x.fillRect(i*32,0,2,256); }
+  for(let i=0;i<900;i++){ x.fillStyle=`rgba(20,12,6,${rr(.05,.2)})`; x.fillRect(rr(0,256),rr(0,256),rr(1,2),rr(6,30)); }
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(2,1); return t; })(), roughness:.95});
+function wallCol(){} /* 벽은 자동 충돌 상자가 맡는다 */
+const shedRoof=new T.Group(), shedDoor=new T.Group(), doorCols=[];
+{ const g=new T.Group(); scene.add(g);
+  box(.14,2.8,6,mPlank,-10,1.4,-6,g); box(7,2.8,.14,mPlank,-6.5,1.4,-3,g); box(7,2.8,.14,mPlank,-6.5,1.4,-9,g);
+  box(.14,2.8,1.9,mPlank,-3,1.4,-8.05,g); box(.14,2.8,1.9,mPlank,-3,1.4,-3.95,g); box(.14,.6,2.2,mPlank,-3,2.5,-6,g);
+  for(const [x,z] of[[-10,-3],[-10,-9],[-3,-3],[-3,-9],[-3,-7.1],[-3,-4.9]]) box(.22,3,.22,M(0x3e2c1c),x,1.5,z,g);
+  box(.06,.6,.9,M(0x1a1410),-10.02,1.8,-6,g);
+  wallCol(-10,-9,-10,-3); wallCol(-10,-3,-3,-3); wallCol(-10,-9,-3,-9); wallCol(-3,-9,-3,-7.1); wallCol(-3,-4.9,-3,-3);
+  shedRoof.position.set(-6.5,2.8,-6); g.add(shedRoof); for(const s of[-1,1]){ const r=box(7.8,.12,3.5,M(0x3a332c,{roughness:.9}),0,.62,s*1.6,shedRoof); r.rotation.x=s*.36; }
+  shedDoor.position.set(-2.98,0,-7.1); g.add(shedDoor); box(.1,2.3,2.2,mPlank,0,1.15,1.1,shedDoor); for(const y of[.4,1.9]) box(.13,.14,2.1,M(0x3e2c1c),0,y,1.1,shedDoor);
+  const d1=box(.14,.6,.08,M(0x3e2c1c),0,1.15,1.1,shedDoor); d1.rotation.x=.9;
+  const lk=new T.Group(); lk.position.set(.12,1.15,2.0); shedDoor.add(lk); box(.06,.16,.13,mBrass,0,0,0,lk); mesh(new T.TorusGeometry(.045,.012,6,12,Math.PI),mIron,0,.08,0,lk).rotation.y=Math.PI/2; shedDoor.userData.lock=lk;
+  for(const z of[-6.65,-6.2,-5.75,-5.3]){ const c={x:-3,z,r:.3}; colliders.push(c); doorCols.push(c); }
+  const lamp=new T.PointLight(0xffc880,0,11,2); shedLamp=lamp; lamp.position.set(-6.5,2.3,-6); g.add(lamp); const lb=mesh(new T.SphereGeometry(.09,8,6),M(0x3a3028),-6.5,2.3,-6,g); lb.castShadow=false; shedLamp.userData.bulb=lb;
+  box(1.8,.08,.9,mWood,-8,.95,-4.2,g); for(const a of[-.8,.8])for(const b of[-.35,.35]) box(.07,.95,.07,mWood,-8+a,.47,-4.2+b,g); col(-8,-4.2,.8); col(-8.8,-4.2,.6);
+  box(1.6,.08,1,mWood,-8,.95,-7.3,g); }
+let shedOpenT=-1;
+function openShed(){ NAV.dirty=true; shedOpenT=0; doorCols.forEach(c=>{ const i=colliders.indexOf(c); if(i>=0) colliders.splice(i,1); }); if(shedDoor.userData.lock) shedDoor.userData.lock.visible=false; blip(240,.5,'sawtooth',.08); }
+/* 회전 굽힘 모형 */
+const crankAxle=new T.Group();
+{ const g=new T.Group(); g.position.set(-8,1.0,-4.2); scene.add(g); for(const s of[-1,1]){ box(.08,.4,.25,mIron,s*.55,.2,0,g); }
+  crankAxle.position.set(0,.4,0); g.add(crankAxle); const a=cyl(.07,.07,1.3,mTyre,0,0,0,crankAxle,16); a.rotation.z=Math.PI/2; const dt=mesh(new T.SphereGeometry(.03,8,6),M(0xe04a3a,{emissive:0x801a10,emissiveIntensity:.6}),0,.07,0,crankAxle);
+  const gr=cyl(.16,.16,.05,mBrass,.62,0,0,crankAxle,12); gr.rotation.z=Math.PI/2; for(let i=0;i<12;i++){ const tt=box(.05,.06,.05,mBrass,.62,Math.cos(i*Math.PI/6)*.18,Math.sin(i*Math.PI/6)*.18,crankAxle); tt.rotation.x=i*Math.PI/6; } crankAxle.userData.gear=[gr]; crankAxle.children.slice(-12).forEach(c=>crankAxle.userData.gear.push(c)); crankAxle.userData.gear.forEach(c=>c.visible=false);
+  const hd=box(.04,.3,.04,mIron,.7,-.12,0,crankAxle); const kn=cyl(.03,.03,.14,mOak,.75,-.26,0,crankAxle,8); kn.rotation.z=Math.PI/2; }
+/* 운행표 */
+const TRAINS=[['312','15 h 30',2,false],['418','17 h 00',1,false],['527','17 h 30',2,true],['634','18 h 00',2,true],['709','19 h 00',1,false]];
+const boardTex=(()=>{ const c=document.createElement('canvas'); c.width=512; c.height=384; const x=c.getContext('2d'); x.fillStyle='#e9e0c8'; x.fillRect(0,0,512,384); x.strokeStyle='#3a2a1a'; x.lineWidth=6; x.strokeRect(8,8,496,368);
+  x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 28px serif'; x.fillText('Rive Gauche  →  Paris',256,50); x.font='20px serif'; x.fillText('dimanche 8 mai 1842',256,80);
+  x.textAlign='left'; x.font='bold 18px serif'; x.fillText('Nº      départ      loc.',60,118); x.font='22px serif';
+  TRAINS.forEach((t,i)=>{ const y=156+i*44; x.fillStyle='#2a1d12'; x.fillText(t[0],60,y); x.fillText(t[1],150,y); x.fillText('●'.repeat(t[2]),280,y); if(t[3]){ x.fillStyle='#8a2418'; x.fillText('★ fête',360,y); } });
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+{ const g=new T.Group(); g.position.set(4.6,0,-33.6); g.rotation.y=Math.PI*.92; scene.add(g); for(const s of[-1,1]) cyl(.05,.06,2.3,mWood,s*.7,1.15,0,g,8);
+  box(1.7,1.3,.06,mWood,0,1.65,0,g); const p=mesh(new T.PlaneGeometry(1.55,1.16),new T.MeshStandardMaterial({map:boardTex,roughness:.9}),0,1.65,.035,g); p.castShadow=false; col(4.6,-33.6,.8); }
+/* 공구함 */
+const toolLid=new T.Group();
+{ const g=new T.Group(); g.position.set(3.9,0,8.2); g.rotation.y=.4; scene.add(g); const mBox=M(0x3c5a4a,{metalness:.4,roughness:.6});
+  box(.9,.42,.5,mBox,0,.21,0,g); toolLid.position.set(0,.42,-.25); g.add(toolLid); box(.92,.06,.52,mBox,0,.03,.26,toolLid); box(.3,.04,.06,mIron,0,.08,.26,toolLid);
+  const lk=new T.Group(); lk.position.set(0,.3,.27); g.add(lk); box(.16,.12,.05,mBrass,0,0,0,lk); for(let i=0;i<4;i++){ const w=cyl(.02,.02,.03,mIron,-.045+i*.03,-.01,.03,lk,8); w.rotation.x=Math.PI/2; } toolLid.userData.lock=lk;
+  const kk=new T.Group(); kk.position.set(.15,.45,0); g.add(kk); box(.14,.04,.09,M(0x8a2418),0,0,0,kk); box(.12,.042,.07,M(0xe9dcc0),0,.001,0,kk); kk.visible=false; toolLid.userData.key=kk;
+  col(3.9,8.2,.6); }
+let toolOpenT=-1;
+function openToolbox(){ toolOpenT=0; toolLid.userData.lock.visible=false; }
+/* 잔해 더미와 확대경 반짝임 */
+const lensGlint=new T.Sprite(new T.SpriteMaterial({map:glowTex('rgba(255,250,220,1)','rgba(255,240,200,0)'),blending:T.AdditiveBlending,depthWrite:false}));
+{ const g=new T.Group(); g.position.set(-4.6,0,1.4); scene.add(g); for(let i=0;i<16;i++){ const b=box(rr(.6,1.6),rr(.06,.14),rr(.1,.25),rnd()<.6?mChar:mWood,rr(-.6,.6),rr(.05,.5),rr(-.6,.6),g); b.rotation.set(rr(-.5,.5),rr(0,3),rr(-.5,.5)); }
+  for(let i=0;i<6;i++) mesh(new T.DodecahedronGeometry(rr(.1,.2),0),M(0x25262a,{flatShading:true}),rr(-.7,.7),.1,rr(-.7,.7),g); lensGlint.position.set(.3,.35,.2); lensGlint.scale.set(.45,.45,1); g.add(lensGlint); col(-4.6,1.4,.9); }
+/* 서류함 (서기 천막) */
+const chestLid=new T.Group();
+{ const g=new T.Group(); g.position.set(.6,.99,-.6); tLog.add(g); const mC=M(0x5a3a22,{roughness:.7}); box(.5,.26,.36,mC,0,.13,0,g); chestLid.position.set(0,.26,-.18); g.add(chestLid); box(.52,.06,.38,mC,0,.03,.18,chestLid);
+  for(const x of[-.2,.2]) box(.03,.27,.37,mBrass,x,.13,0,g); const lk=box(.12,.12,.04,mBrass,0,.18,.2,g); chestLid.userData.lock=lk; }
+let chestOpenT=-1;
+/* 보고 상자 (조사위원회 천막) */
+{ const g=new T.Group(); g.position.set(0,.99,-.6); tRep.add(g); box(.7,.3,.45,M(0x2c3a4a,{roughness:.5,metalness:.3}),0,.15,0,g); for(let i=0;i<3;i++){ const d=cyl(.05,.05,.04,mBrass,-.2+i*.2,.2,.24,g,14); d.rotation.x=Math.PI/2; } }
+
+/* ===== 역무실 (잠긴 건물) ===== */
+const officeRoof=new T.Group(), officeDoor=new T.Group(), officeDoorCols=[], officeLamp=new T.Group();
+const mStone=M(0xb3a58c,{roughness:.95}), mTrim=M(0x4a3a2a,{roughness:.8});
+const tableTex=(()=>{ const c=document.createElement('canvas'); c.width=384; c.height=288; const x=c.getContext('2d'); x.fillStyle='#eee3c6'; x.fillRect(0,0,384,288); x.strokeStyle='#3a2a1a'; x.lineWidth=4; x.strokeRect(6,6,372,276);
+  x.fillStyle='#2a1d12'; x.font='bold 22px serif'; x.textAlign='center'; x.fillText('Tours de roue',192,40); x.font='16px serif'; for(let i=0;i<4;i++){ x.fillRect(40,70+i*48,304,1.5); } for(let i=0;i<4;i++) x.fillRect(40+i*101,70,1.5,144);
+  x.font='15px serif'; x.fillText('km →',90,96); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=340; const x=c.getContext('2d'); x.fillStyle='#e8dcbd'; x.fillRect(0,0,256,340); x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 26px serif'; x.fillText('ALMANACH',128,44); x.font='20px serif'; x.fillText('1842 · MAI',128,76);
+  x.font='17px serif'; [['7','4 h 30','19 h 21'],['8','4 h 29','19 h 23'],['9','4 h 27','19 h 24']].forEach((r,i)=>{ x.fillText(r[0]+' mai   ☀ '+r[1]+'   ☾ '+r[2],128,130+i*40); }); x.strokeStyle='#8a2418'; x.lineWidth=3; x.strokeRect(14,150,228,30);
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+{ const g=new T.Group(), H=3; g.position.set(21,gh(21,-43.5),-43.5); scene.add(g);
+  box(.22,H,5,mStone,3,H/2,0,g); box(6,H,.22,mStone,0,H/2,2.5,g); box(6,H,.22,mStone,0,H/2,-2.5,g);
+  for(const sz of[-1,1]) box(.22,H,1.8,mStone,-3,H/2,sz*1.6,g); box(.22,.6,1.4,mStone,-3,H-.3,0,g);
+  box(6.1,.04,5.1,M(0x6a5a48,{roughness:.9}),0,.02,0,g).userData.nocol=true;
+  for(const [x,z] of[[-3,-2.5],[-3,2.5],[3,-2.5],[3,2.5],[-3,-.7],[-3,.7]]) box(.28,H+.05,.28,mTrim,x,H/2,z,g);
+  const win=box(1.2,.9,.06,M(0x9fb7c4,{roughness:.15,metalness:.3,emissive:0x40382a,emissiveIntensity:.4}),0,1.8,2.62,g); win.userData.nocol=true; box(1.35,.08,.1,mTrim,0,1.33,2.64,g).userData.nocol=true;
+  const sign=new T.Mesh(new T.PlaneGeometry(1.8,.4),new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=360; c.height=80; const x=c.getContext('2d'); x.fillStyle='#24323a'; x.fillRect(0,0,360,80); x.fillStyle='#e9dcc0'; x.font='bold 34px serif'; x.textAlign='center'; x.fillText('BUREAU DE GARE',180,52); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })(),roughness:.8}));
+  sign.position.set(-3.13,H-.2,0); sign.rotation.y=-Math.PI/2; g.add(sign);
+  const alm=new T.Mesh(new T.PlaneGeometry(.6,.8),new T.MeshStandardMaterial({map:almTex,roughness:.9})); alm.position.set(-3.13,1.6,-1.6); alm.rotation.y=-Math.PI/2; g.add(alm);
+  officeRoof.position.set(0,H,0); g.add(officeRoof); for(const s2 of[-1,1]){ const r2=box(6.8,.14,3.1,M(0x5a3a2c,{roughness:.9}),0,.7,s2*1.35,officeRoof); r2.rotation.x=s2*.42; }
+  officeDoor.position.set(-3,0,-.7); officeDoor.userData.nocol=true; g.add(officeDoor); box(.08,2.35,1.4,mPlank,0,1.17,.7,officeDoor); box(.1,.12,1.3,mTrim,0,.5,.7,officeDoor); box(.1,.12,1.3,mTrim,0,1.9,.7,officeDoor);
+  const lk=new T.Group(); lk.position.set(-.08,1.15,1.2); officeDoor.add(lk); box(.06,.2,.16,mBrass,0,0,0,lk); for(let i=0;i<3;i++){ const w=cyl(.022,.022,.03,mIron,-.03,.0,-.04+i*.04,lk,8); w.rotation.z=Math.PI/2; } officeDoor.userData.lock=lk;
+  for(const z of[-44.1,-43.5,-42.9]){ const c={x:18,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
+  const il=new T.PointLight(0xffd9a0,.9,9,2); il.position.set(.5,2.4,0); g.add(il);
+  /* 책상과 장부 */ box(1.7,.08,.85,mWood,1.2,.9,1.6,g); for(const a of[-.75,.75])for(const b of[-.35,.35]) box(.07,.9,.07,mWood,1.2+a,.45,1.6+b,g);
+  box(.42,.07,.3,M(0x5a2a1a),1.0,.98,1.55,g); box(.4,.02,.28,M(0xe9dcc0),1.0,1.02,1.55,g); cyl(.03,.03,.1,M(0x1a1a1a),1.5,1.0,1.75,g,8);
+  /* 금고 */ box(.8,1.05,.75,M(0x2a2e33,{metalness:.6,roughness:.4}),2.45,.53,-1.75,g); const dial=cyl(.1,.1,.05,mBrass,2.03,.75,-1.75,g,20); dial.rotation.z=Math.PI/2; box(.04,.18,.05,mBrass,2.05,.45,-1.75,g);
+  /* 환산표 */ const tb=new T.Mesh(new T.PlaneGeometry(1.2,.9),new T.MeshStandardMaterial({map:tableTex,roughness:.9})); tb.position.set(-1.2,1.7,-2.37); g.add(tb);
+  /* 벽걸이 램프 */ officeLamp.position.set(-2,1.65,2.25); g.add(officeLamp); cyl(.09,.11,.04,mBrass,0,0,0,officeLamp,10); cyl(.07,.07,.2,M(0xd9e4e8,{transparent:true,opacity:.55,roughness:.1}),0,.12,0,officeLamp,10); cyl(.05,.09,.05,mBrass,0,.25,0,officeLamp,10); mesh(new T.TorusGeometry(.05,.01,6,10),mIron,0,.32,0,officeLamp);
+  box(.04,.04,.2,mIron,0,.4,.1,officeLamp);
+  /* 기관차 명판 */ const pl=new T.Mesh(new T.PlaneGeometry(.7,.35),new T.MeshStandardMaterial({color:0x8a6a2a,metalness:.7,roughness:.35})); pl.position.set(2.88,1.7,.9); pl.rotation.y=-Math.PI/2; g.add(pl); }
+let officeOpenT=-1;
+function openOffice(){ officeOpenT=0; officeDoorCols.forEach(c=>{ const i=colliders.indexOf(c); if(i>=0) colliders.splice(i,1); }); officeDoor.userData.lock.visible=false; try{ NAV.dirty=true; }catch(e){} blip(240,.5,'sawtooth',.08); }
+{ const g=new T.Group(); box(.7,.12,.5,mIron,0,.06,0,g); for(const s of[-1,1]) cyl(.04,.04,1.8,mIron,s*.25,.95,0,g,8); box(.7,.12,.3,mIron,0,1.85,0,g); box(.6,.1,.25,mIron,0,1.2,0,g); cyl(.035,.035,.5,M(0x9aa0a6,{metalness:.9,roughness:.3}),0,.9,0,g,8); const h=mesh(new T.TorusGeometry(.22,.025,6,16),mBrass,.45,1.85,0,g); h.rotation.y=Math.PI/2; g.position.set(-10,0,-16.6); scene.add(g); col(-10,-16.6,.6);
+  const k=new T.Group(); box(1.4,.08,.7,mWood,0,.9,0,k); for(const a of[-.6,.6])for(const b of[-.28,.28]) box(.07,.9,.07,mWood,a,.45,b,k);
+  [0x7fb8d6,0xd6b77f,0x9ad67f].forEach((c,i)=>{ cyl(.06,.09,.22,M(c,{transparent:true,opacity:.7,roughness:.1}),-.4+i*.4,1.05,0,k,10); }); k.position.set(-8.8,0,-20.6); k.rotation.y=.4; scene.add(k); col(-8.8,-20.6,.8); }
+/* 불씨, 연기, 빛 */
+function glowTex(inner,outer){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,inner); g.addColorStop(1,outer); x.fillStyle=g; x.fillRect(0,0,64,64); return new T.CanvasTexture(c); }
+const smokeN=140, sPos=new Float32Array(smokeN*3), sLife=new Float32Array(smokeN), sSrc=[[.9,2,8.2],[-1.6,1,4.6],[1.3,2.6,3.2],[.5,2.4,13],[1.7,1.6,20]];
+for(let i=0;i<smokeN;i++) sLife[i]=rnd();
+const smokeG=new T.BufferGeometry(); smokeG.setAttribute('position', new T.BufferAttribute(sPos,3));
+const smoke=new T.Points(smokeG, new T.PointsMaterial({map:glowTex('rgba(70,62,58,.55)','rgba(70,62,58,0)'), size:7, transparent:true, depthWrite:false, sizeAttenuation:true})); smoke.frustumCulled=false; scene.add(smoke);
+const embN=160, ePos=new Float32Array(embN*3), eLife=new Float32Array(embN); for(let i=0;i<embN;i++) eLife[i]=rnd();
+const embG=new T.BufferGeometry(); embG.setAttribute('position', new T.BufferAttribute(ePos,3));
+const embers=new T.Points(embG, new T.PointsMaterial({map:glowTex('rgba(255,190,90,1)','rgba(255,90,20,0)'), size:.28, transparent:true, depthWrite:false, blending:T.AdditiveBlending})); embers.frustumCulled=false; scene.add(embers);
+const fires=[[.9,1.4,8],[-1.4,.9,4.4],[1,1.2,2.6]].map(([x,y,z])=>{ const l=new T.PointLight(0xff7a2a,2.2,16,2); l.position.set(x,y,z); scene.add(l);
+  const s=new T.Sprite(new T.SpriteMaterial({map:glowTex('rgba(255,170,70,.9)','rgba(255,80,10,0)'),blending:T.AdditiveBlending,depthWrite:false})); s.position.set(x,y-.3,z); s.scale.set(2.6,2.2,1); scene.add(s); return {l,s}; });
+{ const n=300, p=new Float32Array(n*3); for(let i=0;i<n;i++){ p[i*3]=rr(-18,18); p[i*3+1]=rr(.3,7); p[i*3+2]=rr(-50,45);} const g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(p,3));
+  scene.add(new T.Points(g,new T.PointsMaterial({map:glowTex('rgba(255,235,200,.8)','rgba(255,235,200,0)'),size:.12,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))); }
+
+/* ================= 캐릭터 ================= */
+function person(o){ const g=new T.Group(), body=new T.Group(); g.add(body);
+  const mc=M(o.coat), mp=M(o.pants||0x2a2a30), ms=M(o.skin||0xe2b594,{roughness:.7}), mh=M(o.hat||0x17171a);
+  const leg=s=>{ const p=new T.Group(); p.position.set(s*.11,.9,0); cyl(.085,.075,.9,mp,0,-.45,0,p,8); box(.14,.1,.28,M(0x1a1512),0,-.86,.05,p); body.add(p); return p; };
+  const arm=s=>{ const p=new T.Group(); p.position.set(s*.29,1.46,0); cyl(.07,.06,.62,mc,0,-.31,0,p,8); mesh(new T.SphereGeometry(.065,8,6),ms,0,-.65,0,p); body.add(p); return p; };
+  const L={legL:leg(-1),legR:leg(1),armL:arm(-1),armR:arm(1)};
+  cyl(.2,.24,.62,mc,0,1.22,0,body,10); if(o.skirt) cyl(.25,.5,.95,mc,0,.5,0,body,12); else cyl(.25,.31,.42,mc,0,.78,0,body,10);
+  if(o.sash) box(.5,.07,.3,M(o.sash),0,1.0,0,body);
+  const head=mesh(new T.SphereGeometry(.14,14,12),ms,0,1.68,0,body); cyl(.06,.06,.1,ms,0,1.55,0,body,8);
+  if(o.hatType==='top'){ cyl(.13,.125,.24,mh,0,1.9,0,body,14); cyl(.21,.21,.025,mh,0,1.79,0,body,16); }
+  else if(o.hatType==='kepi'){ cyl(.13,.145,.14,mh,0,1.84,0,body,12); box(.18,.02,.14,mh,0,1.78,.14,body); }
+  else if(o.hatType==='bonnet'){ const b=mesh(new T.SphereGeometry(.17,12,10),mh,0,1.7,-.04,body); b.scale.set(1,1,1.1); }
+  else { const c=mesh(new T.SphereGeometry(.15,12,8,0,7,0,1.5),mh,0,1.72,0,body); box(.2,.02,.13,mh,0,1.74,.14,body); }
+  if(o.beard) mesh(new T.SphereGeometry(.09,8,6),M(0x4a3a2c),0,1.6,.09,body);
+  if(o.sling){ L.armL.rotation.set(-1.2,0,.5); box(.3,.2,.06,M(0xefe9dc),-.12,1.25,.2,body); L.sling=true; }
+  if(o.lantern){ const l=new T.Group(); cyl(.07,.07,.16,M(0xffd27a,{emissive:0xffa030,emissiveIntensity:2}),0,-.82,0,l,8); cyl(.085,.085,.03,mIron,0,-.72,0,l,8); L.armR.add(l); }
+  g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } });
+  return Object.assign(L,{g,body,head,ph:rnd()*6,ph0:rnd()*6,spd:0,air:0,amp:0,runB:0,airB:0}); }
+function animate(c,dt,t){ if(c.rig) return animRig(c,dt,t); const run=Math.min(1,c.spd/6.5); c.ph += dt*(3.5+c.spd*1.55)*(c.spd>.1?1:0);
+  const A = c.spd>.1 ? .45+run*.55 : 0, s=Math.sin(c.ph)*A, k=1-Math.pow(.001,dt);
+  if(c.air>0){ c.legL.rotation.x += (.9-c.legL.rotation.x)*k; c.legR.rotation.x += (-.5-c.legR.rotation.x)*k; c.armR.rotation.x += (-2.2-c.armR.rotation.x)*k; if(!c.sling) c.armL.rotation.x += (-2.2-c.armL.rotation.x)*k; }
+  else { c.legL.rotation.x=s; c.legR.rotation.x=-s; c.armR.rotation.x=s*.9; if(!c.sling) c.armL.rotation.x=-s*.9; }
+  c.body.position.y = c.spd>.1 ? Math.abs(Math.cos(c.ph))*.07*(.4+run) : Math.sin(t*1.6+c.ph)*.008;
+  c.body.rotation.x += ((c.spd>.1?.06+run*.2:0)-c.body.rotation.x)*k; }
+
+
+/* ===== 공개 에셋(Quaternius, CC0) 불러오기. 실패하면 도형 캐릭터와 도형 나무를 그대로 쓴다 ===== */
+const gltfLoader = T.GLTFLoader ? new T.GLTFLoader() : null, bufCache = {};
+function loadGLB(file){ if(!gltfLoader) return Promise.reject(new Error('loader'));
+  const b = bufCache[file] || (bufCache[file] = fetch('models/'+file.replace('.glb','.json')).then(r=>{ if(!r.ok) throw new Error(file); return r.json(); }).then(j=>{
+    /* 모델은 glTF JSON과 base64 이진 데이터로 보관하고, 여기서 GLB 컨테이너로 다시 묶는다 */
+    let js=new TextEncoder().encode(JSON.stringify(j.gltf)); const jp=(4-js.length%4)%4, raw=atob(j.bin), bp=(4-raw.length%4)%4, total=12+8+js.length+jp+8+raw.length+bp;
+    const out=new Uint8Array(total), dv=new DataView(out.buffer); dv.setUint32(0,0x46546C67,true); dv.setUint32(4,2,true); dv.setUint32(8,total,true);
+    dv.setUint32(12,js.length+jp,true); dv.setUint32(16,0x4E4F534A,true); out.set(js,20); for(let i=0;i<jp;i++) out[20+js.length+i]=32;
+    const o=20+js.length+jp; dv.setUint32(o,raw.length+bp,true); dv.setUint32(o+4,0x004E4942,true); for(let i=0;i<raw.length;i++) out[o+8+i]=raw.charCodeAt(i); return out.buffer; }));
+  return b.then(buf=>new Promise((res,rej)=>gltfLoader.parse(buf.slice(0),'',res,rej))); }
+const X=new T.Vector3(1,0,0), YV=new T.Vector3(0,1,0), FWD=new T.Vector3(0,0,1), q1=new T.Quaternion(), q3=new T.Quaternion(), va=new T.Vector3(), vb=new T.Vector3();
+function hatMesh(type,color){ const g=new T.Group(), mh=M(color);
+  if(type==='top'){ cyl(.125,.12,.25,mh,0,.1,0,g,16); cyl(.2,.2,.025,mh,0,-.02,0,g,18); cyl(.127,.127,.04,M(0x6b5a2a),0,.01,0,g,16); }
+  else if(type==='kepi'){ cyl(.125,.14,.13,mh,0,.03,0,g,14); box(.18,.02,.13,M(0x111111),0,-.03,.14,g); cyl(.142,.142,.03,M(0xb8322a),0,-.02,0,g,14); }
+  else if(type==='bonnet'){ const b=mesh(new T.SphereGeometry(.17,14,10,0,7,0,1.9),mh,0,-.12,-.03,g); b.scale.set(1.05,1,1.15); }
+  else { const c=mesh(new T.SphereGeometry(.15,12,8,0,7,0,1.45),mh,0,-.1,0,g); box(.2,.02,.14,mh,0,-.08,.15,g); }
+  g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); return g; }
+function upgrade(c, file, o={}){ loadGLB(file).then(gl=>{ const root=gl.scene, rigG=new T.Group(); rigG.add(root);
+  root.traverse(m=>{ if(!m.isMesh) return; m.castShadow=true; m.frustumCulled=false; m.material=m.material.clone(); m.material.roughness=.8; m.material.metalness=0;
+    const n=m.material.name, tag=(m.name+' '+(m.parent?m.parent.name:'')); let col=o.colors&&o.colors[n];
+    if(o.parts) for(const k in o.parts) if(tag.includes(k)&&o.parts[k][n]!==undefined) col=o.parts[k][n];
+    if(col!==undefined) m.material.color.setHex(col); });
+  rigG.updateMatrixWorld(true); const bx=new T.Box3().setFromObject(root), s=(o.h||1.78)/(bx.max.y-bx.min.y); root.scale.multiplyScalar(s); root.position.y-=bx.min.y*s; rigG.updateMatrixWorld(true);
+  const B={}; root.traverse(n=>{ if(n.isBone) B[n.name]=n; }); const R={root, y0:root.position.y};
+  for(const n of ['UpperLegL','UpperLegR','LowerLegL','LowerLegR','UpperArmL','UpperArmR','LowerArmL','LowerArmR','Torso','Head']){ const b=B[n]; if(!b) throw new Error('bone '+n);
+    const qw=b.getWorldQuaternion(new T.Quaternion()), ch=b.children.find(x=>x.isBone), dir=new T.Vector3(0,-1,0);
+    if(ch){ b.getWorldPosition(va); ch.getWorldPosition(vb); dir.copy(vb).sub(va).normalize(); }
+    R[n]={b, rest:b.quaternion.clone(), qw, qwInv:qw.clone().invert(), dir}; }
+  for(const sd of ['L','R']){ const u=R['UpperArm'+sd], l=R['LowerArm'+sd]; u.base=new T.Quaternion().setFromUnitVectors(u.dir, va.set(Math.sign(u.dir.x||1)*.13,-1,0).normalize().clone()); l.ax=new T.Vector3().crossVectors(l.dir,FWD).normalize(); }
+  R.headEnd=B.Head; B.Head.getWorldPosition(va); R.hatUp=(o.h||1.78)-va.y-(o.hat==='top'?.07:o.hat==='kepi'?.06:.0);
+  if(o.hat){ c.hat=hatMesh(o.hat,o.hatColor||0x15161a); c.hat.scale.setScalar(1.22*(o.hatScale||1)); c.g.add(c.hat); }
+  c.g.remove(c.body); c.g.add(rigG); c.rig=R;
+ }).catch(e=>console.warn('Model substitutes: '+file, e&&e.message)); }
+function setB(r,D){ q3.copy(r.qwInv).multiply(D).multiply(r.qw); r.b.quaternion.copy(r.rest).multiply(q3); }
+function animRig(c,dt,t){ const R=c.rig, moving=c.spd>.1, run=Math.min(1,c.spd/6.5), k=1-Math.pow(.0005,dt);
+  if(moving) c.ph += dt*(3.4+c.spd*1.45);
+  c.amp += ((moving?.36+run*.42:0)-c.amp)*k; c.runB += ((moving?run:0)-c.runB)*k; c.airB += ((c.air>0?1:0)-c.airB)*k;
+  const s=Math.sin(c.ph), co=Math.cos(c.ph), A=c.amp, rb=c.runB, ab=c.airB;
+  for(const sd of [1,-1]){ const L=sd>0?'L':'R', sw=sd*s*A;
+    setB(R['UpperLeg'+L], q1.setFromAxisAngle(X, -sw*(1-ab)+ab*(sd>0?-.95:.25)-rb*.14*Math.min(1,A*2)));
+    setB(R['LowerLeg'+L], q1.setFromAxisAngle(X, (.1+Math.max(0,sd*co)*(.8+rb*.9))*Math.min(1,A*2.5)*(1-ab)+ab*(sd>0?1.3:.5)));
+    q1.setFromAxisAngle(X, sw*(.8+rb*.5)*(1-ab)-ab*1.4).multiply(R['UpperArm'+L].base); setB(R['UpperArm'+L], q1);
+    setB(R['LowerArm'+L], q1.setFromAxisAngle(R['LowerArm'+L].ax, .15+Math.min(1,A*2.5)*(.15+rb*1.2)+ab*.6)); }
+  setB(R.Torso, q1.setFromAxisAngle(X, Math.min(1,A*2.5)*(.04+rb*.2)+Math.sin(t*1.5+c.ph0)*.012));
+  setB(R.Head, q1.setFromAxisAngle(YV, (1-Math.min(1,A*3))*Math.sin(t*.5+c.ph0)*(c.path?.12:.4)));
+  R.root.position.y = R.y0 + Math.abs(co)*.05*Math.min(1,A*2.5)*(.4+rb);
+  if(c.hat){ c.g.updateMatrixWorld(true); R.headEnd.getWorldPosition(va); c.g.worldToLocal(va); va.y+=R.hatUp; va.z+=Math.min(1,A*2.5)*(.04+rb*.2)*R.hatUp; c.hat.position.copy(va); c.hat.rotation.x=Math.min(1,A*2.5)*(.04+rb*.2); } }
+function place(file,x,z,h,ry,r){ loadGLB(file).then(gl=>{ const o=gl.scene; o.updateMatrixWorld(true); const b=new T.Box3().setFromObject(o), s=h/(b.max.y-b.min.y); o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-b.min.y*s,z); o.rotation.y=ry||0;
+  o.traverse(m=>{ if(m.isMesh){ m.castShadow=m.receiveShadow=true; } }); scene.add(o); }).catch(()=>{}); if(r) col(x,z,r); }
+Promise.all([1,2,3,4,5].map(i=>loadGLB('CommonTree_'+i+'.glb'))).then(gs=>{ scene.remove(fallbackTrees); let sd=5; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const hs=gs.map(g=>{ g.scene.updateMatrixWorld(true); const b=new T.Box3().setFromObject(g.scene); return b.max.y-b.min.y; });
+  for(let i=0;i<80;i++){ const j=i%5, o=gs[j].scene.clone(true), side=r()<.5?-1:1, x=side*(15+r()*26), z=-84+r()*168, s=(6+r()*5)/hs[j]; o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-.1,z); o.rotation.y=r()*6.28;
+    o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); scene.add(o); } }).catch(()=>{});
+{ let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<34;i++){ const side=r()<.5?-1:1, x=side*(10.5+r()*9), z=-70+r()*130; place(i%3?'Bush_1.glb':(i%2?'Rock_1.glb':'Rock_2.glb'),x,z,i%3?.9+r()*.9:.4+r()*.7,r()*6.28); } }
+place('Cart.glb',7.2,-26.5,1.5,.7,1.4); place('Barrel.glb',9.6,-18.6,.95,0,.5); place('Barrel.glb',10.3,-19.3,.95,1,.5); place('Crate.glb',9.2,-34.2,.8,.3,.6); place('Crate.glb',9.9,-35,.8,1.1,.6); place('Crate.glb',9.5,-34.6,.75,.6); place('Bags.glb',-7.6,-14.2,.7,2,.7); place('Crate.glb',-6.6,-22.4,.8,.2,.6); place('Barrel.glb',8.8,24.6,.95,0,.5); place('Bags.glb',-8.2,23.2,.7,.5,.7);
+
+const player = person({coat:0x2b3f66,pants:0x8d8676,hatType:'top',hat:0x15161a,sash:0xc9973a});
+player.pos = new T.Vector3(2,0,-36); player.vy=0; player.yaw=0; scene.add(player.g);
+upgrade(player,'Suit.glb',{hat:'top',colors:{Suit:0x24365c,Tie:0xc9973a,Hair:0x3a2a1e}});
+const npcs = [];
+function npc(o,x,z,face,path,speed){ const c=person(o); c.g.position.set(x,gh(x,z),z); c.g.rotation.y=face||0; c.path=path; c.i=0; c.wait=rr(0,2); c.v=speed||1.3; scene.add(c.g); npcs.push(c); if(!path) col(x,z,.45); if(o.model) upgrade(c,o.model,o.rig||{}); if(o.bark){ c.bark=o.bark; c.barkT=rr(2,9); c.bub=document.createElement('div'); c.bub.className='lbl bub'; c.bub.hidden=true; $('labels').appendChild(c.bub); } return c; }
+npc({coat:0x6b4a3a,hatType:'cap',hat:0x3a3028,sling:true,model:'Farmer.glb',rig:{}},7.8,-12,-1.9);                       // Witness
+npc({coat:0x3d3d44,hatType:'cap',hat:0x22242a,pants:0x33333a,model:'Casual.glb',rig:{hat:'cap',hatColor:0x22242a}},10.4,-22,-Math.PI/2);            // Clerk
+npc({coat:0x1d1d22,hatType:'top',beard:true,pants:0x3a3a40,model:'Suit.glb',rig:{hat:'top',colors:{Suit:0x1f1f24,Tie:0x7a1f1f,Hair:0x8a8a8a}}},-6.9,25,2.2);                       // engineer
+npc({coat:0x26262c,hatType:'top',pants:0x26262c,model:'Suit.glb',rig:{hat:'top',colors:{Suit:0x3a2c22,Tie:0x1f3a2a,Hair:0x1a1a1a}}},10.4,-31.6,-Math.PI/2);                        // Commissioner
+npc({coat:0x4b2f52,hatType:'bonnet',hat:0xd9cfc0,skirt:true,model:'WomanMedieval.glb',rig:{h:1.68}},8.9,-12.6,-1.2);                   // Witness’s wife
+npc({coat:0x8a8f96,hatType:'cap',hat:0x4a4038,pants:0x4e4a44,model:'Worker.glb',rig:{colors:{Worker_Yellow:0x8a8f96,Worker_Vest:0x4e4a44}}},-10.6,-17.2,1.2);                 // lab assistant
+const G={coat:0x1c2b4a,hatType:'kepi',hat:0x1c2b4a,pants:0xb8322a,sash:0xf0ead8,lantern:true,bark:['Don’t touch anything at the scene.','Good work, Investigator.','Onlookers, stand back.'],model:'Suit.glb',rig:{hat:'kepi',hatColor:0x1c2b4a,colors:{Suit:0x1c2b4a,Tie:0xf0ead8,White:0xf0ead8},parts:{Legs:{Suit:0xb8322a}}}};
+npc(G,5,0,0,[[5,-8],[5.5,14],[7,26],[5.5,14]],1.25); npc(G,-5,10,0,[[-5,24],[-6,2],[-5.5,-14],[-6,2]],1.25);
+let wi=0; const W=(c)=>{ const f=['Worker.glb','Farmer.glb','Casual.glb'][wi++%3]; return {coat:c,hatType:'cap',hat:0x3b332b,pants:0x5a5146,bark:['Let’s clear this wreckage first.','Careful, it’s still hot.','Bring more water!','Never seen anything like it in my life.'],model:f,rig:{hat:f==='Casual.glb'?'cap':null,hatColor:0x3b332b,colors:{Worker_Yellow:c,Worker_Vest:0x5a5146,LightBlue:c}}}; };
+npc(W(0x7a6a52),-1.8,-11,0,[[-1.8,-11],[-1.8,6],[-7.5,6],[-7.5,-1.2],[-1.8,-1.2]],3.4); npc(W(0x8a5a3a),4,16,0,[[4.2,17],[8,10],[4.5,3],[8,10]],1.5);
+npc(W(0x5f6a4e),-3,-30,0,[[-3.5,-30],[-4,-12],[-8.5,-24]],5.2); npc(W(0x6a5a68),7,6,0,[[7.5,7],[6.5,-5],[9,-17],[6.5,-5]],1.6);
+npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,pants:0x3a3a3a,bark:['A dispatch from Paris!','Make way, it’s urgent!'],model:'Casual.glb',rig:{hat:'cap',hatColor:0x2a2a2a,h:1.6}},3,-25,0,[[3.5,-26],[4,-9],[4.4,19],[4,-9]],4.6);    // running messenger
+
+/* ================= 상호작용 대상 ================= */
+const OBJS=[
+ {id:'witness', t:'Injured passenger', who:'Injured passenger', verb:'Talk', pos:[7.2,-13.6], show:()=>true, done:()=>flags.witness,
+  act(){ say([['Investigator','You were on that train yesterday, weren’t you?',420],['Injured passenger','I was in the third carriage from the front. The lead engine suddenly slumped forward. There was no collision.',300],
+    ['Injured passenger','It was the festival train, pulled by two engines. Left about two hours before sunset. The number… I can’t recall.',300],
+    ['Injured passenger','The stationmaster put the broken axle in the storeroom and the key in the office safe, I hear. Locked the office too.',300],
+    ['Injured passenger','No windows in that shed, it’ll be pitch dark. Something to light a fire’d be in the engineer’s toolbox. Engineers always set the toolbox number to the departure time, you know.',300]],
+    ()=>{ flags.witness=true; hud(); sub('Two engines, two hours before sunset. Match the timetable with the sunset time.','Investigator'); }); }},
+ {id:'board', t:'Timetable', who:'Departure point notice board', verb:'Read', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
+ {id:'alm', t:'Calendar', who:'Calendar on the station office wall', verb:'Read', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
+ {id:'odoor', t:'Station office door', who:'Station office door', verb:'Unlock', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
+  act(){ digitLock('Station office door','A three-digit lock. The stationmaster’s note is tucked in the door. "Set to the wrecked train’s number."',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('The door opened. A desk, a safe, papers on the wall.','Investigator'); }); }},
+ {id:'olamp', t:'Wall lamp', who:'Station office wall lamp', verb:'Detach', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
+  act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
+ {id:'desk', t:'Operations ledger', who:'Stationmaster’s desk', verb:'Read', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
+ {id:'conv', get t(){ return ENG()?'Stationmaster’s note':'Conversion chart'; }, who:'Station office wall', verb:'Read', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
+ {id:'safe', t:'Safe', who:'Stationmaster’s safe', verb:'Unlock', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
+  act(){ if(flags.safe) return say([['Investigator','The safe is empty.',420]]);
+    digitLock('Stationmaster’s safe','A note is stuck on the dial. "Code: number of turns made so far by the accident train’s lead locomotive wheels. In units of 10,000, three digits."',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
+ {id:'toolbox', t:'Toolbox', who:'Locomotive toolbox', verb:'Unlock', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
+  act(){ if(flags.gotMatch) return say([['Investigator','Already empty.',420]]);
+    digitLock('Locomotive toolbox','A four-digit combination lock. The drivers said they set it to the departure time.',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
+ {id:'shed', t:'Evidence storeroom', who:'Evidence shed door', verb:'Open', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
+  act(){ if(flags.shed) return; if(!has('key')) return say([['Investigator','It’s firmly locked. They said the key is in the station office safe.',420]]);
+    take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'The door opens. In the lamplight: the axle pieces and a model.':'The door opened. It’s pitch dark inside; I can’t see anything.','Investigator'); }},
+ {id:'engineer', t:'Railway engineer', who:'Railway engineer', verb:'Talk', pos:[-6.2,23.4], show:()=>true, done:()=>flags.eng,
+  act(){ say([['Investigator','Why do you think the axle broke?',420],['Railway engineer','It’s plain enough. After long vibration the iron \'Crystallization\' and broke like glass. See how one side of the break glitters?',250],['Investigator','(Strange. Iron is already crystalline, made of tiny crystals. Vibration can’t turn iron into crystals. There must be another reason it sparkles.)',420],
+    ['Railway engineer','If you want to see for yourself, you’ll need a magnifier. But I dropped mine by the burnt carriage last night. Find it and it’s yours to use.',250]], ()=>{ flags.eng=true; hud(); }); }},
+ {id:'debris', t:'Debris pile', who:'Wreckage pile beside the burned carriage', verb:'Search', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
+  act(){ if(has('lens')||flags.origin) return say([['Investigator','Nothing more to find.',420]]);
+    searching={t:0, fin:()=>{ lensGlint.visible=false; give('lens'); }}; paused=true; keys={}; blip(300,.2,'triangle',.06); }},
+ {id:'axle', t:'Broken axle', who:'Axle piece in the shed', verb:'Check fit', pos:[-6.1,-7.3], show:()=>flags.shed, done:()=>flags.origin,
+  act(){ if(!flags.lampLit) return say([['Investigator','Too dark to see your own fingertips. You need light.',420]]);
+    if(!flags.matched) return matchGame(()=>{ if(has('lens')) startInspect(); else say([['Investigator','The fracture surface is blurred by soot and rust. A magnifier is needed to see the grain.',420]]); });
+    if(!has('lens')&&!flags.origin) return say([['Investigator','Soot and rust cover it and the texture is blurred. I’d better look closely with a magnifier.',420]]); startInspect(); }},
+ {id:'crank', t:'Rotating bending model', who:'Model in the shed', verb:'Turn handle', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
+  act(){ if(!flags.lampLit) return say([['Investigator','Too dark to tell what’s there.',420]]); crankGame(); }},
+ {id:'lab', t:'Shoulder test records', who:'Lab assistant', verb:'View records', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
+ {id:'growth', t:'Crack growth record', who:'Records in the test lab tent', verb:'Read', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
+ {id:'clerk', t:'Railway company clerk', who:'Railway company clerk', verb:'Talk', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
+  act(){ say([['Railway company clerk','The cabinet holds the engineers’ opinions. A part from the test station rolled in there too. It has a picture lock, so even I can’t open it.',330],['Railway company clerk','Only someone who knows the order of breaking can open it, they say. Anyone who’s examined the axle would know.',330]], ()=>{ flags.clerk=true; hud(); }); }},
+ {id:'chest', t:'File cabinet', who:'Clerk’s tent file cabinet', verb:'Unlock', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
+  act(){ if(flags.chest) return say([['Investigator','The documents are already out.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['memo','gear']),600); }); }},
+ {id:'final', t:'Hearing of inquiry', who:'Board of Investigation hearing room', verb:'Open the hearing', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
+  act(){ if(finished) return verdict(); if(!flags.origin) return say([['Board member','Reporting without any evidence? Go look at the axle’s fracture surface first.',230]]);
+    startHearing(); }}
+];
+const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
+  const m=new T.MeshStandardMaterial({color:0xe2b257,emissive:0xe2a23a,emissiveIntensity:1.6,roughness:.4});
+  const d=mesh(new T.OctahedronGeometry(.2),m,0,2.5,0,g); d.castShadow=false; const r=mesh(new T.RingGeometry(.6,.72,32),new T.MeshBasicMaterial({color:0xe2b257,transparent:true,opacity:.7,side:T.DoubleSide,depthWrite:false}),0,.06,0,g); r.rotation.x=-Math.PI/2; r.castShadow=false;
+  g.position.set(x,y,z); scene.add(g); const el=document.createElement('div'); el.className='lbl'; $('labels').appendChild(el); return {o,g,d,r,m,el,x,z}; });
+
+/* ================= 입력 ================= */
+let keys = {}, camYaw = Math.PI, camPitch = .2, camDist = 5.2, lastDrag = -9e9, joy = {x:0,y:0}, near = null;
+addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(e.code==='Escape' && !$('modal').hidden){ closeModal(); return; }
+  if(cine){ if(['KeyE','Enter','Space','Escape'].includes(e.code)){ endCine(); e.preventDefault(); } return; }
+  if(insp){ if(e.code==='Escape') endInspect(); return; }
+  if(dq){ if(['KeyE','Enter','Space'].includes(e.code)){ advance(); e.preventDefault(); } return; }
+  if(paused) return; keys[e.code]=true; if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+  if(e.code==='KeyE'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyF') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyV') toggleView(); if(e.code==='KeyH') showHint(); });
+addEventListener('keyup', e=>{ keys[e.code]=false; }); addEventListener('blur', ()=>{ keys={}; });
+let drag=null; canvas.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY,id:e.pointerId}; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
+canvas.addEventListener('pointermove', e=>{ if(!drag||e.pointerId!==drag.id) return; if(QV&&!fp){ if(pinchD) return; qvT-=(e.clientX-drag.x)*.007; qvYaw=qvT; qvP=Math.max(.28,Math.min(1.25,qvP+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; return; } if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006; lastDrag=performance.now(); camPitch = Math.max(-.1,Math.min(1.1,camPitch+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; });
+canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('pointercancel', ()=>drag=null);
+canvas.addEventListener('wheel', e=>{ qvD=Math.max(4.5,Math.min(18,qvD+e.deltaY*.01)); camDist=Math.max(3.5,Math.min(16,camDist+e.deltaY*.01)); e.preventDefault(); },{passive:false});
+{ const st=$('stick'), nub=st.firstElementChild; let id=null; const set=e=>{ const r=st.getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; nub.style.transform=`translate(${x*35}px,${y*35}px)`; };
+  st.addEventListener('pointerdown', e=>{ id=e.pointerId; st.setPointerCapture(id); set(e); }); st.addEventListener('pointermove', e=>{ if(e.pointerId===id) set(e); });
+  const end=()=>{ id=null; joy.x=joy.y=0; nub.style.transform=''; }; st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
+  $('tRotL').onclick=()=>qvRot(-1); $('tRotR').onclick=()=>qvRot(1); $('tJump').addEventListener('pointerdown', ()=>{ keys.Space=true; setTimeout(()=>keys.Space=false,120); }); $('tAct').onclick=()=>{ if(dq) advance(); else if(!paused) interact(); }; }
+function interact(){ if(!near||searching||finished&&near.o.id!=='final') return; near.o.act(); }
+{ const dz=$('diff'), mark=()=>dz.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.d===DIFF); b.setAttribute('aria-checked',b.dataset.d===DIFF); }); mark(); dz.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; DIFF=b.dataset.d; try{ localStorage.setItem('mt-diff',DIFF); }catch(_){} mark(); }; }
+$('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
+
+
+/* ================= 도입 연출 ================= */
+const SHOTS=[
+ {d:5.5, p0:[15,17,-56], p1:[10,10,-30], l0:[0,2,-6], l1:[0,2,8], s:'Dawn, May 9, 1842 — Meudon, France.'},
+ {d:6, p0:[-9,3,5], p1:[-7.5,4.2,18], l0:[1,2,9], l1:[1.5,1.6,19.5], s:'Last night, a Versailles–Paris train derailed here.'},
+ {d:5.5, p0:[1.6,2.6,-10.5], p1:[.2,2.1,-8.2], l0:[-3,1.3,-6], l1:[-3,1.2,-6], s:'The stationmaster locked the broken axle pieces in the evidence storeroom.'},
+ {d:5.5, p0:[5,2.1,-41.5], p1:[3.2,2.7,-40.5], l0:[2,1.5,-36], l1:[1.5,1.7,-28], s:'You have 30 minutes. Identify the wrecked train, open the locked door, and find the cause.'}];
+let cine=null;
+function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
+function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
+function endCine(){ if(!cine) return; cine=null; paused=false; document.body.classList.remove('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=true); $('fade').style.opacity=0; $('sub').hidden=true;
+  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); hud(); canvas.focus(); }
+$('skip').onclick = endCine;
+
+/* ================= 파단면 관찰 (확대경): 영역 짚기 ================= */
+const PICK=[['A',[-.121,-.044]],['B',[-.045,-.005]],['C',[.1,.05]],['D',[-.02,-.1]]];
+const IQ=[['Where did the crack start?','Find where the bands converge like concentric circles.',[0],'Crack origin'],
+ ['Where did it all break at once at the end?','A rough, glittering area with no signs of rubbing.',[2],'Final fracture zone'],
+ ['Each time the train ran and stopped, what wavy bands (beach marks) were left at the crack front?','Where layered curved lines appear on the smooth area.',[1,3],'Beach marks']];
+const inspPts=PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003));
+const inspLight=new T.PointLight(0xfff0d8,1.1,3,2); inspLight.visible=false; scene.add(inspLight);
+let insp=null;
+const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','Show '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
+function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=insp?'1':''; const lab=insp&&insp.ans[k]; m.textContent=PICK[k][0]+(lab?' · '+lab:''); m.classList.toggle('seen',!!lab); }); }
+function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+' A wrong answer costs 15 s. Move the mouse to change the viewing angle.'; }
+function inspClick(k){ if(!insp||insp.q>=IQ.length) return; const q=IQ[insp.q];
+  if(q[2].includes(k)){ insp.ans[k]=q[3]; blip(620+insp.q*120,.16); insp.q++; inspSet();
+    if(insp.q<IQ.length) inspAsk(); else inspFinish(); }
+  else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k][0]} is not it. ${q[1]} (−15 s)`; } }
+function inspFinish(){ $('ititle').textContent='All three zones identified'; $('itxt').textContent='Marks spread from the origin; only the opposite 1/5 broke off rough.'; $('idone').textContent='Sketch';
+  insp.doneAll=true; }
+function engQ(){ openModal(`<div class="eb">Engineer question</div><h2>What the size of the final fracture zone tells us</h2><p>The final fracture zone (rough area) is about 1/5 of the section. What does this tell you?</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>A large force for a short time</b><small>It already failed while the remaining section was large</small></button><button type="button" class="ev" data-a="1"><b>A small force repeated for a long time</b><small>Held until the crack ate through most of the section</small></button><button type="button" class="ev" data-a="2"><b>Can’t tell</b><small>Size has nothing to do with force</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
+  $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'Think again. A small remaining section means the force was small enough for that small section to hold. (−15 s)'); }; }
+function startInspect(){ if(!fracFace) return; insp={q:flags.origin?3:0,ans:{},mx:0,my:0}; if(flags.origin) IQ.forEach((q,i)=>insp.ans[q[2][0]]=q[3]);
+  paused=true; keys={}; player.g.visible=false;
+  ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
+  $('idone').disabled=false; $('idone').textContent='Exit'; if(insp.q<3) inspAsk(); else { $('ititle').textContent='Fracture surface under the magnifier'; $('itxt').textContent='Already sketched.'; } inspSet(); }
+function endInspect(){ if(!insp) return; const fin=insp.doneAll&&!flags.origin; insp=null; paused=false; player.g.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
+  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus();
+  if(fin){ flags.origin=true; blip(780,.3); if(ENG()) engQ(); else give('sketch'); } }
+$('idone').onclick = ()=>endInspect();
+addEventListener('pointermove', e=>{ if(insp){ insp.mx=e.clientX/innerWidth-.5; insp.my=e.clientY/innerHeight-.5; } });
+/* ================= 소리(코드로 합성, 파일 없음) ================= */
+let AC=null, master=null, soundOn=true, fireGain=null, noiseBuf=null, lastStep=0;
+function initSound(){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.5; master.connect(AC.destination);
+  const len=AC.sampleRate*3; noiseBuf=AC.createBuffer(1,len,AC.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const w=AC.createBufferSource(); w.buffer=noiseBuf; w.loop=true; const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=420; const g=AC.createGain(); g.gain.value=.15;
+  const lfo=AC.createOscillator(); lfo.frequency.value=.13; const lg=AC.createGain(); lg.gain.value=.07; lfo.connect(lg); lg.connect(g.gain); w.connect(f); f.connect(g); g.connect(master); w.start(); lfo.start();
+  const fr=AC.createBufferSource(); fr.buffer=noiseBuf; fr.loop=true; fr.playbackRate.value=.55; const ff=AC.createBiquadFilter(); ff.type='bandpass'; ff.frequency.value=950; ff.Q.value=.7; fireGain=AC.createGain(); fireGain.gain.value=0; fr.connect(ff); ff.connect(fireGain); fireGain.connect(master); fr.start(); }catch(e){ AC=null; } }
+function blip(freq,dur,type='sine',vol=.2,when=0){ if(!AC||!soundOn) return; try{ const o=AC.createOscillator(), g=AC.createGain(), t0=AC.currentTime+when; o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(.001,t0+dur); o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur); }catch(e){} }
+function footstep(){ if(!AC||!soundOn) return; try{ const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(), t0=AC.currentTime; s.buffer=noiseBuf; f.type='lowpass'; f.frequency.value=240+Math.random()*140; g.gain.setValueAtTime(.4,t0); g.gain.exponentialRampToValueAtTime(.001,t0+.09); s.connect(f); f.connect(g); g.connect(master); s.start(t0,Math.random()*2,.1); }catch(e){} }
+$('bSnd').onclick = ()=>{ soundOn=!soundOn; if(master) master.gain.value=soundOn?.5:0; $('bSnd').classList.toggle('muted',!soundOn); $('bSnd').setAttribute('aria-pressed',soundOn); };
+
+/* ================= 루프 ================= */
+/* ===== 탭해서 이동: 길 찾기 격자 ===== */
+const QV=true;
+const NAV={x0:-30,z0:-90,cs:.4,nx:Math.ceil((30-(-30))/.4),nz:Math.ceil((90-(-90))/.4),w:null,dirty:true};
+function navBuild(){ const N=NAV; N.w=new Uint8Array(N.nx*N.nz);
+  for(let j=0;j<N.nz;j++) for(let i=0;i<N.nx;i++){ const x=N.x0+(i+.5)*N.cs, z=N.z0+(j+.5)*N.cs; let ok=1;
+    if(typeof groundAt==='function'&&(groundAt(x,z)===null||groundAt(x,z)===undefined)) ok=0;
+    else { const y=floorY(x,z); if(boxHit(x,z,y)) ok=0; else { const a=floorY(x+N.cs,z), b=floorY(x,z+N.cs); if(Math.abs(a-y)>.38||Math.abs(b-y)>.38) ok=0; } }
+    N.w[j*N.nx+i]=ok; } N.dirty=false; }
+const navCell=(x,z)=>[Math.floor((x-NAV.x0)/NAV.cs),Math.floor((z-NAV.z0)/NAV.cs)];
+const navOK=(i,j)=>i>=0&&j>=0&&i<NAV.nx&&j<NAV.nz&&NAV.w[j*NAV.nx+i]===1;
+const navXZ=(i,j)=>[NAV.x0+(i+.5)*NAV.cs,NAV.z0+(j+.5)*NAV.cs];
+function navNearest(i,j){ if(navOK(i,j)) return [i,j]; for(let r=1;r<30;r++){ let best=null,bd=1e9; for(let a=-r;a<=r;a++) for(const [di,dj] of [[a,-r],[a,r],[-r,a],[r,a]]) if(navOK(i+di,j+dj)){ const d=di*di+dj*dj; if(d<bd){ bd=d; best=[i+di,j+dj]; } } if(best) return best; } return null; }
+function navLine(x0,z0,x1,z1){ const L=Math.hypot(x1-x0,z1-z0), n=Math.max(1,Math.ceil(L/(NAV.cs*.4))); for(let k=0;k<=n;k++){ const c=navCell(x0+(x1-x0)*k/n,z0+(z1-z0)*k/n); if(!navOK(c[0],c[1])) return false; } return true; }
+function navPath(sx,sz,tx,tz){ if(NAV.dirty) navBuild(); const s0=navNearest(...navCell(sx,sz)), t0=navNearest(...navCell(tx,tz)); if(!s0||!t0) return null;
+  const nx=NAV.nx, S=s0[1]*nx+s0[0], G=t0[1]*nx+t0[0]; if(S===G) return [navXZ(...t0)];
+  const g=new Float32Array(nx*NAV.nz).fill(1e9), from=new Int32Array(nx*NAV.nz).fill(-1), closed=new Uint8Array(nx*NAV.nz); const h=[]; // binary heap [f,idx]
+  const push=(f,i)=>{ h.push([f,i]); let k=h.length-1; while(k>0){ const p=(k-1)>>1; if(h[p][0]<=h[k][0]) break; [h[p],h[k]]=[h[k],h[p]]; k=p; } };
+  const pop=()=>{ const top=h[0], last=h.pop(); if(h.length){ h[0]=last; let k=0; for(;;){ const l=2*k+1, r=l+1; let m=k; if(l<h.length&&h[l][0]<h[m][0]) m=l; if(r<h.length&&h[r][0]<h[m][0]) m=r; if(m===k) break; [h[m],h[k]]=[h[k],h[m]]; k=m; } } return top; };
+  const H=(i)=>{ const dx=Math.abs(i%nx-t0[0]), dz=Math.abs(((i/nx)|0)-t0[1]); return (dx+dz)+(1.414-2)*Math.min(dx,dz); };
+  g[S]=0; push(H(S),S); let it=0, found=false;
+  while(h.length&&it++<250000){ const [,c]=pop(); if(closed[c]) continue; if(c===G){ found=true; break; } closed[c]=1; const ci=c%nx, cj=(c/nx)|0;
+    for(let di=-1;di<=1;di++) for(let dj=-1;dj<=1;dj++){ if(!di&&!dj) continue; const ni=ci+di, nj=cj+dj; if(!navOK(ni,nj)) continue; if(di&&dj&&(!navOK(ci+di,cj)||!navOK(ci,cj+dj))) continue;
+      const n=nj*nx+ni, ng=g[c]+(di&&dj?1.414:1); if(ng<g[n]){ g[n]=ng; from[n]=c; push(ng+H(n),n); } } }
+  if(!found) return null; const cells=[]; for(let c=G;c!==-1;c=from[c]) cells.push(navXZ(c%nx,(c/nx)|0)); cells.reverse();
+  const out=[]; let ax=sx, az=sz, k=0; while(k<cells.length-1){ let far=k+1; for(let m=cells.length-1;m>k+1;m--) if(navLine(ax,az,cells[m][0],cells[m][1])){ far=m; break; } out.push(cells[far]); ax=cells[far][0]; az=cells[far][1]; k=far; }
+  if(!out.length) out.push(cells[cells.length-1]); return out; }
+/* 목적지 표시 */
+const tapMark=new T.Mesh(new T.RingGeometry(.22,.34,28),new T.MeshBasicMaterial({color:0xe2b257,transparent:true,opacity:.95,depthWrite:false,side:T.DoubleSide})); tapMark.rotation.x=-Math.PI/2; tapMark.visible=false; scene.add(tapMark);
+let PATH=null;
+function goTo(x,z,spot){ const p=navPath(player.pos.x,player.pos.z,x,z); if(!p){ if(spot) { near=spot; interact(); } return; }
+  const e=p[p.length-1]; let len=0, px=player.pos.x, pz=player.pos.z; for(const q of p){ len+=Math.hypot(q[0]-px,q[1]-pz); px=q[0]; pz=q[1]; }
+  PATH={pts:p,i:0,spot:spot||null,len,chk:0,cx:player.pos.x,cz:player.pos.z,retry:0,tx:x,tz:z}; tapMark.position.set(e[0],floorY(e[0],e[1])+.06,e[1]); tapMark.visible=true; tapMark.scale.set(1.6,1.6,1); }
+function pathStep(dt){ if(!PATH) return null;
+  if(Math.hypot(joy.x,joy.y)>.15||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight){ PATH=null; tapMark.visible=false; return null; }
+  const P=PATH; if(P.spot){ const ds=Math.hypot(P.spot.x-player.pos.x,P.spot.z-player.pos.z); if(ds<1.25){ arrive(); return null; } }
+  let q=P.pts[P.i], dx=q[0]-player.pos.x, dz=q[1]-player.pos.z, d=Math.hypot(dx,dz);
+  while(d<.28){ P.i++; if(P.i>=P.pts.length){ arrive(); return null; } q=P.pts[P.i]; dx=q[0]-player.pos.x; dz=q[1]-player.pos.z; d=Math.hypot(dx,dz); }
+  P.chk+=dt; if(P.chk>1.2){ const mv=Math.hypot(player.pos.x-P.cx,player.pos.z-P.cz); P.chk=0; P.cx=player.pos.x; P.cz=player.pos.z; if(mv<.15){ if(P.retry++<1){ const sp=P.spot, tx=P.tx, tz=P.tz; NAV.dirty=true; goTo(tx,tz,sp); return null; } PATH=null; tapMark.visible=false; return null; } }
+  let rem=d; for(let k=P.i+1;k<P.pts.length;k++) rem+=Math.hypot(P.pts[k][0]-P.pts[k-1][0],P.pts[k][1]-P.pts[k-1][1]);
+  const last=P.i===P.pts.length-1; return [dx/d,dz/d, last?Math.min(1,.3+d*.7):1, rem>9]; }
+function arrive(){ const s=PATH&&PATH.spot; PATH=null; tapMark.visible=false; if(s){ player.yaw=Math.atan2(s.x-player.pos.x,s.z-player.pos.z); near=s; if(!paused&&!dq) interact(); } }
+/* 탭·클릭 처리 */
+let tapDown=null; const _ray=new T.Raycaster(), _ndc=new T.Vector2();
+canvas.addEventListener('pointerdown',e=>{ tapDown={x:e.clientX,y:e.clientY,t:performance.now()}; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinchD=Math.hypot(a[0]-b[0],a[1]-b[1]); pinchUsed=true; tapDown=null; } });
+const ptrs=new Map(); let pinchD=0, pinchUsed=false;
+canvas.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2&&pinchD){ const [a,b]=[...ptrs.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); qvD=Math.max(4.5,Math.min(18,qvD*pinchD/d)); pinchD=d; } });
+const ptrEnd=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinchD=0; }; canvas.addEventListener('pointerup',ptrEnd); canvas.addEventListener('pointercancel',ptrEnd);
+canvas.addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null; if(pinchUsed){ if(!ptrs.size) pinchUsed=false; return; } if(!d||!started||paused||insp||cine||dq||fp) return; if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600) return; onTap(e.clientX,e.clientY); });
+function onTap(cx,cy){ let best=null, bd=64;
+  for(const s of spots){ if(!s.o.show()) continue; for(const hy of [0,1.2,2.5]){ v3.set(s.x,s.g.position.y+hy,s.z).project(camera); if(v3.z>1) continue; const sx=(v3.x+1)/2*innerWidth, sy=(1-v3.y)/2*innerHeight, dd=Math.hypot(sx-cx,sy-cy); if(dd<bd){ bd=dd; best=s; } } }
+  if(best){ blip(700,.06,'sine',.06); goTo(best.x,best.z,best); return; }
+  _ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1); _ray.setFromCamera(_ndc,camera);
+  const hits=_ray.intersectObjects(scene.children,true).filter(h=>h.object.isMesh&&h.object.visible&&h.object!==tapMark&&!(h.object.material&&h.object.material.depthWrite===false));
+  let p=null; for(const h of hits){ let skip=false; for(let o=h.object;o;o=o.parent) if(o===player.g){ skip=true; break; } if(!skip){ p=h.point; break; } }
+  if(!p) return; blip(520,.05,'sine',.05); goTo(p.x,p.z,null); }
+/* NPC가 벽을 뚫지 않도록 경로를 길 찾기로 다시 잇는다 */
+let npcFixed=false;
+function fixNpcPaths(){ if(npcFixed) return; npcFixed=true; try{ for(const c of npcs){ if(!c.path||c.path.length<2) continue; const out=[];
+  const f0=navNearest(...navCell(c.path[0][0],c.path[0][1])); if(f0) out.push(navXZ(...f0)); let bad=false; for(let k=0;k<c.path.length&&!bad;k++){ const a=out.length?out[out.length-1]:c.path[k], b=c.path[(k+1)%c.path.length], p=navPath(a[0],a[1],b[0],b[1]); if(p) out.push(...p); else bad=true; }
+  if(bad){ c.path=null; c.spd=0; continue; } if(out.length) { c.path=out; c.i=0; const s0=navNearest(...navCell(c.g.position.x,c.g.position.z)); if(s0){ const [x,z]=navXZ(...s0); c.g.position.x=x; c.g.position.z=z; } } } }catch(e){ console.warn('npc path',e); } }
+function navAfterBuild(){ NAV.dirty=true; if(bcState===2){ navBuild(); fixNpcPaths(); } }
+/* 쿼터뷰 카메라 */
+let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?10:7.5), qvP=.36;
+function qvRot(k){ qvT+=k*Math.PI/2; blip(600,.05,'sine',.05); }
+function quarterCam(dt){ if(!player.g.visible) player.g.visible=true; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
+  const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,6.5):qvD, P=inS?Math.max(qvP,.6):qvP;
+  v3.set(player.pos.x+Math.sin(qvYaw)*Math.cos(P)*D, player.pos.y+1+Math.sin(P)*D, player.pos.z+Math.cos(qvYaw)*Math.cos(P)*D);
+  const k=1-Math.pow(.003,dt); camPos.lerp(v3,k); look.lerp(v3.set(player.pos.x,player.pos.y+1.3,player.pos.z),k); fadeOccluders(); }
+/* 카메라와 주인공 사이를 가리는 물체는 반투명하게 */
+const fadeMats=new Map(), faded=new Set(); let fadeList=null, fadeT=0;
+function fadeOccluders(){
+  if(!fadeList){ fadeList=[]; const skip=new Set([player.g,tapMark]); try{ for(const c of npcs) skip.add(c.g); }catch(e){} try{ for(const sp of spots) skip.add(sp.g); }catch(e){}
+    scene.updateMatrixWorld(true); const ws=new T.Vector3();
+    scene.traverse(o=>{ if(!o.isMesh||!o.geometry||Array.isArray(o.material)||!o.material||o.material.depthWrite===false) return; for(let p=o;p;p=p.parent) if(skip.has(p)) return;
+      if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(ws); const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z); if(r>.4&&r<45) fadeList.push(o); }); }
+  if(--fadeT>0) return; fadeT=3;
+  const hits=new Set(); for(const hy of [.5,1.3]){ _hd.set(player.pos.x,player.pos.y+hy,player.pos.z); _dir.subVectors(camPos,_hd); const L=_dir.length(); if(L<.1) continue; _dir.divideScalar(L); _rc.set(_hd,_dir); _rc.near=.25; _rc.far=L; for(const h of _rc.intersectObjects(fadeList,false)) hits.add(h.object); }
+  for(const o of [...faded]) if(!hits.has(o)){ o.material=o.userData.fadeOrig; faded.delete(o); }
+  for(const o of hits) if(!faded.has(o)){ o.userData.fadeOrig=o.material; let fm=fadeMats.get(o.material); if(!fm){ fm=o.material.clone(); fm.transparent=true; fm.opacity=.18; fm.depthWrite=false; fadeMats.set(o.material,fm); } o.material=fm; faded.add(o); } }
+addEventListener('keydown',e=>{ if(!started||paused) return; if(e.code==='KeyQ') qvRot(-1); if(e.code==='KeyE'&&false) qvRot(1); if(e.code==='KeyR') qvRot(1); });
+
+/* ===== 자동 충돌 상자 ===== */
+const boxCols=[], bGrid=new Map(), BC=4; let bcState=0, bcT=0, stuckT=0, stuckP={x:0,z:0};
+const PR=.32;
+function floorY(x,z){ if(typeof groundAt==='function'){ const g=groundAt(x,z); if(g!==null&&g!==undefined) return g; } return gh(x,z); }
+function buildBoxCols(){
+  boxCols.length=0; bGrid.clear();
+  const skip=new Set([player.g]); try{ for(const c of npcs) skip.add(c.g); }catch(e){} try{ skip.add(shedDoor); }catch(e){} try{ for(const sp of spots) skip.add(sp.g); }catch(e){}
+  scene.updateMatrixWorld(true); const trees=new Set(), v=new T.Vector3();
+  scene.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||!o.geometry) return; const m=o.material; if(!m||(m.transparent&&m.opacity<.95)||m.depthWrite===false) return;
+    let tree=null; for(let p=o;p;p=p.parent){ if(skip.has(p)||p.userData.nocol||p.visible===false) return; if(/Tree/.test(p.name||'')) tree=p; }
+    const g=o.geometry; if(!g.boundingBox) g.computeBoundingBox(); const b=g.boundingBox; if(!isFinite(b.min.x)) return;
+    if(tree){ if(trees.has(tree)) return; trees.add(tree); const tb=new T.Box3().setFromObject(tree), cx=(tb.min.x+tb.max.x)/2, cz=(tb.min.z+tb.max.z)/2; col(cx,cz,.3); return; }
+    const e=o.matrixWorld.elements, ax=Math.atan2(e[2],e[0]);
+    const ca=Math.cos(ax), sa=Math.sin(ax); let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
+    for(let i=0;i<8;i++){ v.set(i&1?b.max.x:b.min.x, i&2?b.max.y:b.min.y, i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld);
+      const lx=v.x*ca+v.z*sa, lz=-v.x*sa+v.z*ca; x0=Math.min(x0,lx); x1=Math.max(x1,lx); z0=Math.min(z0,lz); z1=Math.max(z1,lz); y0=Math.min(y0,v.y); y1=Math.max(y1,v.y); }
+    const hx=(x1-x0)/2, hz=(z1-z0)/2; if(hx>25||hz>25||hx*hz*4>300) return; if(hx<.04&&hz<.04) return;
+    const lcx=(x0+x1)/2, lcz=(z0+z1)/2, cx=lcx*ca-lcz*sa, cz=lcx*sa+lcz*ca, fy=floorY(cx,cz);
+    if(y1<fy+.45) return;                 /* 넘어갈 수 있는 낮은 물체 */
+    if(Math.abs(y1-fy)<.3&&hx*hz>.2) return; /* 바닥, 계단처럼 밟는 면 */
+    { const th=[0,1,2].map(i=>{ const c=Math.hypot(e[i*4],e[i*4+1],e[i*4+2]); return [(i===0?b.max.x-b.min.x:i===1?b.max.y-b.min.y:b.max.z-b.min.z)*c, c?Math.abs(e[i*4+1])/c:0]; }).sort((p,q)=>p[0]-q[0]);
+      if(th[0][0]<.25&&th[0][1]>.7&&y0<fy+.3) return; } /* 비스듬한 판자·경사로처럼 밟는 얇은 판 */
+    if(y0>fy+2.1) return;                 /* 머리 위 물체 */
+    const bx={cx,cz,hx,hz,ca,sa,y0,y1,o}; boxCols.push(bx);
+    const r=Math.hypot(hx,hz); for(let gx=Math.floor((cx-r)/BC);gx<=Math.floor((cx+r)/BC);gx++) for(let gz=Math.floor((cz-r)/BC);gz<=Math.floor((cz+r)/BC);gz++){ const k=gx+','+gz; if(!bGrid.has(k)) bGrid.set(k,[]); bGrid.get(k).push(bx); } });
+}
+function boxHit(px,pz,py){ const L=bGrid.get(Math.floor(px/BC)+','+Math.floor(pz/BC)); if(!L) return false;
+  for(const b of L){ if(py+1.6<b.y0||py+.45>b.y1) continue; const dx=px-b.cx, dz=pz-b.cz, lx=dx*b.ca+dz*b.sa, lz=-dx*b.sa+dz*b.ca;
+    if(Math.abs(lx)<b.hx+PR&&Math.abs(lz)<b.hz+PR){ const qx=Math.max(-b.hx,Math.min(b.hx,lx)), qz=Math.max(-b.hz,Math.min(b.hz,lz)); if((lx-qx)**2+(lz-qz)**2<PR*PR) return true; } }
+  for(const c of colliders) if(Math.hypot(px-c.x,pz-c.z)<c.r+.3) return true; return false; }
+function boxPush(dt,moving){
+  if(!bcState&&started){ buildBoxCols(); bcState=1; bcT=performance.now(); navAfterBuild(); }
+  else if(bcState===1&&performance.now()-bcT>6000){ buildBoxCols(); bcState=2; navAfterBuild(); }
+  const py=player.pos.y;
+  for(let it=0;it<2;it++){ const L=bGrid.get(Math.floor(player.pos.x/BC)+','+Math.floor(player.pos.z/BC)); if(!L) break;
+    for(const b of L){ if(py+1.6<b.y0||py+.45>b.y1) continue; const dx=player.pos.x-b.cx, dz=player.pos.z-b.cz; let lx=dx*b.ca+dz*b.sa, lz=-dx*b.sa+dz*b.ca;
+      if(Math.abs(lx)>=b.hx+PR||Math.abs(lz)>=b.hz+PR) continue;
+      const qx=Math.max(-b.hx,Math.min(b.hx,lx)), qz=Math.max(-b.hz,Math.min(b.hz,lz)), ex=lx-qx, ez=lz-qz, d2=ex*ex+ez*ez;
+      if(d2>=PR*PR) continue;
+      if(d2>1e-8){ const d=Math.sqrt(d2), k=(PR-d)/d; lx+=ex*k; lz+=ez*k; }
+      else { const ox=b.hx-Math.abs(lx), oz=b.hz-Math.abs(lz); if(ox<oz) lx=Math.sign(lx||1)*(b.hx+PR); else lz=Math.sign(lz||1)*(b.hz+PR); }
+      player.pos.x=b.cx+lx*b.ca-lz*b.sa; player.pos.z=b.cz+lx*b.sa+lz*b.ca; } }
+  /* 끼임 탈출: 움직이려 하는데 1.5초 동안 거의 못 움직이면 가까운 빈 곳으로 옮긴다 */
+  if(moving){ stuckT+=dt; if(stuckT>1.5){ const mv=Math.hypot(player.pos.x-stuckP.x,player.pos.z-stuckP.z); if(mv<.12&&boxHit(player.pos.x,player.pos.z,py)) unstick(); stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
+  else { stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
+function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=player.pos.x+Math.cos(a/16*6.283)*r, z=player.pos.z+Math.sin(a/16*6.283)*r, y=floorY(x,z);
+    if(y===null||y===undefined||Math.abs(y-player.pos.y)>1.2) continue; if(typeof groundAt==='function'&&groundAt(x,z)===null) continue; if(!boxHit(x,z,y)){ player.pos.set(x,y,z); return; } } }
+
+
+let fp=false, joyMode=false;
+function toggleView(){ fp=!fp; if(!fp){ player.g.visible=true; camYaw=player.yaw+Math.PI; } camPitch=.2; const b=$('bView'); if(b){ b.querySelector('.bl').textContent=fp?'3rd person':'1st person'; b.setAttribute('aria-pressed',fp); } }
+$('bView').onclick=()=>{ toggleView(); $('gl').focus(); };
+/* 카메라 가림 방지: 머리에서 카메라까지 사이에 물체가 있으면 그 앞으로 당긴다 */
+const _rc=new T.Raycaster(), _hd=new T.Vector3(), _dir=new T.Vector3(); let occl=null, occT=0, occK=1, occTgt=1;
+function occlude(v){
+  if(!occl){ occl=[]; const skip=new Set([player.g]); try{ for(const c of npcs) skip.add(c.g); }catch(e){}
+    scene.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||!o.geometry) return; const m=o.material; if(!m||m.transparent||m.side===T.BackSide) return;
+      for(let p=o;p;p=p.parent) if(skip.has(p)) return;
+      if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const ws=new T.Vector3(); o.getWorldScale(ws); const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z);
+      let tr=false; for(let p=o;p;p=p.parent) if(/Tree|Bush/.test(p.name||'')) tr=true; if(!tr&&r>.9&&r<90) occl.push(o); }); }
+  _hd.set(player.pos.x,player.pos.y+1.5,player.pos.z); _dir.subVectors(v,_hd); const L=_dir.length(); if(L<.01) return; _dir.divideScalar(L);
+  if(--occT<=0){ occT=2; _rc.set(_hd,_dir); _rc.far=L; _rc.near=.2; const h=_rc.intersectObjects(occl,false)[0]; occTgt=h?Math.max(.3,(h.distance-.35)/L):1; }
+  occK+=(occTgt-occK)*(occTgt<occK?.18:.03);
+  v.copy(_hd).addScaledVector(_dir,L*occK); }
+
+const clock = new T.Clock(), v3 = new T.Vector3(), camPos = new T.Vector3(0,6,-30), look = new T.Vector3(0,2,10);
+function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
+  /* 플레이어 */
+  let mx=0, mz=0; if(!paused){ mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x; mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y; }
+  const pv=(!paused&&!fp)?pathStep(dt):null; const ml=Math.hypot(mx,mz), running=(pv&&pv[3])||keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.92; let spd=0;
+  const kx=QV?((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)):0, kz=QV?((keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)):0, jx=joy.x+kx, jy=joy.y-kz; joyMode=!fp&&!paused&&(Math.hypot(jx,jy)>.15||!!pv); if(joyMode){ const fw=-jy, rt=jx, cs=Math.cos(camYaw), sn=Math.sin(camYaw); let wx=pv?pv[0]:-sn*fw+cs*rt, wz=pv?pv[1]:-cs*fw-sn*rt; const wl=Math.hypot(wx,wz)||1; wx/=wl; wz/=wl; let d=Math.atan2(wx,wz)-player.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); player.yaw+=d*Math.min(1,dt*10); } else if(Math.abs(mx)>.15) player.yaw-=mx*2.6*dt; if(joyMode||Math.abs(mz)>.15){ const n=joyMode?(pv?pv[2]:Math.min(1,Math.hypot(jx,jy))):Math.min(1,Math.abs(mz)); spd=((joyMode||mz>0)?(running?7.2:3.4):3.4*.6)*n; const sg=joyMode?1:Math.sign(mz), dx=Math.sin(player.yaw)*sg, dz=Math.cos(player.yaw)*sg;
+    player.pos.x+=dx*spd*dt; player.pos.z+=dz*spd*dt;  }
+  for(const c of colliders){ const dx=player.pos.x-c.x, dz=player.pos.z-c.z, d=Math.hypot(dx,dz), r=c.r+.3; if(d<r&&d>1e-4){ player.pos.x=c.x+dx/d*r; player.pos.z=c.z+dz/d*r; } } boxPush(dt,!paused&&(Math.abs(mx)>.15||Math.abs(mz)>.15));
+  player.pos.x=Math.max(-21,Math.min(21,player.pos.x)); player.pos.z=Math.max(-70,Math.min(60,player.pos.z));
+  const ground=gh(player.pos.x,player.pos.z); if(!paused&&keys.Space&&player.air===0){ player.vy=5.6; player.air=1; }
+  player.vy-=16*dt; player.pos.y+=player.vy*dt; if(player.pos.y<=ground){ player.pos.y=ground; player.vy=0; player.air=0; }
+  player.spd=spd; player.g.position.copy(player.pos); player.g.rotation.y=player.yaw; animate(player,dt,t);
+  { const n=Math.floor(player.ph/Math.PI); if(n!==lastStep){ lastStep=n; if(spd>.1&&player.air===0) footstep(); } if(fireGain){ const d=Math.hypot(player.pos.x-.5,player.pos.z-8); fireGain.gain.value=Math.max(0,1-d/38)*.22*(.5+Math.random()); } }
+  /* NPC */
+  for(const c of npcs){ if(c.path){ if(c.wait>0){ c.wait-=dt; c.spd=0; } else { const [tx,tz]=c.path[c.i], dx=tx-c.g.position.x, dz=tz-c.g.position.z, d=Math.hypot(dx,dz);
+        if(d<.3){ c.i=(c.i+1)%c.path.length; c.wait=c.v>3?rr(.2,1):rr(.5,3); } else { c.spd=c.v; c.g.position.x+=dx/d*c.v*dt; c.g.position.z+=dz/d*c.v*dt; let a=Math.atan2(dx,dz)-c.g.rotation.y; a=Math.atan2(Math.sin(a),Math.cos(a)); c.g.rotation.y+=a*Math.min(1,dt*8); } }
+      c.g.position.y=gh(c.g.position.x,c.g.position.z); } else c.head.rotation.y=Math.sin(t*.5+c.ph)*.35;
+    animate(c,dt,t);
+    if(c.bark){ c.barkT-=dt; const d=Math.hypot(player.pos.x-c.g.position.x,player.pos.z-c.g.position.z);
+      if(c.barkT<=0){ if(c.bub.hidden&&d<11&&started&&!dq&&!cine&&!insp){ c.bub.textContent=c.bark[Math.floor(Math.random()*c.bark.length)]; c.bub.hidden=false; c.barkT=3.6; c.say=true; } else { c.bub.hidden=true; c.say=false; c.barkT=rr(7,16); } }
+      if(c.say){ v3.set(c.g.position.x,c.g.position.y+2.35,c.g.position.z).project(camera); const ok=v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1; c.bub.hidden=!ok; if(ok){ c.bub.style.left=((v3.x+1)/2*innerWidth)+'px'; c.bub.style.top=((1-v3.y)/2*innerHeight)+'px'; } } } }
+  talkTick(dt);
+  /* 카메라 */
+  if(cine){ const S=SHOTS[cine.i]; cine.t+=dt; const u=Math.min(1,cine.t/S.d), e=u*u*(3-2*u), L=(a,b,i)=>a[i]+(b[i]-a[i])*e;
+    camPos.set(L(S.p0,S.p1,0),L(S.p0,S.p1,1),L(S.p0,S.p1,2)); look.set(L(S.l0,S.l1,0),L(S.l0,S.l1,1),L(S.l0,S.l1,2));
+    $('fade').style.opacity=Math.max(0,Math.min(1,Math.max(1-cine.t/.7,1-(S.d-cine.t)/.7))).toFixed(2);
+    if(cine.t>=S.d){ cine.i++; cine.t=0; if(cine.i>=SHOTS.length) endCine(); else cineSub(); } }
+  else if(insp){ fracFace.getWorldPosition(va); fracFace.getWorldDirection(vb); const k=1-Math.pow(.002,dt);
+    v3.set(vb.z,0,-vb.x).multiplyScalar(insp.mx*.4).addScaledVector(vb,.6).add(va); v3.y+=.04-insp.my*.26; camPos.lerp(v3,k); look.lerp(va,k); inspLight.position.copy(camPos);
+    mks.forEach((m,i)=>{ v3.copy(inspPts[i]); fracFace.localToWorld(v3); v3.project(camera); m.hidden=!m.dataset.on; m.style.left=((v3.x+1)/2*innerWidth)+'px'; m.style.top=((1-v3.y)/2*innerHeight)+'px'; }); }
+  else if(started&&QV&&!fp){ quarterCam(dt); }
+  else if(started&&fp){ const fpp=Math.max(-.9,Math.min(.6,(.2-camPitch)*1.4)), sy=Math.sin(player.yaw), cy=Math.cos(player.yaw);
+    camPos.set(player.pos.x+sy*.18, player.pos.y+1.62, player.pos.z+cy*.18); look.set(camPos.x+sy*Math.cos(fpp)*4, camPos.y+Math.sin(fpp)*4, camPos.z+cy*Math.cos(fpp)*4); player.g.visible=false; }
+  else if(started){ if(!player.g.visible) player.g.visible=true; if(!paused&&performance.now()-lastDrag>1400&&(Math.abs(mx)>.15||Math.abs(mz)>.15)){ let d=(player.yaw+Math.PI)-camYaw; d=Math.atan2(Math.sin(d),Math.cos(d)); camYaw+=d*Math.min(1,dt*(joyMode?1.1*Math.max(0,-joy.y):(Math.abs(mz)>.15?3.2:5))); } const inS=inShed(player.pos.x,player.pos.z), cP=inS?Math.max(camPitch,1.0):camPitch, cD=inS?Math.min(camDist,6):camDist; const cp=Math.cos(cP); v3.set(player.pos.x+Math.sin(camYaw)*cp*cD, player.pos.y+1.7+Math.sin(cP)*cD, player.pos.z+Math.cos(camYaw)*cp*cD);
+    v3.y=Math.max(v3.y, gh(v3.x,v3.z)+.5); occlude(v3); camPos.lerp(v3,1-Math.pow(.0005,dt)); look.lerp(v3.set(player.pos.x+Math.sin(player.yaw)*1.6,player.pos.y+1.5,player.pos.z+Math.cos(player.yaw)*1.6),1-Math.pow(.00005,dt)); }
+  else { const a=t*.07+2.4; camPos.set(Math.sin(a)*19,5.5+Math.sin(t*.2),12+Math.cos(a)*24); look.set(0,2,11); }
+  camera.position.copy(camPos); camera.lookAt(look);
+  sun.position.copy(look).addScaledVector(sunDir,70); sun.target.position.copy(look);
+  /* 입자 */
+  for(let i=0;i<smokeN;i++){ sLife[i]+=dt*.085; if(sLife[i]>1) sLife[i]-=1; const s=sSrc[i%sSrc.length], l=sLife[i]; sPos[i*3]=s[0]+Math.sin(i*1.7+l*3)*l*2.5+l*5; sPos[i*3+1]=s[1]+l*16; sPos[i*3+2]=s[2]+Math.cos(i*2.3)*l*2-l*4; }
+  smokeG.attributes.position.needsUpdate=true;
+  for(let i=0;i<embN;i++){ eLife[i]+=dt*.35; if(eLife[i]>1) eLife[i]-=1; const s=sSrc[i%3], l=eLife[i]; ePos[i*3]=s[0]+Math.sin(i*3.1+t+l*5)*(.4+l); ePos[i*3+1]=s[1]-.5+l*4.5; ePos[i*3+2]=s[2]+Math.cos(i*1.3+l*4)*(.4+l); }
+  embG.attributes.position.needsUpdate=true;
+  fires.forEach((f,i)=>{ const k=.75+Math.sin(t*9+i*2)*.15+Math.sin(t*23+i)*.1; f.l.intensity=2.4*k; f.s.scale.set(2.6*k,2.4*k,1); });
+  /* 표식, 안내, 시간 (시간은 실제 흐른 시간으로 잰다) */
+  const nowT=performance.now(), rdt=Math.min(1,(nowT-(tick.lastT||nowT))/1000); tick.lastT=nowT;
+  shedRoof.visible=!(insp||inShed1(player.pos.x,player.pos.z)); officeRoof.visible=!(insp||inOffice(player.pos.x,player.pos.z));
+  { const dk=started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!flags.lampLit; $('dark').classList.toggle('on',dk); $('dark').classList.toggle('lit',started&&!insp&&inShed1(player.pos.x,player.pos.z)&&!!flags.lampLit); shedLamp.intensity=flags.lampLit&&flags.shed?1.2:0; }
+  if(officeOpenT>=0&&officeOpenT<1){ officeOpenT=Math.min(1,officeOpenT+dt*1.2); officeDoor.rotation.y=-1.45*(1-Math.pow(1-officeOpenT,3)); }
+  if(shedOpenT>=0&&shedOpenT<1){ shedOpenT=Math.min(1,shedOpenT+dt*1.2); shedDoor.rotation.y=1.45*(1-Math.pow(1-shedOpenT,3)); }
+  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.key.visible=!flags.gotMatch; }
+  if(toolOpenT>=1) toolLid.userData.key.visible=!flags.gotMatch;
+  if(chestOpenT>=0&&chestOpenT<1){ chestOpenT=Math.min(1,chestOpenT+dt*1.5); chestLid.rotation.x=-1.5*(1-Math.pow(1-chestOpenT,3)); }
+  lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.gearIn?dt*1.2:0;
+  if(searching){ searching.t+=rdt; if(searching.t>=1.4){ const f=searching.fin; searching=null; paused=false; f(); } }
+  if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('Time’s up. You can keep investigating, but points will be deducted.'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
+  near=null; let best=2.4;
+  for(const s of spots){ const o=s.o, vis=o.show(), isDone=o.done(); s.g.visible=vis&&!isDone;
+    s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);
+    const d=Math.hypot(player.pos.x-s.x,player.pos.z-s.z); if(vis&&d<best){ best=d; near=s; }
+    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show0=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05; let show=show0;
+    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
+      if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
+    s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
+  const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`Searching<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
+  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · tap to examine</span>`; } else pr.hidden=true;
+  if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
+initPost();
+try{ /* 금속에만 은은한 하늘 반사를 준다 */
+  const pm=new T.PMREMGenerator(renderer), sc=new T.Scene(), eg=new T.SphereGeometry(50,24,12), ec=[], ep=eg.attributes.position, k=new T.Color();
+  for(let i=0;i<ep.count;i++){ const h=ep.getY(i)/50; if(h<0) k.setRGB(.16,.13,.1); else k.setRGB(.75,.55,.4).lerp(new T.Color(.3,.42,.62),Math.min(1,h*1.6)); ec.push(k.r,k.g,k.b); }
+  eg.setAttribute('color',new T.Float32BufferAttribute(ec,3)); sc.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,fog:false})));
+  const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
+hud(); tick();
+</script>
+</body>
+</html>

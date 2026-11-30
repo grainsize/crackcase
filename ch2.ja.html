@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>材料探偵 第2話 真っ二つのスケネクタディ号</title>
+<meta name="description" content="1943年冬、岸壁で真っ二つに折れた船。寒さの中で鋼がなぜガラスのように割れたのか解き明かそう。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="材料探偵 · Sung Hyokyung TV">
+<meta property="og:title" content="材料探偵 第2話 · 真っ二つのスケネクタディ号"><meta property="og:description" content="1943年冬、岸壁で真っ二つに折れた船。寒さの中で鋼がなぜガラスのように割れたのか解き明かそう。">
+<meta property="og:image" content="https://crackcase.web.app/img/og2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://crackcase.web.app/ch2.ja.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{ if(localStorage.getItem("mt-done-1")!=="1") location.replace("index.ja.html#locked-2"); }catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}
+/* 한 화면 3D 게임. 새벽빛 사고 현장 위에 어두운 반투명 HUD, 황동색 강조 */
+:root{
+  --glass:rgba(14,20,26,.78); --glass2:rgba(14,20,26,.94); --ink:#f1ece2; --muted:#b5b9b8;
+  --line:rgba(241,236,226,.2); --brass:#e2b257; --blue:#8fc0ea; --good:#7fd3a0; --bad:#f29a85;
+  --display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif KR","Pretendard","Apple SD Gothic Neo",serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#1a1410;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;line-height:1.25;text-wrap:balance}
+p{margin:0 0 10px}
+button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px;font-weight:600}
+button:hover:not(:disabled){filter:brightness(1.1)}
+button:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+button.ghost{background:transparent;color:var(--brass)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.hud{position:fixed;z-index:5;background:var(--glass);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#top{left:14px;top:14px;padding:10px 14px;max-width:min(330px,calc(100vw - 28px))}
+#top .eb{font-size:.74rem;letter-spacing:.08em;color:var(--brass);font-weight:600}
+#top h2{font-size:1.3rem}
+#pips{display:flex;gap:4px;margin:8px 0 2px}
+#pips i{width:22px;height:8px;border-radius:2px;background:var(--brass)}
+#pips i.u{background:var(--line)}
+#top small{color:var(--muted)}
+#goal{margin-top:6px;font-size:.88rem}
+#btns{right:14px;top:14px;display:flex;gap:8px;padding:8px}
+#btns button{padding:6px 12px}
+#prompt{left:50%;bottom:110px;transform:translateX(-50%);padding:10px 18px;font-weight:600;white-space:nowrap;border-color:var(--brass)}
+#prompt kbd{background:var(--brass);color:#1b1408;border-radius:3px;padding:1px 7px;margin-right:8px;font-family:inherit}
+#keys{left:14px;bottom:14px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
+.lbl{position:fixed;z-index:4;transform:translate(-50%,-100%);padding:2px 9px;border-radius:99px;background:var(--glass);border:1px solid var(--brass);font-size:.78rem;white-space:nowrap;pointer-events:none}
+.lbl.done{border-color:var(--line);color:var(--muted)}
+.scrim{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,12,.45)}
+.card{background:var(--glass2);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:22px 24px;max-width:640px;width:100%;max-height:calc(100% - 8px);overflow:auto}
+.card h2{font-size:1.65rem;margin-bottom:10px}
+.card h3{font-size:1.2rem}
+.card .eb{font-size:.76rem;letter-spacing:.08em;color:var(--brass);font-weight:600;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;border:1px solid var(--brass);color:var(--brass);margin-left:6px;vertical-align:middle;font-family:var(--body);font-weight:500}
+.fig{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0}
+.fig svg{width:200px;max-width:100%;height:auto;flex:none}
+.fig figcaption{flex:1;min-width:200px;font-size:.92rem}
+fieldset{border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:0 0 12px}
+legend{font-family:var(--body);font-weight:700;padding:0 6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 4px;border-radius:3px;cursor:pointer}
+label.opt:hover{background:rgba(255,255,255,.07)}
+label.opt input{margin-top:5px;accent-color:var(--brass)}
+.score{font-family:var(--display);font-weight:900;font-size:2.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.fb{margin:10px 0;padding:9px 12px;border-left:4px solid var(--good);background:rgba(255,255,255,.06);border-radius:0 3px 3px 0;font-size:.93rem}
+.fb.no{border-left-color:var(--bad)} .fb b{color:var(--good)} .fb.no b{color:var(--bad)}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clues li{padding:9px 12px;background:rgba(255,255,255,.07);border-radius:3px;font-size:.95rem}
+.clues li b{color:var(--brass)}
+.src{font-size:.82rem;color:var(--muted)} .src a{color:var(--blue)}
+#title .card{text-align:left;max-width:560px}
+#title h1{font-size:3.1rem;letter-spacing:-.01em}
+#title .sub{color:var(--muted);margin:10px 0 16px}
+#dlg{left:50%;bottom:22px;transform:translateX(-50%);width:min(780px,calc(100vw - 28px));padding:14px 22px 12px;z-index:8;cursor:pointer;border-color:var(--brass)}
+#dwho{font-family:var(--display);font-weight:900;font-size:1.3rem;line-height:1.2;color:var(--brass)}
+#dtxt{font-size:1.12rem;min-height:3.5em;margin-top:4px}
+#dnext{text-align:right;font-size:.8rem;color:var(--muted)}
+#sub{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:4;width:max-content;max-width:min(820px,92vw);text-align:center;font-size:1.22rem;padding:6px 18px;background:rgba(8,10,12,.62);border-radius:4px;pointer-events:none}
+#sub b{color:var(--brass);margin-right:8px}
+.lbl.bub{border-color:var(--line);background:rgba(241,236,226,.92);color:#1b1408;border-radius:10px;font-size:.86rem}
+@media (pointer:coarse){#sub{bottom:225px}}
+#lbT,#lbB{position:fixed;left:0;right:0;height:11vh;background:#000;z-index:7}
+#lbT{top:0} #lbB{bottom:0}
+#fade{position:fixed;inset:0;background:#000;z-index:6;pointer-events:none;opacity:0}
+#skip{position:fixed;right:18px;bottom:calc(11vh + 14px);z-index:9}
+#vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.8) 100%)}
+#insp{left:50%;bottom:22px;transform:translateX(-50%);width:min(780px,calc(100vw - 28px));padding:14px 22px;z-index:8;border-color:var(--brass)}
+#ititle{font-family:var(--display);font-weight:900;font-size:1.3rem;color:var(--brass)}
+#itxt{font-size:1.08rem;min-height:3.3em;margin-top:4px}
+.mk{position:fixed;z-index:8;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;padding:0;font-weight:700;border:2px solid #1b1408;box-shadow:0 0 0 3px rgba(226,178,87,.35)}
+.mk.seen{background:rgba(14,20,26,.8);color:var(--brass);border-color:var(--brass);box-shadow:none}
+body.cine #sub{bottom:calc(11vh + 16px)}
+#stick{position:fixed;z-index:6;left:22px;bottom:22px;width:120px;height:120px;border-radius:50%;background:var(--glass);border:1px solid var(--line);touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--brass);opacity:.9}
+#tbtn{position:fixed;z-index:6;right:22px;bottom:22px;display:flex;gap:10px}
+#tbtn button{width:64px;height:64px;border-radius:50%;padding:0}
+@media (pointer:coarse){#keys{display:none}#prompt{bottom:160px}}
+@media (pointer:fine){#stick,#tbtn{display:none}}
+.btnlink{display:inline-block;font:inherit;font-weight:600;text-decoration:none;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px}
+.btnlink.ghost{background:transparent;color:var(--brass)}
+#btns .btnlink{padding:6px 12px}
+.claim{margin:10px 0;padding:12px 14px;border-left:3px solid #e04a3a;background:rgba(224,74,58,.08);font-family:'Noto Serif KR',serif;font-size:1.05rem}
+.evid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.ev{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}
+.ev:hover,.ev:focus-visible{border-color:var(--brass);background:rgba(226,178,87,.12)}
+.ev b{color:var(--brass);font-size:.92rem}.ev small{color:var(--muted);font-size:.76rem;line-height:1.35}
+#fade{transition:opacity .35s}
+.btnlink{display:inline-block;font:inherit;font-weight:600;text-decoration:none;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px}
+.btnlink.ghost{background:transparent;color:var(--brass)}
+#btns .btnlink{padding:6px 12px}
+.tline{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+#timer{font-family:var(--display);font-weight:900;font-size:1.7rem;font-variant-numeric:tabular-nums;color:var(--brass)}
+#timer.low{color:var(--bad)}
+.inv{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(226,178,87,.16);border:1px solid rgba(226,178,87,.5)}
+.chip.empty{background:none;border-color:var(--line);color:var(--muted)}
+.dials{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0c1116;border:1px solid var(--line);border-radius:6px;padding:6px}
+.dial b{font-family:var(--display);font-size:2.2rem;width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.dial button,.fdial button{padding:2px 12px;background:transparent;color:var(--brass)}
+.fdial{display:grid;grid-template-columns:4.2rem auto 1fr auto;gap:8px;align-items:center;margin:8px 0;background:#0c1116;border:1px solid var(--line);border-radius:6px;padding:8px}
+.fdial b{font-weight:600;text-align:center;font-size:.95rem}
+.fl{color:var(--brass);font-weight:700;font-size:.85rem}
+.tiles{display:flex;gap:12px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0c1116;color:var(--ink);border:2px solid var(--line);padding:8px}
+.tile svg{width:76px;height:76px;border-radius:4px}
+.tile.on{border-color:var(--brass);opacity:.6}
+.crank{display:flex;gap:18px;align-items:center;justify-content:center;margin:10px 0}
+.gauge{position:relative;width:46px;height:120px;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:.72rem;padding:4px 0;color:var(--muted)}
+.gauge span:first-of-type{color:var(--bad)} .gauge span:last-of-type{color:var(--blue)}
+#gneedle{position:absolute;left:4px;right:4px;top:58px;height:3px;background:var(--brass);transition:none}
+.tt{border-collapse:collapse;width:100%;margin:8px 0}
+.tt td,.tt th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-variant-numeric:tabular-nums}
+.fete{color:var(--bad)}
+.mk.pick{background:#8fc0ea;color:#0b1014}
+.bar{display:inline-block;width:120px;height:8px;border:1px solid var(--line);border-radius:4px;margin-left:8px;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--brass)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .35s}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+
+@media (max-width:640px){
+ #btns{left:6px;right:6px;top:6px;gap:4px;padding:4px;justify-content:space-between}
+ #btns button,#btns .btnlink{flex:1 1 0;min-width:0;padding:7px 2px;font-size:.74rem;white-space:nowrap;text-align:center}
+ #top{top:52px;left:6px;padding:7px 10px;max-width:calc(100vw - 12px)}
+ #top .eb{font-size:.66rem} #top h2{font-size:1rem}
+ #goal{font-size:.8rem} .inv .chip{font-size:.7rem}
+ #dlg{bottom:8px;padding:10px 14px 8px;width:calc(100vw - 12px)} #dtxt{font-size:.95rem}
+ .lbl{font-size:.68rem;padding:1px 7px}
+ #modal .card,#mcard{max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media (pointer:coarse){ #stick{width:132px;height:132px;left:16px;bottom:18px} }
+
+#mcard.paper,#mcard.slip,.book .page{background:radial-gradient(ellipse at 30% 20%,#f8efd9,#ead9b4 70%,#dcc597);color:#2b1e12;font-family:var(--display)}
+#mcard.paper{border:1px solid #b89b6a;border-top:4px solid #7a2a1a;box-shadow:0 14px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,80,30,.28)}
+#mcard.paper.wide{max-width:780px}
+#mcard.paper .eb,#mcard.slip .eb,.book .eb{color:#8a2418}
+#mcard.paper p,#mcard.slip p{font-family:var(--body)}
+#mcard.paper .src,#mcard.slip .src,.book .src{color:#6a5a44}
+#mcard.paper button,#mcard.slip button,.book .page button{background:#6b3a1e;border-color:#6b3a1e;color:#f6ecd6}
+#mcard.paper button.ghost,#mcard.slip button.ghost,.book .page button.ghost{background:transparent;color:#6b3a1e}
+#mcard.paper button:disabled,.book .page button:disabled{background:transparent;color:#9a8a70;border-color:#c8b48c}
+#mcard.paper .tt td,#mcard.paper .tt th{border-bottom:1px solid rgba(43,30,18,.25)}
+#mcard.paper .tt tr.hl td{background:rgba(138,36,24,.12);font-weight:700}
+#mcard.paper .fete{color:#8a2418}
+#mcard.paper .tag,#mcard.slip .tag{border-color:#8a2418;color:#8a2418}
+#mcard.paper .fb{background:rgba(255,255,255,.4);border-left-color:#6b8a4a}
+#mcard.paper a{color:#7a2a1a}
+#mcard.paper .ev{background:rgba(255,255,255,.45);border-color:#b89b6a;color:#2b1e12}
+#mcard.paper .ev b{color:#7a2a1a} #mcard.paper .ev small{color:#5a4a34}
+#mcard.paper .ev:hover{border-color:#7a2a1a;background:rgba(255,255,255,.7)}
+.got{display:flex;gap:14px;align-items:flex-start;margin:6px 0}
+.got svg{flex:none;background:rgba(255,255,255,.5);border:1px solid #c8b48c;border-radius:6px;padding:6px}
+.hand{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.75}
+#mcard.slip{max-width:440px;border:none;border-top:none;transform:rotate(-1.2deg);box-shadow:0 16px 40px rgba(0,0,0,.6);clip-path:polygon(0 2%,6% 0,14% 2%,22% 0,31% 2%,40% 0,50% 2%,60% 0,70% 2%,80% 0,90% 2%,100% 0,100% 100%,0 100%)}
+#mcard.book{background:linear-gradient(135deg,#4a2c1a,#2e1a0e);border:2px solid #1a0e06;border-top:3px solid #c9973a;padding:10px 12px 14px;max-width:720px;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.btabs{display:flex;gap:4px;padding:0 6px}
+.btab{background:#7a5a3a!important;border:none!important;color:#f1e4c8!important;border-radius:6px 6px 0 0!important;padding:6px 14px!important;font-family:var(--display);font-size:.9rem}
+.btab.on{background:#efe3c8!important;color:#2b1e12!important}
+.btab.x{margin-left:auto;background:transparent!important}
+.book .page{border-radius:3px;padding:16px 18px;min-height:320px;box-shadow:inset 0 0 50px rgba(120,80,30,.3)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{aspect-ratio:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px!important;border:1px solid #b89b6a!important;background:rgba(255,255,255,.45)!important;color:#2b1e12!important;font-size:.72rem;font-weight:600;line-height:1.2;text-align:center;border-radius:6px}
+.slot.empty{border-style:dashed!important;background:rgba(255,255,255,.15)!important}
+.slot.sel{outline:3px solid #8a2418;background:rgba(255,240,200,.8)!important}
+.ndetail{margin:12px 0 0;min-height:3em;font-size:.9rem}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:6px}
+.pin{background:#fffaf0;padding:14px 12px 10px;box-shadow:2px 4px 10px rgba(0,0,0,.28);transform:rotate(var(--r));position:relative;font-size:.84rem;line-height:1.5;font-family:var(--body)}
+.pin b{color:#7a2a1a;font-family:var(--display)}
+.pin:before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a4a,#8a1a10);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.mslot{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:5px;background:rgba(239,227,200,.92);border:1px solid #b89b6a}
+.match{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0}
+.match>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match small{color:var(--muted)}
+#hr{transition:transform .25s}
+.charts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chart{width:330px;max-width:100%;background:rgba(255,255,255,.4);border:1px solid #c8b48c;border-radius:4px;font-family:var(--body)}
+.chart text{fill:#2b1e12}
+.photos .tile svg{width:84px;height:84px;filter:sepia(.35)}
+.photos .tile span{font-size:.75rem}
+#mcard.lock{border-top-color:#9a7a2a;background:linear-gradient(160deg,#2a2e33,#14171a)}
+#dark{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 55%,rgba(0,0,0,.55),rgba(0,0,0,.97) 40%)}
+#dark.on{opacity:1}
+#dark.lit{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,190,90,.06),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%)}
+.mk.seen{width:auto;min-width:36px;padding:0 10px;border-radius:99px;white-space:nowrap}
+#mcard.slip h2{font-size:1.15rem}
+.diff{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.diff button{flex:1;min-width:150px;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 12px}
+.diff button b{display:block;color:var(--brass);font-family:var(--display)}
+.diff button small{color:var(--muted);font-weight:400}
+.diff button.on{border:2px solid var(--brass);background:rgba(226,178,87,.12)}
+
+#btns .ib{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px;min-width:52px;font-size:.72rem}
+#btns .ib svg{width:22px;height:22px}
+#bSnd .x{display:none} #bSnd.muted .x{display:inline} #bSnd.muted .w{display:none}
+#goal{cursor:pointer}
+.ev svg{background:#efe3c8;border-radius:6px;padding:4px;margin-bottom:2px}
+#mcard.paper .ev svg{background:rgba(255,255,255,.6)}
+#stick{width:120px!important;height:120px!important;opacity:.85}
+@media (pointer:fine){#stick{display:none!important}}
+@media (max-width:760px),(max-height:520px){
+ #btns{left:auto!important;right:6px!important;top:6px!important;gap:3px!important;padding:3px!important;justify-content:flex-end!important}
+ #btns .ib{flex:none!important;min-width:0!important;width:38px;height:38px;padding:0!important;border-radius:50%}
+ #btns .ib .bl{display:none}
+ #btns .ib svg{width:20px;height:20px}
+ #top{top:50px!important;left:6px!important;right:6px!important;max-width:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:6px 10px!important}
+ #top .eb,#top h2{display:none}
+ #top .tline{margin:0;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ #top .tline small{font-size:.62rem;white-space:nowrap}
+ #top #timer{font-size:1.2rem;line-height:1.1}
+ #goal{margin:0;font-size:.78rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #inv{margin:0;display:flex;flex-wrap:wrap;gap:3px;grid-column:2}
+ #inv .mslot{width:26px;height:26px} #inv .mslot svg{width:20px;height:20px}
+ #inv .chip.empty{display:none}
+ #keys{display:none!important}
+}
+@media (max-height:520px){ #top{top:6px!important;right:auto!important;max-width:min(52vw,420px)!important} }
+
+@media (pointer:coarse){
+ #stick{left:14px!important;bottom:16px!important;width:112px!important;height:112px!important}
+ #tbtn{right:12px!important;bottom:16px!important;display:grid!important;grid-template-columns:46px 46px;grid-template-rows:46px 76px;gap:8px 10px;align-items:end;justify-items:end}
+ #tbtn[hidden]{display:none!important}
+ #tbtn #tRotL,#tbtn #tRotR{width:46px!important;height:46px!important;font-size:1.1rem!important;opacity:.85}
+ #tbtn #tAct{grid-column:1/3;width:76px!important;height:76px!important;font-size:1.05rem}
+ #prompt{bottom:150px!important;max-width:calc(100vw - 40px);white-space:normal;text-align:center;font-size:.85rem;padding:7px 14px}
+ #prompt kbd{display:none}
+}
+
+#evid .ev{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+#evid .ev svg{grid-row:1/3}
+@media (max-width:760px){
+ #evid{grid-template-columns:1fr!important;gap:6px!important}
+ #evid .ev{padding:8px 10px!important}
+ #evid .ev svg{width:34px;height:34px}
+ #evid .ev small{font-size:.72rem}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important;gap:6px}
+ .slot{font-size:.62rem!important}
+ .slot svg{width:32px;height:32px}
+ .btab{padding:5px 10px!important;font-size:.82rem}
+ .book .page{padding:12px;min-height:0}
+}
+#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D事故現場：造船所の岸壁と裂けた貨物船"></canvas>
+
+<div class="hud" id="top" hidden>
+  <div class="eb">事件02 · 1943年1月16日夜 · スワン島艤装岸壁</div>
+  <h2>真っ二つのスケネクタディ号</h2>
+  <div class="tline"><span id="timer">30:00</span><small>残り時間 · ミス <b id="miss">0</b></small></div>
+  <div id="goal"></div>
+  <div id="inv" class="inv"></div>
+</div>
+<div class="hud" id="btns" hidden>
+  <a class="btnlink ghost ib" href="index.ja.html" aria-label="事件一覧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="bl">一覧</span></a>
+  <button class="ghost ib" id="bHint" type="button" aria-label="ヒント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="bl">ヒント</span></button>
+  <button class="ghost ib" id="bNote" type="button" aria-label="手帳"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="bl">手帳</span></button>
+  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="視点切替"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bl">一人称</span></button>
+  <button class="ghost ib" id="bHelp" type="button" aria-label="操作方法"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span class="bl">操作方法</span></button>
+  <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="サウンド"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span class="bl">サウンド</span></button>
+</div>
+<div class="hud" id="prompt" hidden></div>
+<div class="hud" id="keys" hidden>W/S 前進・後退 · A/D 方向 · V 一人称 · 走る Shift · ジャンプ Space · 調べる E・Enter・クリック · 手帳 N · ヒント H · ドラッグで視点</div>
+<div id="labels"></div>
+<div id="sub" hidden role="status"></div>
+<div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
+<button class="ghost" id="skip" type="button" hidden>スキップ (E)</button>
+<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>3か所すべて見てください</button></div></div>
+<div class="hud" id="dlg" hidden><div id="dwho"></div><div id="dtxt"></div><div id="dnext">Eまたはクリックで次へ ▶</div><script>if(matchMedia("(pointer:coarse)").matches) document.getElementById("dnext").textContent="画面をタップで次へ ▶";</script></div>
+<div id="stick" hidden><i></i></div>
+<div id="tbtn" hidden><button id="tJump" type="button">ジャンプ</button><button id="tAct" type="button">調べる</button></div>
+
+<div class="scrim" id="title">
+  <div class="card">
+    <div class="eb">材料探偵 · 事件02</div>
+    <h1>真っ二つのスケネクタディ号</h1>
+    <p class="sub">1943年1月16日夜、アメリカ・オレゴン州ポートランド、スワン島造船所。</p>
+    <p>甲板片の模様からき裂の出発点を探し、鋼板3枚を複数の温度で衝撃試験し、成分と組織を比べ、積荷なしでも船を割った力を計算してください。制限時間は30分。最後の聴聞会では、でたらめな主張ごとに分析結果を突きつけて覆さなければなりません。</p>
+    <div class="diff" id="diff" role="radiogroup" aria-label="難易度"><button type="button" data-d="n" role="radio"><b>一般</b><small>グラフと表から読み取って答えます。</small></button><button type="button" data-d="e" role="radio"><b>工学徒</b><small>結晶粒度番号と限界き裂長さを計算します。</small></button></div>
+    <div class="row"><button id="bStart" type="button">現場に入る</button><a class="btnlink ghost" href="index.ja.html">事件一覧</a></div>
+  </div>
+</div>
+<div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/CopyShader.js"></script>
+<script src="js/LuminosityHighPassShader.js"></script>
+<script src="js/ACESFilmicToneMappingShader.js"></script>
+<script src="js/GammaCorrectionShader.js"></script>
+<script src="js/EffectComposer.js"></script>
+<script src="js/RenderPass.js"></script>
+<script src="js/ShaderPass.js"></script>
+<script src="js/UnrealBloomPass.js"></script>
+
+<script>
+/* ================= 게임 상태 ================= */
+const TIME_LIMIT = 1800;
+let inv = [], flags = {}, paused = true, started = false, timeLeft = TIME_LIMIT, miss = 0, hints = 0, finished = false, searching = null, timeUpSaid = false, DIFF = 'n';
+try{ DIFF = localStorage.getItem('mt-diff')==='e' ? 'e' : 'n'; }catch(e){}
+const $ = id => document.getElementById(id);
+const ENG = () => DIFF==='e';
+const ITEMS = {
+  torch:{n:'懐中電灯', d:'試験所技師の懐中電灯。暗闇や霜の中でも破面を照らせる。'},
+  map:{n:'き裂マップ', d:'甲板の破片のV字模様（シェブロンマーク）を逆にたどると、62番フレーム、貨物倉口の角で出会う。き裂は甲板を横切り、両側板を伝って下り、船底板の手前で止まった。'},
+  sketch:{n:'破面スケッチ', d:'シェブロンの頂点はすべて起点側を指している。面は平らで結晶面がきらめき、シアリップはほとんどない。曲がらずに一気に割れたへき開破壊だ。'},
+  charpy:{n:'衝撃遷移曲線', d:'20 J（15 ft·lb）基準の遷移温度：甲板D-62 約41 ℃、側板S-58 約17 ℃、船底板K-60 約−12 ℃。その夜の−3 ℃では、甲板と側板はガラスのように割れる側、船底板だけが粘い側だった。', recon:true},
+  cert:{n:'鋼材成績書と組織', d:'Mn/C比が低くフェライト粒が粗いほど遷移温度は高い。D-62はMn/C 2.0・ASTM 5番、S-58は3.0・7番、K-60は4.8・8番。同じ規格の鋼材でも板ごとに違った。', recon:true},
+  kcalc:{n:'き裂先端の計算', d:'積荷も波もなかったが、船体の基本応力、溶接残留応力、冷えた甲板と温かい水の温度差、角張った隅が重なり、欠陥周辺は降伏強さ近くまで引っ張られた。−3 ℃での限界き裂長さは約5 mm、貨物倉の隅の溶接欠陥は10 mmだった。', recon:true},
+  record:{n:'リベット船・冬の記録', d:'同じ鋼材で造ったリベット接合船では、船体を横切るき裂はほとんどなかった。溶接船の大きなき裂の多くは、気温も水温も低い冬に起きた。', recon:true},
+  design:{n:'対策検討書', d:'貨物艙口の角を丸くし、甲板と舷側にき裂を止めるリベット帯（き裂アレスタ）を付け、鋼材は低温での衝撃試験で選ぶ。'}
+};
+const TOOLS=['torch'];
+const COMBOS={};
+const CASE_TEXT='1943年1月16日夜11時ごろ、米国オレゴン州ポートランドのスワン島造船所。試運転を終え岸壁に係留されていたT2タンカー、スケネクタディ号が轟音とともに甲板から真っ二つに折れた。積荷もなく、海も穏やかだった。教科書に \'真っ二つのスケネクタディ号\'としてよく載る、あの写真の船だ。リバティ船と同じ戦時緊急計画で、同じ方式の溶接船体で建造された。';
+const HELP_MOVE='<p><b>移動</b>：WASDまたは方向キー、Shiftでダッシュ、Spaceでジャンプ。スマホは左下のジョイスティック。黄色いマーカーの近くでE・Enterを押すか、画面下の案内をクリック（スマホは[調査]）。</p><p><b>視点</b>：画面をドラッグすると回転します。甲板へは岸壁の舷梯から上がります。</p>';
+function noteFacts(){ const f=[];
+  if(flags.witness) f.push(['当直船員の証言','夜11時ごろ、大砲のような轟音が一度。積荷も風も波もなかった。船の中央が持ち上がり、底板一枚で折れ曲がったまま持ちこたえた。']);
+  if(flags.weather) f.push(['港の気温記録','その夜の気温は約−3 ℃、川の水は約4 ℃。風は弱かった。']);
+  if(flags.tech) f.push(['試験所の技師','常温の引張試験は問題ない。切欠き試験片を温度を変えて打ってみよ。']);
+  if(flags.tensile) f.push(['常温引張試験','3枚の鋼板すべてが降伏強さと伸びで規格を上回った。この試験では違いが見えない。']);
+  return f; }
+const ink='#2b1e12';
+const ICO = {
+  torch:`<rect x="6" y="16" width="20" height="9" rx="2" fill="#3a3a3a" stroke="${ink}"/><path d="M26 14h6l2 13h-8z" fill="#b08a3a" stroke="${ink}"/><path d="M34 16l5-3M34 20h5M34 24l5 3" stroke="#e2a23a" stroke-width="1.6"/>`,
+  map:`<rect x="4" y="8" width="32" height="24" fill="#f6efdd" stroke="${ink}"/><path d="M8 20h24" stroke="${ink}" stroke-dasharray="2 2"/><path d="M14 13l4 3-4 3M20 13l4 3-4 3M26 13l4 3-4 3" fill="none" stroke="#8a2418" stroke-width="1.6"/><circle cx="31" cy="16" r="2" fill="#8a2418"/>`,
+  sketch:`<rect x="5" y="9" width="30" height="22" fill="#f6efdd" stroke="${ink}"/><path d="M9 20l6-6v12zM16 20l6-6v12zM23 20l6-6v12z" fill="none" stroke="#8a2418" stroke-width="1.3"/>`,
+  charpy:`<rect x="4" y="5" width="32" height="30" fill="#f6efdd" stroke="${ink}"/><path d="M8 30C16 30 18 29 21 20S26 10 33 10" fill="none" stroke="#8a2418" stroke-width="1.8"/><path d="M8 25h26" stroke="${ink}" stroke-dasharray="2 2"/>`,
+  cert:`<path d="M8 5h18l6 6v24H8z" fill="#f6efdd" stroke="${ink}"/><circle cx="17" cy="22" r="7" fill="#d9d2c2" stroke="${ink}"/><path d="M12 20l4-3 5 2 1 5-5 3-4-2zM16 17v-3" fill="none" stroke="${ink}" stroke-width=".8"/>`,
+  kcalc:`<rect x="5" y="5" width="30" height="30" fill="#f6efdd" stroke="${ink}"/><text x="9" y="18" font-size="9" font-family="serif" fill="${ink}">K=σ√πa</text><path d="M9 28h22" stroke="#8a2418" stroke-width="1.6"/><path d="M20 23v10" stroke="${ink}"/>`,
+  record:`<rect x="8" y="5" width="24" height="30" fill="#f6efdd" stroke="${ink}"/><circle cx="14" cy="12" r="1.6" fill="${ink}"/><circle cx="20" cy="12" r="1.6" fill="${ink}"/><circle cx="26" cy="12" r="1.6" fill="${ink}"/><path d="M12 20h16M12 25h16M12 30h10" stroke="${ink}"/>`,
+  design:`<path d="M6 30V12q0-4 4-4h20v22z" fill="#f6efdd" stroke="${ink}"/><path d="M6 20h24" stroke="#8a2418" stroke-width="2"/><circle cx="12" cy="20" r="1.3" fill="${ink}"/><circle cx="18" cy="20" r="1.3" fill="${ink}"/><circle cx="24" cy="20" r="1.3" fill="${ink}"/>`
+};
+const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
+
+const STAGES = [
+ ['witness', ()=>flags.witness, '埠頭の当直船員にその夜の話を聞いてみよう。',
+   ['舷門はしごの下、岸壁に立つ船員です。','黄色いマーカーに近づいてEか[調査]。']],
+ ['weather', ()=>flags.weather, '港湾管理人からあの夜の気温記録をもらっておいてください。',
+   ['埠頭の南端、管理所の前にあります。','気温と水温は後の衝撃試験と計算で使います。']],
+ ['map', ()=>has('map'), '甲板に散らばったき裂片のV字模様から、き裂が始まったフレームを探そう。',
+   ['甲板に上がって割れ目の前の破片の山を調べよう。V字（シェブロンマーク）の頂点は、き裂が来た方向、つまりき裂起点を指します。','矢印をすべて逆にたどると、62番フレーム、3番貨物艙口の角で交わります。']],
+ ['torch', ()=>has('torch')||flags.origin, '試験所の工具箱から懐中電灯を取り出してください。番号はき裂が始まったフレーム番号です。',
+   ['試験所は埠頭東側のテントです。','き裂マップで見つけたフレーム番号62。']],
+ ['origin', ()=>flags.origin, 'き裂起点から切り出した試験片を懐中電灯で照らしてみてください。',
+   ['試料は船首側の岸壁の端にある作業台にあります。','V字の頂点が指す先が起点です。']],
+ ['charpy', ()=>has('charpy'), '試験所の衝撃試験機で3枚の鋼板をいろいろな温度で打ち、遷移温度を求めてください。',
+   ['鋼板ごとに温度を変えて3、4回以上打ってみてください。吸収エネルギーが20 J(点線)を超える温度が遷移温度です。','甲板D-62 約41 ℃、側板S-58 約17 ℃、底板K-60 約−12 ℃。']],
+ ['cert', ()=>has('cert'), '試験所の机にある鋼材試験成績書と組織写真を比べ、なぜ板ごとに遷移温度が違うのかを明らかにしてください。',
+   [()=>ENG()?'赤い試験線(0.5 mm)と交わる結晶粒界の数を数えて平均切片長さを求め、G = −6.64 log₁₀(ℓ/mm) − 3.29で結晶粒度番号を求めてください。':'結晶粒が粗いほど、Mn/C比が低いほど遷移温度は高くなります。','D-62:Mn/C 2.0、結晶粒が粗い(ASTM 5)→ 最も脆い。K-60:Mn/C 4.8、最も細かい(ASTM 8)→ 最も粘り強い。']],
+ ['chest', ()=>flags.chest, '甲板の証拠書類棚を開けよう。最初に割れる鋼板から順に押すと開きます。',
+   ['衝撃遷移曲線か成績書を思い出そう。遷移温度が高い板ほど先に割れます。','甲板D-62 → 舷側S-58 → 船底板K-60。']],
+ ['kcalc', ()=>has('kcalc'), '貨物倉の隅の溶接欠陥から、積荷も波もないのにき裂が走った理由を計算してください。',
+   [()=>ENG()?'限界き裂長さ a_c = (1/π)(K_c / (Yσ))²。Y=1.12、σ≈250 MPa、−3 ℃のK_c≈35 MPa√m。':'グラフから−3 ℃の限界き裂長さを読み、10 mmの溶接欠陥と比べてください。','a_c ≈ 5 mm < 10 mm。寒い夜には、この欠陥だけでき裂が走るのに十分でした。']],
+ ['design', ()=>has('design'), '老リベット工のき裂停止模型で溶接船体とリベット船体を比べ、対策を選ぼう。',
+   ['リベット継手は板と板の間でき裂を断ち切ります。溶接船体は一枚物なので止まる所がありません。','丸い隅、き裂アレスタの帯、低温衝撃試験で選んだ鋼材。この3つです。']],
+ ['hear', ()=>finished, '海事委員会の事務所前で聴聞会を開こう。でたらめな主張ごとに適切な証拠を突きつけること。',
+   ['足りなければ一時休廷してさらに調べても構いません。','溶接工のせいにはき裂地図・スケッチ、過積載・波にはき裂先端の計算、引張試験合格には衝撃遷移曲線、同じ規格には成績書、リベットに戻そうには対策検討書。']]];
+const has = k => inv.includes(k);
+function take(k){ inv=inv.filter(x=>x!==k); }
+function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
+  openModal(`<div class="eb">手帳に貼った</div>`+ks.map(x=>`<div class="got">${icon(x,64)}<div><h2>${ITEMS[x].n}${ITEMS[x].recon?'<span class="tag">再構成</span>':''}</h2><p>${ITEMS[x].d}</p></div></div>`).join('')+`<div class="row"><button data-close type="button">続ける</button></div>`,'paper'); }
+
+/* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
+const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
+function goalText(){ return curStage()[2]; }
+const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+/* ================= UI ================= */
+function hud(){
+  $('timer').textContent = fmt(timeLeft); $('timer').classList.toggle('low', timeLeft<180);
+  $('miss').textContent = miss; $('goal').textContent = goalText();
+  $('inv').innerHTML = inv.length ? inv.map(k=>`<span class="mslot" title="${ITEMS[k].n}">${icon(k,24)}</span>`).join('') : '<span class="chip empty">所持品なし</span>'; }
+function openModal(html, cls){ $('mcard').className='card'+(cls?' '+cls:''); $('mcard').innerHTML = html; $('modal').hidden = false; paused = true; keys = {}; const b=$('mcard').querySelector('button'); if(b) b.focus(); }
+function closeModal(){ $('modal').hidden = true; paused = false; $('gl').focus(); if(pendingPost){ sub(pendingPost,'調査官'); pendingPost=null; } }
+$('modal').addEventListener('click', e=>{ if(e.target.dataset.close!==undefined) closeModal(); });
+function penalty(sec, msg){ miss++; timeLeft=Math.max(0,timeLeft-sec); hud(); blip(160,.35,'sawtooth',.12); const c=$('mcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); if(msg){ const w=$('lockmsg'); if(w) w.textContent=msg; } }
+
+/* ===== 탐정 수첩 ===== */
+let noteTab='inv', noteSel=[];
+function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
+  const tabs=[['inv','所持品'],['clue','手がかりボード'],['case','事件記録']];
+  let body='';
+  if(noteTab==='inv'){
+    const slots=inv.map(k=>`<button type="button" class="slot" data-k="${k}">${icon(k,42)}<span>${ITEMS[k].n}</span></button>`).join('')+Array.from({length:Math.max(0,8-inv.length)},()=>`<div class="slot empty"></div>`).join('');
+    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">アイテムを押すと詳しく見られます。2つを順に押すと一緒に使えます。</div><div class="row"><button type="button" id="nCombine" disabled>組み合わせる</button></div>`;
+  } else if(noteTab==='clue'){
+    const cl=inv.filter(k=>!TOOLS.includes(k));
+    const facts=noteFacts();
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>まだ結び付けた手がかりがありません。</p>'}</div>`;
+  } else {
+    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">今やること： <b>${goalText()}</b></p><p class="src">難易度：${ENG()?'工学徒':'一般'} · ミス ${miss}回 · ヒント ${hints}回</p>`;
+  }
+  openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="手帳を閉じる">✕</button></div><div class="page">${body}</div>`,'book');
+  $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
+  if(noteTab==='inv'&&$('slots')){
+    $('slots').onclick=e=>{ const b=e.target.closest('.slot[data-k]'); if(!b) return; const k=b.dataset.k;
+      if(noteSel.includes(k)) noteSel=noteSel.filter(x=>x!==k); else { noteSel.push(k); if(noteSel.length>2) noteSel.shift(); }
+      document.querySelectorAll('#slots .slot').forEach(s=>s.classList.toggle('sel',noteSel.includes(s.dataset.k)));
+      $('ndetail').innerHTML=noteSel.map(x=>`<b>${ITEMS[x].n}</b> ${ITEMS[x].d}`).join('<br>'); $('nCombine').disabled=noteSel.length!==2; blip(800,.03,'square',.04); };
+    $('nCombine').onclick=()=>{ const key=[...noteSel].sort().join('+'), out=COMBOS[key];
+      if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='この二つは一緒に使えなさそうだ。'; return; }
+      noteSel.forEach(take); blip(300,.5,'sawtooth',.03); give(out); }; } }
+function showHelp(){
+  openModal(`<div class="eb">操作方法</div><h2>現場の歩き方</h2>${HELP_MOVE}<p><b>手帳(N)</b>：所持品を見る、二つの物を組み合わせる、手がかりボードを確認する。 <b>ヒント（H）</b>：助手のメモ。見るたびに1分減ります。</p><p><b>ルール</b>：制限時間30分。錠前を間違えると時間が減ります。時間切れ後も続けられますが、スコアが下がります。</p><p class="src">人物・木・小物の3Dモデル：Quaternius（CC0）。エンジン：three.js。フォント：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">閉じる</button></div>`); }
+const hintSeen={};
+function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
+  const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
+  openModal(`<div class="eb">助手ルブランのメモ</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'もっと詳しいメモ':'メモ'}を開くと1分減ります。</p><div class="row"><button id="hYes" type="button">${lv?'さらに詳しく':'メモを開く'} (−1分)</button><button class="ghost" data-close type="button">閉じる</button></div>`:'<div class="row"><button data-close type="button">閉じる</button></div>'}`,'slip');
+  if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
+
+/* ===== 자물쇠: 숫자 다이얼 ===== */
+function digitLock(title, desc, n, ok, onOpen){
+  let v=Array(n).fill(0);
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}桁目の数字を上げる">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}番目の数字を下げる">▼</button></div>`).join(''); };
+  openModal(`<div class="eb">錠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">数字キーで直接入力してもかまいません。</p><div class="row"><button id="lkOpen" type="button">開けてみる</button><button class="ghost" data-close type="button">下がる</button></div>`,'lock');
+  draw(); let cur=0;
+  $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
+  const kd=e=>{ if($('modal').hidden){ removeEventListener('keydown',kd); return; } if(/^Digit\d$/.test(e.code)){ v[cur]=+e.code.slice(5); cur=(cur+1)%n; blip(900,.03,'square',.04); draw(); } };
+  addEventListener('keydown',kd);
+  $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'ガチャ。開かない。（20秒減少）'); }; }
+/* ===== 자물쇠: 순서 ===== */
+const PLATES=[['D-62','甲板D-62','#c0392b'],['S-58','側板S-58','#d68910'],['K-60','底板 K-60','#2e86c1']];
+function plateSVG(i){ const c=PLATES[i][2]; return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#3a4148"/><path d="M8 18h48v28H8z" fill="#7c8790" stroke="#1d2328"/><path d="M8 18h48v6H8z" fill="${c}" opacity=".85"/><text x="32" y="40" fill="#f1ece2" font-size="11" text-anchor="middle" font-family="sans-serif">${PLATES[i][0]}</text></svg>`; }
+function seqLock(onOpen){
+  const order=[2,0,1]; let pick=[];
+  openModal(`<div class="eb">証拠書類棚の錠</div><h2>鋼板3枚の順序</h2><p>ふたに "最初に割れる板から押せ。"という委員会のメモが貼られている。</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">押した順番：なし</p><div class="row"><button class="ghost" id="tReset" type="button">押し直す</button><button class="ghost" data-close type="button">下がる</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='押した順番： '+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'なし'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
+    if(pick.length===3){ if(pick.join()==='0,1,2'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='カチッ、引っかかる。順番が違う。（20秒減）'; } },10); } } };
+  $('tReset').onclick=()=>{ pick=[]; upd(); }; }
+
+/* ===== 기온 기록 ===== */
+function weatherLog(){ flags.weather=true; hud();
+  openModal(`<div class="eb">港湾管理事務所</div><h2>1943年1月16日の気象記録</h2><table class="tt"><tr><th>時刻</th><th>気温</th><th>川の水</th><th>風</th></tr><tr><td>15時</td><td>+2 ℃</td><td>4 ℃</td><td>弱い</td></tr><tr><td>19時</td><td>−1 ℃</td><td>4 ℃</td><td>弱い</td></tr><tr class="hl"><td>23時</td><td>−3 ℃</td><td>4 ℃</td><td>弱い</td></tr></table><p class="src">甲板は冷たい空気に、水に浸かった船体は4 ℃の水に触れていた。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
+
+/* ===== 셰브런 지도 ===== */
+const FRAMES=[50,52,54,56,58,60,62,64,66,68,70,72], ROWS=['甲板左','甲板中央','甲板右'];
+const CHEV=[[2,1,0],[3,0,0],[4,2,0],[9,1,180],[10,0,180],[11,2,180],[5,1,0]];
+function chevronMap(){
+  if(has('map')) return say([['調査官','き裂地図はもう描いた。',420]]);
+  const cw=44, X=i=>30+i*cw, Y=j=>40+j*46;
+  let p=`<svg viewBox="0 0 600 200" class="chart" style="width:100%;max-width:600px" aria-label="甲板図面"><rect x="30" y="40" width="${cw*12}" height="138" fill="#e9e1cb" stroke="${ink}"/>`;
+  FRAMES.forEach((f,i)=>{ p+=`<text x="${X(i)+cw/2}" y="32" font-size="10" text-anchor="middle">${f}</text>`; if(i) p+=`<path d="M${X(i)} 40v138" stroke="${ink}" opacity=".2"/>`; });
+  for(let j=1;j<3;j++) p+=`<path d="M30 ${Y(j)}h${cw*12}" stroke="${ink}" opacity=".2"/>`;
+  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">3番貨物倉口</text>`;
+  CHEV.forEach(([i,j,r])=>{ const cx=X(i)+cw/2, cy=Y(j)+23; p+=`<g transform="translate(${cx} ${cy}) rotate(${r})" stroke="#8a2418" stroke-width="2" fill="none"><path d="M-10 -8 L-2 0 L-10 8M-2 -8 L6 0 L-2 8"/></g>`; });
+  p+=`<g id="cells">`; FRAMES.forEach((f,i)=>{ for(let j=0;j<3;j++) p+=`<rect data-f="${f}" data-j="${j}" x="${X(i)}" y="${Y(j)}" width="${cw}" height="46" fill="transparent" style="cursor:pointer"/>`; }); p+=`</g></svg>`;
+  openModal(`<div class="eb">甲板上 · き裂の破片</div><h2>シェブロンでき裂起点を探す</h2><p>割れた甲板の破片にはどれもV字模様がある。へき開き裂が走るときにできるこの模様の頂点は、き裂が <b>来た側</b>を指す。破片のあった位置を図面に写した。き裂が始まったマスを押してください。</p>${p}<p id="lockmsg" class="src" role="status">間違えると15秒減ります。数字はフレーム番号です。</p><div class="row"><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  $('cells').onclick=e=>{ const r=e.target.closest('rect'); if(!r) return; const f=+r.dataset.f;
+    if(f===62||f===64){ r.setAttribute('fill','rgba(138,36,24,.3)'); blip(780,.3); setTimeout(()=>{ closeModal(); give('map'); },500); }
+    else penalty(15,`${f}番フレームではない。Vの頂点が向く方へさかのぼろう。（15秒減少）`); }; }
+
+/* ===== 충격 시험 (여러 온도) ===== */
+const CPV={0:[5,55,48,16],1:[5,65,25,15],2:[6,80,-2,14]};
+const cpE=(k,T)=>{ const [l,u,t0,c]=CPV[k]; const n=[0,.6,-.8,1.1,-.4,.7,-1,.3,.9][((T+20)/10)|0]||0; return Math.max(2,l+(u-l)/2*(1+Math.tanh((T-t0)/c))+n); };
+const CPT=[-20,-10,0,10,20,30,40,50,60];
+function charpyGame(){
+  if(has('charpy')) return say([['調査官','遷移曲線はもう描いた。',420]]);
+  flags.cp=flags.cp||{}; let plate=0, T=20;
+  const X=t=>40+(t+20)*3.4, Y=e=>200-e*2.1;
+  const chart=()=>{ let p=`<svg viewBox="0 0 330 220" class="chart" aria-label="衝撃吸収エネルギーと温度"><path d="M40 20V200H320" stroke="${ink}" fill="none"/>`;
+    CPT.forEach(t=>p+=`<text x="${X(t)}" y="214" font-size="9" text-anchor="middle">${t}</text>`); [0,20,40,60,80].forEach(e=>p+=`<text x="34" y="${Y(e)+3}" font-size="9" text-anchor="end">${e}</text>`);
+    p+=`<path d="M40 ${Y(20)}H320" stroke="#8a2418" stroke-dasharray="4 3" opacity=".7"/><text x="318" y="${Y(20)-4}" font-size="9" text-anchor="end" fill="#8a2418">20 J (15 ft·lb)</text><path d="M${X(-3)} 20V200" stroke="#2e86c1" stroke-dasharray="2 3"/><text x="${X(-3)+3}" y="30" font-size="9" fill="#2e86c1">その夜 −3 ℃</text>`;
+    [0,1,2].forEach(k=>{ const pts=Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).map(s=>+s.split('@')[1]).sort((a,b)=>a-b);
+      if(pts.length>1) p+=`<path d="M${pts.map(t=>X(t)+' '+Y(cpE(k,t))).join(' L')}" stroke="${PLATES[k][2]}" stroke-width="1.6" fill="none"/>`;
+      pts.forEach(t=>p+=`<circle cx="${X(t)}" cy="${Y(cpE(k,t))}" r="3.4" fill="${PLATES[k][2]}"/>`); });
+    return p+`<text x="180" y="12" font-size="10" text-anchor="middle">吸収エネルギー（J）— 試験温度（℃）</text></svg>`; };
+  const draw=()=>{ $('cpPl').innerHTML=PLATES.map((p,i)=>`<button type="button" class="ghost${plate===i?' on':''}" data-p="${i}" style="border-color:${p[2]}">${p[1]}</button>`).join('');
+    $('cpT').textContent=(T>0?'+':'')+T+' ℃'; $('cpChart').innerHTML=chart();
+    const n=[0,1,2].map(k=>Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).length); $('cpQ').hidden=!(n.every(x=>x>=3)); };
+  openModal(`<div class="eb">試験所 · 振り子式衝撃試験機</div><h2>3枚の鋼板の衝撃遷移曲線</h2><p>各鋼板からVノッチ試験片を切り出してきた。試験片を所定の温度にして振り子で打つと、吸収エネルギーが得られる。板ごとに <b>3回以上</b> 打って曲線を描いてください。</p>
+   <div class="row" id="cpPl"></div><div class="row" style="align-items:center"><button type="button" class="ghost" id="cpDn">− 10 ℃</button><b id="cpT" style="min-width:70px;text-align:center"></b><button type="button" class="ghost" id="cpUp">+ 10 ℃</button><button type="button" id="cpHit">振り子を落とす</button></div>
+   <div id="cpChart" class="charts"></div><p id="lockmsg" class="src" role="status"></p>
+   <fieldset id="cpQ" hidden><legend>各鋼板の20 J遷移温度は？</legend>${PLATES.map((p,i)=>`<label style="display:block;margin:4px 0">${p[1]}: <select id="cpS${i}"><option value="">選ぶ</option>${['−20 ~ −10','−10 ~ 0','0 ~ 10','10 ~ 20','20 ~ 30','30 ~ 40','40 ~ 50','50 ~ 60'].map((o,j)=>`<option value="${j}">${o} ℃</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">工学徒：その夜（−3 ℃）き裂が船底板で止まった理由として最も適切なのは？ <select id="cpE"><option value="">選ぶ</option><option value="0">船底板のほうが厚いから</option><option value="1">底板は−3 ℃が遷移温度(−12 ℃)より高く、吸収エネルギーが約40 Jもあり、き裂先端で塑性変形してエネルギーを吸収するので</option><option value="2">底板には基本応力がまったくなかったから</option></select></label>`:''}
+   <div class="row"><button type="button" id="cpOk">答え合わせ</button></div></fieldset><div class="row"><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  draw();
+  $('cpPl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; plate=+b.dataset.p; draw(); };
+  $('cpDn').onclick=()=>{ T=Math.max(-20,T-10); draw(); }; $('cpUp').onclick=()=>{ T=Math.min(60,T+10); draw(); };
+  $('cpHit').onclick=()=>{ const E=cpE(plate,T); flags.cp[plate+'@'+T]=1; blip(140,.25,'square',.12); blip(E>20?320:900,.15,'triangle',.08,.18);
+    $('lockmsg').textContent=`${PLATES[plate][1]}, ${T} ℃: ${E.toFixed(0)} J. `+(E>35?'試験片は大きく曲がり、灰色の繊維状の面が残った。':E>15?'半分は曲がり、中央はきらきら光る。':'曲がらずに真っ二つ、面一面が光っている。'); draw(); };
+  $('cpOk').onclick=()=>{ const ans=[6,3,0], got=[0,1,2].map(i=>$('cpS'+i).value);
+    if(got.some(v=>v==='')) return $('lockmsg').textContent='3枚の鋼板をすべて選んでください。';
+    const bad=got.map((v,i)=>+v!==ans[i]?PLATES[i][1]:null).filter(Boolean);
+    if(ENG()&&$('cpE').value!=='1') bad.push('底板が止めた理由');
+    if(bad.length) return penalty(20,`もう一度見てください：${bad.join(', ')}。曲線が20 Jの点線を横切る温度を読んでください。（20秒減少）`);
+    closeModal(); give('charpy'); }; }
+
+/* ===== 강재 성적서와 조직 ===== */
+const CERT=[['D-62',.24,.48,.012,.035,.008,'リムド鋼','A',9,5],['S-58',.21,.63,.011,.030,.006,'リムド鋼','B',18,7],['K-60',.17,.82,.010,.028,.005,'セミキルド鋼（Al）','C',25,8]];
+function certDoc(){
+  if(has('cert')) return say([['調査官','成績書と組織写真はもう整理した。',420]]);
+  const rows=CERT.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(2)}</td><td>${c[2].toFixed(2)}</td><td>${c[3].toFixed(3)}</td><td>${c[4].toFixed(3)}</td><td>${c[5].toFixed(3)}</td><td>${c[6]}</td></tr>`).join('');
+  openModal(`<div class="eb">試験所の机</div><h2>鋼材検査証明書と腐食組織写真</h2><p>3枚の鋼板はいずれも同じ船級規格（引張強さ基準）に合格した鋼材だ。成分（質量 %）とナイタールで腐食した組織写真を比べよう。明るいのがフェライト、暗い縞がパーライトだ。</p>
+   <table class="tt"><tr><th>鋼板</th><th>C</th><th>Mn</th><th>P</th><th>S</th><th>N</th><th>製鋼</th></tr>${rows}</table>
+   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} 組織写真" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]}  · 赤線 0.5 mm</figcaption></figure>`).join('')}</div>
+   <fieldset><legend>Mn/C比が最も低い鋼板と、結晶粒が最も粗い鋼板は？</legend>${['Mn/C比が最低','結晶粒最大'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}: <select id="ce${qi}"><option value="">選ぶ</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">工学徒：D-62写真の赤い線(0.5 mm)と交わる粒界はおよそいくつ? ASTM結晶粒度番号は? <select id="ceG"><option value="">選ぶ</option><option value="0">約9個 → G ≈ 5</option><option value="1">約18個 → G ≈ 7</option><option value="2">約25個 → G ≈ 8</option></select></label>`:''}
+   <label style="display:block;margin:8px 0 4px">では遷移温度はどちらが高いだろう？ <select id="ceT"><option value="">選ぶ</option><option value="0">Mn/Cが低く結晶粒の粗い板</option><option value="1">Mn/Cが高く結晶粒の細かい板</option><option value="2">成分と組織は関係ない</option></select></label></fieldset>
+   <p id="lockmsg" class="src" role="status">間違えると20秒減ります。</p><div class="row"><button type="button" id="ceOk">まとめる</button><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  $('ceOk').onclick=()=>{ const v=['ce0','ce1','ceT'].map(i=>$(i).value), g=ENG()?$('ceG').value:'0';
+    if(v.some(x=>x==='')||g==='') return $('lockmsg').textContent='すべて選んでください。';
+    if(v[0]!=='0'||v[1]!=='0'||v[2]!=='0'||g!=='0') return penalty(20,'もう一度見てください。Mn/CはMn ÷ C、赤い線を横切る粒界が少ないほど結晶粒は粗いです。(20秒減少)');
+    closeModal(); give('cert'); }; }
+
+/* ===== 인장 시험 ===== */
+function tensileTest(){ flags.tensile=true; hud();
+  openModal(`<div class="eb">試験所 · 引張試験機</div><h2>常温引張試験</h2><table class="tt"><tr><th>鋼板</th><th>降伏強度</th><th>引張強さ</th><th>伸び</th></tr><tr><td>D-62</td><td>245 MPa</td><td>440 MPa</td><td>29 %</td></tr><tr><td>S-58</td><td>240 MPa</td><td>430 MPa</td><td>31 %</td></tr><tr><td>K-60</td><td>250 MPa</td><td>445 MPa</td><td>33 %</td></tr></table><p>3枚とも規格を上回る。滑らかな試験片を常温でゆっくり引っ張るこの試験では、差はほとんど現れない。</p><p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>値はゲームのために作成したものです。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
+
+/* ===== 균열 끝 계산 ===== */
+function kcalcGame(){
+  if(has('kcalc')) return say([['調査官','計算はもう済んだ。',420]]);
+  if(!has('torch')) return say([['調査官','隅の溶接部は暗く霜に覆われ、欠陥が見えない。明かりが必要だ。',420]]);
+  if(!flags.weather) return say([['調査官','その夜の温度がわからなければ計算できない。まず港湾管理人から記録をもらおう。',420]]);
+  const opts=[['船体自重と浮力の差で生じる基本曲げ応力(約68 MPa)',1],['溶接が冷える際に残った残留応力(降伏強さ近く)',1],['冷えた甲板と4 ℃の水に浸かった船体の温度差による熱応力',1],['角張った貨物艙口隅の応力集中',1],['波による曲げ',0],['積荷の重さ',0]];
+  const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
+  let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="限界き裂長さと温度"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
+  const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
+  ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">溶接欠陥 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62鋼板の限界き裂長さ(mm)— 温度(℃)</text></svg>`;
+  openModal(`<div class="eb">甲板 · 3番貨物艙口の角</div><h2>積荷も波もないのに、なぜ走ったのか</h2><p>懐中電灯で照らすと、角の溶接端に長さ約 <b>10 mm</b>に、き裂のような欠陥（溶込み不良）が見える。あの夜、船は空のまま静かな水面に係留されていた。</p>
+   <fieldset><legend>き裂先端を引っ張ったものをすべて選んでください</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
+   <div class="charts">${ENG()?'':ch}</div>
+   ${ENG()?`<p class="hand">欠陥周辺の局所応力σ ≈ 250 MPa、縁き裂Y = 1.12。D-62の破壊靱性K_c：−3 ℃で約35 MPa√m、遷移温度を超えた+50 ℃で約95 MPa√m。限界き裂長さa_c = (1/π)(K_c/(Yσ))²。</p>`:''}
+   <label style="display:block;margin:8px 0">−3 ℃での限界き裂長さは? <select id="kcA"><option value="">選ぶ</option><option value="0">約5 mm</option><option value="1">約18 mm</option><option value="2">約41 mm</option></select></label>
+   ${ENG()?`<label style="display:block;margin:4px 0">+50 ℃だったら? <select id="kcB"><option value="">選ぶ</option><option value="0">約5 mm</option><option value="1">約18 mm</option><option value="2">約37 mm</option></select></label>`:''}
+   <p id="lockmsg" class="src" role="status">※ 応力拡大係数Kと限界き裂長さは1950年代のアーウィン以降の概念です。1943年の調査団にはこの計算はできませんでした。値は単純化しています。</p><div class="row"><button type="button" id="kcOk">計算を確認</button><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  $('kcOk').onclick=()=>{ const sel=opts.map((o,i)=>$('kc'+i).checked?1:0), okSel=sel.every((v,i)=>v===opts[i][1]);
+    const a=$('kcA').value, b=ENG()?$('kcB').value:'2'; if(a===''||b==='') return $('lockmsg').textContent='すべて選んでください。';
+    if(!okSel) return penalty(20,'もう一度見てください。その日、船は空で水は穏やかでした。それでも残っていた力は? (20秒減少)');
+    if(a!=='0'||b!=='2') return penalty(20,'もう一度計算してください。(20秒減少)');
+    closeModal(); give('kcalc'); }; }
+
+/* ===== 균열 정지 모형 ===== */
+function arrestGame(){
+  if(has('design')) return say([['老リベット工','検討書はもう持っていっただろう。',220]]);
+  if(!has('charpy')) return say([['老リベット工','模型を見せる前に、鋼板が寒さでどう変わるかを調べてきな。試験所の衝撃試験機のことだ。',220]]);
+  const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'リベット船体':'溶接船体'}</text></svg>`;
+  const opts=[['貨物倉口の隅を丸く削る',1],['甲板と側板にリベットで帯板（き裂アレスタ）を当ててき裂を断つ',1],['鋼材は低温で衝撃試験をし、遷移温度の低いものを使う（Mn/C↑、結晶粒微細化）',1],['引張強さがより高い鋼材に替える',0],['溶接ビードをもっと厚く盛る',0],['冬には船を浮かべない',0]];
+  openModal(`<div class="eb">老リベット工の模型</div><h2>き裂はどこで止まるか</h2><p>"同じ鋼板でも、リベット継手なら板と板の間でき裂が途切れる。溶接した船は一枚物だから、止まるところがない。" 模型にき裂を走らせてみてください。</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">き裂を送る</button></div>
+   <fieldset><legend>対策として適切なものをすべて選んでください</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">対策を決める</button><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  $('arGo').onclick=()=>{ const a=$('crk0'), b=$('crk1'); a.style.transition='stroke-dashoffset 1.4s linear'; a.style.strokeDashoffset='0'; b.style.transition='stroke-dashoffset .5s linear'; b.style.strokeDashoffset='118'; blip(200,1.2,'sawtooth',.04);
+    $('lockmsg').textContent='溶接船体は最後まで割れ、リベット船体は最初の継ぎ目で止まった。実際のスケネクタディ号も、粘り強い船底板（K-60）の手前でかろうじて止まった。'; };
+  $('arOk').onclick=()=>{ const ok=opts.every((o,i)=>($('ar'+i).checked?1:0)===o[1]);
+    if(!ok) return penalty(20,'選び直してください。強度を上げても溶接を厚くしても、遷移温度とき裂停止は解決しません。（20秒減少）');
+    closeModal(); give('design'); }; }
+
+function verdict(){
+  const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));
+  try{ const k='mt-score-2'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-2','1'); }catch(e){}
+  openModal(`<div class="eb">${score>=90?'主任調査官':score>=70?'調査官':'見習い調査官'} · ${ENG()?'工学徒':'一般'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100点</span></div>
+    <p>所要時間 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (制限時間超過)':''} · ミス ${miss}回 · ヒント ${hints}回</p>
+    <div class="fb"><b>原因 · 延性-脆性遷移</b><br>体心立方構造のフェライト鋼は、温度が下がるとある温度以下でへき開破壊に変わり、エネルギーをほとんど吸収せずに割れます。き裂が始まった甲板鋼板の遷移温度は、その夜の気温より40 ℃以上高かったのです。</div>
+    <div class="fb"><b>材料 · 成分と結晶粒</b><br>炭素が多くマンガンが少ない(Mn/Cが低い)リムド鋼や粗いフェライト結晶粒は遷移温度を押し上げます。同じ引張規格を通った板でも、衝撃靱性は大きく異なりました。</div>
+    <div class="fb"><b>荷重 · 積荷なしでも十分だった力</b><br>船体の基本応力、溶接残留応力、温度差による熱応力、角張った隅の応力集中が重なる所に10 mmの溶接欠陥がありました。寒い夜、その鋼板の限界き裂長さはそれより小さかったのです。</div>
+    <div class="fb"><b>構造 · 止まる場所のない船体</b><br>溶接船体は一枚続きなので、き裂は板の境目で止まりません。丸い角、き裂アレスタ、低温衝撃試験の規格がその後の答えになりました。</div>
+    <h3 style="margin-top:16px">実際はどうなったか</h3><p>教科書でよく '真っ二つのスケネクタディ号'と紹介される岸壁の写真の主役こそ、スケネクタディ号です。リバティ船と同じ戦時緊急計画のもと、同じ全溶接船体で建造されたT2タンカーなので、一緒に紹介されがちです。1943年1月16日夜、ポートランドのスワン島の岸壁で甲板から裂け、船底板1枚でつながったまま折れ曲がり、船体中央が水面から持ち上がりました。当時の気温は約−3 ℃、水温は約4 ℃。戦時緊急計画で建造された溶接商船4,694隻のうち970隻がき裂事故を起こしました（1946年調査委員会最終報告）。リバティ船ジョン・P・ゲインズ号は同年11月、アラスカ沖で真っ二つになり10名が死亡しました。</p><p>米国国立標準局(NBS)のWilliamsらは、破損船から切り出した鋼板をシャルピー試験し、き裂が始まった板は15 ft·lb遷移温度が高く、き裂が止まった板は低いことを明らかにしました。これが今日の船舶用鋼材の低温衝撃試験規格につながりました。</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>フレーム番号、鋼板番号、成分・組織・試験値、欠陥寸法と計算値、台詞はゲームのために作成したものです。資料： <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
+    <div class="row"><a class="btnlink" href="ch3.ja.html">次の事件</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a><button id="again" type="button" class="ghost">最初からやり直す</button></div>`,'paper');
+  $('again').onclick=()=>location.reload(); }
+/* 2화 청문회 대본 (확장판) */
+const HEAR={
+ open:[['調査委員','スケネクタディ号船体破損調査の聴聞会を開きます。造船所、船主、製鉄所の意見をまず聞き、調査官が証拠で答えなさい。',230]],
+ rounds:[
+  {who:'造船所の監督', p:250, sum:'数週間習っただけの溶接工がいい加減に付けたせいだ!',
+   claim:[['造船所の監督','原因は明らかだ。数週間習っただけの溶接工がいい加減に付けた継ぎ目が裂けたのだ。',250]],
+   ok:['map','sketch'], no:'それが溶接工のせいではないという証拠になるのかね？',
+   win:{map:[['調査官','甲板片のV字模様をさかのぼると、62番フレーム、貨物艙口の角張った隅で出会います。き裂はその後、溶接線に沿わず鋼板の真ん中を横切りました。',420],['調査官','溶接欠陥は引き金にすぎず、き裂を最後まで走らせたのは鋼板そのものでした。',420],['造船所の監督','鋼板のど真ん中を…',250]],
+        sketch:[['調査官','破面は平らで光り、シアリップがほとんどありません。継ぎ目が開いたのではなく、鋼板が曲がりもせずに割れたんです。',420],['造船所の監督','割れたと…',250]]}},
+  {who:'船主代理人', p:200, sum:'その日、無理に積み込んだか大きな力がかかったのだろう。',
+   claim:[['船主代理人','船が勝手に折れるはずがない。積荷かうねりか、何か大きな力がかかったのだろう。',200]],
+   ok:['kcalc'], no:'それでは大きな力がなかった証明にはならん。',
+   win:{kcalc:[['調査官','船は空で、水は穏やかでした。それでも船体の基本応力、溶接残留応力、冷えた甲板と温かい水の温度差、角張った隅が重なり、欠陥の周りは降伏強度近くまで引っ張られていました。',420],['調査官','その夜の−3 ℃で、その鋼板が耐えられるき裂は5 mm余り。隅には10 mmの欠陥がありました。大きな力は要りませんでした。',420],['船主代理人','力は要らなかった…',200]]}},
+  {who:'製鉄所代表', p:300, sum:'うちの鋼材は引張試験に合格した。鋼材に問題はない。',
+   claim:[['製鉄所代表','うちの鋼板は規格の引張試験をすべて通った。強度も伸びも十分だ。鋼材のせいなどあり得ん。',300]],
+   ok:['charpy'], no:'それでは引張試験の結果は覆せん。',
+   win:{charpy:[['調査官','常温でゆっくり引っ張る試験では見えません。切欠きを入れ温度を変えて打ってみると、き裂が始まった甲板鋼板は41 ℃以下ですでに20 Jも吸収できずに割れました。',420],['調査官','その夜は−3 ℃。この鋼板はガラス同然の状態でした。',420],['製鉄所代表','41度とは…',300]]}},
+  {who:'製鉄所代表', p:300, sum:'同じ規格の鋼板だ。一枚が弱いなら全部弱いはずだろう。',
+   claim:[['製鉄所代表','では、なぜ底板は持ちこたえたのだ?みな同じ規格だ。鋼材のせいなら船全体が粉々になっていたはずだ。',300]],
+   ok:['cert'], no:'それは板ごとに違うという証拠にはならん。', lose:{charpy:'曲線が違うのはわかった。なぜ違うのかを言ってみたまえ。'},
+   win:{cert:[['調査官','規格は引張強さしか見ていませんでした。ミルシートを見ると、甲板の鋼板は炭素が多くマンガンが少なくMn/Cは2.0、結晶粒も粗い。底板は4.8で結晶粒が最も細かかった。',420],['調査官','だから船底板の遷移温度は−12 ℃。その夜も粘くてき裂を食い止め、船はその1枚で折れ曲がったまま持ちこたえました。',420],['製鉄所代表','成分と結晶粒が…',300]]}},
+  {who:'造船所の監督', p:250, sum:'なら溶接をやめてリベットに戻せばよいではないか。',
+   claim:[['造船所の監督','リベット船は無事だったそうですな。なら溶接をやめてリベットに戻せば済むのでは?',250]],
+   ok:['design','record'], no:'それは溶接を続けてよい証拠にはならん。',
+   win:{design:[['調査官','リベットが良かったのは、板の境目でき裂を断ち切ったからです。溶接船体にもリベット帯、つまりき裂アレスタを付け足せば同じ効果が得られます。',420],['調査官','これに加えて貨物艙口の角を丸くし、鋼材を低温衝撃試験で選べばいいのです。速く造れる溶接の長所は生かしたままで。',420],['造船所の監督','帯を当てる…',250]],
+        record:[['調査官','記録を見ると、リベット船も同じ鋼材でした。リベット船が持ちこたえたのは板の継ぎ目がき裂を断ち切ったからで、溶接が原因だからではありません。止める場所を作ればいいのです。',420],['造船所の監督','断ち切る場所か…',250]]}},
+  {who:'調査委員', p:230, sum:'天候のせいなら、どうしようもないことではないかね？',
+   claim:[['調査委員','最後に聞こう。結局寒さのせいだというなら、人が防げることではないのではないかね？',230]],
+   ok:['charpy','design'], no:'それだけでは防げたという証明にならん。',
+   win:{charpy:[['調査官','寒さが問題なのではなく、使用温度より遷移温度の高い鋼材を使ったことが問題です。底板のように遷移温度の低い鋼材は、その夜も持ちこたえました。',420],['調査委員','鋼材を温度で選ぶ…',230]],
+        design:[['調査官','防げます。使用温度で衝撃試験をして鋼材を選び、角を丸くし、き裂を止める帯を当てればよいのです。',420],['調査委員','よろしい。',230]]}}],
+ end:[['調査委員','結論を下そう。スケネクタディ号は溶接工の過ちでも過積載でもない。寒い夜に遷移温度を下回った鋼板が、角張った隅の欠陥から一気に割れて折れたのだ。',230],['製鉄所代表','…鋼材は強度だけではなかったのですね。',300],['調査官','鋼材は温度と合わせて見なければなりません。この教訓が今日の船舶用鋼材の規格になりました。',420]]};
+
+/* ================= 청문회: 증거 제시 ================= */
+let hearIdx = 0;
+function startHearing(){ hearIdx = Math.min(hearIdx, HEAR.rounds.length);
+  if(hearIdx===0&&!flags.hearOpen){ flags.hearOpen=true; say(HEAR.open, ()=>hearRound()); } else hearRound(); }
+function hearRound(){ const r=HEAR.rounds[hearIdx]; if(!r) return hearEnd(); say(r.claim, ()=>hearPresent()); }
+function hearPresent(){ const r=HEAR.rounds[hearIdx];
+  const cards=inv.filter(k=>!(typeof TOOLS!=='undefined'&&TOOLS.includes(k))).map(k=>`<button type="button" class="ev" data-k="${k}">${typeof icon==='function'?icon(k,40):''}<b>${ITEMS[k].n}</b><small>${ITEMS[k].d.slice(0,46)}${ITEMS[k].d.length>46?'…':''}</small></button>`).join('');
+  openModal(`<div class="eb">聴聞会 · ${hearIdx+1} / ${HEAR.rounds.length}</div><h2>${r.who}の主張</h2><blockquote class="claim">“${r.sum}”</blockquote><p>${r.ask||'この主張を覆す証拠を突きつけてください。'}</p><div class="evid" id="evid">${cards||'<p class="src">持っている証拠がありません。</p>'}</div><p id="lockmsg" class="src" role="status">間違った証拠を出すと20秒減ります。</p><div class="row"><button class="ghost" data-close type="button">証拠をもっと探してくる（しばし休廷）</button></div>`);
+  $('evid').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const k=b.dataset.k; $('modal').hidden=true;
+    if(r.ok.includes(k)){ blip(880,.12,'square',.12); blip(1320,.3,'sine',.14,.1); const flash=$('fade'); flash.style.background='#fff'; flash.style.opacity='.85'; setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.style.background='',400); },120);
+      say([['調査官','異議あり!',420]].concat(r.win[k]||r.win._), ()=>{ hearIdx++; hearRound(); }); }
+    else { miss++; timeLeft=Math.max(0,timeLeft-20); hud(); blip(160,.35,'sawtooth',.12);
+      say([[r.who,(r.lose&&r.lose[k])||r.no||'それがこの件と何の関係があるのかね？考え直しなさい。',r.p||250]], ()=>hearPresent()); } }; }
+function hearEnd(){ finished=true; hud(); blip(520,.1); blip(660,.1,'sine',.15,.1); blip(880,.4,'sine',.15,.2); say(HEAR.end, verdict); }
+/* 대사와 자막 */
+let dq=null, di=0, dchar=0, ddone=null, dtimer=0, subQ=[], subT=0, pendingPost=null;
+function showLine(){ $('dwho').textContent=dq[di][0]; dchar=0; $('dtxt').textContent=''; }
+function say(lines, fin){ dq=lines; di=0; ddone=fin; paused=true; keys={}; $('dlg').hidden=false; $('keys').hidden=true; $('sub').hidden=true; subT=0; showLine(); }
+function advance(){ if(!dq) return; const l=dq[di]; if(dchar<l[1].length){ dchar=l[1].length; $('dtxt').textContent=l[1]; return; }
+  di++; if(di>=dq.length){ const f=ddone; dq=null; $('dlg').hidden=true; $('keys').hidden=false; paused=false; if(f) f(); } else showLine(); }
+function sub(text, who){ subQ.push([who,text]); }
+function talkTick(dt){
+  if(dq){ const l=dq[di]; if(dchar<l[1].length){ dtimer+=dt; while(dtimer>.03&&dchar<l[1].length){ dtimer-=.03; dchar++; if(dchar%3===0&&l[1][dchar-1]!==' ') blip((l[2]||420)*(.94+Math.random()*.12),.035,'triangle',.05); } $('dtxt').textContent=l[1].slice(0,dchar); } return; }
+  if(subT>0){ subT-=dt; if(subT<=0) $('sub').hidden=true; }
+  else if(subQ.length&&$('modal').hidden&&started){ const [w,x]=subQ.shift(); $('sub').innerHTML=(w?'<b>'+w+'</b>':'')+x; $('sub').hidden=false; subT=Math.max(3.2,x.length*.12); } }
+$('dlg').onclick = advance;
+$('goal').onclick=()=>showNote('case'); $('prompt').addEventListener('click',e=>{ e.stopPropagation(); if(typeof interact==='function') interact(); }); $('prompt').addEventListener('pointerdown',e=>e.stopPropagation()); $('bNote').onclick = showNote; $('bHelp').onclick = showHelp; $('bHint').onclick = showHint;
+
+/* ================= 3D 세계 ================= */
+const T = THREE, canvas = $('gl');
+const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
+const MOBILE=matchMedia('(pointer:coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));
+renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.72;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.fog = new T.FogExp2(0x9ea3b2, 0.0062);
+const camera = new T.PerspectiveCamera(55, 1, 0.1, 600);
+let composer = null;
+function resize(){ const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio(); renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); if(composer) composer.setSize(w*pr,h*pr); }
+addEventListener('resize', resize); resize();
+function initPost(){ try{ if(typeof MOBILE!=='undefined'&&MOBILE) return; if(!(T.EffectComposer&&T.UnrealBloomPass&&T.ACESFilmicToneMappingShader&&T.GammaCorrectionShader&&T.ShaderPass&&T.RenderPass)) return;
+  const pr=renderer.getPixelRatio(), w=innerWidth*pr, h=innerHeight*pr, RT=renderer.capabilities.isWebGL2?T.WebGLMultisampleRenderTarget:T.WebGLRenderTarget;
+  const rt=new RT(w,h,{type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+  const c=new T.EffectComposer(renderer,rt); c.addPass(new T.RenderPass(scene,camera)); c.addPass(new T.UnrealBloomPass(new T.Vector2(w,h),.5,.75,1.1));
+  const tm=new T.ShaderPass(T.ACESFilmicToneMappingShader); tm.uniforms.exposure.value=.68; c.addPass(tm); c.addPass(new T.ShaderPass(T.GammaCorrectionShader));
+  renderer.toneMapping=T.NoToneMapping; renderer.outputEncoding=T.LinearEncoding; skyMat.uniforms.lin.value=1; composer=c; }catch(e){ composer=null; console.warn('後処理を省略',e); } }
+
+let seed = 11; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647, rr = (a,b)=>a+rnd()*(b-a);
+const M = (c,o={}) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.85, metalness:0}, o));
+function mesh(g,m,x=0,y=0,z=0,p){ const o=new T.Mesh(g,m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; if(p)p.add(o); return o; }
+const box=(w,h,d,m,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+const cyl=(a,b,h,m,x,y,z,p,s=14)=>mesh(new T.CylinderGeometry(a,b,h,s),m,x,y,z,p);
+
+/* ================= 2화 세계: 1943년 1월, 조선소 의장 안벽 ================= */
+/* 하늘: 한겨울 새벽 */
+const sunDir = new T.Vector3(.62,.17,-.77).normalize();
+const skyMat = new T.ShaderMaterial({side:T.BackSide, fog:false, depthWrite:false,
+  uniforms:{sun:{value:sunDir},lin:{value:0}},
+  vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 d;uniform vec3 sun;uniform float lin;void main(){float h=clamp(d.y,0.,1.);
+   vec3 c=mix(vec3(.95,.74,.66),vec3(.52,.6,.74),pow(h,.45)); c=mix(c,vec3(.2,.26,.42),pow(h,1.3)*.75);
+   float s=max(dot(normalize(d),sun),0.); c+=vec3(1.,.62,.42)*pow(s,8.)*.35+vec3(1.,.9,.8)*pow(s,500.)*2.;
+   if(d.y<0.)c=mix(vec3(.42,.47,.53),c,exp(d.y*8.)); if(lin>.5)c=pow(c,vec3(2.2))*1.2; gl_FragColor=vec4(c,1.);}`});
+scene.add(new T.Mesh(new T.SphereGeometry(450,32,16), skyMat));
+scene.add(new T.HemisphereLight(0xb6c6e4, 0x3b3b42, 0.62));
+const sun = new T.DirectionalLight(0xffd0ae, 1.7); sun.castShadow = true; sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:200}); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.05;
+scene.add(sun, sun.target);
+
+/* 재질과 도우미 */
+const mIron=M(0x2b2d30,{metalness:.7,roughness:.45}), mWood=M(0x5b4530), mBrass=M(0xc9973a,{metalness:.8,roughness:.35}), mCopper=M(0xb5683c,{metalness:.85,roughness:.3}),
+  mTyre=M(0x70757c,{metalness:.9,roughness:.32}), mChar=M(0x1c1917,{roughness:1}), mCanvas=M(0xe6dcc6,{side:T.DoubleSide}), mRed=M(0x9c2f25),
+  mConcB=M(0x8d8b86,{roughness:.95}), mDarkIn=M(0x0c0e10,{roughness:1,side:T.DoubleSide}), mFresh=M(0xb9c0c6,{metalness:.75,roughness:.32}),
+  mHouse=M(0xa2a8aa,{roughness:.6,metalness:.2}), mCover=M(0x3e4a39,{roughness:.9}), mFrost=M(0xeef3f6,{roughness:.55}), mCrane=M(0x8f7436,{roughness:.7,metalness:.3}),
+  mRope=M(0x2a2622,{roughness:1}), mRust=M(0x7a3b22,{roughness:.85}), mGlass=M(0x1a242c,{roughness:.15,metalness:.6}),
+  mLamp=M(0xfff0c8,{emissive:0xffd890,emissiveIntensity:2.2}), mLit=M(0xffe0a0,{emissive:0xffc070,emissiveIntensity:1.5});
+const envMats=[mBrass,mCopper,mTyre,mIron,mFresh,mGlass];
+const colliders=[]; const col=(x,z,r)=>colliders.push({x,z,r}); let fracFace=null;
+function glowTex(inner,outer){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,inner); g.addColorStop(1,outer); x.fillStyle=g; x.fillRect(0,0,64,64); return new T.CanvasTexture(c); }
+function lathe(pts,m,x,y,z,p,seg=24){ return mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),seg),m,x,y,z,p); }
+function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.wrapS=t.wrapT=T.RepeatWrapping; t.anisotropy=8; if(rep) t.repeat.set(rep[0],rep[1]); return t; }
+function rope(a,b,r,m,p){ const d=new T.Vector3().subVectors(b,a), L=d.length(), o=cyl(r,r,L,m,0,0,0,p||scene,5); o.position.copy(a).addScaledVector(d,.5); o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), d.normalize()); o.castShadow=false; return o; }
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+
+/* ---------- 배의 모양: 두 동강 나 V자로 접힌 리버티선 ---------- */
+const ZB=10, PIVY=-4.6, TA=-.045, TF=.05, ZS=-68, ZF=66, BM=8.7, PIER=2.2;
+const th=z=>z<ZB?TA:TF;
+function hb(z){ if(z>30){ const u=Math.min(1,(z-30)/(ZF-30)); return Math.max(.2,BM*(1-Math.pow(u,1.9))); } if(z<-40){ const u=Math.min(1,(-40-z)/(-40-ZS)); return BM*(1-.5*Math.pow(u,1.6)); } return BM; }
+function bot(z){ if(z>ZF-14) return Math.pow((z-(ZF-14))/14,1.6)*7.5; if(z<ZS+10) return Math.pow((ZS+10-z)/10,1.4)*5.5; return 0; }
+function dk(z){ const u=z/68; return 12+1.3*u*u+(z>0?1.0*u*u*u:0); }
+function deckY(z){ const t=th(z); return PIVY+dk(z)*Math.cos(t)-(z-ZB)*Math.sin(t); }
+const shipZ=z=>z-12*Math.sin(th(z));            /* 세계 z를 배 기준 z로 */
+const worldZ=z=>z+dk(z)*Math.sin(th(z));        /* 배 기준 z를 세계 z로 */
+const HOUSE=[-9,5], HATCH=[[47,55],[31,41],[10.9,19.5],[-26,-17],[-44,-35]], MASTS=[43,25,-30.5];
+const GW0=-40, GW1=-26, GWX0=10.0, GWX1=11.4, GWY=deckY(-24.5);
+/* 걸을 수 있는 높이. null이면 물(또는 갈라진 틈)이다 */
+function groundAt(x,z){
+  if(x>=GWX0&&x<=GWX1&&z>=GW0&&z<GW1) return PIER+(z-GW0)/(GW1-GW0)*(GWY-PIER);
+  if(z>=GW1&&z<=-23&&x>=8.1&&x<=GWX1) return GWY;
+  if(x>=9.6&&z>=-78&&z<=78) return x>=35.5?PIER+12:PIER;
+  if(z>ZB-.54&&z<ZB+.6) return null;
+  const s=shipZ(z); if(s<ZS+3||s>ZF-4||Math.abs(x)>hb(s)-.35) return null;
+  let y=deckY(s);
+  if(s<-57) y+=2.2; else if(s>55) y+=2.4;
+  else if(s>HOUSE[0]-.2&&s<HOUSE[1]+.2&&Math.abs(x)<6.5) y+=8;
+  else for(const h of HATCH) if(s>h[0]&&s<h[1]&&Math.abs(x)<4.5){ y+=1.05; break; }
+  return y; }
+function gh(x,z){ const g=groundAt(x,z); return g===null?-.2:g; }
+
+/* 선체 판재 질감 */
+const hullTex=canvasTex(1024,512,(x,w,h)=>{ x.fillStyle='#8c9399'; x.fillRect(0,0,w,h);
+  for(let i=0;i<4000;i++){ x.fillStyle=`rgba(${rnd()<.5?255:0},${rnd()<.5?255:0},${rnd()<.5?255:0},${rr(.01,.04)})`; x.fillRect(rr(0,w),rr(0,h),rr(2,30),rr(2,8)); }
+  for(let r=0;r<8;r++){ const y=r*64; x.fillStyle='rgba(30,34,38,.55)'; x.fillRect(0,y,w,2); x.fillStyle='rgba(230,235,240,.2)'; x.fillRect(0,y+2,w,1);
+    for(let c=0;c<6;c++){ const xx=(c*170+(r%2)*85)%w; x.fillStyle='rgba(30,34,38,.45)'; x.fillRect(xx,y,2,64); x.fillStyle='rgba(230,235,240,.15)'; x.fillRect(xx+2,y,1,64); } }
+  for(let i=0;i<60;i++){ const sx=rr(0,w), sy=rr(0,h*.8), L=rr(30,170), g=x.createLinearGradient(sx,sy,sx,sy+L); g.addColorStop(0,'rgba(125,60,28,.55)'); g.addColorStop(1,'rgba(125,60,28,0)'); x.fillStyle=g; x.fillRect(sx,sy,rr(2,6),L); } });
+const deckTex=canvasTex(512,512,(x,w,h)=>{ x.fillStyle='#6d7276'; x.fillRect(0,0,w,h);
+  for(let i=0;i<2500;i++){ const b=rnd()<.6; x.fillStyle=`rgba(${b?240:30},${b?245:30},${b?250:35},${rr(.02,.07)})`; x.fillRect(rr(0,w),rr(0,h),rr(2,18),rr(2,18)); }
+  for(let i=0;i<4;i++){ x.fillStyle='rgba(25,28,30,.5)'; x.fillRect(i*128,0,2,h); x.fillRect(0,i*128+(i%2)*64,w,2); }
+  for(let i=0;i<90;i++){ const cx=rr(0,w), cy=rr(0,h), r=rr(8,46), g=x.createRadialGradient(cx,cy,0,cx,cy,r); g.addColorStop(0,'rgba(240,246,250,.45)'); g.addColorStop(1,'rgba(240,246,250,0)'); x.fillStyle=g; x.fillRect(cx-r,cy-r,2*r,2*r); } });
+const mHull=new T.MeshStandardMaterial({map:hullTex,vertexColors:true,metalness:.3,roughness:.62,side:T.DoubleSide});
+const mBulw=new T.MeshStandardMaterial({map:hullTex,color:0x9aa1a6,metalness:.3,roughness:.62,side:T.DoubleSide});
+const mDeckM=new T.MeshStandardMaterial({map:deckTex,roughness:.8,metalness:.25});
+
+const HA=new T.Group(), HF=new T.Group(); HA.position.set(0,PIVY,ZB); HA.rotation.x=TA; HF.position.set(0,PIVY,ZB); HF.rotation.x=TF; scene.add(HA,HF);
+const grpOf=z=>z<ZB?HA:HF;
+function sectionPts(z){ const b=hb(z), y0=bot(z), D=dk(z), r=Math.max(.12,Math.min(2.4,b*.85,(D-y0)*.3)), vs=[];
+  for(let i=0;i<8;i++) vs.push(D-(D-y0-r)*i/7);
+  const side=s=>{ const q=vs.map(h=>[s*b,h]); for(let i=1;i<=5;i++){ const a=i/5*Math.PI/2; q.push([s*(b-r+r*Math.cos(a)), y0+r-r*Math.sin(a)]); } q.push([s*(b-r)*.5,y0]); return q; };
+  return side(-1).concat([[0,y0]],side(1).reverse()); }
+function zList(a,b,step){ const L=[]; for(let z=a; z<b-1e-6; z+=step) L.push(z); L.push(b); return L; }
+function hullHalf(z0,z1,grp,isAft){
+  const zs=zList(z0,z1,1.2), n=sectionPts(0).length, P=[], U=[], C=[], I=[];
+  zs.forEach(z=>{ const pts=sectionPts(z); let arc=0; pts.forEach((p,i)=>{ if(i) arc+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]); P.push(p[0],p[1],z-ZB); U.push(z/14,arc/16); const red=p[1]<5.2; C.push(red?.62:1,red?.3:1,red?.24:1); }); });
+  for(let j=0;j<zs.length-1;j++) for(let i=0;i<n-1;i++){ const a=j*n+i, b=a+1, c=a+n, d=c+1; I.push(a,b,c, b,d,c); }
+  let g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(P,3)); g.setAttribute('uv',new T.Float32BufferAttribute(U,2)); g.setAttribute('color',new T.Float32BufferAttribute(C,3)); g.setIndex(I); g.computeVertexNormals(); mesh(g,mHull,0,0,0,grp);
+  /* 갑판 */
+  const DP=[],DU=[],DI=[]; zs.forEach(z=>{ const b=hb(z)-.02, D=dk(z); [[-b,D],[0,D+.18],[b,D]].forEach(([x,y])=>{ DP.push(x,y,z-ZB); DU.push(x/8,z/8); }); });
+  for(let j=0;j<zs.length-1;j++) for(let i=0;i<2;i++){ const a=j*3+i,b=a+1,c=a+3,d=c+1; DI.push(a,c,b, b,c,d); }
+  g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(DP,3)); g.setAttribute('uv',new T.Float32BufferAttribute(DU,2)); g.setIndex(DI); g.computeVertexNormals(); mesh(g,mDeckM,0,0,0,grp);
+  /* 현장(舷檣) */
+  for(const s of[-1,1]){ const BP=[],BU=[],BI=[]; zs.forEach(z=>{ const b=hb(z), D=dk(z); BP.push(s*b,D,z-ZB, s*b,D+1.05,z-ZB); BU.push(z/14,0, z/14,.07); });
+    for(let j=0;j<zs.length-1;j++){ const a=j*2; BI.push(a,a+2,a+1, a+1,a+2,a+3); }
+    g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(BP,3)); g.setAttribute('uv',new T.Float32BufferAttribute(BU,2)); g.setIndex(BI); g.computeVertexNormals(); mesh(g,mBulw,0,0,0,grp);
+    zs.forEach((z,j)=>{ if(j%2===0){ const pc=box(.12,.12,1.3,mHull===null?mIron:mBulw,s*hb(z),dk(z)+1.1,z-ZB,grp); pc.castShadow=false; } }); }
+  /* 끝막이: 선미 쪽과 갈라진 면 */
+  const capAt=(zc,dir,jag)=>{ const pts=sectionPts(zc), sh=new T.Shape();
+    pts.forEach((p,i)=>{ i?sh.lineTo(p[0]*.97,p[1]):sh.moveTo(p[0]*.97,p[1]); }); sh.closePath();
+    const cm=mesh(new T.ShapeGeometry(sh),jag?mDarkIn:mBulw,0,0,(zc-ZB)-dir*(jag?2.2:0),grp); if(dir<0) cm.rotation.y=Math.PI; cm.castShadow=false; return pts; };
+  if(isAft) capAt(z0,-1,false);
+  const pts=capAt(isAft?z1:z0, isAft?1:-1, true), dir=isAft?1:-1, zc=(isAft?z1:z0)-ZB;
+  /* 찢어진 강판: 선체 껍질 두께(약 2.5 cm)만큼의 단면이 지그재그로 이어진다 */
+  { let cx=0, cy=0; pts.forEach(p=>{ cx+=p[0]; cy+=p[1]; }); cx/=pts.length; cy/=pts.length;
+    const F=[], S=[], seg=[], TH=.03;
+    for(let i=0;i<pts.length;i++){ const a=pts[i], b=pts[(i+1)%pts.length], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.35));
+      for(let k=0;k<n;k++) seg.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); }
+    const Z=seg.map((p,i)=>zc+dir*(.12+.16*Math.sin(i*.9)+.12*Math.sin(i*2.3+1)+rr(-.05,.05)));
+    const IN=seg.map(p=>{ const dx=cx-p[0], dy=cy-p[1], l=Math.hypot(dx,dy)||1; return [p[0]+dx/l*TH, p[1]+dy/l*TH]; });
+    const q=(A,P,B,C,D)=>A.push(...P(B),...P(C),...P(D));
+    for(let i=0;i<seg.length;i++){ const j=(i+1)%seg.length, o1=[seg[i][0],seg[i][1],Z[i]], o2=[seg[j][0],seg[j][1],Z[j]], i1=[IN[i][0],IN[i][1],Z[i]], i2=[IN[j][0],IN[j][1],Z[j]];
+      const I=x=>x; F.push(...o1,...i1,...i2, ...o1,...i2,...o2);
+      const b1=[seg[i][0],seg[i][1],zc], b2=[seg[j][0],seg[j][1],zc], c1=[IN[i][0],IN[i][1],zc], c2=[IN[j][0],IN[j][1],zc];
+      S.push(...b1,...o1,...o2, ...b1,...o2,...b2, ...c1,...i2,...i1, ...c1,...c2,...i2); }
+    const gF=new T.BufferGeometry(); gF.setAttribute('position',new T.Float32BufferAttribute(F,3)); gF.computeVertexNormals();
+    const gS=new T.BufferGeometry(); gS.setAttribute('position',new T.Float32BufferAttribute(S,3)); gS.computeVertexNormals();
+    const face=new T.Mesh(gF,new T.MeshStandardMaterial({color:0xaeb4b8,metalness:.85,roughness:.28,side:T.DoubleSide})); face.castShadow=true; grp.add(face);
+    const skin=new T.Mesh(gS,new T.MeshStandardMaterial({color:0x5b6368,metalness:.35,roughness:.6,side:T.DoubleSide})); skin.castShadow=true; grp.add(skin); }
+  /* 틈 안쪽의 늑골 */
+  for(let i=-3;i<=3;i++) box(.18,dk(ZB)-1,.18,M(0x1b1f22),i*2.4,dk(ZB)/2,zc-dir*.5,grp); }
+hullHalf(ZS,ZB,HA,true); hullHalf(ZB,ZF,HF,false);
+
+/* 갑판 위 구조물 */
+const L3=(x,h,z)=>[x,dk(z)+h,z-ZB];
+function onDeck(o,x,h,z){ const p=L3(x,h,z); o.position.set(p[0],p[1],p[2]); grpOf(z).add(o); return o; }
+{ const zc=(HOUSE[0]+HOUSE[1])/2, len=HOUSE[1]-HOUSE[0], g=new T.Group(); onDeck(g,0,0,zc);
+  box(12.8,2.7,len,mHouse,0,1.35,0,g); box(11.6,2.6,len-3,mHouse,0,4.0,-.6,g); box(10,2.5,4.4,mHouse,0,6.55,len/2-3.2,g);
+  box(15.6,.16,1.8,mHouse,0,5.35,len/2-2.2,g); box(10.2,.25,4.6,M(0x4a4f52),0,7.9,len/2-3.2,g);
+  for(let i=0;i<7;i++) box(1.0,.85,.06,i%3===1?mLit:mGlass,-3.6+i*1.2,6.9,len/2-.98,g);
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mGlass,80), im2=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mLit,40), d=new T.Object3D(); let a=0,b=0;
+  for(const s of[-1,1]) for(let i=0;i<8;i++) for(const [x,y] of[[6.42,1.6],[5.82,4.3]]){ d.position.set(s*x,y,-len/2+1+i*1.6); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); if(rnd()<.3&&b<40) im2.setMatrixAt(b++,d.matrix); else im.setMatrixAt(a++,d.matrix); }
+  im.count=a; im2.count=b; g.add(im,im2);
+  const fz=-4-zc; cyl(1.35,1.45,6.6,M(0x8a8f92,{roughness:.6}),0,5.3+3.3,fz,g,24); cyl(1.37,1.37,1.3,M(0x15171a),0,5.3+6.0,fz,g,24); mesh(new T.TorusGeometry(1.37,.06,6,24),mIron,0,5.3+6.65,fz,g).rotation.x=Math.PI/2;
+  for(const s of[-1,1]) for(const z of[-3.8,1.6]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.9,4.5,z,g); bt.scale.set(.85,.55,3.3);
+    for(const dz of[-2.4,2.4]){ rope(V(s*6.1,5.3,z+dz),V(s*6.8,7.0,z+dz),.07,mIron,g); rope(V(s*6.8,7.0,z+dz),V(s*7.0,5.2,z+dz),.05,mIron,g); } } }
+/* 화물창 */
+HATCH.forEach(([a,b],i)=>{ const zc=(a+b)/2, len=b-a, g=new T.Group(); onDeck(g,0,0,zc);
+  box(8.8,.9,len,mIron,0,.45,0,g); box(8.6,.16,len-.2,mCover,0,.97,0,g);
+  for(let k=0;k<5;k++) box(8.7,.06,.12,mIron,0,1.07,-len/2+.6+k*(len-1.2)/4,g);
+  for(let k=0;k<6;k++){ const f=box(rr(.5,1.4),.02,rr(.3,.9),M(0xc9d2d6,{roughness:.6}),rr(-3.8,3.8),1.07,rr(-len/2+.5,len/2-.5),g); f.castShadow=false; } });
+/* 돛대, 붐, 윈치 */
+MASTS.forEach(zm=>{ const g=new T.Group(); onDeck(g,0,0,zm);
+  cyl(.3,.4,15,M(0x8b9093,{roughness:.6}),0,7.5,0,g,14); cyl(.14,.18,6,M(0x8b9093),0,17.5,0,g,10); box(4.2,.2,.3,mIron,0,13.5,0,g); box(.3,.2,2.2,mIron,0,13.5,0,g);
+  for(const dz of[-1,1]){ rope(V(0,1.4,dz*.4),V(rr(-1.2,1.2),9,dz*10),.16,M(0x7c8285),g); for(const s of[-1,1]){ const w=box(1.1,.8,1.2,M(0x4c5458),s*1.8,.4,dz*2.4,g); cyl(.3,.3,1.2,mIron,s*1.8,.9,dz*2.4,g,12).rotation.z=Math.PI/2; } }
+  for(const s of[-1,1]) for(let k=-1;k<=1;k++) rope(V(0,14,0),V(s*hb(zm)*.95,1.1,k*2.2),.035,mRope,g);
+  rope(V(0,20.5,0),V(0,1.1,zm>0?14:-14),.03,mRope,g);
+  col(0,worldZ(zm),.7); for(const s of[-1,1]) for(const dz of[-1,1]) col(s*1.8,worldZ(zm+dz*2.4),.75); });
+/* 선수루, 선미루, 포좌, 닻 */
+{ const pz=(-66-57)/2, pw=hb(-61)*2-.4, g=new T.Group(); onDeck(g,0,0,pz); box(pw,2.2,9,mBulw,0,1.1,0,g); box(pw+.1,.12,9.1,mDeckM,0,2.24,0,g);
+  const gt=lathe([[1.7,0],[1.75,1.1],[1.6,1.1],[1.55,.05]],M(0x8d9396),0,2.3,-.5,g,28); cyl(.5,.6,.8,mIron,0,2.7,-.5,g,14); const bar=cyl(.09,.11,3.4,mIron,0,3.0,1.0,g,10); bar.rotation.x=Math.PI/2.3; }
+{ const pz=(55+63)/2, g=new T.Group(); onDeck(g,0,0,pz); const w1=hb(56)*2-.4, w2=hb(62)*2-.2; box(w1,2.4,4,mBulw,0,1.2,-2,g); box(Math.max(1,w2),2.4,4,mBulw,0,1.2,2.2,g); box(w1+.1,.12,4.1,mDeckM,0,2.44,-2,g);
+  lathe([[1.4,0],[1.45,.9],[1.3,.9],[1.25,.05]],M(0x8d9396),0,2.5,-1.6,g,26); const bar=cyl(.07,.09,2.6,mIron,0,2.9,-.4,g,10); bar.rotation.x=Math.PI/2.3;
+  for(const s of[-1,1]){ const an=new T.Group(); box(.25,1.6,.25,mIron,0,0,0,an); box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=.4; box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=-.4; an.position.set(s*(hb(60)+.12),-1.5,60-ZB); an.rotation.y=s*.2; HF.add(an); } }
+/* 균열: 3번 화물창 왼쪽 뒤 모서리에서 갈라진 틈까지 */
+for(let i=0;i<6;i++){ const z=10.9-i*.09, x=-4.4-i*.05+rr(-.04,.04); const c=box(.08,.05,.18,mDarkIn,x,dk(z)+.03,z-ZB,HF); c.rotation.y=rr(-.6,.6); c.castShadow=false; }
+/* 용접 이음 (용접부 검사 단서) */
+{ const zw=8.3; box(15.6,.035,.07,M(0xa8adb0,{metalness:.5,roughness:.4}),0,dk(zw)+.02,zw-ZB,HA); box(.07,.035,4.2,M(0xa8adb0,{metalness:.5,roughness:.4}),-5.2,dk(zw)+.02,7.2-ZB,HA);
+  for(let i=0;i<9;i++){ const p=box(.09,.04,.09,M(0x3a2e25),-7+i*1.5+rr(-.3,.3),dk(zw)+.03,zw-ZB+rr(-.03,.03),HA); p.castShadow=false; } }
+/* 현문 사다리 */
+{ const L=Math.hypot(GW1-GW0,GWY-PIER), ang=Math.atan2(GWY-PIER,GW1-GW0), g=new T.Group(); g.position.set((GWX0+GWX1)/2,(PIER+GWY)/2,(GW0+GW1)/2); g.rotation.x=-ang; scene.add(g);
+  box(GWX1-GWX0,.12,L,mWood,0,0,0,g); for(let i=0;i<Math.floor(L/.45);i++) box(GWX1-GWX0-.05,.05,.06,mIron,0,.08,-L/2+.2+i*.45,g);
+  for(const s of[-1,1]){ box(.06,.06,L,mIron,s*(GWX1-GWX0)/2,1.0,0,g); for(let i=0;i<6;i++) box(.05,1,.05,mIron,s*(GWX1-GWX0)/2,.5,-L/2+i*L/5,g); }
+  box(GWX1-8.1,.14,3.2,mWood,(GWX1+8.1)/2,GWY-.07,-24.5,scene); box(GWX0-8.1,.06,.06,mIron,(GWX0+8.1)/2,GWY+1,GW1,scene); box(GWX1-8.1,.06,.06,mIron,(GWX1+8.1)/2,GWY+1,-23,scene);
+  for(let i=0;i<3;i++) cyl(.1,.1,GWY-PIER+1.5,mIron,GWX1-.1,(GWY+PIER-1.5)/2,-25.8+i*1.3,scene,8); }
+
+/* 물: 잔물결 노멀맵이 천천히 흐른다 */
+const waterN=(()=>{ const N=256, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'), img=x.createImageData(N,N), H=new Float32Array(N*N), W=[];
+  for(let i=0;i<14;i++) W.push([Math.floor(rr(1,9))*(rnd()<.5?-1:1),Math.floor(rr(1,9)),rr(0,6.28),rr(.3,1)]);
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ let h=0; for(const w of W) h+=Math.sin(6.2832*(w[0]*i+w[1]*j)/N+w[2])*w[3]/Math.hypot(w[0],w[1]); H[j*N+i]=h; }
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const dx=H[j*N+(i+1)%N]-H[j*N+(i+N-1)%N], dy=H[((j+1)%N)*N+i]-H[((j+N-1)%N)*N+i], k=(j*N+i)*4, l=Math.hypot(dx*3,dy*3,1);
+    img.data[k]=(-dx*3/l*.5+.5)*255; img.data[k+1]=(-dy*3/l*.5+.5)*255; img.data[k+2]=(1/l*.5+.5)*255; img.data[k+3]=255; }
+  x.putImageData(img,0,0); const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(70,70); return t; })();
+const mWater=new T.MeshStandardMaterial({color:0x101a20,roughness:.22,metalness:0,normalMap:waterN,normalScale:new T.Vector2(.4,.4)}); envMats.push(mWater);
+{ const w=new T.Mesh(new T.PlaneGeometry(900,900),mWater); w.rotation.x=-Math.PI/2; w.position.y=0; w.receiveShadow=true; scene.add(w); }
+/* 유빙 */
+const floes=[]; for(let i=0;i<46;i++){ const sh=new T.Shape(), n=7, R=rr(.8,3.2); for(let k=0;k<n;k++){ const a=k/n*6.283, r=R*rr(.6,1.1); k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r); }
+  const g=new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:true,bevelThickness:.08,bevelSize:.12,bevelSegments:1}); g.rotateX(-Math.PI/2);
+  const z=rr(-95,95), x=rr(-70,-11), f=mesh(g,M(0xdde8ee,{roughness:.6}),x,.02,z,scene); f.rotation.y=rr(0,6); floes.push(f); }
+/* 강물 위 해무 */
+const fogTex=glowTex('rgba(235,238,245,.55)','rgba(235,238,245,0)'), mists=[];
+for(let i=0;i<34;i++){ const s=new T.Sprite(new T.SpriteMaterial({map:fogTex,transparent:true,depthWrite:false,opacity:rr(.25,.5)})); s.position.set(rr(-90,8),rr(.6,2),rr(-110,110)); s.scale.set(rr(14,26),rr(3,5),1); scene.add(s); mists.push(s); }
+/* 건너편 강가 */
+{ for(let i=0;i<14;i++){ const h=rr(18,55), m=mesh(new T.ConeGeometry(rr(40,90),h,6),M(0x3c4652,{roughness:1,flatShading:true}),rr(-330,-230),h/2-4,-300+i*48,scene); m.scale.z=rr(.6,1.2); m.castShadow=false; }
+  const im=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),mLamp,70), d=new T.Object3D(); for(let i=0;i<70;i++){ d.position.set(rr(-215,-200),rr(1,6),rr(-260,260)); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } scene.add(im); }
+
+/* ---------- 부두 ---------- */
+const concTex=canvasTex(512,512,(x,w,h)=>{ x.fillStyle='#8e8c87'; x.fillRect(0,0,w,h); for(let i=0;i<3000;i++){ const b=rnd()<.5; x.fillStyle=`rgba(${b?255:20},${b?255:20},${b?255:20},${rr(.02,.06)})`; x.fillRect(rr(0,w),rr(0,h),rr(1,10),rr(1,10)); }
+  x.fillStyle='rgba(40,40,40,.35)'; for(let i=0;i<4;i++){ x.fillRect(i*128,0,2,h); x.fillRect(0,i*128,w,2); }
+  for(let i=0;i<60;i++){ const cx=rr(0,w),cy=rr(0,h),r=rr(10,50),g=x.createRadialGradient(cx,cy,0,cx,cy,r); g.addColorStop(0,'rgba(245,248,250,.5)'); g.addColorStop(1,'rgba(245,248,250,0)'); x.fillStyle=g; x.fillRect(cx-r,cy-r,2*r,2*r); } },[12,48]);
+{ const p=box(39,5.4,160,new T.MeshStandardMaterial({map:concTex,roughness:.95}),29.1,PIER-2.7,0,scene); p.castShadow=false;
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.22,.24,4.6,8),M(0x3a2d22,{roughness:1}),64), d=new T.Object3D(); for(let i=0;i<64;i++){ d.position.set(9.42,.4,-78+i*2.5); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } im.castShadow=true; scene.add(im);
+  box(.3,.4,158,M(0x3a2d22),9.35,1.7,0,scene); for(const x of[13,23]) box(.22,.1,158,mIron,x,PIER+.05,0,scene);
+  for(let z=-72;z<=72;z+=12){ if(z>-42&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
+/* 계류줄 */
+for(const z of[-60,-36,30,48]){ const sz=z, a=V(10.25,PIER+.4,z), dz=z<0?6:-6, b=V(hb(sz)-.2,deckY(sz+dz)+1.1,worldZ(sz+dz)); rope(a,b,.05,mRope); }
+/* 겐트리 크레인 */
+function crane(z,bx){ const g=new T.Group(); g.position.set(0,PIER,z); scene.add(g);
+  for(const x of[13,23]) for(const dz of[-2.6,2.6]){ box(.6,18.5,.6,mCrane,x,9.25,dz,g); col(x,z+dz,.55); }
+  for(const x of[13,23]) for(let k=0;k<4;k++){ rope(V(x,k*4.5+.5,-2.6),V(x,k*4.5+5,2.6),.06,mCrane,g); rope(V(x,k*4.5+.5,2.6),V(x,k*4.5+5,-2.6),.06,mCrane,g); }
+  box(11.2,1.3,6,mCrane,18,18.6,0,g); box(5,3,4.4,M(0x6d5a2c,{roughness:.7}),19,20.8,0,g); box(1.2,.8,.06,mLit,17.2,21.2,2.22,g);
+  const tip=V(bx,24.5,0); rope(V(16.5,19.6,-.9),tip,.22,mCrane,g); rope(V(16.5,19.6,.9),tip,.22,mCrane,g); rope(V(20,26.5,0),tip,.05,mRope,g); rope(V(20,26.5,0),V(21.5,19.2,0),.25,mCrane,g); rope(V(16.5,19.6,0),V(20,26.5,0),.2,mCrane,g);
+  const hk=new T.Group(); hk.position.copy(tip); g.add(hk); rope(V(0,0,0),V(0,-9,0),.03,mRope,hk); box(.5,.6,.3,mIron,0,-9.3,0,hk); return hk; }
+const hooks=[crane(-6,-3),crane(38,1)];
+/* 조선소 공장 건물 */
+const winTex=canvasTex(256,64,(x,w,h)=>{ x.fillStyle='#ffd590'; x.fillRect(0,0,w,h); x.fillStyle='rgba(40,30,20,.85)'; for(let i=0;i<16;i++) x.fillRect(i*16,0,3,h); x.fillRect(0,30,w,3); },[1,1]);
+for(const [a,b] of[[-76,-36],[-28,14],[24,76]]){ const len=b-a, zc=(a+b)/2; box(12,11,len,M(0x5b5f63,{roughness:.9}),42,PIER+5.5,zc,scene);
+  for(let k=0;k<Math.floor(len/6);k++){ const r=box(12.4,.25,6.6,M(0x44484c,{roughness:.8}),42,PIER+12.2,a+3+k*6,scene); r.rotation.x=.42; box(12,1.4,.1,M(0x9aa4ae,{roughness:.3,metalness:.3}),42,PIER+11.6,a+.3+k*6,scene).castShadow=false; }
+  const wm=new T.MeshStandardMaterial({map:winTex,emissive:0xffb860,emissiveMap:winTex,emissiveIntensity:1.1}); winTex.repeat.set(len/4,1);
+  const wp=mesh(new T.PlaneGeometry(len*.9,1.4),wm,35.95,PIER+3.2,zc,scene); wp.rotation.y=-Math.PI/2; wp.castShadow=false; cyl(.7,.9,9,M(0x3a3c3e),44,PIER+15.5,zc,scene,12); }
+/* 가로등 */
+const lampLights=[]; for(let z=-60;z<=60;z+=20){ cyl(.08,.11,6.5,mIron,31.5,PIER+3.25,z,scene,8); box(1.4,.08,.08,mIron,30.9,PIER+6.4,z,scene); const b=mesh(new T.SphereGeometry(.2,10,8),mLamp,30.3,PIER+6.2,z,scene); b.castShadow=false; col(31.5,z,.3);
+  if(Math.abs(z)<=40&&z!==0){ const l=new T.PointLight(0xffd090,1.4,22,2); l.position.set(30.3,PIER+6,z); scene.add(l); lampLights.push(l); } }
+/* 불 붙인 드럼통 */
+const fires=[[13.6,-36.6],[27.4,19.6]].map(([x,z])=>{ cyl(.36,.36,.95,mRust,x,PIER+.47,z,scene,14); col(x,z,.55);
+  const l=new T.PointLight(0xff8a3a,1.8,12,2); l.position.set(x,PIER+1.5,z); scene.add(l);
+  const s=new T.Sprite(new T.SpriteMaterial({map:glowTex('rgba(255,170,70,.95)','rgba(255,80,10,0)'),blending:T.AdditiveBlending,depthWrite:false})); s.position.set(x,PIER+1.35,z); scene.add(s); return {l,s}; });
+const smokeN=140, sPos=new Float32Array(smokeN*3), sLife=new Float32Array(smokeN), sSrc=[[13.6,PIER+1.4,-36.6],[27.4,PIER+1.4,19.6],[44,PIER+20,-56],[44,PIER+20,-7],[44,PIER+20,50]];
+for(let i=0;i<smokeN;i++) sLife[i]=rnd();
+const smokeG=new T.BufferGeometry(); smokeG.setAttribute('position', new T.BufferAttribute(sPos,3));
+const smoke=new T.Points(smokeG, new T.PointsMaterial({map:glowTex('rgba(90,90,96,.5)','rgba(90,90,96,0)'), size:7, transparent:true, depthWrite:false})); smoke.frustumCulled=false; scene.add(smoke);
+const embN=90, ePos=new Float32Array(embN*3), eLife=new Float32Array(embN); for(let i=0;i<embN;i++) eLife[i]=rnd();
+const embG=new T.BufferGeometry(); embG.setAttribute('position', new T.BufferAttribute(ePos,3));
+const embers=new T.Points(embG, new T.PointsMaterial({map:glowTex('rgba(255,190,90,1)','rgba(255,90,20,0)'), size:.22, transparent:true, depthWrite:false, blending:T.AdditiveBlending})); embers.frustumCulled=false; scene.add(embers);
+/* 눈 */
+const snowN=1600, snP=new Float32Array(snowN*3), snV=new Float32Array(snowN); for(let i=0;i<snowN;i++){ snP[i*3]=rr(-30,30); snP[i*3+1]=rr(-10,20); snP[i*3+2]=rr(-30,30); snV[i]=rr(.6,1.4); }
+const snowG=new T.BufferGeometry(); snowG.setAttribute('position',new T.BufferAttribute(snP,3));
+const snow=new T.Points(snowG,new T.PointsMaterial({map:glowTex('rgba(255,255,255,.95)','rgba(255,255,255,0)'),size:.13,transparent:true,depthWrite:false})); snow.frustumCulled=false; scene.add(snow);
+
+/* 부두 위 소품 */
+function plates(x,z,n,ry){ const g=new T.Group(); g.position.set(x,PIER,z); g.rotation.y=ry||0; scene.add(g); for(let i=0;i<n;i++) box(2.4,.08,5,i%3?mRust:M(0x6d6f70,{metalness:.4,roughness:.6}),rr(-.06,.06),.06+i*.09,rr(-.08,.08),g); for(const dz of[-1.8,1.8]) box(2.6,.12,.2,mWood,0,0,dz,g); col(x,z-1.5,1.4); col(x,z+1.5,1.4); }
+plates(19.5,-22.5,9,.05); plates(20.5,11,7,-.04); plates(30,32,11,.1);
+for(let i=0;i<7;i++){ const c=cyl(.16,.16,1.45,i%2?M(0x2f4a3a):M(0x6a2b24),16+i*.36+rr(-.05,.05),PIER+.72,-2.6+rr(-.1,.1),scene,10); lathe([[.16,0],[.1,.12],[.05,.18]],mBrass,c.position.x,PIER+1.45,c.position.z,scene,8); } col(17.1,-2.6,1.3);
+{ box(.9,.8,.7,M(0x3a4a3e),15.6,PIER+.4,-.6,scene); mesh(new T.TorusGeometry(.35,.06,6,16),mRope,15.6,PIER+.07,.4,scene).rotation.x=Math.PI/2; col(15.6,-.6,.6); }
+/* 조사위원회 사무실 */
+{ const g=new T.Group(); g.position.set(25.6,PIER,-31); scene.add(g); const wd=M(0x6b5238,{roughness:.9});
+  box(4.4,3.2,5.2,wd,0,1.6,0,g); const rf=box(5,.2,6,M(0x3b3530),0,3.45,0,g); rf.rotation.z=.12; box(.06,2.1,1.1,M(0x2a2018),-2.21,1.05,.8,g); box(.06,.9,1.4,mLit,-2.21,1.9,-1.2,g);
+  const sg=canvasTex(512,96,(x,w,h)=>{ x.fillStyle='#e8e0cc'; x.fillRect(0,0,w,h); x.fillStyle='#1d2a3a'; x.font='bold 30px serif'; x.textAlign='center'; x.fillText('U.S. MARITIME COMMISSION',w/2,40); x.font='24px serif'; x.fillText('BOARD OF INVESTIGATION',w/2,78); });
+  const sp=mesh(new T.PlaneGeometry(2.6,.5),new T.MeshStandardMaterial({map:sg,roughness:.8}),-2.25,2.75,0,g); sp.rotation.y=-Math.PI/2; col(25.6,-33,1.9); col(25.6,-29,1.9); }
+/* 기상 관측소: 백엽상 */
+{ const g=new T.Group(); g.position.set(18.8,PIER,-51.4); scene.add(g); const wh=M(0xe9ebe6,{roughness:.6});
+  for(const a of[-.4,.4])for(const b of[-.3,.3]) cyl(.04,.04,1.3,wh,a,.65,b,g,6); box(1,.8,.7,wh,0,1.6,0,g); for(let i=0;i<5;i++) box(1.02,.03,.72,M(0xc9ccc6),0,1.28+i*.14,0,g); box(1.1,.08,.8,wh,0,2.05,0,g);
+  box(2.4,2.6,2.4,M(0x6b5238),2.4,1.3,1.4,g); box(.06,.8,1,mLit,1.19,1.7,1.4,g); col(18.8,-51.4,.8); col(21.2,-50,1.6); }
+/* 시험소 천막, 샤르피 충격 시험기, 인장 시험기 */
+function tent(x,z,ry){ const g=new T.Group(); for(const a of[-1.8,1.8])for(const b of[-1.5,1.5]) cyl(.05,.05,2.4,mWood,a,1.2,b,g,6);
+  const r=mesh(new T.ConeGeometry(3,1.3,4),mCanvas,0,3.05,0,g); r.rotation.y=Math.PI/4; r.scale.set(1,1,.86); box(3.6,2.3,.04,mCanvas,0,1.25,-1.52,g);
+  box(2.2,.08,.9,mWood,0,.95,-.6,g); for(const a of[-1,1])for(const b of[-.95,-.25]) box(.08,.95,.08,mWood,a,.47,b,g); g.position.set(x,PIER,z); g.rotation.y=ry; scene.add(g); col(x-Math.sin(ry)*-.6,z+Math.cos(ry)*-.6,1.3); return g; }
+tent(29.6,-13.2,-Math.PI/2);
+const pend=new T.Group();
+{ const g=new T.Group(); g.position.set(27.4,PIER,-8.8); g.rotation.y=-Math.PI/2; scene.add(g);
+  box(1.3,.3,.7,mConcB,0,.15,0,g); for(const s of[-1,1]) box(.12,1.7,.14,M(0x3c5a4a,{metalness:.4,roughness:.5}),s*.42,1.12,0,g); cyl(.06,.06,1.0,mTyre,0,1.95,0,g,10).rotation.z=Math.PI/2;
+  box(.24,.12,.16,mIron,0,.36,0,g); box(.1,.03,.03,mFresh,0,.44,0,g);
+  pend.position.set(0,1.95,0); g.add(pend); box(.05,1.35,.05,mTyre,0,-.68,0,pend); const hm=cyl(.24,.24,.1,mIron,0,-1.42,0,pend,18); hm.rotation.x=Math.PI/2;
+  mesh(new T.RingGeometry(.25,.3,24,1,Math.PI,Math.PI),M(0xf0ead8,{side:T.DoubleSide}),0,1.95,.09,g); col(27.4,-8.8,.8); }
+{ const g=new T.Group(); g.position.set(27.4,PIER,-17.6); scene.add(g); box(.7,.12,.5,mIron,0,.06,0,g); for(const s of[-1,1]) cyl(.04,.04,1.8,mTyre,s*.25,.95,0,g,8);
+  box(.7,.12,.3,mIron,0,1.85,0,g); box(.6,.1,.25,mIron,0,1.2,0,g); cyl(.035,.035,.5,mFresh,0,.9,0,g,8); const h=mesh(new T.TorusGeometry(.22,.025,6,16),mBrass,.45,1.85,0,g); h.rotation.y=Math.PI/2; col(27.4,-17.6,.6); }
+/* 늙은 리벳공의 리벳 이음 견본 */
+{ const g=new T.Group(); g.position.set(19.4,PIER,27.6); g.rotation.y=-.5; scene.add(g); box(.9,.9,.9,mWood,0,.45,0,g);
+  const pl=new T.Group(); pl.position.set(0,.95,.48); pl.rotation.x=-.35; g.add(pl); box(1.7,1.1,.05,M(0x6d6f70,{metalness:.4,roughness:.6}),0,.55,0,pl); box(1.7,.5,.05,mRust,0,.55,.05,pl);
+  const im=new T.InstancedMesh(new T.SphereGeometry(.035,8,6),mIron,34), d=new T.Object3D(); let k=0; for(const y of[.36,.74]) for(let i=0;i<17;i++){ d.position.set(-.8+i*.1,y,.08); d.updateMatrix(); im.setMatrixAt(k++,d.matrix); } pl.add(im);
+  for(let i=0;i<3;i++) cyl(.25,.25,.5,mWood,1+i*.55,.25,.2,g,12); col(19.4,27.6,1.1); }
+/* 파단면 시편: 균열 시작점 근처에서 잘라 온 선체 판 */
+const fracTex=canvasTex(2048,176,(x,w,h)=>{ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#9aa1a6'); g.addColorStop(.5,'#c3c9cc'); g.addColorStop(1,'#959ca1'); x.fillStyle=g; x.fillRect(0,0,w,h);
+  for(let i=0;i<9000;i++){ const v=Math.floor(rr(60,250)); x.fillStyle=`rgba(${v},${v},${Math.min(255,v+8)},${rr(.15,.6)})`; x.fillRect(rr(0,w),rr(0,h),rr(1,5),rr(1,4)); }
+  for(let xx=90; xx<w+60; xx+=rr(26,44)){ const dep=rr(55,85); { const v=rnd()<.5?Math.floor(rr(35,70)):Math.floor(rr(215,250)); x.strokeStyle=`rgba(${v},${v+3},${v+6},${rr(.35,.7)})`; } x.lineWidth=rr(1.5,3.5);
+    x.beginPath(); x.moveTo(xx,4); x.quadraticCurveTo(xx-dep*.5,h*.3,xx-dep,h/2); x.quadraticCurveTo(xx-dep*.5,h*.7,xx,h-4); x.stroke(); }
+  for(let i=0;i<40;i++){ x.strokeStyle='rgba(30,34,38,.45)'; x.lineWidth=1.5; const a=rr(-1.2,1.2); x.beginPath(); x.moveTo(20,h/2); x.lineTo(20+Math.cos(a)*rr(40,90),h/2+Math.sin(a)*rr(30,80)); x.stroke(); }
+  x.fillStyle='rgba(30,34,38,.8)'; x.fillRect(0,0,w,3); x.fillRect(0,h-3,w,3); });
+fracTex.wrapS=fracTex.wrapT=T.ClampToEdgeWrapping;
+{ const g=new T.Group(); g.position.set(13.8,PIER,13.2); scene.add(g); box(1.0,.08,1.9,mWood,0,.92,0,g); for(const a of[-.42,.42])for(const b of[-.85,.85]) box(.08,.9,.08,mWood,a,.45,b,g);
+  box(.6,.12,1.4,M(0x6f767b,{metalness:.35,roughness:.6}),-.02,1.02,0,g); box(.6,.01,1.4,mFrost,-.02,1.085,0,g).castShadow=false;
+  const f=mesh(new T.PlaneGeometry(1.4,.12),new T.MeshStandardMaterial({map:fracTex,roughness:.45,metalness:.5,emissive:0xffffff,emissiveMap:fracTex,emissiveIntensity:.1}),.282,1.02,0,g); f.rotation.y=Math.PI/2; f.castShadow=false; fracFace=f;
+  box(.3,.02,.2,M(0xf2ecd8),-.15,1.07,-.5,g); col(13.8,13.2,1.0); }
+
+/* ===== 방탈출 소품: 갑판 잔해와 멈춘 시계, 시험소 공구함, 증거 서류함, 보고 상자 ===== */
+/* 갑판 잔해 더미와 시계 반짝임 */
+const clockGlint=new T.Sprite(new T.SpriteMaterial({map:glowTex('rgba(255,250,220,1)','rgba(255,240,200,0)'),blending:T.AdditiveBlending,depthWrite:false}));
+const clockMesh=new T.Group();
+{ const x0=-1.7, z0=7.9, g=new T.Group(); g.position.set(x0,gh(x0,z0),z0); scene.add(g);
+  for(let i=0;i<12;i++){ const b=box(rr(.5,1.4),rr(.04,.1),rr(.1,.3),rnd()<.5?mRust:mIron,rr(-.6,.6),rr(.04,.3),rr(-.5,.5),g); b.rotation.set(rr(-.4,.4),rr(0,3),rr(-.4,.4)); }
+  for(let i=0;i<5;i++){ const p=box(rr(.3,.6),.02,rr(.3,.5),M(0xc9ced1,{roughness:.3}),rr(-.6,.6),.03,rr(-.5,.5),g); p.rotation.y=rr(0,3); p.castShadow=false; }
+  clockMesh.position.set(.35,.08,.15); clockMesh.rotation.set(-1.35,0,.4); g.add(clockMesh);
+  cyl(.17,.17,.05,M(0x5a3a22),0,0,0,clockMesh,20).rotation.x=Math.PI/2; const fc=mesh(new T.CircleGeometry(.14,20),M(0xf2ecd8),0,0,.027,clockMesh); fc.castShadow=false;
+  box(.012,.09,.006,M(0x111111),0,.035,.03,clockMesh); const mh=box(.01,.12,.006,M(0x111111),0,0,.032,clockMesh); mh.geometry.translate(0,.06,0); mh.position.y=0; mh.rotation.z=-Math.PI*2*10/60;
+  clockGlint.position.set(.35,.3,.15); clockGlint.scale.set(.5,.5,1); g.add(clockGlint); col(x0,z0,.9); }
+/* 시험소 공구함 */
+const toolLid=new T.Group();
+{ const g=new T.Group(); g.position.set(28.9,PIER,-15.4); g.rotation.y=-Math.PI/2; scene.add(g); const mBox=M(0x3c5a4a,{metalness:.4,roughness:.6});
+  box(.9,.42,.5,mBox,0,.21,0,g); toolLid.position.set(0,.42,-.25); g.add(toolLid); box(.92,.06,.52,mBox,0,.03,.26,toolLid); box(.3,.04,.06,mIron,0,.08,.26,toolLid);
+  const lk=new T.Group(); lk.position.set(0,.3,.27); g.add(lk); box(.16,.12,.05,mBrass,0,0,0,lk); for(let i=0;i<4;i++){ const w=cyl(.02,.02,.03,mIron,-.045+i*.03,-.01,.03,lk,8); w.rotation.x=Math.PI/2; } toolLid.userData.lock=lk;
+  const tc=new T.Group(); tc.position.set(.1,.46,0); g.add(tc); const b=cyl(.05,.06,.3,M(0x2a2a2a,{metalness:.5,roughness:.4}),0,0,0,tc,12); b.rotation.z=Math.PI/2; cyl(.075,.06,.06,mBrass,.17,0,0,tc,12).rotation.z=Math.PI/2; tc.visible=false; toolLid.userData.torch=tc;
+  col(28.9,-15.4,.6); }
+let toolOpenT=-1;
+function openToolbox(){ toolOpenT=0; toolLid.userData.lock.visible=false; }
+/* 증거 서류함 (갑판 위, 감독 곁) */
+const chestLid=new T.Group();
+{ const x0=2.6, z0=-13.6, g=new T.Group(); g.position.set(x0,gh(x0,z0),z0); scene.add(g); const mC=M(0x5a3a22,{roughness:.7});
+  box(.62,.32,.42,mC,0,.16,0,g); chestLid.position.set(0,.32,-.21); g.add(chestLid); box(.64,.07,.44,mC,0,.035,.21,chestLid);
+  for(const x of[-.24,.24]) box(.03,.33,.43,mBrass,x,.16,0,g); const lk=box(.14,.14,.04,mBrass,0,.22,.23,g); chestLid.userData.lock=lk;
+  const p=box(.4,.02,.3,M(0xe9e0c8),0,.3,0,g); p.castShadow=false; col(x0,z0,.5); }
+let chestOpenT=-1;
+/* 보고 상자 (조사위원회 사무실 앞) */
+{ const x0=22.8, z0=-32.9, g=new T.Group(); g.position.set(x0,PIER,z0); scene.add(g); box(.8,.8,.8,mWood,0,.4,0,g);
+  box(.7,.3,.45,M(0x2c3a4a,{roughness:.5,metalness:.3}),0,.95,0,g); for(let i=0;i<3;i++){ const d=cyl(.05,.05,.04,mBrass,-.2+i*.2,1.0,.24,g,14); d.rotation.x=Math.PI/2; } col(x0,z0,.6); }
+clockMesh.visible=false;
+/* 현문 착지대와 갑판 사이 난간을 터서 길을 연다 */
+{ scene.updateMatrixWorld(true); const bb=new T.Box3(); const kill=[];
+  scene.traverse(o=>{ if(!o.isMesh) return; bb.setFromObject(o); const cx=(bb.min.x+bb.max.x)/2, cz=(bb.min.z+bb.max.z)/2;
+    if(cx>8.2&&cx<9.4&&cz>-26.5&&cz<-22.5&&bb.min.y>GWY+.2&&bb.max.y<GWY+1.6&&(bb.max.x-bb.min.x)<.4) kill.push(o); });
+  kill.forEach(o=>{ o.visible=false; o.userData.nocol=true; }); }
+
+function worldTick(dt,t){
+  waterN.offset.x+=dt*.004; waterN.offset.y+=dt*.0025;
+  floes.forEach((f,i)=>{ f.position.y=.02+Math.sin(t*.8+i)*.03; f.rotation.y+=dt*.004*((i%2)?1:-1); });
+  mists.forEach((m,i)=>{ m.position.x+=dt*(.4+i%3*.15); if(m.position.x>10) m.position.x=-95; });
+  pend.rotation.z=Math.sin(t*1.9)*1.05;
+  hooks.forEach((h,i)=>{ h.rotation.z=Math.sin(t*.6+i)*.025; h.rotation.x=Math.sin(t*.45+i*2)*.02; });
+  const cx=camera.position.x, cy=camera.position.y, cz=camera.position.z;
+  for(let i=0;i<snowN;i++){ let k=i*3; snP[k+1]-=snV[i]*dt*1.6; snP[k]+=Math.sin(t*.7+i)*dt*.25;
+    if(snP[k+1]<cy-12) snP[k+1]+=30; if(snP[k+1]>cy+18) snP[k+1]-=30; if(snP[k]-cx>30) snP[k]-=60; if(snP[k]-cx<-30) snP[k]+=60; if(snP[k+2]-cz>30) snP[k+2]-=60; if(snP[k+2]-cz<-30) snP[k+2]+=60; }
+  snowG.attributes.position.needsUpdate=true; }
+function splashRespawn(){ player.pos.set(13.5,PIER,-42); player.vy=0; camYaw=Math.PI; sub('氷水に落ちるところだった。岸壁からやり直そう。','調査官'); blip(180,.5,'sine',.25); }
+
+/* ================= 캐릭터 ================= */
+function person(o){ const g=new T.Group(), body=new T.Group(); g.add(body);
+  const mc=M(o.coat), mp=M(o.pants||0x2a2a30), ms=M(o.skin||0xe2b594,{roughness:.7}), mh=M(o.hat||0x17171a);
+  const leg=s=>{ const p=new T.Group(); p.position.set(s*.11,.9,0); cyl(.085,.075,.9,mp,0,-.45,0,p,8); box(.14,.1,.28,M(0x1a1512),0,-.86,.05,p); body.add(p); return p; };
+  const arm=s=>{ const p=new T.Group(); p.position.set(s*.29,1.46,0); cyl(.07,.06,.62,mc,0,-.31,0,p,8); mesh(new T.SphereGeometry(.065,8,6),ms,0,-.65,0,p); body.add(p); return p; };
+  const L={legL:leg(-1),legR:leg(1),armL:arm(-1),armR:arm(1)};
+  cyl(.2,.24,.62,mc,0,1.22,0,body,10); if(o.skirt) cyl(.25,.5,.95,mc,0,.5,0,body,12); else cyl(.25,.31,.42,mc,0,.78,0,body,10);
+  if(o.sash) box(.5,.07,.3,M(o.sash),0,1.0,0,body);
+  const head=mesh(new T.SphereGeometry(.14,14,12),ms,0,1.68,0,body); cyl(.06,.06,.1,ms,0,1.55,0,body,8);
+  if(o.hatType==='top'){ cyl(.13,.125,.24,mh,0,1.9,0,body,14); cyl(.21,.21,.025,mh,0,1.79,0,body,16); }
+  else if(o.hatType==='kepi'){ cyl(.13,.145,.14,mh,0,1.84,0,body,12); box(.18,.02,.14,mh,0,1.78,.14,body); }
+  else if(o.hatType==='bonnet'){ const b=mesh(new T.SphereGeometry(.17,12,10),mh,0,1.7,-.04,body); b.scale.set(1,1,1.1); }
+  else { const c=mesh(new T.SphereGeometry(.15,12,8,0,7,0,1.5),mh,0,1.72,0,body); box(.2,.02,.13,mh,0,1.74,.14,body); }
+  if(o.beard) mesh(new T.SphereGeometry(.09,8,6),M(0x4a3a2c),0,1.6,.09,body);
+  if(o.sling){ L.armL.rotation.set(-1.2,0,.5); box(.3,.2,.06,M(0xefe9dc),-.12,1.25,.2,body); L.sling=true; }
+  if(o.lantern){ const l=new T.Group(); cyl(.07,.07,.16,M(0xffd27a,{emissive:0xffa030,emissiveIntensity:2}),0,-.82,0,l,8); cyl(.085,.085,.03,mIron,0,-.72,0,l,8); L.armR.add(l); }
+  g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } });
+  return Object.assign(L,{g,body,head,ph:rnd()*6,ph0:rnd()*6,spd:0,air:0,amp:0,runB:0,airB:0}); }
+function animate(c,dt,t){ if(c.rig) return animRig(c,dt,t); const run=Math.min(1,c.spd/6.5); c.ph += dt*(3.5+c.spd*1.55)*(c.spd>.1?1:0);
+  const A = c.spd>.1 ? .45+run*.55 : 0, s=Math.sin(c.ph)*A, k=1-Math.pow(.001,dt);
+  if(c.air>0){ c.legL.rotation.x += (.9-c.legL.rotation.x)*k; c.legR.rotation.x += (-.5-c.legR.rotation.x)*k; c.armR.rotation.x += (-2.2-c.armR.rotation.x)*k; if(!c.sling) c.armL.rotation.x += (-2.2-c.armL.rotation.x)*k; }
+  else { c.legL.rotation.x=s; c.legR.rotation.x=-s; c.armR.rotation.x=s*.9; if(!c.sling) c.armL.rotation.x=-s*.9; }
+  c.body.position.y = c.spd>.1 ? Math.abs(Math.cos(c.ph))*.07*(.4+run) : Math.sin(t*1.6+c.ph)*.008;
+  c.body.rotation.x += ((c.spd>.1?.06+run*.2:0)-c.body.rotation.x)*k; }
+
+
+/* ===== 공개 에셋(Quaternius, CC0) 불러오기. 실패하면 도형 캐릭터와 도형 나무를 그대로 쓴다 ===== */
+const gltfLoader = T.GLTFLoader ? new T.GLTFLoader() : null, bufCache = {};
+function loadGLB(file){ if(!gltfLoader) return Promise.reject(new Error('loader'));
+  const b = bufCache[file] || (bufCache[file] = fetch('models/'+file.replace('.glb','.json')).then(r=>{ if(!r.ok) throw new Error(file); return r.json(); }).then(j=>{
+    /* 모델은 glTF JSON과 base64 이진 데이터로 보관하고, 여기서 GLB 컨테이너로 다시 묶는다 */
+    let js=new TextEncoder().encode(JSON.stringify(j.gltf)); const jp=(4-js.length%4)%4, raw=atob(j.bin), bp=(4-raw.length%4)%4, total=12+8+js.length+jp+8+raw.length+bp;
+    const out=new Uint8Array(total), dv=new DataView(out.buffer); dv.setUint32(0,0x46546C67,true); dv.setUint32(4,2,true); dv.setUint32(8,total,true);
+    dv.setUint32(12,js.length+jp,true); dv.setUint32(16,0x4E4F534A,true); out.set(js,20); for(let i=0;i<jp;i++) out[20+js.length+i]=32;
+    const o=20+js.length+jp; dv.setUint32(o,raw.length+bp,true); dv.setUint32(o+4,0x004E4942,true); for(let i=0;i<raw.length;i++) out[o+8+i]=raw.charCodeAt(i); return out.buffer; }));
+  return b.then(buf=>new Promise((res,rej)=>gltfLoader.parse(buf.slice(0),'',res,rej))); }
+const X=new T.Vector3(1,0,0), YV=new T.Vector3(0,1,0), FWD=new T.Vector3(0,0,1), q1=new T.Quaternion(), q3=new T.Quaternion(), va=new T.Vector3(), vb=new T.Vector3();
+function hatMesh(type,color){ const g=new T.Group(), mh=M(color);
+  if(type==='fedora'){ cyl(.115,.13,.14,mh,0,.06,0,g,16); const br=cyl(.21,.21,.018,mh,0,-.01,0,g,20); br.scale.z=.9; cyl(.117,.117,.03,M(0x1a1a1a),0,.0,0,g,16); }
+  else if(type==='hard'){ const h=mesh(new T.SphereGeometry(.125,16,10,0,6.3,0,1.6),mh,0,-.06,0,g); h.scale.set(1,.85,1.08); const br=cyl(.15,.15,.012,mh,0,-.06,.015,g,18); br.scale.z=1.05; box(.025,.035,.25,mh,0,.045,0,g); }
+  else if(type==='knit'){ const h=mesh(new T.SphereGeometry(.15,14,10,0,6.3,0,1.5),mh,0,-.08,0,g); h.scale.y=1.05; cyl(.152,.152,.06,mh,0,-.07,0,g,16); }
+  else if(type==='top'){ cyl(.125,.12,.25,mh,0,.1,0,g,16); cyl(.2,.2,.025,mh,0,-.02,0,g,18); cyl(.127,.127,.04,M(0x6b5a2a),0,.01,0,g,16); }
+  else if(type==='kepi'){ cyl(.125,.14,.13,mh,0,.03,0,g,14); box(.18,.02,.13,M(0x111111),0,-.03,.14,g); cyl(.142,.142,.03,M(0xb8322a),0,-.02,0,g,14); }
+  else if(type==='bonnet'){ const b=mesh(new T.SphereGeometry(.17,14,10,0,7,0,1.9),mh,0,-.12,-.03,g); b.scale.set(1.05,1,1.15); }
+  else { const c=mesh(new T.SphereGeometry(.15,12,8,0,7,0,1.45),mh,0,-.1,0,g); box(.2,.02,.14,mh,0,-.08,.15,g); }
+  g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); return g; }
+function upgrade(c, file, o={}){ loadGLB(file).then(gl=>{ const root=gl.scene, rigG=new T.Group(); rigG.add(root);
+  root.traverse(m=>{ if(!m.isMesh) return; m.castShadow=true; m.frustumCulled=false; m.material=m.material.clone(); m.material.roughness=.8; m.material.metalness=0;
+    const n=m.material.name, tag=(m.name+' '+(m.parent?m.parent.name:'')); let col=o.colors&&o.colors[n];
+    if(o.parts) for(const k in o.parts) if(tag.includes(k)&&o.parts[k][n]!==undefined) col=o.parts[k][n];
+    if(col!==undefined) m.material.color.setHex(col); });
+  rigG.updateMatrixWorld(true); const bx=new T.Box3().setFromObject(root), s=(o.h||1.78)/(bx.max.y-bx.min.y); root.scale.multiplyScalar(s); root.position.y-=bx.min.y*s; rigG.updateMatrixWorld(true);
+  const B={}; root.traverse(n=>{ if(n.isBone) B[n.name]=n; }); const R={root, y0:root.position.y};
+  for(const n of ['UpperLegL','UpperLegR','LowerLegL','LowerLegR','UpperArmL','UpperArmR','LowerArmL','LowerArmR','Torso','Head']){ const b=B[n]; if(!b) throw new Error('bone '+n);
+    const qw=b.getWorldQuaternion(new T.Quaternion()), ch=b.children.find(x=>x.isBone), dir=new T.Vector3(0,-1,0);
+    if(ch){ b.getWorldPosition(va); ch.getWorldPosition(vb); dir.copy(vb).sub(va).normalize(); }
+    R[n]={b, rest:b.quaternion.clone(), qw, qwInv:qw.clone().invert(), dir}; }
+  for(const sd of ['L','R']){ const u=R['UpperArm'+sd], l=R['LowerArm'+sd]; u.base=new T.Quaternion().setFromUnitVectors(u.dir, va.set(Math.sign(u.dir.x||1)*.13,-1,0).normalize().clone()); l.ax=new T.Vector3().crossVectors(l.dir,FWD).normalize(); }
+  R.headEnd=B.Head; B.Head.getWorldPosition(va); R.hatUp=(o.h||1.78)-va.y-(o.hat==='top'?.07:o.hat==='kepi'?.06:o.hat==='fedora'?.07:o.hat==='hard'?.05:o.hat==='knit'?.03:.0);
+  if(o.hat){ c.hat=hatMesh(o.hat,o.hatColor||0x15161a); c.hat.scale.setScalar(1.22*(o.hatScale||1)); c.g.add(c.hat); }
+  c.g.remove(c.body); c.g.add(rigG); c.rig=R;
+ }).catch(e=>console.warn('モデル代替： '+file, e&&e.message)); }
+function setB(r,D){ q3.copy(r.qwInv).multiply(D).multiply(r.qw); r.b.quaternion.copy(r.rest).multiply(q3); }
+function animRig(c,dt,t){ const R=c.rig, moving=c.spd>.1, run=Math.min(1,c.spd/6.5), k=1-Math.pow(.0005,dt);
+  if(moving) c.ph += dt*(3.4+c.spd*1.45);
+  c.amp += ((moving?.36+run*.42:0)-c.amp)*k; c.runB += ((moving?run:0)-c.runB)*k; c.airB += ((c.air>0?1:0)-c.airB)*k;
+  const s=Math.sin(c.ph), co=Math.cos(c.ph), A=c.amp, rb=c.runB, ab=c.airB;
+  for(const sd of [1,-1]){ const L=sd>0?'L':'R', sw=sd*s*A;
+    setB(R['UpperLeg'+L], q1.setFromAxisAngle(X, -sw*(1-ab)+ab*(sd>0?-.95:.25)-rb*.14*Math.min(1,A*2)));
+    setB(R['LowerLeg'+L], q1.setFromAxisAngle(X, (.1+Math.max(0,sd*co)*(.8+rb*.9))*Math.min(1,A*2.5)*(1-ab)+ab*(sd>0?1.3:.5)));
+    q1.setFromAxisAngle(X, sw*(.8+rb*.5)*(1-ab)-ab*1.4).multiply(R['UpperArm'+L].base); setB(R['UpperArm'+L], q1);
+    setB(R['LowerArm'+L], q1.setFromAxisAngle(R['LowerArm'+L].ax, .15+Math.min(1,A*2.5)*(.15+rb*1.2)+ab*.6)); }
+  setB(R.Torso, q1.setFromAxisAngle(X, Math.min(1,A*2.5)*(.04+rb*.2)+Math.sin(t*1.5+c.ph0)*.012));
+  setB(R.Head, q1.setFromAxisAngle(YV, (1-Math.min(1,A*3))*Math.sin(t*.5+c.ph0)*(c.path?.12:.4)));
+  R.root.position.y = R.y0 + Math.abs(co)*.05*Math.min(1,A*2.5)*(.4+rb);
+  if(c.hat){ c.g.updateMatrixWorld(true); R.headEnd.getWorldPosition(va); c.g.worldToLocal(va); va.y+=R.hatUp; va.z+=Math.min(1,A*2.5)*(.04+rb*.2)*R.hatUp; c.hat.position.copy(va); c.hat.rotation.x=Math.min(1,A*2.5)*(.04+rb*.2); } }
+function place(file,x,z,h,ry,r){ loadGLB(file).then(gl=>{ const o=gl.scene; o.updateMatrixWorld(true); const b=new T.Box3().setFromObject(o), s=h/(b.max.y-b.min.y); o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-b.min.y*s,z); o.rotation.y=ry||0;
+  o.traverse(m=>{ if(m.isMesh){ m.castShadow=m.receiveShadow=true; } }); scene.add(o); }).catch(()=>{}); if(r) col(x,z,r); }
+place('Barrel.glb',12.6,-38.4,.95,0,.5); place('Crate.glb',14.8,-38.6,.8,.3,.6); place('Crate.glb',28.8,-29.4,.8,.2,.6); place('Barrel.glb',21.6,-46.6,.95,1,.5);
+place('Crate.glb',24.4,22.4,.8,.6,.6); place('Crate.glb',24.9,23.4,.75,1.2); place('Bags.glb',16.6,30.8,.7,2,.7); place('Cart.glb',31.4,-2,1.5,.7,1.4); place('Barrel.glb',12.4,4.8,.95,0,.5);
+const player = person({coat:0x3f3c37,pants:0x3a3732,hatType:'cap',hat:0x2a2620});
+player.pos = new T.Vector3(14,PIER,-44); player.vy=0; player.yaw=0; scene.add(player.g);
+upgrade(player,'Suit.glb',{hat:'fedora',hatColor:0x2a2620,colors:{Suit:0x45413a,Tie:0x6b1f1f,Hair:0x3a2a1e}});
+const npcs = [];
+function npc(o,x,z,face,path,speed){ const c=person(o); c.g.position.set(x,gh(x,z),z); c.g.rotation.y=face||0; c.path=path; c.i=0; c.wait=rr(0,2); c.v=speed||1.3; scene.add(c.g); npcs.push(c); if(!path) col(x,z,.45); if(o.model) upgrade(c,o.model,o.rig||{}); if(o.bark){ c.bark=o.bark; c.barkT=rr(2,9); c.bub=document.createElement('div'); c.bub.className='lbl bub'; c.bub.hidden=true; $('labels').appendChild(c.bub); } return c; }
+const NAVY={Worker_Yellow:0x1d2a3f,Worker_Vest:0x1d2a3f};
+npc({coat:0x1d2a3f,hatType:'cap',hat:0x2a2a2a,model:'Worker.glb',rig:{hat:'knit',hatColor:0x262626,colors:NAVY}},12.7,-35.6,2.4);                        // 当直船員
+npc({coat:0x4a4038,hatType:'cap',model:'Casual.glb',rig:{hat:'fedora',hatColor:0x4a4038,colors:{LightBlue:0x5a4c3e,Purple:0x2e2a28}}},17.5,-48.4,-1.6);  // 港湾管理人
+npc({coat:0xdadad2,model:'Casual.glb',rig:{colors:{LightBlue:0xe0dfd6,Purple:0x3a3a3a}}},26.6,-12.6,-1.4);                                             // 試験所技師
+npc({coat:0x26262c,hatType:'cap',model:'Suit.glb',rig:{hat:'fedora',hatColor:0x18181a,colors:{Suit:0x26272b,Tie:0x1f3a2a,Hair:0x8a8a8a}}},23.1,-31.9,-1.4); // 調査委員
+npc({coat:0x5a4632,hatType:'cap',model:'Suit.glb',rig:{hat:'hard',hatColor:0xe8e4d8,colors:{Suit:0x5a4632,Tie:0x7a5a2a,Hair:0x2a1a12}}},6.3,-12.6,-1.9);  // 造船所監督
+npc({coat:0x5a5048,hatType:'cap',model:'Farmer.glb',rig:{hat:'knit',hatColor:0x6a6a6a,colors:{LightBlue:0x4e5a66,Brown:0x3a3028,Red:0x5a2a22}}},18.4,26.6,-2.2); // 年老いたリベット工
+const W2=(c,f,bark,hat)=>({coat:c,hatType:'cap',hat:0x3b332b,bark,model:f,rig:{hat:hat||(f==='Worker.glb'?'hard':'knit'),hatColor:f==='Worker.glb'?0xd9d4c4:0x3b332b,colors:{Worker_Yellow:c,Worker_Vest:0x3a3a3a,LightBlue:c,Purple:0x2a2a2a}}});
+const WB=['指がかじかむな。','船が真っ二つに折れた。こんなの初めて見たよ。','昨夜のあの音、聞いたか？','割れ目の近くには行くな。'];
+npc({coat:0x1d2a3f,hatType:'cap',bark:['岸壁の端には近づかないように。','水に落ちたら何分も持ちません。'],model:'Worker.glb',rig:{hat:'knit',hatColor:0x1a1a1a,colors:NAVY}},16,-20,0,[[16,-60],[16,-14],[16,30],[16,-14]],1.3);
+npc({coat:0x6a4a3a,hatType:'cap',bark:['溶接のせいだって言われるけど、俺たちは習ったとおりにやったんだ。','手がかじかんで溶接棒が握れません。'],model:'WomanWorker.glb',rig:{h:1.68,hat:'knit',hatColor:0x7a2a2a,colors:{Worker_Yellow:0x3e4c5a,Worker_Vest:0x2a2f36}}},20,0,0,[[20.6,4],[20.6,-30],[25,-40],[20.6,-30]],1.35);
+npc(W2(0x6a5a48,'Worker.glb',WB),26,30,0,[[26,34],[26,-4],[30.5,-6],[26,-4]],1.5);
+npc(W2(0x4e5a4a,'Farmer.glb',WB),22,40,0,[[22.5,44],[22.5,6],[17.5,6],[17.5,44]],1.4);
+npc(W2(0x5a4e5e,'Casual.glb',WB),6.8,-30,0,[[6.8,-28],[6.8,-50],[-6.6,-50],[-6.6,-28]],1.2);
+npc(W2(0x3e4c5a,'Worker.glb',WB),-6.4,-15,0,[[-6.4,-12],[-6.4,-27],[-2,-28],[-6.4,-27]],1.1);
+npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,bark:['ワシントンから電報が来ました!','どいてください、急ぎです！'],model:'Casual.glb',rig:{hat:'knit',hatColor:0x2a2a2a,h:1.6,colors:{LightBlue:0x9a4a3a}}},20,-40,0,[[20.5,-42],[20.5,14],[28,16],[28,-40]],4.6);
+
+/* ================= 상호작용 대상 ================= */
+const OBJS=[
+ {id:'witness', t:'当直の船員', who:'当直の船員', verb:'話す', pos:[13.2,-34.4], show:()=>true, done:()=>flags.witness,
+  act(){ say([['調査官','昨夜は当直だったと聞いた。何があったのかね?',420],['当直の船員','船は空のまま岸壁に係留されていました。風も波もありませんでした。夜11時ごろ、大砲を撃ったような音が一度だけしたんです。',300],
+    ['当直の船員','きしむような前触れはまったくありませんでした。出てみると甲板が横に裂けていて、船の真ん中が持ち上がり、船底板1枚で折れ曲がったまま持ちこたえていました。',300],
+    ['当直の船員','甲板に割れた破片が散らばっています。試験所の技師の話では、破片の模様を見ればどこから始まったか分かるそうです。懐中電灯はその人の工具箱にあります。',300]],
+    ()=>{ flags.witness=true; hud(); sub('予告もなく、荷も波もなく。まず甲板の破片から見よう。','調査官'); }); }},
+ {id:'harbor', t:'港湾管理人', who:'港湾管理人', verb:'気温記録を見る', pos:[16.6,-49.2], show:()=>true, done:()=>flags.weather,
+  act(){ if(flags.weather) return weatherLog(); say([['調査官','昨夜の気温記録を見せてもらえるかね？',420],['港湾管理人','百葉箱の温度計は数時間おきに記録します。昨夜は氷点下まで下がりました。',330]], weatherLog); }},
+ {id:'tech', t:'試験所の技師', who:'試験所の技師', verb:'話す', pos:[25.4,-12.6], show:()=>true, done:()=>flags.tech,
+  act(){ say([['試験所の技師','き裂が通った鋼板3枚から試験片を取ってきました。甲板D-62、舷側S-58、船底板K-60です。',330],
+    ['試験所の技師','常温で引っ張ると3枚とも問題なしです。でも切欠きを入れた試験片を温度を変えながら振り子で打つと、話が変わるはずです。机には製鉄所の成績書と組織写真もありますよ。',330],
+    ['試験所の技師','懐中電灯は工具箱に入れて鍵をかけました。番号はき裂が始まったフレーム番号です。それを知らない人に破面を触られては困りますから。',330]], ()=>{ flags.tech=true; hud(); }); }},
+ {id:'map', t:'き裂片', who:'割れ目前の甲板片', verb:'模様合わせ', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
+ {id:'toolbox', t:'試験所の工具箱', who:'試験所の工具箱', verb:'錠前を開ける', pos:[27.9,-15.2], show:()=>true, done:()=>flags.toolbox,
+  act(){ if(flags.toolbox) return say([['調査官','もう空だ。',420]]);
+    digitLock('試験所の工具箱','2桁の数字錠だ。き裂が始まったフレームの番号に合わせたと言っていた。',2,'62',()=>{ flags.toolbox=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('torch'); },700); }); }},
+ {id:'specimen', t:'破面試験片', who:'き裂起点から切り出した試験片', verb:'照らす', pos:[14.7,13.2], show:()=>true, done:()=>flags.origin,
+  act(){ if(!has('torch')&&!flags.origin) return say([['調査官','暗くて霜まで付いて何も見えない。明かりが必要だ。',420]]); startInspect(); }},
+ {id:'charpy', t:'衝撃試験機', who:'試験所の振り子式衝撃試験機', verb:'試験する', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
+ {id:'tensile', t:'引張試験機', who:'試験所の引張試験機', verb:'試験する', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
+ {id:'cert', t:'成績書・組織写真', who:'試験所の机', verb:'比べる', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
+ {id:'kcalc', t:'船倉の角', who:'3番船倉の角の溶接部', verb:'欠陥を測る', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'rivet', t:'老リベット工', who:'引退したリベット工', verb:'模型を見る', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
+ {id:'boss', t:'造船所の監督', who:'造船所の監督', verb:'話す', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
+  act(){ say([['造船所の監督','わかりきったことだ。数週間習っただけの溶接工がいい加減に付けたせいだ。全部やり直すべきだ。',250],['調査官','き裂がどこから始まったか、確かめましたか？',420],
+    ['造船所の監督','…それは委員会の仕事だ。わしの横の書類棚にリベット船の記録がある。委員会が鋼板のわかる者しか開けられんよう鍵をかけたそうだ。',250]], ()=>{ flags.boss=true; hud(); }); }},
+ {id:'chest', t:'証拠書類箱', who:'証拠書類箱', verb:'錠前を開ける', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
+  act(){ if(flags.chest) return say([['調査官','書類はもう取り出した。',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give('record'),600); }); }},
+ {id:'final', t:'調査聴聞会', who:'海事委員会聴聞会場', verb:'聴聞会を開く', pos:[22.2,-31.4], show:()=>true, done:()=>finished,
+  act(){ if(finished) return verdict(); if(!flags.origin||!has('map')) return say([['調査委員','証拠もなしに報告するつもりかね? まずき裂がどこから始まったか明らかにしてきなさい。',230]]);
+    startHearing(); }}
+];
+const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
+  const m=new T.MeshStandardMaterial({color:0xe2b257,emissive:0xe2a23a,emissiveIntensity:1.6,roughness:.4});
+  const d=mesh(new T.OctahedronGeometry(.2),m,0,2.5,0,g); d.castShadow=false; const r=mesh(new T.RingGeometry(.6,.72,32),new T.MeshBasicMaterial({color:0xe2b257,transparent:true,opacity:.7,side:T.DoubleSide,depthWrite:false}),0,.06,0,g); r.rotation.x=-Math.PI/2; r.castShadow=false;
+  g.position.set(x,y,z); scene.add(g); const el=document.createElement('div'); el.className='lbl'; $('labels').appendChild(el); return {o,g,d,r,m,el,x,z}; });
+
+/* ================= 입력 ================= */
+let keys = {}, camYaw = Math.PI, camPitch = .2, camDist = 5.2, lastDrag = -9e9, joy = {x:0,y:0}, near = null;
+addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(e.code==='Escape' && !$('modal').hidden){ closeModal(); return; }
+  if(cine){ if(['KeyE','Enter','Space','Escape'].includes(e.code)){ endCine(); e.preventDefault(); } return; }
+  if(insp){ if(e.code==='Escape') endInspect(); return; }
+  if(dq){ if(['KeyE','Enter','Space'].includes(e.code)){ advance(); e.preventDefault(); } return; }
+  if(paused) return; keys[e.code]=true; if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+  if(e.code==='KeyE'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyF') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyV') toggleView(); if(e.code==='KeyH') showHint(); });
+addEventListener('keyup', e=>{ keys[e.code]=false; }); addEventListener('blur', ()=>{ keys={}; });
+let drag=null; canvas.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY,id:e.pointerId}; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
+canvas.addEventListener('pointermove', e=>{ if(!drag||e.pointerId!==drag.id) return; if(fp) player.yaw -= (e.clientX-drag.x)*.006; else camYaw -= (e.clientX-drag.x)*.006; lastDrag=performance.now(); camPitch = Math.max(-.1,Math.min(1.1,camPitch+(e.clientY-drag.y)*.004)); drag.x=e.clientX; drag.y=e.clientY; });
+canvas.addEventListener('pointerup', ()=>drag=null); canvas.addEventListener('pointercancel', ()=>drag=null);
+canvas.addEventListener('wheel', e=>{ camDist=Math.max(3.5,Math.min(16,camDist+e.deltaY*.01)); e.preventDefault(); },{passive:false});
+{ const st=$('stick'), nub=st.firstElementChild; let id=null; const set=e=>{ const r=st.getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; nub.style.transform=`translate(${x*35}px,${y*35}px)`; };
+  st.addEventListener('pointerdown', e=>{ id=e.pointerId; st.setPointerCapture(id); set(e); }); st.addEventListener('pointermove', e=>{ if(e.pointerId===id) set(e); });
+  const end=()=>{ id=null; joy.x=joy.y=0; nub.style.transform=''; }; st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
+  $('tJump').addEventListener('pointerdown', ()=>{ keys.Space=true; setTimeout(()=>keys.Space=false,120); }); $('tAct').onclick=()=>{ if(dq) advance(); else if(!paused) interact(); }; }
+function interact(){ if(!near||searching||finished&&near.o.id!=='final') return; near.o.act(); }
+{ const dz=$('diff'), mark=()=>dz.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.d===DIFF); b.setAttribute('aria-checked',b.dataset.d===DIFF); }); mark(); dz.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; DIFF=b.dataset.d; try{ localStorage.setItem('mt-diff',DIFF); }catch(_){} mark(); }; }
+$('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.focus(); initSound(); startCine(); };
+
+
+/* ================= 도입 연출 ================= */
+const SHOTS=[
+ {d:6, p0:[-72,24,-48], p1:[-50,17,-14], l0:[0,4,6], l1:[2,5,10], s:'1943年1月、アメリカ西海岸のある造船所。明け方の気温は氷点下だった。'},
+ {d:6, p0:[-30,2.6,-6], p1:[-22,4,3], l0:[0,5,10], l1:[0,6,10], s:'艤装工事中の新しい貨物船が、穏やかな水の上でほぼ真っ二つになった。'},
+ {d:6, p0:[-1,11.8,-1], p1:[-2.6,9.6,6.4], l0:[-4.4,7.3,10.9], l1:[-4.4,7.4,10.9], s:'当直の船員は大砲のような轟音を聞いたと言った。前触れはなかった。'},
+ {d:5.5, p0:[16,4.4,-51], p1:[15,4.6,-49], l0:[14,3.4,-44], l1:[12,4,-34], s:'制限時間は30分。鋼板がなぜガラスのように割れたのか明らかにせよ。'}];
+let cine=null;
+function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
+function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
+function endCine(){ if(!cine) return; cine=null; paused=false; document.body.classList.remove('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=true); $('fade').style.opacity=0; $('sub').hidden=true;
+  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); hud(); canvas.focus(); }
+$('skip').onclick = endCine;
+
+/* ================= 파단면 관찰 (손전등) ================= */
+const OBS=[['V字模様','V字形の縞が矢印のように並んでいる。すべてのVの頂点が同じ側の端を指している。',[-.2,0]],
+ ['平らできらめく面','面は平らで、小さな結晶面がきらめく。曲がったり伸びたりした跡がない。割れた破片を突き合わせれば、すき間なく合いそうだ。',[.32,-.015]],
+ ['薄い縁','板の上下の縁に斜めに伸びた跡（シアリップ）がほとんどない。鋼板は曲がらずに一気に割れた。',[.58,.057]]];
+const PICK=[['A',[.62,0]],['B',[.15,.02]],['C',[-.3,-.02]],['D',[-.64,0]]], PICK_OK=3;
+const INSP_D=.95, INSP_SW=.7, INSP_V=.35;
+const inspPts=OBS.map(o=>new T.Vector3(o[2][0],o[2][1],.003)).concat(PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003)));
+const inspLight=new T.PointLight(0xfff0d8,1.3,3,2); inspLight.visible=false; scene.add(inspLight);
+let insp=null;
+const mks=OBS.map((o,k)=>[String(k+1),o[0]]).concat(PICK.map(p=>[p[0],'起点候補 '+p[0]])).map(([l,a],k)=>{ const b=document.createElement('button'); b.type='button'; b.className='mk'+(k>=3?' pick':''); b.textContent=l; b.hidden=true; b.setAttribute('aria-label',a); b.onclick=()=>inspClick(k); document.body.appendChild(b); return b; });
+function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=(insp&&(insp.phase===1?k<3:k>=3))?'1':''; m.classList.toggle('seen',insp&&k<3&&insp.seen.has(k)); }); }
+function inspClick(k){ if(!insp) return;
+  if(insp.phase===1&&k<3){ insp.seen.add(k); blip(520+k*90,.14); $('ititle').textContent=(k+1)+'. '+OBS[k][0]; $('itxt').textContent=OBS[k][1];
+    if(insp.seen.size===3){ $('idone').disabled=false; $('idone').textContent='き裂起点を選ぶ'; } inspSet(); return; }
+  if(insp.phase===2&&k>=3){ if(k-3===PICK_OK){ flags.origin=true; blip(780,.3); endInspect(); give('sketch'); }
+    else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k-3][0]}ではない。V字の頂点がどちらを指すか見直そう。（15秒減少）`; } } }
+function startInspect(){ if(!fracFace) return; insp={phase:flags.origin?2:1,seen:new Set(),mx:0,my:0}; paused=true; keys={}; player.g.visible=false; if(player.hat) player.hat.visible=false;
+  ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
+  $('ititle').textContent='懐中電灯で照らした破面'; $('itxt').textContent='番号のついた3か所を押して調べよう。マウスを動かすと視点が変わります。'; $('idone').disabled=true; $('idone').textContent='3か所すべて見てください';
+  if(insp.phase===2) toPick(); inspSet(); }
+function toPick(){ insp.phase=2; $('ititle').textContent='き裂はどこから始まったのか?'; $('itxt').textContent='ア・イ・ウ・エのうち、き裂が最初にできた場所を押してください。間違えると15秒減ります。'; $('idone').disabled=false; $('idone').textContent='出る'; inspSet(); }
+function endInspect(){ if(!insp) return; insp=null; paused=false; player.g.visible=true; if(player.hat) player.hat.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
+  ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus(); }
+$('idone').onclick = ()=>{ if(insp&&insp.phase===1&&insp.seen.size===3) toPick(); else endInspect(); };
+addEventListener('pointermove', e=>{ if(insp){ insp.mx=e.clientX/innerWidth-.5; insp.my=e.clientY/innerHeight-.5; } });
+
+/* ================= 소리(코드로 합성, 파일 없음) ================= */
+let AC=null, master=null, soundOn=true, fireGain=null, noiseBuf=null, lastStep=0;
+function initSound(){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.5; master.connect(AC.destination);
+  const len=AC.sampleRate*3; noiseBuf=AC.createBuffer(1,len,AC.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const w=AC.createBufferSource(); w.buffer=noiseBuf; w.loop=true; const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=420; const g=AC.createGain(); g.gain.value=.15;
+  const lfo=AC.createOscillator(); lfo.frequency.value=.13; const lg=AC.createGain(); lg.gain.value=.07; lfo.connect(lg); lg.connect(g.gain); w.connect(f); f.connect(g); g.connect(master); w.start(); lfo.start();
+  const fr=AC.createBufferSource(); fr.buffer=noiseBuf; fr.loop=true; fr.playbackRate.value=.55; const ff=AC.createBiquadFilter(); ff.type='lowpass'; ff.frequency.value=340; fireGain=AC.createGain(); fireGain.gain.value=0; fr.connect(ff); ff.connect(fireGain); fireGain.connect(master); fr.start(); }catch(e){ AC=null; } }
+function blip(freq,dur,type='sine',vol=.2,when=0){ if(!AC||!soundOn) return; try{ const o=AC.createOscillator(), g=AC.createGain(), t0=AC.currentTime+when; o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(.001,t0+dur); o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur); }catch(e){} }
+function footstep(m){ if(!AC||!soundOn) return; try{ const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(), t0=AC.currentTime; s.buffer=noiseBuf; if(m){ f.type='bandpass'; f.frequency.value=1500+Math.random()*500; f.Q.value=2.5; } else { f.type='lowpass'; f.frequency.value=240+Math.random()*140; } g.gain.setValueAtTime(.4,t0); g.gain.exponentialRampToValueAtTime(.001,t0+.09); s.connect(f); f.connect(g); g.connect(master); s.start(t0,Math.random()*2,.1); }catch(e){} }
+$('bSnd').onclick = ()=>{ soundOn=!soundOn; if(master) master.gain.value=soundOn?.5:0; $('bSnd').classList.toggle('muted',!soundOn); $('bSnd').setAttribute('aria-pressed',soundOn); };
+
+/* ================= 루프 ================= */
+/* ===== 자동 충돌 상자 ===== */
+const boxCols=[], bGrid=new Map(), BC=4; let bcState=0, bcT=0, stuckT=0, stuckP={x:0,z:0};
+const PR=.32;
+function floorY(x,z){ if(typeof groundAt==='function'){ const g=groundAt(x,z); if(g!==null&&g!==undefined) return g; } return gh(x,z); }
+function buildBoxCols(){
+  boxCols.length=0; bGrid.clear();
+  const skip=new Set([player.g]); try{ for(const c of npcs) skip.add(c.g); }catch(e){} try{ skip.add(shedDoor); }catch(e){} try{ for(const sp of spots) skip.add(sp.g); }catch(e){}
+  scene.updateMatrixWorld(true); const trees=new Set(), v=new T.Vector3();
+  scene.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||!o.geometry) return; const m=o.material; if(!m||(m.transparent&&m.opacity<.95)||m.depthWrite===false) return;
+    let tree=null; for(let p=o;p;p=p.parent){ if(skip.has(p)||p.userData.nocol||p.visible===false) return; if(/Tree/.test(p.name||'')) tree=p; }
+    const g=o.geometry; if(!g.boundingBox) g.computeBoundingBox(); const b=g.boundingBox; if(!isFinite(b.min.x)) return;
+    if(tree){ if(trees.has(tree)) return; trees.add(tree); const tb=new T.Box3().setFromObject(tree), cx=(tb.min.x+tb.max.x)/2, cz=(tb.min.z+tb.max.z)/2; col(cx,cz,.3); return; }
+    const e=o.matrixWorld.elements, ax=Math.atan2(e[2],e[0]);
+    const ca=Math.cos(ax), sa=Math.sin(ax); let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
+    for(let i=0;i<8;i++){ v.set(i&1?b.max.x:b.min.x, i&2?b.max.y:b.min.y, i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld);
+      const lx=v.x*ca+v.z*sa, lz=-v.x*sa+v.z*ca; x0=Math.min(x0,lx); x1=Math.max(x1,lx); z0=Math.min(z0,lz); z1=Math.max(z1,lz); y0=Math.min(y0,v.y); y1=Math.max(y1,v.y); }
+    const hx=(x1-x0)/2, hz=(z1-z0)/2; if(hx>25||hz>25||hx*hz*4>300) return; if(hx<.04&&hz<.04) return;
+    const lcx=(x0+x1)/2, lcz=(z0+z1)/2, cx=lcx*ca-lcz*sa, cz=lcx*sa+lcz*ca, fy=floorY(cx,cz);
+    if(y1<fy+.45) return;                 /* 넘어갈 수 있는 낮은 물체 */
+    if(Math.abs(y1-fy)<.3&&hx*hz>.2) return; /* 바닥, 계단처럼 밟는 면 */
+    { const th=[0,1,2].map(i=>{ const c=Math.hypot(e[i*4],e[i*4+1],e[i*4+2]); return [(i===0?b.max.x-b.min.x:i===1?b.max.y-b.min.y:b.max.z-b.min.z)*c, c?Math.abs(e[i*4+1])/c:0]; }).sort((p,q)=>p[0]-q[0]);
+      if(th[0][0]<.25&&th[0][1]>.7&&y0<fy+.3) return; } /* 비스듬한 판자·경사로처럼 밟는 얇은 판 */
+    if(y0>fy+2.1) return;                 /* 머리 위 물체 */
+    const bx={cx,cz,hx,hz,ca,sa,y0,y1,o}; boxCols.push(bx);
+    const r=Math.hypot(hx,hz); for(let gx=Math.floor((cx-r)/BC);gx<=Math.floor((cx+r)/BC);gx++) for(let gz=Math.floor((cz-r)/BC);gz<=Math.floor((cz+r)/BC);gz++){ const k=gx+','+gz; if(!bGrid.has(k)) bGrid.set(k,[]); bGrid.get(k).push(bx); } });
+}
+function boxHit(px,pz,py){ const L=bGrid.get(Math.floor(px/BC)+','+Math.floor(pz/BC)); if(!L) return false;
+  for(const b of L){ if(py+1.6<b.y0||py+.45>b.y1) continue; const dx=px-b.cx, dz=pz-b.cz, lx=dx*b.ca+dz*b.sa, lz=-dx*b.sa+dz*b.ca;
+    if(Math.abs(lx)<b.hx+PR&&Math.abs(lz)<b.hz+PR){ const qx=Math.max(-b.hx,Math.min(b.hx,lx)), qz=Math.max(-b.hz,Math.min(b.hz,lz)); if((lx-qx)**2+(lz-qz)**2<PR*PR) return true; } }
+  for(const c of colliders) if(Math.hypot(px-c.x,pz-c.z)<c.r+.3) return true; return false; }
+function boxPush(dt,moving){
+  if(!bcState&&started){ buildBoxCols(); bcState=1; bcT=performance.now(); }
+  else if(bcState===1&&performance.now()-bcT>6000){ buildBoxCols(); bcState=2; }
+  const py=player.pos.y;
+  for(let it=0;it<2;it++){ const L=bGrid.get(Math.floor(player.pos.x/BC)+','+Math.floor(player.pos.z/BC)); if(!L) break;
+    for(const b of L){ if(py+1.6<b.y0||py+.45>b.y1) continue; const dx=player.pos.x-b.cx, dz=player.pos.z-b.cz; let lx=dx*b.ca+dz*b.sa, lz=-dx*b.sa+dz*b.ca;
+      if(Math.abs(lx)>=b.hx+PR||Math.abs(lz)>=b.hz+PR) continue;
+      const qx=Math.max(-b.hx,Math.min(b.hx,lx)), qz=Math.max(-b.hz,Math.min(b.hz,lz)), ex=lx-qx, ez=lz-qz, d2=ex*ex+ez*ez;
+      if(d2>=PR*PR) continue;
+      if(d2>1e-8){ const d=Math.sqrt(d2), k=(PR-d)/d; lx+=ex*k; lz+=ez*k; }
+      else { const ox=b.hx-Math.abs(lx), oz=b.hz-Math.abs(lz); if(ox<oz) lx=Math.sign(lx||1)*(b.hx+PR); else lz=Math.sign(lz||1)*(b.hz+PR); }
+      player.pos.x=b.cx+lx*b.ca-lz*b.sa; player.pos.z=b.cz+lx*b.sa+lz*b.ca; } }
+  /* 끼임 탈출: 움직이려 하는데 1.5초 동안 거의 못 움직이면 가까운 빈 곳으로 옮긴다 */
+  if(moving){ stuckT+=dt; if(stuckT>1.5){ const mv=Math.hypot(player.pos.x-stuckP.x,player.pos.z-stuckP.z); if(mv<.12&&boxHit(player.pos.x,player.pos.z,py)) unstick(); stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
+  else { stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
+function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=player.pos.x+Math.cos(a/16*6.283)*r, z=player.pos.z+Math.sin(a/16*6.283)*r, y=floorY(x,z);
+    if(y===null||y===undefined||Math.abs(y-player.pos.y)>1.2) continue; if(typeof groundAt==='function'&&groundAt(x,z)===null) continue; if(!boxHit(x,z,y)){ player.pos.set(x,y,z); return; } } }
+
+
+let fp=false, joyMode=false;
+function toggleView(){ fp=!fp; if(!fp){ player.g.visible=true; camYaw=player.yaw+Math.PI; } camPitch=.2; const b=$('bView'); if(b){ b.querySelector('.bl').textContent=fp?'三人称':'一人称'; b.setAttribute('aria-pressed',fp); } }
+$('bView').onclick=()=>{ toggleView(); $('gl').focus(); };
+/* 카메라 가림 방지: 머리에서 카메라까지 사이에 물체가 있으면 그 앞으로 당긴다 */
+const _rc=new T.Raycaster(), _hd=new T.Vector3(), _dir=new T.Vector3(); let occl=null, occT=0, occK=1, occTgt=1;
+function occlude(v){
+  if(!occl){ occl=[]; const skip=new Set([player.g]); try{ for(const c of npcs) skip.add(c.g); }catch(e){}
+    scene.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||!o.geometry) return; const m=o.material; if(!m||m.transparent||m.side===T.BackSide) return;
+      for(let p=o;p;p=p.parent) if(skip.has(p)) return;
+      if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const ws=new T.Vector3(); o.getWorldScale(ws); const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z);
+      let tr=false; for(let p=o;p;p=p.parent) if(/Tree|Bush/.test(p.name||'')) tr=true; if(!tr&&r>.9&&r<90) occl.push(o); }); }
+  _hd.set(player.pos.x,player.pos.y+1.5,player.pos.z); _dir.subVectors(v,_hd); const L=_dir.length(); if(L<.01) return; _dir.divideScalar(L);
+  if(--occT<=0){ occT=2; _rc.set(_hd,_dir); _rc.far=L; _rc.near=.2; const h=_rc.intersectObjects(occl,false)[0]; occTgt=h?Math.max(.3,(h.distance-.35)/L):1; }
+  occK+=(occTgt-occK)*(occTgt<occK?.18:.03);
+  v.copy(_hd).addScaledVector(_dir,L*occK); }
+
+const clock = new T.Clock(), v3 = new T.Vector3(), camPos = new T.Vector3(0,6,-30), look = new T.Vector3(0,2,10);
+function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
+  /* 플레이어 */
+  const g0=groundAt(player.pos.x,player.pos.z), air0=g0===null||player.pos.y>g0+.3;
+  const can=(x,z)=>{ const g=groundAt(x,z); return g===null?air0:g<=player.pos.y+.65; };
+  let mx=0, mz=0; if(!paused){ mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x; mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y; }
+  const ml=Math.hypot(mx,mz), running=keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.92; let spd=0;
+  joyMode=!fp&&!paused&&Math.hypot(joy.x,joy.y)>.15; if(joyMode){ const fw=-joy.y, rt=joy.x, cs=Math.cos(camYaw), sn=Math.sin(camYaw); let wx=-sn*fw+cs*rt, wz=-cs*fw-sn*rt; const wl=Math.hypot(wx,wz)||1; wx/=wl; wz/=wl; let d=Math.atan2(wx,wz)-player.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); player.yaw+=d*Math.min(1,dt*10); } else if(Math.abs(mx)>.15) player.yaw-=mx*2.6*dt; if(joyMode||Math.abs(mz)>.15){ const n=joyMode?Math.min(1,Math.hypot(joy.x,joy.y)):Math.min(1,Math.abs(mz)); spd=((joyMode||mz>0)?(running?7.2:3.4):3.4*.6)*n; const sg=joyMode?1:Math.sign(mz), dx=Math.sin(player.yaw)*sg, dz=Math.cos(player.yaw)*sg;
+    const nx=player.pos.x+dx*spd*dt, nz=player.pos.z+dz*spd*dt; if(can(nx,nz)){ player.pos.x=nx; player.pos.z=nz; } else if(can(nx,player.pos.z)) player.pos.x=nx; else if(can(player.pos.x,nz)) player.pos.z=nz;  }
+  for(const c of colliders){ const dx=player.pos.x-c.x, dz=player.pos.z-c.z, d=Math.hypot(dx,dz), r=c.r+.3; if(d<r&&d>1e-4){ player.pos.x=c.x+dx/d*r; player.pos.z=c.z+dz/d*r; } } boxPush(dt,!paused&&(Math.abs(mx)>.15||Math.abs(mz)>.15));
+  player.pos.x=Math.max(-14,Math.min(35.4,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));
+  const gg=groundAt(player.pos.x,player.pos.z), ground=gg===null?-60:gg; if(!paused&&keys.Space&&player.air===0){ player.vy=5.6; player.air=1; }
+  player.vy-=16*dt; player.pos.y+=player.vy*dt; if(player.pos.y<=ground){ player.pos.y=ground; player.vy=0; player.air=0; } else if(player.air===0&&player.pos.y-ground<.35&&player.vy<=0){ player.pos.y=ground; player.vy=0; }
+  if(player.pos.y<-2.5) splashRespawn();
+  player.spd=spd; player.g.position.copy(player.pos); player.g.rotation.y=player.yaw; animate(player,dt,t);
+  { const n=Math.floor(player.ph/Math.PI); if(n!==lastStep){ lastStep=n; if(spd>.1&&player.air===0) footstep(player.pos.x<9.6||(player.pos.x<11.5&&player.pos.z>-40&&player.pos.z<-23)); } if(fireGain){ fireGain.gain.value=Math.max(0,1-Math.abs(player.pos.x-9)/28)*.2*(.85+.15*Math.sin(t*.7)); } }
+  /* NPC */
+  for(const c of npcs){ if(c.path){ if(c.wait>0){ c.wait-=dt; c.spd=0; } else { const [tx,tz]=c.path[c.i], dx=tx-c.g.position.x, dz=tz-c.g.position.z, d=Math.hypot(dx,dz);
+        if(d<.3){ c.i=(c.i+1)%c.path.length; c.wait=c.v>3?rr(.2,1):rr(.5,3); } else { c.spd=c.v; c.g.position.x+=dx/d*c.v*dt; c.g.position.z+=dz/d*c.v*dt; let a=Math.atan2(dx,dz)-c.g.rotation.y; a=Math.atan2(Math.sin(a),Math.cos(a)); c.g.rotation.y+=a*Math.min(1,dt*8); } }
+      c.g.position.y=gh(c.g.position.x,c.g.position.z); } else c.head.rotation.y=Math.sin(t*.5+c.ph)*.35;
+    animate(c,dt,t);
+    if(c.bark){ c.barkT-=dt; const d=Math.hypot(player.pos.x-c.g.position.x,player.pos.z-c.g.position.z);
+      if(c.barkT<=0){ if(c.bub.hidden&&d<11&&started&&!dq&&!cine&&!insp){ c.bub.textContent=c.bark[Math.floor(Math.random()*c.bark.length)]; c.bub.hidden=false; c.barkT=3.6; c.say=true; } else { c.bub.hidden=true; c.say=false; c.barkT=rr(7,16); } }
+      if(c.say){ v3.set(c.g.position.x,c.g.position.y+2.35,c.g.position.z).project(camera); const ok=v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1; c.bub.hidden=!ok; if(ok){ c.bub.style.left=((v3.x+1)/2*innerWidth)+'px'; c.bub.style.top=((1-v3.y)/2*innerHeight)+'px'; } } } }
+  talkTick(dt);
+  /* 카메라 */
+  if(cine){ const S=SHOTS[cine.i]; cine.t+=dt; const u=Math.min(1,cine.t/S.d), e=u*u*(3-2*u), L=(a,b,i)=>a[i]+(b[i]-a[i])*e;
+    camPos.set(L(S.p0,S.p1,0),L(S.p0,S.p1,1),L(S.p0,S.p1,2)); look.set(L(S.l0,S.l1,0),L(S.l0,S.l1,1),L(S.l0,S.l1,2));
+    $('fade').style.opacity=Math.max(0,Math.min(1,Math.max(1-cine.t/.7,1-(S.d-cine.t)/.7))).toFixed(2);
+    if(cine.t>=S.d){ cine.i++; cine.t=0; if(cine.i>=SHOTS.length) endCine(); else cineSub(); } }
+  else if(insp){ fracFace.getWorldPosition(va); fracFace.getWorldDirection(vb); const k=1-Math.pow(.002,dt);
+    v3.set(vb.z,0,-vb.x).multiplyScalar(insp.mx*INSP_SW).addScaledVector(vb,INSP_D).add(va); v3.y+=.05-insp.my*INSP_V; camPos.lerp(v3,k); look.lerp(va,k); inspLight.position.copy(camPos);
+    mks.forEach((m,i)=>{ v3.copy(inspPts[i]); fracFace.localToWorld(v3); v3.project(camera); m.hidden=!m.dataset.on; m.style.left=((v3.x+1)/2*innerWidth)+'px'; m.style.top=((1-v3.y)/2*innerHeight)+'px'; }); }
+  else if(started&&fp){ const fpp=Math.max(-.9,Math.min(.6,(.2-camPitch)*1.4)), sy=Math.sin(player.yaw), cy=Math.cos(player.yaw);
+    camPos.set(player.pos.x+sy*.18, player.pos.y+1.62, player.pos.z+cy*.18); look.set(camPos.x+sy*Math.cos(fpp)*4, camPos.y+Math.sin(fpp)*4, camPos.z+cy*Math.cos(fpp)*4); player.g.visible=false; }
+  else if(started){ if(!player.g.visible) player.g.visible=true; if(!paused&&performance.now()-lastDrag>1400&&(Math.abs(mx)>.15||Math.abs(mz)>.15)){ let d=(player.yaw+Math.PI)-camYaw; d=Math.atan2(Math.sin(d),Math.cos(d)); camYaw+=d*Math.min(1,dt*(joyMode?1.1*Math.max(0,-joy.y):(Math.abs(mz)>.15?3.2:5))); } const cp=Math.cos(camPitch); v3.set(player.pos.x+Math.sin(camYaw)*cp*camDist, player.pos.y+1.7+Math.sin(camPitch)*camDist, player.pos.z+Math.cos(camYaw)*cp*camDist);
+    { const hx=player.pos.x, hy=player.pos.y+1.6, hz=player.pos.z; for(let f=.15;f<=1.001;f+=.05){ const x=hx+(v3.x-hx)*f, y=hy+(v3.y-hy)*f, z=hz+(v3.z-hz)*f, g=groundAt(x,z); if(g!==null&&g>y-.35){ const k=Math.max(.12,f-.08); v3.set(hx+(v3.x-hx)*k, hy+(v3.y-hy)*k, hz+(v3.z-hz)*k); break; } } }
+    v3.y=Math.max(v3.y, gh(v3.x,v3.z)+.5); occlude(v3); camPos.lerp(v3,1-Math.pow(.0005,dt)); look.lerp(v3.set(player.pos.x+Math.sin(player.yaw)*1.6,player.pos.y+1.5,player.pos.z+Math.cos(player.yaw)*1.6),1-Math.pow(.00005,dt)); }
+  else { const a=t*.05+.6; camPos.set(Math.sin(a)*62+8,20+Math.sin(t*.2)*2,ZB+Math.cos(a)*62); look.set(0,5,ZB); }
+  camera.position.copy(camPos); camera.lookAt(look);
+  sun.position.copy(look).addScaledVector(sunDir,70); sun.target.position.copy(look);
+  /* 입자 */
+  for(let i=0;i<smokeN;i++){ sLife[i]+=dt*.085; if(sLife[i]>1) sLife[i]-=1; const s=sSrc[i%sSrc.length], l=sLife[i]; sPos[i*3]=s[0]+Math.sin(i*1.7+l*3)*l*2.5+l*5; sPos[i*3+1]=s[1]+l*16; sPos[i*3+2]=s[2]+Math.cos(i*2.3)*l*2-l*4; }
+  smokeG.attributes.position.needsUpdate=true;
+  for(let i=0;i<embN;i++){ eLife[i]+=dt*.35; if(eLife[i]>1) eLife[i]-=1; const s=sSrc[i%2], l=eLife[i]; ePos[i*3]=s[0]+Math.sin(i*3.1+t+l*5)*(.4+l); ePos[i*3+1]=s[1]-.5+l*4.5; ePos[i*3+2]=s[2]+Math.cos(i*1.3+l*4)*(.4+l); }
+  embG.attributes.position.needsUpdate=true; worldTick(dt,t);
+  fires.forEach((f,i)=>{ const k=.75+Math.sin(t*9+i*2)*.15+Math.sin(t*23+i)*.1; f.l.intensity=1.6*k; f.s.scale.set(1.1*k,1.5*k,1); });
+  /* 표식, 안내, 시간 (시간은 실제 흐른 시간으로 잰다) */
+  const nowT=performance.now(), rdt=Math.min(1,(nowT-(tick.lastT||nowT))/1000); tick.lastT=nowT;
+  if(toolOpenT>=0&&toolOpenT<1){ toolOpenT=Math.min(1,toolOpenT+dt*1.5); toolLid.rotation.x=-1.6*(1-Math.pow(1-toolOpenT,3)); toolLid.userData.torch.visible=!has('torch'); }
+  if(chestOpenT>=0&&chestOpenT<1){ chestOpenT=Math.min(1,chestOpenT+dt*1.5); chestLid.rotation.x=-1.5*(1-Math.pow(1-chestOpenT,3)); }
+  clockGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3));
+  if(searching){ searching.t+=rdt; if(searching.t>=1.4){ const f=searching.fin; searching=null; paused=false; f(); } }
+  if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('制限時間が過ぎた。調査は続けられるが、スコアが減る。'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
+  near=null; let best=2.6;
+  for(const s of spots){ const o=s.o, vis=o.show(), isDone=o.done(); s.g.visible=vis&&!isDone;
+    s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);
+    const d=Math.hypot(player.pos.x-s.x,player.pos.z-s.z); if(vis&&d<best){ best=d; near=s; }
+    v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show0=vis&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05; let show=show0;
+    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
+      if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
+    s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
+  const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`捜索中<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
+  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · 押して調べる</span>`; } else pr.hidden=true;
+  if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
+initPost();
+try{ /* 금속에만 은은한 하늘 반사를 준다 */
+  const pm=new T.PMREMGenerator(renderer), sc=new T.Scene(), eg=new T.SphereGeometry(50,24,12), ec=[], ep=eg.attributes.position, k=new T.Color();
+  for(let i=0;i<ep.count;i++){ const h=ep.getY(i)/50; if(h<0) k.setRGB(.16,.13,.1); else k.setRGB(.8,.7,.72).lerp(new T.Color(.42,.52,.7),Math.min(1,h*1.6)); ec.push(k.r,k.g,k.b); }
+  eg.setAttribute('color',new T.Float32BufferAttribute(ec,3)); sc.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,fog:false})));
+  const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('環境反射を省略',e); }
+hud(); tick();
+</script>
+</body>
+</html>

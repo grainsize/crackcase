@@ -1,0 +1,37 @@
+# 재료 탐정 번역 용어집 (en / zh-Hans / ja)
+- 재료 탐정 (게임 제목): Material Detective / 材料侦探 / 材料探偵
+- 조사관 (주인공): Investigator / 调查员 / 調査官
+- 청문회: hearing / 听证会 / 聴聞会
+- 수첩: Notebook / 笔记本 / 手帳
+- 힌트, 조수의 쪽지: Hint, assistant's note / 提示, 助手的便条 / ヒント, 助手のメモ
+- 일반 / 공학도 (난이도): Standard / Engineer / 普通 / 工科生 / 一般 / 工学徒
+- 재구성 (표지): Reconstructed / 重构 / 再構成
+- 사건 01·02·03: Case 01 / 案件01 / 事件01
+- 피로: fatigue / 疲劳 / 疲労
+- 파단면: fracture surface / 断口 / 破面
+- 비치 마크(물결 줄무늬): beach marks / 贝壳纹(海滩纹) / ビーチマーク
+- 최종 파단부: final fracture zone / 瞬断区 / 最終破断部
+- 시작점(균열): crack origin / 裂纹源 / き裂起点
+- 줄무늬 간격(스트라이에이션): striation spacing / 疲劳辉纹间距 / ストライエーション間隔
+- 회전 굽힘: rotating bending / 旋转弯曲 / 回転曲げ
+- 응력집중, 응력집중계수 Kt: stress concentration, stress concentration factor Kt / 应力集中, 应力集中系数Kt / 応力集中, 応力集中係数Kt
+- 견딤 한계(피로 한도): endurance limit (fatigue limit) / 疲劳极限 / 疲労限度
+- S-N 곡선: S-N curve / S-N曲线 / S-N曲線
+- 파리 법칙: Paris law / Paris公式 / パリス則
+- 결정화(옛 통설): "crystallization" / "结晶化" / 「結晶化」
+- 연성-취성 천이, 천이온도: ductile-to-brittle transition, transition temperature / 韧脆转变, 转变温度 / 延性-脆性遷移, 遷移温度
+- 샤르피 충격 시험: Charpy impact test / 夏比冲击试验 / シャルピー衝撃試験
+- 셰브런(V자 무늬): chevron marks / 人字纹 / シェブロンマーク
+- 벽개 파괴: cleavage fracture / 解理断裂 / へき開破壊
+- 전단 립: shear lip / 剪切唇 / シアリップ
+- 잔류응력: residual stress / 残余应力 / 残留応力
+- 임계 균열 길이: critical crack length / 临界裂纹长度 / 限界き裂長さ
+- 파괴인성: fracture toughness / 断裂韧性 / 破壊靱性
+- 크랙 어레스터: crack arrester / 止裂带 / き裂アレスタ
+- 늑골: frame / 肋骨 / フレーム
+- 리벳, 연철, 슬래그: rivet, wrought iron, slag / 铆钉, 熟铁, 熔渣 / リベット, 錬鉄, スラグ
+- 방수 구획, 칸막이벽: watertight compartment, bulkhead / 水密舱, 舱壁 / 水密区画, 隔壁
+- 스케넥터디호: SS Schenectady / 斯克内克塔迪号 / スケネクタディ号
+- 타이타닉(호): Titanic / 泰坦尼克号 / タイタニック号
+- 베르사유: Versailles / 凡尔赛 / ヴェルサイユ
+- 리버티선: Liberty ship / 自由轮 / リバティ船

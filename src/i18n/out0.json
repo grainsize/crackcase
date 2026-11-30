@@ -1,0 +1,1062 @@
+{
+"이라고 소개하는 부두 사진의 주인공이 바로 스케넥터디호입니다. 리버티선과 같은 전시 비상 계획으로 같은 방식의 용접 선체로 지은 T2 유조선이라 함께 묶여 소개되곤 합니다. 스케넥터디호는 1943년 1월 16일 밤 포틀랜드 스완섬 부두에서 갑판부터 갈라져, 바닥판 하나로 꺾인 채 가운데가 물 위로 들렸습니다. 그 무렵 기온은 약 −3 ℃, 물은 약 4 ℃였습니다. 전시 비상 계획으로 지은 용접 상선 4,694척 가운데 970척이 균열 사고를 겪었습니다(1946년 조사위원회 최종 보고). 리버티선 존 P. 게인스호는 같은 해 11월 알래스카 앞바다에서 두 동강 나 10명이 숨졌습니다.": {
+"en": " actually shows the SS Schenectady. A T2 tanker built under the same wartime emergency program with the same all-welded hull, she is often grouped with the Liberty ships. On the night of January 16, 1943, at the Swan Island pier in Portland, she split open from the deck down and hinged on a single bottom plate, her midsection lifted out of the water. The air was about −3 ℃, the water about 4 ℃. Of the 4,694 welded merchant ships built under the emergency program, 970 suffered cracking (1946 Board of Investigation final report). That November the Liberty ship John P. Gaines broke in two off Alaska; 10 died.",
+"zh": "的那张码头照片，主角其实是斯克内克塔迪号。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。",
+"ja": "と紹介される岸壁の写真の主役こそ、スケネクタディ号です。リバティ船と同じ戦時緊急計画のもと、同じ全溶接船体で建造されたT2タンカーなので、一緒に紹介されがちです。1943年1月16日夜、ポートランドのスワン島の岸壁で甲板から裂け、船底板1枚でつながったまま折れ曲がり、船体中央が水面から持ち上がりました。当時の気温は約−3 ℃、水温は約4 ℃。戦時緊急計画で建造された溶接商船4,694隻のうち970隻がき裂事故を起こしました（1946年調査委員会最終報告）。リバティ船ジョン・P・ゲインズ号は同年11月、アラスカ沖で真っ二つになり10名が死亡しました。"
+},
+"결함 주변 국부 응력 σ ≈ 250 MPa, 가장자리 균열 Y = 1.12. D-62의 파괴인성 K_c: −3 ℃에서 약 35 MPa√m, 천이온도를 넘긴 +50 ℃에서 약 95 MPa√m. 임계 균열 길이 a_c = (1/π)(K_c/(Yσ))².": {
+"en": "Local stress near the defect σ ≈ 250 MPa, edge crack Y = 1.12. Fracture toughness K_c of D-62: about 35 MPa√m at −3 ℃, about 95 MPa√m at +50 ℃, above the transition temperature. Critical crack length a_c = (1/π)(K_c/(Yσ))².",
+"zh": "缺陷附近局部应力σ ≈ 250 MPa，边缘裂纹Y = 1.12。D-62的断裂韧性K_c：−3 ℃时约35 MPa√m，超过转变温度的+50 ℃时约95 MPa√m。临界裂纹长度a_c = (1/π)(K_c/(Yσ))²。",
+"ja": "欠陥周辺の局所応力σ ≈ 250 MPa、縁き裂Y = 1.12。D-62の破壊靱性K_c：−3 ℃で約35 MPa√m、遷移温度を超えた+50 ℃で約95 MPa√m。限界き裂長さa_c = (1/π)(K_c/(Yσ))²。"
+},
+"선체 강판은 황이 많고 Mn/S가 낮아 천이온도가 높았고, −2 ℃ 바닷물에서 약 4 J로 깨지는 쪽이었습니다. 다만 당시 기준에 맞는 일반적인 좋은 강판이었고, 이 취성은 주로 침몰 막바지 선체가 끊어질 때 드러났습니다.": {
+"en": "The hull plate was high in sulfur with a low Mn/S ratio, giving a high transition temperature; in −2 ℃ seawater it broke at about 4 J. Still, it was good ordinary plate by the standards of the day, and this brittleness showed mainly when the hull broke apart in the final moments of sinking.",
+"zh": "船体钢板含硫高、Mn/S低，转变温度偏高，在−2 ℃海水中约4 J就会断裂。不过按当时标准，它是普通的优质钢板，这种脆性主要在沉没末期船体断裂时才显现出来。",
+"ja": "船体鋼板は硫黄が多くMn/Sが低いため遷移温度が高く、−2 ℃の海水中では約4 Jで割れる側でした。ただし当時の基準では一般的な良い鋼板で、この脆さは主に沈没の最終段階で船体が折れたときに現れました。"
+},
+"바닷물 온도 영하 2도에서 타이타닉 강판의 흡수 에너지는 약 4 J로, 거의 버티지 못하고 깨졌습니다. 오늘날 선박 강재는 같은 온도에서도 질깁니다. 곡선은 발표된 측정 결과를 단순하게 다시 그린 것입니다.": {
+"en": "In −2 ℃ seawater, Titanic's hull plate absorbed only about 4 J and broke with almost no resistance. Modern ship steels stay tough at the same temperature. The curves are simplified redrawings of published measurements.",
+"zh": "在零下2度的海水中，泰坦尼克号钢板的吸收能量仅约4 J，几乎毫无抵抗地断裂。如今的船用钢在同样温度下依然坚韧。曲线根据已发表的测量结果简化重绘。",
+"ja": "海水温度−2 ℃で、タイタニック号の鋼板の吸収エネルギーは約4 J。ほとんど耐えられずに割れました。今日の船舶用鋼材は同じ温度でも粘り強いです。曲線は公表された測定結果を簡略化して描き直したものです。"
+},
+"1994년 10월 21일 아침 출근길, 한강 성수대교의 가운데 상판 48 m가 그대로 강으로 떨어졌습니다. 버스와 승용차가 함께 추락해 32명이 숨졌습니다. 개통한 지 15년밖에 안 된 다리였습니다.": {
+"en": "On the morning commute of October 21, 1994, a 48 m center span of Seoul's Seongsu Bridge dropped straight into the Han River. A bus and cars fell with it; 32 people died. The bridge was only 15 years old.",
+"zh": "1994年10月21日早高峰，汉江圣水大桥中间48 m的桥面整段坠入江中。公交车和轿车一同坠落，32人遇难。这座桥通车才15年。",
+"ja": "1994年10月21日の朝の通勤時間、漢江に架かる聖水大橋の中央部48 mの床版がそのまま川に落下しました。バスや乗用車が一緒に転落し、32人が亡くなりました。開通からわずか15年の橋でした。"
+},
+"사고 열차 선두 기관차 Matthieu-Murray는 약 3만 km를 달렸다. 바퀴(지름 1.5 m)는 약 637만 번 돌았고, 바퀴가 한 번 돌 때마다 차축 표면의 굽힘도 한 번 뒤집힌다.": {
+"en": "The lead locomotive, Matthieu-Murray, had run about 30,000 km. Its wheels (1.5 m diameter) had turned about 6.37 million times, and each turn reverses the bending at the axle surface once.",
+"zh": "事故列车的头车机车Matthieu-Murray已行驶约3万公里。车轮（直径1.5 m）转了约637万圈，车轮每转一圈，车轴表面的弯曲就反转一次。",
+"ja": "事故列車の先頭機関車Matthieu-Murrayは約3万km走っていた。車輪（直径1.5 m）は約637万回転し、車輪が1回転するたびに車軸表面の曲げも1回反転する。"
+},
+"1967년 12월 15일 퇴근길, 오하이오강의 실버 브리지가 1분도 안 되어 통째로 무너졌습니다. 46명이 목숨을 잃었습니다. 다리를 매단 것은 쇠사슬처럼 이어진 강철 막대, 아이바였습니다.": {
+"en": "At evening rush hour on December 15, 1967, the Silver Bridge over the Ohio River collapsed entirely in under a minute. 46 people lost their lives. The bridge hung from steel links joined like a chain: eyebars.",
+"zh": "1967年12月15日下班高峰，俄亥俄河上的银桥不到一分钟便整体垮塌，46人丧生。吊起桥身的，是像铁链一样串联的钢杆——眼杆。",
+"ja": "1967年12月15日の帰宅時間、オハイオ川のシルバー橋が1分もたたずに丸ごと崩落しました。46人が命を落としました。橋を吊っていたのは、鎖のようにつながった鋼の棒、アイバーでした。"
+},
+"타이태닉 선체 강판의 20 J 천이온도는 약 +32 ℃, 오늘날 A36 강은 약 −27 ℃. 그날 밤 바닷물 −2 ℃에서 선체 강판은 약 4 J로 유리처럼 깨지는 쪽이었다.": {
+"en": "Titanic hull plate: 20 J transition temperature about +32 ℃; modern A36 steel about −27 ℃. In −2 ℃ seawater that night, the hull plate sat on the side that breaks like glass at about 4 J.",
+"zh": "泰坦尼克号船体钢板的20 J转变温度约+32 ℃，如今的A36钢约−27 ℃。那晚在−2 ℃海水中，船体钢板仅约4 J，属于像玻璃一样碎裂的一侧。",
+"ja": "タイタニック号船体鋼板の20 J遷移温度は約+32 ℃、今日のA36鋼は約−27 ℃。あの夜、−2 ℃の海水中で船体鋼板は約4 Jで、ガラスのように割れる側だった。"
+},
+"이음매가 벌어지며 머리를 잡아당기자 그 줄을 따라 갈라져 머리가 떨어졌고, 판 사이가 열렸습니다. 휘어진 선수에는 기계가 닿지 않아 손으로 박은 연철 리벳을 쓴 탓입니다.": {
+"en": "As the seam opened and pulled on the heads, they split along those streaks and popped off, and the plates parted. Machines couldn't reach the curved bow, so hand-driven wrought iron rivets were used there.",
+"zh": "接缝张开、拉扯铆钉头时，铆钉沿着那些条纹开裂，头部脱落，钢板之间随之张开。因为机器够不到弯曲的船首，那里用的是手工打入的熟铁铆钉。",
+"ja": "継ぎ目が開いて頭を引っ張ると、その筋に沿って割れて頭が外れ、板の間が開きました。曲がった船首には機械が届かず、手で打った錬鉄リベットを使っていたためです。"
+},
+"날개를 펴고 접는 최신 전투기 F-111이 1969년 훈련 중 날개 하나를 잃고 추락했습니다. 비행 시간은 겨우 100여 시간. 피로라기에는 너무 이른 파손이었습니다.": {
+"en": "In 1969, an F-111, a state-of-the-art swing-wing fighter, lost a wing in training and crashed. It had flown barely 100-odd hours. Far too early for fatigue.",
+"zh": "1969年，可变后掠翼的新锐战斗机F-111在训练中失去一侧机翼坠毁。飞行时间仅一百多小时，说是疲劳也来得太早了。",
+"ja": "主翼を広げたり畳んだりする最新鋭戦闘機F-111が、1969年の訓練中に片翼を失って墜落しました。飛行時間はわずか100時間あまり。疲労にしては早すぎる破損でした。"
+},
+"파단면의 매끈한 구역을 아주 크게 키워 보면, 바퀴가 한 번 돌 때마다 균열 끝이 한 칸씩 나아간 가는 줄(스트라이에이션)이 보인다. 깊이마다 그 간격을 재었다.": {
+"en": "Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth.",
+"zh": "把断口光滑区放大到极致，可以看到细线（疲劳辉纹）——车轮每转一圈，裂纹尖端就前进一格。在各个深度测量了它们的间距。",
+"ja": "破面の滑らかな領域を大きく拡大すると、車輪が1回転するごとにき裂先端が一段ずつ進んだ細い筋（ストライエーション）が見える。深さごとにその間隔を測った。"
+},
+"방수 구획 16개 가운데 앞쪽 네 개까지는 물이 차도 뜨게 설계됐다. 여섯 개가 열렸다. 칸막이벽이 D·E 갑판까지만 올라가, 앞이 가라앉으면 물이 벽을 넘었다.": {
+"en": "Of 16 watertight compartments, she was designed to float with the first four flooded. Six were opened. The bulkheads rose only to D/E deck, so as the bow sank, water spilled over them.",
+"zh": "16个水密舱中，设计上前四个进水仍能漂浮。结果打开了六个。舱壁只升到D·E甲板，船首一下沉，水就漫过舱壁。",
+"ja": "16の水密区画のうち、前方4区画まで浸水しても浮くよう設計されていた。開いたのは6区画。隔壁はD・E甲板までしかなく、船首が沈むと水が壁を越えた。"
+},
+"시험소의 모서리 시험 기록입니다. 날카로운 모서리에서는 응력이 약 3배로 몰려 145 MPa가 됩니다. 단단한 쇠의 견딤 한계 130으로도 못 버팁니다.": {
+"en": "The test house's corner test records. At a sharp corner, stress concentrates about threefold, reaching 145 MPa. Even hard iron, with an endurance limit of 130, can't hold.",
+"zh": "这是试验所的拐角试验记录。尖锐拐角处应力集中约3倍，达到145 MPa。连疲劳极限为130的硬铁也扛不住。",
+"ja": "試験所の角部試験の記録です。鋭い角では応力が約3倍に集中して145 MPaになります。疲労限度130の硬い鉄でも耐えられません。"
+},
+"네 구획까지만 버티게 설계했는데 틈은 여섯 구획에 걸쳤습니다. 칸막이벽은 D·E 갑판까지만 올라가, 앞이 가라앉자 물이 벽을 넘어 차례로 넘어갔습니다.": {
+"en": "She was built to survive four flooded compartments, but the gash spanned six. The bulkheads reached only D/E deck, so as the bow sank, water spilled over them one after another.",
+"zh": "设计只能承受四个舱进水，裂口却跨了六个舱。舱壁只升到D·E甲板，船首下沉后，水漫过舱壁依次灌入。",
+"ja": "4区画まで耐える設計でしたが、隙間は6区画にわたっていました。隔壁はD・E甲板までしかなく、船首が沈むと水が壁を越えて次々にあふれました。"
+},
+"같은 강재로 지은 리벳 이음 선박에서는 선체를 가로지르는 균열이 거의 없었다. 용접 선박의 큰 균열은 대부분 기온과 수온이 낮은 겨울에 일어났다.": {
+"en": "Riveted ships of the same steel almost never cracked across the hull. Most large cracks in welded ships occurred in winter, when air and water were cold.",
+"zh": "用同样钢材建造的铆接船几乎没有横贯船体的裂纹。焊接船的大裂纹大多发生在气温和水温都低的冬季。",
+"ja": "同じ鋼材で造ったリベット接合船では、船体を横切るき裂はほとんどなかった。溶接船の大きなき裂の多くは、気温も水温も低い冬に起きた。"
+},
+"시작점은 저널 어깨 모서리의 표면. 거기서 물결 줄무늬(비치 마크)가 퍼지며 균열이 자랐고, 단면의 약 1/5만 남았을 때 한 번에 끊어졌다.": {
+"en": "Crack origin: the surface at the journal shoulder corner. Beach marks spread out from there as the crack grew, and with only about 1/5 of the section left, it snapped at once.",
+"zh": "裂纹源在轴颈台肩拐角的表面。贝壳纹从那里扩展、裂纹随之长大，截面只剩约1/5时一下子断开。",
+"ja": "き裂起点はジャーナル肩の角の表面。そこからビーチマーク（波状の縞）が広がりながらき裂が成長し、断面の約1/5だけが残ったところで一気に破断した。"
+},
+"삐걱거림 같은 예고는 전혀 없었어요. 나가 보니 갑판이 가로로 갈라졌고, 배 가운데가 들려 올라가 바닥판 하나로 꺾인 채 버티고 있었습니다.": {
+"en": "No warning at all, not even a creak. I went out and the deck had split clean across. The middle of the ship was lifted up, hanging on by one bottom plate.",
+"zh": "一点预兆都没有，连嘎吱声都没有。出去一看，甲板横着裂开了，船中间翘了起来，只靠一块底板折着撑住。",
+"ja": "きしむような前触れはまったくありませんでした。出てみると甲板が横に裂けていて、船の真ん中が持ち上がり、船底板1枚で折れ曲がったまま持ちこたえていました。"
+},
+"온도에 따른 흡수 에너지 개략도. 타이타닉 강판은 영하 2도에서 4줄 정도로 매우 낮고, 오늘날 선박 강재는 같은 온도에서 훨씬 높다": {
+"en": "Schematic of absorbed energy vs. temperature. Titanic plate absorbs only about 4 J at −2 ℃, while modern ship steel is far higher at the same temperature",
+"zh": "吸收能量随温度变化示意图。泰坦尼克号钢板在零下2度时仅约4焦，非常低；如今的船用钢在同温度下高得多",
+"ja": "温度と吸収エネルギーの概略図。タイタニック号の鋼板は−2 ℃で約4 Jと非常に低く、今日の船舶用鋼材は同じ温度でずっと高い"
+},
+"ΔK = Y·Δσ·√(πa), Y ≈ 0.7, 모서리 응력 범위 Δσ ≈ 145 MPa(압축 쪽은 빼고 인장 쪽 σ_max만 셈).": {
+"en": "ΔK = Y·Δσ·√(πa), Y ≈ 0.7, corner stress range Δσ ≈ 145 MPa (compression ignored; tensile σ_max only).",
+"zh": "ΔK = Y·Δσ·√(πa)，Y ≈ 0.7，拐角应力范围Δσ ≈ 145 MPa（不计压缩部分，只计拉伸σ_max）。",
+"ja": "ΔK = Y·Δσ·√(πa)、Y ≈ 0.7、角部応力範囲Δσ ≈ 145 MPa（圧縮側は除き、引張側σ_maxのみ）。"
+},
+"부러진 차축은 늘 지름이 갑자기 줄어드는 모서리에서 끊어졌다. 차축마다 달린 거리를 적어 두었다가 정해진 거리에서 바꾸자는 의견.": {
+"en": "Broken axles always failed at a corner where the diameter suddenly steps down. Proposal: log each axle's mileage and replace it at a set distance.",
+"zh": "断裂的车轴总是在直径骤然变小的拐角处断开。建议记录每根车轴的行驶里程，到规定里程就更换。",
+"ja": "折れた車軸はいつも直径が急に細くなる角で破断した。車軸ごとに走行距離を記録し、決まった距離で交換しようという意見。"
+},
+"의견서에 답이 있습니다. 차축마다 달린 거리를 적어 두었다가, 균열이 위험한 크기로 자라기 전에 정해진 거리에서 바꾸는 겁니다.": {
+"en": "The memorandum has the answer. Log each axle's mileage and replace it at a set distance, before any crack can grow to a dangerous size.",
+"zh": "意见书里有答案。记录每根车轴的行驶里程，在裂纹长到危险尺寸之前，到规定里程就更换。",
+"ja": "意見書に答えがあります。車軸ごとに走行距離を記録しておき、き裂が危険な大きさに育つ前に、決まった距離で交換するのです。"
+},
+"화물창 모서리를 둥글게, 갑판과 옆판에 균열을 멈출 리벳 띠(크랙 어레스터), 강재는 낮은 온도에서 충격 시험으로 골라 쓴다.": {
+"en": "Round off the hatch corners, add riveted strips on deck and sides to stop cracks (crack arresters), and select steel by low-temperature impact testing.",
+"zh": "把货舱口拐角改圆，在甲板和舷侧加装能阻止裂纹的铆接带（止裂带），钢材用低温冲击试验来挑选。",
+"ja": "貨物艙口の角を丸くし、甲板と舷側にき裂を止めるリベット帯（き裂アレスタ）を付け、鋼材は低温での衝撃試験で選ぶ。"
+},
+"배는 빈 채로 부두에 묶여 있었습니다. 바람도 파도도 없었어요. 밤 11시쯤 대포 쏘는 것 같은 소리가 딱 한 번 났습니다.": {
+"en": "She was empty, tied up at the pier. No wind, no waves. Around 11 at night there was one bang, like a cannon going off.",
+"zh": "船是空的，系在码头上。没风也没浪。晚上11点左右，响了一声，像放炮一样，就一声。",
+"ja": "船は空のまま岸壁に係留されていました。風も波もありませんでした。夜11時ごろ、大砲を撃ったような音が一度だけしたんです。"
+},
+"직접 보고 싶다면 확대경이 있어야 할 거요. 그런데 내 확대경을 어젯밤 불탄 객차 옆에서 떨어뜨렸소. 찾으면 써도 좋소.": {
+"en": "If you want to see for yourself, you'll need a magnifier. But I dropped mine by the burnt carriage last night. Find it and it's yours to use.",
+"zh": "想亲眼看的话得有放大镜。可我的放大镜昨晚掉在烧毁的车厢旁边了。找到了就拿去用吧。",
+"ja": "自分の目で見たいなら拡大鏡が要るだろう。だが、わしの拡大鏡は昨夜、焼けた客車のそばで落としてしまった。見つけたら使ってかまわん。"
+},
+"각 모양의 Kt에 50을 곱해 보세요. 그 값이 그래프의 견딤 한계 110보다 낮아야 끝없이 돌아도 끊어지지 않습니다.": {
+"en": "Multiply each shape's Kt by 50. The result must be below the graph's endurance limit of 110 for the axle to turn forever without breaking.",
+"zh": "把各形状的Kt乘以50。结果必须低于图中的疲劳极限110，才能无限次旋转也不断。",
+"ja": "各形状のKtに50を掛けてみてください。その値がグラフの疲労限度110より低ければ、いつまで回っても破断しません。"
+},
+"여기에 화물창 모서리를 둥글게 하고, 강재를 저온 충격 시험으로 고르면 됩니다. 빨리 짓는 용접의 장점은 살리면서요.": {
+"en": "Then round off the hatch corners and pick steel by low-temperature impact tests, while keeping welding's advantage of fast construction.",
+"zh": "再把货舱口拐角改圆，用低温冲击试验挑选钢材就行。同时保留焊接造得快的优点。",
+"ja": "これに加えて貨物艙口の角を丸くし、鋼材を低温衝撃試験で選べばいいのです。速く造れる溶接の長所は生かしたままで。"
+},
+"작을 때 찾으면 시간이 넉넉합니다. 정해진 거리마다 차축을 빼서 모서리를 검사하고, 균열이 보이면 바꾸면 됩니다.": {
+"en": "Catch it while it's small and there's plenty of time. Pull the axles at set distances, inspect the corners, and replace any with a crack.",
+"zh": "趁裂纹还小时发现，时间就很充裕。每到规定里程就拆下车轴检查拐角，发现裂纹就更换。",
+"ja": "小さいうちに見つければ時間は十分あります。決まった距離ごとに車軸を外して角を検査し、き裂が見えたら交換すればいいのです。"
+},
+": 제한 시간 30분. 자물쇠를 틀리면 시간이 줄어듭니다. 시간이 다 돼도 계속할 수 있지만 점수가 낮아집니다.": {
+"en": ": 30-minute time limit. Wrong lock answers cost time. You can keep going after time runs out, but your score drops.",
+"zh": "：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。",
+"ja": "：制限時間30分。錠前を間違えると時間が減ります。時間切れ後も続けられますが、スコアが下がります。"
+},
+"반복이라고 칩시다. 하지만 그 차축은 고작 몇 해 쓴 물건이오. 그 짧은 동안에 쇠가 지친다는 게 말이 되오?": {
+"en": "Repetition, fine. But that axle was only a few years old. Iron gets tired in so short a time? Nonsense.",
+"zh": "就算是反复吧。可那根车轴才用了几年。这么短的时间铁就会累？说得通吗？",
+"ja": "繰り返しだとしよう。だがあの車軸はたった数年使っただけの代物だ。そんな短い間に鉄が疲れるなど、筋が通るかね？"
+},
+"각 강판에서 V 홈 시편을 잘라 왔다. 시편을 원하는 온도로 맞춰 진자로 치면 흡수 에너지가 나온다. 판마다": {
+"en": "V-notch specimens were cut from each plate. Bring a specimen to the desired temperature, strike it with the pendulum, and you get the absorbed energy. For each plate,",
+"zh": "从每块钢板上切取了V形缺口试样。把试样调到所需温度，用摆锤一击，就得到吸收能量。每块钢板",
+"ja": "各鋼板からVノッチ試験片を切り出してきた。試験片を所定の温度にして振り子で打つと、吸収エネルギーが得られる。板ごとに"
+},
+"머리 쪽으로 가면 줄무늬가 거의 직각으로 꺾여 머리 둘레를 따라 돈다. 몸통과 머리의 결이 서로 엇갈린다.": {
+"en": "Toward the head, the streaks turn almost at a right angle and run around the head. The grain of shank and head cross each other.",
+"zh": "到了铆钉头处，条纹几乎直角转弯，沿着头部绕行。钉身与钉头的纹理互相交错。",
+"ja": "頭のほうへ行くと、筋はほぼ直角に曲がって頭の周りを回る。胴と頭の筋目が互いに食い違っている。"
+},
+"판의 위아래 가장자리에 비스듬히 늘어난 자국(전단 립)이 거의 없다. 강판이 휘지 않고 단번에 갈라졌다.": {
+"en": "Almost no slanted, stretched rims (shear lips) on the plate's upper and lower edges. The plate split in one go without bending.",
+"zh": "钢板上下边缘几乎没有斜向拉伸的痕迹（剪切唇）。钢板没有弯曲，一下子就裂开了。",
+"ja": "板の上下の縁に斜めに伸びた跡（シアリップ）がほとんどない。鋼板は曲がらずに一気に割れた。"
+},
+"판 가장자리 리벳 구멍이 많이 비어 있다. 진흙 속에 뭔가 있는데, 두꺼운 장갑으로는 집을 수가 없다.": {
+"en": "Many rivet holes along the plate edge are empty. Something lies in the mud, but you can't pick it up with thick gloves.",
+"zh": "钢板边缘的铆钉孔大多空着。淤泥里有东西，但戴着厚手套捡不起来。",
+"ja": "板の縁のリベット穴が多く空いている。泥の中に何かあるが、厚い手袋ではつまめない。"
+},
+"균열이 지나간 강판 세 장에서 시편을 떠 왔습니다. 갑판 D-62, 옆판 S-58, 바닥판 K-60.": {
+"en": "Specimens were taken from the three plates the crack ran through: deck D-62, side S-58, bottom K-60.",
+"zh": "从裂纹穿过的三块钢板上取了试样：甲板D-62、舷侧S-58、底板K-60。",
+"ja": "き裂が通った鋼板3枚から試験片を取ってきました。甲板D-62、舷側S-58、船底板K-60です。"
+},
+"우리 강판은 규격 인장 시험을 모두 통과했소. 강도도 늘어남도 충분하오. 강재 탓은 말이 안 되오.": {
+"en": "Our plate passed every standard tensile test. Strength and elongation both ample. Blaming the steel is absurd.",
+"zh": "我们的钢板全部通过了标准拉伸试验。强度和伸长率都足够。怪钢材是说不通的。",
+"ja": "うちの鋼板は規格の引張試験をすべて通った。強度も伸びも十分だ。鋼材のせいなどあり得ん。"
+},
+"격자 교점 100개 중 검은 슬래그 위에 떨어진 점의 수가 곧 부피 분율(%)입니다(점 계수법).": {
+"en": "Of 100 grid points, the number landing on black slag is the volume fraction (%) (point counting).",
+"zh": "100个网格交点中，落在黑色熔渣上的点数就是体积分数（%）（计点法）。",
+"ja": "格子の交点100個のうち黒いスラグ上に落ちた点の数が、そのまま体積分率（%）です（点算法）。"
+},
+"갈라진 갑판 조각마다 V자 무늬가 있다. 벽개 균열이 달릴 때 생기는 이 무늬의 꼭짓점은 균열이": {
+"en": "Every broken deck fragment bears V-shaped marks. Formed as a cleavage crack runs, their apex points back toward where the crack",
+"zh": "每块裂开的甲板碎片上都有V字形花纹。这种花纹在解理裂纹扩展时形成，其顶点指向裂纹",
+"ja": "割れた甲板の破片にはどれもV字模様がある。へき開き裂が走るときにできるこの模様の頂点は、き裂が"
+},
+"앞 기관차가 갑자기 주저앉았다. 기관차 두 대가 끌던 열차, 해 지기 두 시간쯤 전에 떠났다.": {
+"en": "The lead locomotive suddenly collapsed. A train hauled by two locomotives, departed about two hours before sunset.",
+"zh": "前面的机车突然塌了下去。这是一列由两台机车牵引的列车，在日落前约两小时发车。",
+"ja": "前の機関車が突然崩れ落ちた。機関車2両で牽く列車で、日没の2時間ほど前に出発した。"
+},
+"의 균열 같은 결함(용입 불량)이 보인다. 그날 밤 배는 빈 채로 잔잔한 물에 묶여 있었다.": {
+"en": " shows a crack-like defect (incomplete penetration). That night the ship lay empty, moored in calm water.",
+"zh": "处可见类似裂纹的缺陷（未焊透）。那天晚上，船空载系泊在平静的水面上。",
+"ja": "に、き裂のような欠陥（溶込み不良）が見える。あの夜、船は空のまま静かな水面に係留されていた。"
+},
+"다시 보세요. 곡선이 20 J 점선을 지나는 온도, 그리고 Mn ÷ S. (20초 줄어듦)": {
+"en": "Look again: the temperature where the curve crosses the 20 J dashed line, and Mn ÷ S. (−20 s)",
+"zh": "再看看：曲线穿过20 J虚线时的温度，以及Mn ÷ S。（扣20秒）",
+"ja": "もう一度見てください。曲線が20 Jの点線を横切る温度、そしてMn ÷ S。（20秒減少）"
+},
+"터진 강판 조각과 맨홀 주변 이음매를 조사해, 탱크가 왜 하필 그날 터졌는지 밝혀내세요.": {
+"en": "Examine the burst tank plate fragments and the seams around the manhole to find out why the tank burst on that day of all days.",
+"zh": "调查破裂罐体的钢板碎片和人孔周围的接缝，查明储罐为何偏偏在那天破裂。",
+"ja": "破裂した鋼板の破片とマンホール周りの継ぎ目を調べ、タンクがなぜよりによってその日に破裂したのかを突き止めてください。"
+},
+"마지막으로 묻겠소. 결국 추운 날씨 탓이라면, 사람이 막을 수 있는 일이 아니지 않소?": {
+"en": "One last question. If it was the cold weather after all, that's not something people could have prevented, is it?",
+"zh": "最后问一句。如果归根结底是天冷的缘故，那就不是人能阻止的事了，不是吗？",
+"ja": "最後に聞こう。結局寒さのせいだというなら、人が防げることではないのではないかね？"
+},
+"물건을 누르면 자세히 볼 수 있습니다. 두 개를 차례로 누르면 함께 쓸 수 있습니다.": {
+"en": "Click an item to examine it. Click two in turn to use them together.",
+"zh": "点击物品可查看详情。依次点击两件物品可一起使用。",
+"ja": "アイテムを押すと詳しく見られます。2つを順に押すと一緒に使えます。"
+},
+"빙산이 옆구리를 100 m 가까이 길게 찢었다. 하지만 그 구멍을 본 사람은 없었다.": {
+"en": "The iceberg ripped a gash nearly 100 m long down her side. But no one ever saw that hole.",
+"zh": "冰山在船侧撕开了近100 m长的口子。但没有人见过那个洞。",
+"ja": "氷山は船腹を100 m近くにわたって長く引き裂いた。だが、その穴を見た者はいない。"
+},
+"을 가리킨다. 조각들이 놓였던 자리를 도면에 옮겼다. 균열이 시작한 칸을 누르세요.": {
+"en": ". The fragments' positions were plotted on the plan. Click the cell where the crack began.",
+"zh": "的方向。碎片原本的位置已标到图纸上。请点击裂纹起始的格子。",
+"ja": "を指す。破片のあった位置を図面に写した。き裂が始まったマスを押してください。"
+},
+"갈라진 선체 사이로 잔해밭이 펼쳐진다. 리벳과 강판 조각이 진흙 위에 흩어져 있다.": {
+"en": "A debris field spreads between the broken halves of the hull. Rivets and plate fragments lie scattered on the mud.",
+"zh": "断裂的船体之间铺开一片残骸区。铆钉和钢板碎片散落在淤泥上。",
+"ja": "裂けた船体の間にデブリフィールドが広がる。リベットや鋼板の破片が泥の上に散らばっている。"
+},
+"화살표를 모두 거꾸로 이으면 62번 늑골, 3번 화물창 입구 모서리에서 만납니다.": {
+"en": "Trace every arrow backward and they meet at frame 62, at the corner of No. 3 hatch.",
+"zh": "把所有箭头反向连起来，就交汇于62号肋骨、3号货舱口拐角。",
+"ja": "矢印をすべて逆にたどると、62番フレーム、3番貨物艙口の角で交わります。"
+},
+",-10.6,-17.2,1.2);                 // 시험소 조수": {
+"en": ",-10.6,-17.2,1.2);                 // lab assistant",
+"zh": ",-10.6,-17.2,1.2);                 // 试验所助手",
+"ja": ",-10.6,-17.2,1.2);                 // 試験所の助手"
+},
+"뻔하지 않소. 몇 주 배운 용접공들이 대충 붙인 탓이오. 다 갈아 치워야 하오.": {
+"en": "Obviously. Welders trained for a few weeks slapped it together. Rip it all out and redo it.",
+"zh": "这不明摆着嘛。只学了几周的焊工随便焊的。全都得换掉。",
+"ja": "わかりきったことだ。数週間習っただけの溶接工がいい加減に付けたせいだ。全部やり直すべきだ。"
+},
+"이 현장은 아직 조사 준비 중입니다. 성효경TV에서 새 화가 공개되면 열립니다.": {
+"en": "This site is still being prepared. It opens when the new episode airs on 성효경TV.",
+"zh": "这个现场还在准备调查中。성효경TV新一集上线后开放。",
+"ja": "この現場はまだ調査準備中です。성효경TVで新しい回が公開されると開きます。"
+},
+"오늘날 A36 강판 기준 시편과 성분표가 들어 있다. 지원선 실험실에 보내자.": {
+"en": "Contains a modern A36 plate reference specimen and composition sheet. Send it to the support ship's lab.",
+"zh": "里面装有现代A36钢板的标准试样和成分表。送去支援船的实验室吧。",
+"ja": "今日のA36鋼板の基準試験片と成分表が入っている。支援船の実験室に送ろう。"
+},
+"최종 파단부(거친 면)는 단면의 약 1/5이다. 이것으로 알 수 있는 것은?": {
+"en": "The final fracture zone (rough area) is about 1/5 of the section. What does this tell you?",
+"zh": "瞬断区（粗糙面）约占截面的1/5。由此可以知道什么？",
+"ja": "最終破断部（粗い面）は断面の約1/5。ここから何がわかる？"
+},
+"선수는 잔해밭 먼 북쪽 끝입니다. 탐지기 막대를 끝까지 밀고 표를 채우세요.": {
+"en": "The bow lies at the far north end of the debris field. Push the sonar slider all the way and fill in the table.",
+"zh": "船首位于残骸区最北端。把声呐滑杆推到底，填好表格。",
+"ja": "船首はデブリフィールドのはるか北端です。探知機のスライダーを端まで動かして表を埋めてください。"
+},
+"창고 안은 캄캄합니다. 수첩에서 램프와 성냥을 함께 골라 불을 붙이세요.": {
+"en": "It's pitch dark in the shed. Select the lamp and matches together from your Notebook to light it.",
+"zh": "仓库里一片漆黑。在笔记本里同时选中灯和火柴来点灯。",
+"ja": "倉庫の中は真っ暗です。手帳からランプとマッチを一緒に選んで火をつけてください。"
+},
+"시험소 충격 시험기로 세 강판을 여러 온도에서 쳐서 천이온도를 구하세요.": {
+"en": "Strike the three plates at various temperatures on the test house's impact tester to find their transition temperatures.",
+"zh": "用试验所的冲击试验机在不同温度下冲击三块钢板，求出转变温度。",
+"ja": "試験所の衝撃試験機で3枚の鋼板をいろいろな温度で打ち、遷移温度を求めてください。"
+},
+"수심 약 3,800 m 남짓. 선수부는 진흙에 박힌 채 똑바로 서 있다.": {
+"en": "Depth a little over 3,800 m. The bow stands upright, buried in the mud.",
+"zh": "水深约3,800多米。船首部插在淤泥中，笔直地立着。",
+"ja": "水深約3,800 m余り。船首部は泥に突き刺さったまま、まっすぐ立っている。"
+},
+"틈마다 길이(ft) × 폭(in)/12를 더하면 약 12 ft²입니다.": {
+"en": "For each gap, length (ft) × width (in)/12; the total is about 12 ft².",
+"zh": "每道缝的长度(ft) × 宽度(in)/12相加，约为12 ft²。",
+"ja": "隙間ごとに長さ(ft) × 幅(in)/12を足すと約12 ft²です。"
+},
+"시험소 기사의 손전등. 어둠과 서리 속에서도 파단면을 비출 수 있다.": {
+"en": "The test engineer's flashlight. It can light up a fracture surface even in darkness and frost.",
+"zh": "试验所技师的手电筒。在黑暗和冰霜中也能照亮断口。",
+"ja": "試験所技師の懐中電灯。暗闇や霜の中でも破面を照らせる。"
+},
+"그래프에서 틈 면적 1.1 m²에 해당하는 1분당 유입량을 읽으세요.": {
+"en": "From the graph, read the inflow per minute for a gap area of 1.1 m².",
+"zh": "从图上读出缝隙面积1.1 m²对应的每分钟进水量。",
+"ja": "グラフから、隙間面積1.1 m²に対応する1分あたりの流入量を読んでください。"
+},
+"줄무늬 간격 da/dN(µm/회) — ΔK(MPa√m), 로그 눈금": {
+"en": "Striation spacing da/dN (µm/cycle) vs. ΔK (MPa√m), log scale",
+"zh": "疲劳辉纹间距da/dN（µm/次）— ΔK（MPa√m），对数坐标",
+"ja": "ストライエーション間隔da/dN（µm/回）— ΔK（MPa√m）、対数目盛"
+},
+"당직 선원은 대포 소리 같은 굉음을 들었다고 했다. 예고는 없었다.": {
+"en": "The watchman said he heard a roar like cannon fire. There was no warning.",
+"zh": "值班船员说听到了像炮声一样的巨响。事先毫无预兆。",
+"ja": "当直の船員は大砲のような轟音を聞いたと言った。前触れはなかった。"
+},
+"강판이 유리처럼 깨졌다면, 빙산에 옆판이 산산조각 난 것 아니오?": {
+"en": "If the plate broke like glass, didn't the iceberg shatter the side plating to pieces?",
+"zh": "既然钢板像玻璃一样碎了，那不就是冰山把舷侧钢板撞得粉碎了吗？",
+"ja": "鋼板がガラスのように割れたのなら、氷山で舷側板が粉々になったのではないかね？"
+},
+"쇠가 지치는 이 현상을, 사람들은 훗날 피로라고 부르게 됩니다.": {
+"en": "This tiring of iron is what people would later come to call fatigue.",
+"zh": "铁会“累”的这种现象，后来人们称之为疲劳。",
+"ja": "鉄が疲れるこの現象を、人々はのちに疲労と呼ぶようになります。"
+},
+"…없었습니다. 선수부는 수십 년 동안 진흙에 묻혀 있었으니까요.": {
+"en": "…No one did. The bow section lay buried in mud for decades.",
+"zh": "…没有。船首部在淤泥里埋了几十年。",
+"ja": "…いませんでした。船首部は何十年も泥に埋もれていたのですから。"
+},
+"시작점에서 줄무늬가 퍼지고, 반대편 1/5만 거칠게 끊어졌다.": {
+"en": "Marks spread from the origin; only the opposite 1/5 broke off rough.",
+"zh": "条纹从裂纹源扩展开来，只有对侧1/5粗糙地断开。",
+"ja": "起点から縞が広がり、反対側の1/5だけが粗く破断した。"
+},
+"틈이 얼마나 큰지 먼저 재 오세요. 선수 쪽 음파 탐지기로요.": {
+"en": "First go measure how big the gap is. Use the sonar at the bow.",
+"zh": "先去量量缝有多大。用船首那边的声呐。",
+"ja": "まず隙間の大きさを測ってきてください。船首側の音波探知機で。"
+},
+"제한 시간이 지났다. 계속 조사할 수 있지만 점수가 깎인다.": {
+"en": "Time's up. You can keep investigating, but points will be deducted.",
+"zh": "时间已到。可以继续调查，但会扣分。",
+"ja": "制限時間が過ぎた。調査は続けられるが、スコアが減る。"
+},
+"가장 작은 부품과 가장 큰 설계가 함께 배를 지켜야 합니다.": {
+"en": "The smallest part and the largest design must protect the ship together.",
+"zh": "最小的零件和最大的设计，必须一起守护这艘船。",
+"ja": "いちばん小さな部品といちばん大きな設計が、ともに船を守らなければなりません。"
+},
+"시편 상자의 현미경으로 리벳의 슬래그 양과 방향을 재세요.": {
+"en": "Use the specimen box's microscope to measure the rivet's slag amount and orientation.",
+"zh": "用试样箱的显微镜测量铆钉中熔渣的含量和方向。",
+"ja": "試験片ケースの顕微鏡で、リベットのスラグの量と向きを測ってください。"
+},
+"균열 시작부에서 잘라 온 시편을 손전등으로 비춰 보세요.": {
+"en": "Shine the flashlight on the specimen cut from the crack origin.",
+"zh": "用手电筒照一照从裂纹起始处切下的试样。",
+"ja": "き裂起点から切り出した試験片を懐中電灯で照らしてみてください。"
+},
+"모서리의 최대 응력(MPa) — 끊어질 때까지 돈 횟수": {
+"en": "Max stress at the corner (MPa) vs. cycles to failure",
+"zh": "拐角处最大应力（MPa）— 断裂前的旋转次数",
+"ja": "角部の最大応力（MPa）— 破断までの回転数"
+},
+"돼서 유리처럼 깨진 거요. 단면 한쪽이 반짝이지 않소?": {
+"en": " and broke like glass. See how one side of the break glitters?",
+"zh": "了，所以像玻璃一样碎了。断面一侧不是闪闪发亮吗？",
+"ja": "して、ガラスのように割れたのだ。断面の片側が光っているだろう？"
+},
+"지원선, 해저 도착. 1912년 기록부터 읽어 주시오.": {
+"en": "Support ship, on the seabed. Read the 1912 records first.",
+"zh": "支援船，已抵达海底。请先读1912年的记录。",
+"ja": "支援船、海底に到着。まず1912年の記録を読んでくれ。"
+},
+"갑판 D-62 → 옆판 S-58 → 바닥판 K-60.": {
+"en": "Deck D-62 → side S-58 → bottom K-60.",
+"zh": "甲板D-62 → 舷侧S-58 → 底板K-60。",
+"ja": "甲板D-62 → 舷側S-58 → 船底板K-60。"
+},
+"선수부 리벳 약 9 %, 머리에서 줄이 몸통과 직각.": {
+"en": "Bow rivets ~9 %; at the head, streaks run perpendicular to the shank.",
+"zh": "船首铆钉约9 %，钉头处条纹与钉身垂直。",
+"ja": "船首部リベット約9 %、頭部で筋が胴と直角。"
+},
+"달린 거리에 따라 바퀴가 돈 횟수 (단위: 만 번)": {
+"en": "Wheel revolutions by distance run (unit: 10,000)",
+"zh": "按行驶里程计的车轮转数（单位：万次）",
+"ja": "走行距離ごとの車輪の回転数（単位：万回）"
+},
+"항만 관리인에게 그날 밤 기온 기록을 받아 두세요.": {
+"en": "Get that night's temperature log from the harbor master.",
+"zh": "向港务管理员要那天晚上的气温记录。",
+"ja": "港湾管理人からあの夜の気温記録をもらっておいてください。"
+},
+"다시 돌려 보며 바늘을 보세요. (10초 줄어듦)": {
+"en": "Turn it again and watch the needle. (−10 s)",
+"zh": "再转一次，看指针。（扣10秒）",
+"ja": "もう一度回して針を見てください。（10秒減少）"
+},
+",18.4,26.6,-2.2); // 늙은 리벳공": {
+"en": ",18.4,26.6,-2.2); // old riveter",
+"zh": ",18.4,26.6,-2.2); // 老铆工",
+"ja": ",18.4,26.6,-2.2); // 年老いたリベット工"
+},
+"머리가 떨어진 리벳 하나로 뭘 증명하겠다는 거요?": {
+"en": "What do you hope to prove with one headless rivet?",
+"zh": "就凭一颗掉了头的铆钉，你想证明什么？",
+"ja": "頭の取れたリベット1本で何を証明するつもりだね？"
+},
+"얼음물에 빠질 뻔했다. 부두에서 다시 시작하자.": {
+"en": "Nearly fell into the icy water. Start over at the pier.",
+"zh": "差点掉进冰水里。回码头重新开始吧。",
+"ja": "氷水に落ちるところだった。岸壁からやり直そう。"
+},
+"약 1,000 ft² (100 m 길이의 상처)": {
+"en": "About 1,000 ft² (a 100 m long wound)",
+"zh": "约1,000 ft²（长100 m的伤口）",
+"ja": "約1,000 ft²（長さ100 mの傷）"
+},
+"공구함은 부서진 기관차 오른쪽 옆에 있습니다.": {
+"en": "The toolbox is on the right side of the wrecked locomotive.",
+"zh": "工具箱在损毁机车的右侧。",
+"ja": "工具箱は壊れた機関車の右側にあります。"
+},
+"3D 사고 현장: 조선소 부두와 갈라진 화물선": {
+"en": "3D scene: shipyard pier and the cracked cargo ship",
+"zh": "3D事故现场：造船厂码头与断裂的货船",
+"ja": "3D事故現場：造船所の岸壁と裂けた貨物船"
+},
+"그렇다면 강판이 불량품이었소. 제철소 탓이오.": {
+"en": "Then the plate was defective. Blame the steel mill.",
+"zh": "那就是钢板是次品。是钢厂的错。",
+"ja": "ならば鋼板が不良品だったのだ。製鉄所のせいだ。"
+},
+"그걸로는 큰 힘이 없었다는 증명이 안 되오.": {
+"en": "That doesn't prove there was no large force.",
+"zh": "这证明不了当时没有大的外力。",
+"ja": "それでは大きな力がなかった証明にはならん。"
+},
+"그걸로 몇 번이나 반복됐는지 어떻게 아오?": {
+"en": "And how does that tell you how many times it repeated?",
+"zh": "凭那个怎么知道反复了多少次？",
+"ja": "それで何回繰り返されたかどうしてわかる？"
+},
+"닳은 흔적 없이 거칠고 반짝이는 곳입니다.": {
+"en": "A rough, glittering area with no signs of rubbing.",
+"zh": "是没有磨损痕迹、粗糙发亮的区域。",
+"ja": "擦れた跡がなく、粗くてきらきらした部分です。"
+},
+"빙산이 부딪힐 때 옆판이 산산조각 난 흔적": {
+"en": "Traces of the side plating shattered by the iceberg's impact",
+"zh": "冰山撞击时舷侧钢板被撞碎的痕迹",
+"ja": "氷山がぶつかったときに舷側板が粉々になった跡"
+},
+"쇠를 바꾸는 게 아니라… 모양을 바꾸라.": {
+"en": "Don't change the iron… change the shape.",
+"zh": "不是换铁……而是改形状。",
+"ja": "鉄を変えるのではなく…形を変えよ。"
+},
+"그게 용접공 탓이 아니라는 증거가 되오?": {
+"en": "And that proves it wasn't the welders' fault?",
+"zh": "那就能证明不是焊工的错吗？",
+"ja": "それが溶接工のせいではないという証拠になるのかね？"
+},
+"키보드와 마우스 권장 · 터치 조작 지원": {
+"en": "Keyboard and mouse recommended · Touch supported",
+"zh": "建议使用键盘和鼠标 · 支持触控操作",
+"ja": "キーボードとマウス推奨 · タッチ操作対応"
+},
+"그건 판마다 다르다는 증거가 못 되오.": {
+"en": "That's no proof the plates differ.",
+"zh": "这证明不了每块钢板不一样。",
+"ja": "それは板ごとに違うという証拠にはならん。"
+},
+"균열 지도에서 찾은 늑골 번호 62.": {
+"en": "Frame number 62, found on the crack map.",
+"zh": "在裂纹地图上找到的肋骨编号62。",
+"ja": "き裂マップで見つけたフレーム番号62。"
+},
+"타이태닉 강판의 20 J 천이온도는?": {
+"en": "Titanic plate's 20 J transition temperature?",
+"zh": "泰坦尼克号钢板的20 J转变温度是？",
+"ja": "タイタニック号鋼板の20 J遷移温度は？"
+},
+"증거를 더 찾아오겠소 (잠시 휴정)": {
+"en": "I'll find more evidence (brief recess)",
+"zh": "我去找更多证据（暂时休庭）",
+"ja": "証拠をもっと探してくる（しばし休廷）"
+},
+"대책으로 알맞은 것을 모두 고르세요": {
+"en": "Select all suitable countermeasures",
+"zh": "请选出所有合适的对策",
+"ja": "対策として適切なものをすべて選んでください"
+},
+"그 구멍을 직접 본 사람이 있었소?": {
+"en": "Did anyone actually see that hole?",
+"zh": "有人亲眼见过那个洞吗？",
+"ja": "その穴を実際に見た者はいたのかね？"
+},
+"1943년 1월 16일 기상 기록": {
+"en": "Weather record, January 16, 1943",
+"zh": "1943年1月16日气象记录",
+"ja": "1943年1月16日の気象記録"
+},
+": 화면을 드래그하면 돌아갑니다.": {
+"en": ": drag the screen to rotate.",
+"zh": "：拖动画面即可旋转。",
+"ja": "：画面をドラッグすると回転します。"
+},
+"그렇다면 이 조각의 취성 파괴는?": {
+"en": "Then what about this fragment's brittle fracture?",
+"zh": "那这块碎片的脆性断裂又怎么解释？",
+"ja": "では、この破片の脆性破壊は？"
+},
+"균열이 30 mm를 넘은 큰 때": {
+"en": "Once the crack is large, past 30 mm",
+"zh": "裂纹超过30 mm的较大时期",
+"ja": "き裂が30 mmを超えた大きい時期"
+},
+"차축이 왜 부러졌다고 보십니까?": {
+"en": "Why do you think the axle broke?",
+"zh": "您认为车轴为什么会断？",
+"ja": "車軸はなぜ折れたとお考えですか？"
+},
+"각 강판의 20 J 천이온도는?": {
+"en": "Each plate's 20 J transition temperature?",
+"zh": "各钢板的20 J转变温度是？",
+"ja": "各鋼板の20 J遷移温度は？"
+},
+"위치 표지 부표 · 선박 공학자": {
+"en": "Position marker buoy · Naval architect",
+"zh": "定位浮标 · 船舶工程师",
+"ja": "位置標識ブイ · 船舶工学者"
+},
+"한 번 당겨지고 한 번 눌린다": {
+"en": "Pulled once, pushed once",
+"zh": "拉一次，压一次",
+"ja": "1回引っ張られ、1回押される"
+},
+"Mn/C 낮고 결정립 굵은 판": {
+"en": "Plate with low Mn/C and coarse grains",
+"zh": "Mn/C低、晶粒粗大的钢板",
+"ja": "Mn/Cが低く結晶粒の粗い板"
+},
+"…강재는 강도만이 아니었군요.": {
+"en": "…So it was never just about strength.",
+"zh": "…钢材看的不只是强度啊。",
+"ja": "…鋼材は強度だけではなかったのですね。"
+},
+"산소 잔량 확인, 이상 없음.": {
+"en": "Oxygen remaining checked, all normal.",
+"zh": "氧气余量确认，一切正常。",
+"ja": "酸素残量確認、異常なし。"
+},
+"시작점 · 저널 어깨 모서리": {
+"en": "Crack origin · journal shoulder corner",
+"zh": "裂纹源 · 轴颈台肩拐角",
+"ja": "き裂起点 · ジャーナル肩の角"
+},
+"갑판 · 3번 화물창 모서리": {
+"en": "Deck · No. 3 hatch corner",
+"zh": "甲板 · 3号货舱口拐角",
+"ja": "甲板 · 3番貨物艙口の角"
+},
+"슬래그 분석은 이미 마쳤다.": {
+"en": "Slag analysis already done.",
+"zh": "熔渣分析已经做完了。",
+"ja": "スラグ分析はもう済んだ。"
+},
+"1967 · 미국 오하이오강": {
+"en": "1967 · Ohio River, USA",
+"zh": "1967 · 美国俄亥俄河",
+"ja": "1967 · アメリカ・オハイオ川"
+},
+"검토서는 이미 가져갔잖나.": {
+"en": "You already took the review.",
+"zh": "审查报告你不是已经拿走了吗。",
+"ja": "検討書はもう持っていっただろう。"
+},
+"이 조각은 이미 기록했다.": {
+"en": "This fragment is already recorded.",
+"zh": "这块碎片已经记录过了。",
+"ja": "この破片はもう記録した。"
+},
+"재료 탐정 · 사건 01": {
+"en": "Material Detective · Case 01",
+"zh": "材料侦探 · 案件01",
+"ja": "材料探偵 · 事件01"
+},
+"1842년 달력 · 5월": {
+"en": "1842 calendar · May",
+"zh": "1842年日历 · 5月",
+"ja": "1842年の暦 · 5月"
+},
+"이쪽 잔해부터 치웁시다.": {
+"en": "Let's clear this wreckage first.",
+"zh": "先把这边的残骸清掉吧。",
+"ja": "こっちの残骸から片付けましょう。"
+},
+"재료 탐정 · 사건 02": {
+"en": "Material Detective · Case 02",
+"zh": "材料侦探 · 案件02",
+"ja": "材料探偵 · 事件02"
+},
+"어젯밤 그 소리 들었어?": {
+"en": "Did you hear that noise last night?",
+"zh": "昨晚那声响你听见了吗？",
+"ja": "昨夜のあの音、聞いたか？"
+},
+"값이 더 비싸 고급이라서": {
+"en": "Because it's pricier, so better grade",
+"zh": "因为更贵，所以是高级货",
+"ja": "値段が高いから高級品"
+},
+"1842 · 프랑스 뫼동": {
+"en": "1842 · Meudon, France",
+"zh": "1842 · 法国默东",
+"ja": "1842 · フランス・ムードン"
+},
+"시점 오른쪽으로 돌리기": {
+"en": "Rotate view right",
+"zh": "视角向右旋转",
+"ja": "視点を右に回す"
+},
+"아무 힘도 받지 않는다": {
+"en": "It bears no load at all",
+"zh": "完全不受力",
+"ja": "何の力も受けない"
+},
+"세 영역을 모두 짚었다": {
+"en": "All three zones identified",
+"zh": "三个区域都指出来了",
+"ja": "3つの領域をすべて指摘した"
+},
+"성분과 조직은 상관없다": {
+"en": "Composition and microstructure don't matter",
+"zh": "成分和组织无关",
+"ja": "成分と組織は関係ない"
+},
+"두 자리 자물쇠입니다.": {
+"en": "A two-digit lock.",
+"zh": "这是一把两位数密码锁。",
+"ja": "2桁の錠前です。"
+},
+"선체가 위에서부터 끊김": {
+"en": "Hull broke from the top down",
+"zh": "船体从上往下断开",
+"ja": "船体が上から破断"
+},
+"성효경TV · 시즌 1": {
+"en": "성효경TV · Season 1",
+"zh": "성효경TV · 第1季",
+"ja": "성효경TV · シーズン1"
+},
+"시점 왼쪽으로 돌리기": {
+"en": "Rotate view left",
+"zh": "视角向左旋转",
+"ja": "視点を左に回す"
+},
+"구경꾼은 물러나시오.": {
+"en": "Onlookers, stand back.",
+"zh": "围观的人请退后。",
+"ja": "野次馬は下がりなさい。"
+},
+"계산은 이미 마쳤다.": {
+"en": "Calculation already done.",
+"zh": "计算已经做完了。",
+"ja": "計算はもう済んだ。"
+},
+"배 무게의 1/10쯤": {
+"en": "About 1/10 of the ship's weight",
+"zh": "约为船重的1/10",
+"ja": "船の重さの1/10ほど"
+},
+"지원선 · 기록 담당": {
+"en": "Support ship · Records officer",
+"zh": "支援船 · 记录员",
+"ja": "支援船 · 記録係"
+},
+"조수 르블랑의 쪽지": {
+"en": "Assistant Leblanc's note",
+"zh": "助手勒布朗的便条",
+"ja": "助手ルブランのメモ"
+},
+"응력집중계수 그래프": {
+"en": "Stress concentration factor graph",
+"zh": "应力集中系数图",
+"ja": "応力集中係数のグラフ"
+},
+"637만 번이라니…": {
+"en": "6.37 million times…",
+"zh": "637万次……",
+"ja": "637万回とは…"
+},
+"조사위원회 청문회장": {
+"en": "Board of Investigation hearing room",
+"zh": "调查委员会听证会场",
+"ja": "調査委員会の聴聞会場"
+},
+"힘이 필요 없었다…": {
+"en": "No force needed…",
+"zh": "根本不需要力……",
+"ja": "力は要らなかった…"
+},
+"타이태닉 선체 강판": {
+"en": "Titanic hull plate",
+"zh": "泰坦尼克号船体钢板",
+"ja": "タイタニック号の船体鋼板"
+},
+"1분에 400 톤…": {
+"en": "400 tons a minute…",
+"zh": "每分钟400吨……",
+"ja": "1分に400トン…"
+},
+"1988 · 하와이": {
+"en": "1988 · Hawaii",
+"zh": "1988 · 夏威夷",
+"ja": "1988 · ハワイ"
+},
+"재료 탐정 · 사건": {
+"en": "Material Detective · Case",
+"zh": "材料侦探 · 案件",
+"ja": "材料探偵 · 事件"
+},
+"누른 순서: 없음": {
+"en": "Order pressed: none",
+"zh": "按下顺序：无",
+"ja": "押した順番：なし"
+},
+"이미 비어 있다.": {
+"en": "Already empty.",
+"zh": "已经空了。",
+"ja": "もう空だ。"
+},
+"다시 보세요: $": {
+"en": "Look again: $",
+"zh": "再看看：$",
+"ja": "もう一度見てください：$"
+},
+"성분과 결정립이…": {
+"en": "Composition and grain size…",
+"zh": "成分和晶粒……",
+"ja": "成分と結晶粒が…"
+},
+"노치 충격 시험.": {
+"en": "Notched impact test.",
+"zh": "缺口冲击试验。",
+"ja": "ノッチ衝撃試験。"
+},
+"틈 면적과 유입량": {
+"en": "Gap area and inflow",
+"zh": "缝隙面积与进水量",
+"ja": "隙間面積と流入量"
+},
+"잠수정 시편 상자": {
+"en": "Submersible specimen box",
+"zh": "潜水器试样箱",
+"ja": "潜水艇の試験片ケース"
+},
+"용접 결함과 피로": {
+"en": "Weld defects and fatigue",
+"zh": "焊接缺陷与疲劳",
+"ja": "溶接欠陥と疲労"
+},
+"2000 · 파리": {
+"en": "2000 · Paris",
+"zh": "2000 · 巴黎",
+"ja": "2000 · パリ"
+},
+"번 · 힌트 $": {
+"en": " times · Hints $",
+"zh": "次 · 提示 $",
+"ja": "回 · ヒント $"
+},
+"약 637만 번": {
+"en": "About 6.37 million times",
+"zh": "约637万次",
+"ja": "約637万回"
+},
+"금고는 비었다.": {
+"en": "The safe is empty.",
+"zh": "保险柜空了。",
+"ja": "金庫は空だ。"
+},
+"충격 천이 곡선": {
+"en": "Impact transition curve",
+"zh": "冲击转变曲线",
+"ja": "衝撃遷移曲線"
+},
+"교과서에서 흔히": {
+"en": "The dockside photo textbooks often caption",
+"zh": "教科书中常被配文为",
+"ja": "教科書でよく"
+},
+"용접선이 녹아서": {
+"en": "Because the weld line melted",
+"zh": "因为焊缝熔化了",
+"ja": "溶接線が溶けたから"
+},
+"+30 ℃ 안팎": {
+"en": "Around +30 ℃",
+"zh": "+30 ℃左右",
+"ja": "+30 ℃前後"
+},
+"응력집중과 취성": {
+"en": "Stress concentration and brittleness",
+"zh": "应力集中与脆性",
+"ja": "応力集中と脆性"
+},
+"화가 열립니다.": {
+"en": " episode opens.",
+"zh": "集开放。",
+"ja": "話が公開されます。"
+},
+"지금 할 일:": {
+"en": "To do now:",
+"zh": "现在要做的：",
+"ja": "今やること："
+},
+"배로 몰린다.": {
+"en": "× concentrated.",
+"zh": "倍集中。",
+"ja": "倍に集中する。"
+},
+"원인 · 피로": {
+"en": "Cause · fatigue",
+"zh": "原因 · 疲劳",
+"ja": "原因 · 疲労"
+},
+"균열 끝 계산": {
+"en": "Crack tip calculation",
+"zh": "裂纹尖端计算",
+"ja": "き裂先端の計算"
+},
+"띠를 덧댄다…": {
+"en": " strips riveted on…",
+"zh": "带加装上去……",
+"ja": "帯を当てる…"
+},
+"시작점 고르기": {
+"en": "Pick the crack origin",
+"zh": "选择裂纹源",
+"ja": "き裂起点を選ぶ"
+},
+"잠수정 무전기": {
+"en": "Submersible radio",
+"zh": "潜水器无线电",
+"ja": "潜水艇の無線機"
+},
+"◀ 이전 사건": {
+"en": "◀ Previous case",
+"zh": "◀ 上一案件",
+"ja": "◀ 前の事件"
+},
+"난이도: $": {
+"en": "Difficulty: $",
+"zh": "难度：$",
+"ja": "難易度：$"
+},
+"누른 순서:": {
+"en": "Order pressed:",
+"zh": "按下顺序：",
+"ja": "押した順番："
+},
+"수습 조사관": {
+"en": "Trainee Investigator",
+"zh": "见习调查员",
+"ja": "見習い調査官"
+},
+"자물쇠 풀기": {
+"en": "Unlock",
+"zh": "解锁",
+"ja": "錠前を開ける"
+},
+"공학도 질문": {
+"en": "Engineer question",
+"zh": "工科生提问",
+"ja": "工学徒の質問"
+},
+"시험소 책상": {
+"en": "Test house desk",
+"zh": "试验所书桌",
+"ja": "試験所の机"
+},
+"조선소 감독": {
+"en": "Shipyard superintendent",
+"zh": "造船厂监工",
+"ja": "造船所の監督"
+},
+"무늬 맞추기": {
+"en": "Match the pattern",
+"zh": "图案配对",
+"ja": "模様合わせ"
+},
+"생존자 기록": {
+"en": "Survivor accounts",
+"zh": "幸存者记录",
+"ja": "生存者の記録"
+},
+"빙산이 스침": {
+"en": "Iceberg grazes the hull",
+"zh": "冰山擦过",
+"ja": "氷山がかすめる"
+},
+"지원선 무전": {
+"en": "Support ship radio",
+"zh": "支援船无线电",
+"ja": "支援船の無線"
+},
+"검은 줄무늬": {
+"en": "Black streaks",
+"zh": "黑色条纹",
+"ja": "黒い筋"
+},
+"사건 목록": {
+"en": "Case list",
+"zh": "案件列表",
+"ja": "事件一覧"
+},
+"켜진 램프": {
+"en": "Lit lamp",
+"zh": "点亮的灯",
+"ja": "灯したランプ"
+},
+"수첩(N)": {
+"en": "Notebook (N)",
+"zh": "笔记本(N)",
+"ja": "手帳(N)"
+},
+"5월 8일": {
+"en": "May 8",
+"zh": "5月8日",
+"ja": "5月8日"
+},
+"3만 km": {
+"en": "30,000 km",
+"zh": "3万 km",
+"ja": "3万 km"
+},
+"역무실 문": {
+"en": "Station office door",
+"zh": "站务室门",
+"ja": "駅務室の扉"
+},
+"잔해 더미": {
+"en": "Debris pile",
+"zh": "残骸堆",
+"ja": "残骸の山"
+},
+"균열 지도": {
+"en": "Crack map",
+"zh": "裂纹地图",
+"ja": "き裂マップ"
+},
+"당직 선원": {
+"en": "Watchman",
+"zh": "值班船员",
+"ja": "当直の船員"
+},
+"시료 집게": {
+"en": "Specimen tongs",
+"zh": "试样夹",
+"ja": "試料ばさみ"
+},
+"약 3 %": {
+"en": "About 3 %",
+"zh": "约3 %",
+"ja": "約3 %"
+},
+"선체 조각": {
+"en": "Hull fragment",
+"zh": "船体碎片",
+"ja": "船体の破片"
+},
+"여압 피로": {
+"en": "Pressurization fatigue",
+"zh": "增压疲劳",
+"ja": "与圧疲労"
+},
+"바퀴 쪽": {
+"en": "Wheel side",
+"zh": "车轮侧",
+"ja": "車輪側"
+},
+"갑판 우": {
+"en": "Deck, stbd",
+"zh": "甲板右",
+"ja": "甲板右"
+},
+"번 구획": {
+"en": " compartment",
+"zh": "号舱",
+"ja": "番区画"
+},
+"서너 배": {
+"en": "3–4 times",
+"zh": "三四倍",
+"ja": "3〜4倍"
+},
+"사건 $": {
+"en": "Case $",
+"zh": "案件 $",
+"ja": "事件 $"
+},
+"공학도": {
+"en": "Engineer",
+"zh": "工科生",
+"ja": "工学徒"
+},
+"운행표": {
+"en": "Timetable",
+"zh": "运行时刻表",
+"ja": "運行表"
+},
+", 뒤": {
+"en": ", aft",
+"zh": "，后",
+"ja": "、後"
+},
+"시작점": {
+"en": "Crack origin",
+"zh": "裂纹源",
+"ja": "き裂起点"
+},
+"19시": {
+"en": "19:00",
+"zh": "19时",
+"ja": "19時"
+},
+"틈 폭": {
+"en": "Gap width",
+"zh": "缝宽",
+"ja": "隙間の幅"
+},
+"수첩": {
+"en": "Notebook",
+"zh": "笔记本",
+"ja": "手帳"
+},
+"달력": {
+"en": "Calendar",
+"zh": "日历",
+"ja": "暦"
+},
+"열차": {
+"en": "Train",
+"zh": "列车",
+"ja": "列車"
+},
+"압축": {
+"en": "Compression",
+"zh": "压缩",
+"ja": "圧縮"
+},
+"기온": {
+"en": "Air temp.",
+"zh": "气温",
+"ja": "気温"
+},
+"구획": {
+"en": "Compartment",
+"zh": "舱",
+"ja": "区画"
+},
+"가": {
+"en": "A",
+"zh": "A",
+"ja": "A"
+}
+}
