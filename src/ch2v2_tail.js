@@ -120,7 +120,7 @@ function arrestGame(){
    <fieldset><legend>대책으로 알맞은 것을 모두 고르세요</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">대책 정하기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
   $('arGo').onclick=()=>{ const a=$('crk0'), b=$('crk1'); a.style.transition='stroke-dashoffset 1.4s linear'; a.style.strokeDashoffset='0'; b.style.transition='stroke-dashoffset .5s linear'; b.style.strokeDashoffset='118'; blip(200,1.2,'sawtooth',.04);
-    $('lockmsg').textContent='용접 선체는 끝까지 갈라지고, 리벳 선체는 첫 이음매에서 멈췄다. 실제 스케넥터디호도 질긴 바닥판(K-60) 앞에서 겨우 멈췄다.'; };
+    $('lockmsg').textContent='용접 선체는 끝까지 갈라지고, 리벳 선체는 첫 이음매에서 멈췄다. 이 배도 질긴 바닥판(K-60) 앞에서 겨우 멈췄다.'; };
   $('arOk').onclick=()=>{ const ok=opts.every((o,i)=>($('ar'+i).checked?1:0)===o[1]);
     if(!ok) return penalty(20,'다시 고르세요. 강도를 올리거나 용접을 두껍게 해도 천이온도와 균열 정지는 해결되지 않습니다. (20초 줄어듦)');
     closeModal(); give('design'); }; }
@@ -134,7 +134,7 @@ function verdict(){
     <div class="fb"><b>재료 · 성분과 결정립</b><br>탄소가 많고 망간이 적은(Mn/C 낮은) 림드강, 굵은 페라이트 결정립은 천이온도를 끌어올립니다. 같은 인장 규격을 통과한 판들이라도 충격 인성은 크게 달랐습니다.</div>
     <div class="fb"><b>하중 · 짐 없이도 충분했던 힘</b><br>선체 바탕 응력, 용접 잔류응력, 온도 차 열응력, 각진 모서리의 응력집중이 겹친 곳에 10 mm 용접 결함이 있었습니다. 추운 밤 그 강판의 임계 균열 길이는 그보다 작았습니다.</div>
     <div class="fb"><b>구조 · 멈출 곳이 없던 선체</b><br>용접 선체는 한 장짜리라 균열이 판 경계에서 끊기지 않습니다. 둥근 모서리, 크랙 어레스터, 저온 충격 시험 규격이 그 뒤의 해답이 되었습니다.</div>
-    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>스케넥터디호는 1943년 1월 16일 밤 포틀랜드 스완섬 부두에서 갑판부터 갈라져, 바닥판 하나로 꺾인 채 가운데가 물 위로 들렸습니다. 그 무렵 기온은 약 −3 ℃, 물은 약 4 ℃였습니다. 전시 비상 계획으로 지은 용접 상선 4,694척 가운데 970척이 균열 사고를 겪었습니다(1946년 조사위원회 최종 보고).</p><p>미국 국립표준국(NBS)의 Williams 연구진은 파손 선박에서 떼어 낸 강판을 샤르피 시험해, 균열이 시작한 판은 15 ft·lb 천이온도가 높고, 균열이 멈춘 판은 낮다는 것을 밝혔습니다. 이것이 오늘날 선박용 강재의 저온 충격 시험 규격으로 이어졌습니다.</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>늑골 번호, 강판 번호, 성분·조직·시험값, 결함 크기와 계산값, 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
+    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>이 사건의 배는 실제 기록을 바탕으로 꾸민 가상의 리버티선입니다. 실제로 부두에서 처음 두 동강 난 큰 사고는 1943년 1월 16일 밤, 포틀랜드 스완섬 부두의 T2 유조선 스케넥터디호였습니다. 기온 약 −3 ℃, 물 약 4 ℃, 바다는 잔잔했고, 갑판부터 갈라져 바닥판 하나로 꺾인 채 버텼습니다. 같은 해 11월 24일에는 포틀랜드에서 지은 리버티선 존 P. 게인스호가 알래스카 앞바다에서 두 동강 나 가라앉아 10명이 숨졌습니다.</p><p>전시 비상 계획으로 지은 용접 상선 4,694척 가운데 970척이 균열 사고를 겪었습니다(1946년 조사위원회 최종 보고). 리버티선의 균열은 각진 화물창 모서리에서 시작한 경우가 많았습니다. 미국 국립표준국(NBS)의 Williams 연구진은 파손 선박에서 떼어 낸 강판을 샤르피 시험해, 균열이 시작한 판은 15 ft·lb 천이온도가 높고 균열이 멈춘 판은 낮다는 것을 밝혔고, 영국의 콘스턴스 티퍼는 강재가 낮은 온도에서 취성으로 바뀐다는 것을 보였습니다. 이것이 오늘날 선박용 강재의 저온 충격 시험 규격으로 이어졌습니다.</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>늑골 번호, 강판 번호, 성분·조직·시험값, 결함 크기와 계산값, 대사는 게임을 위해 만든 것입니다. 배와 늑골 번호, 강판 번호도 꾸민 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
