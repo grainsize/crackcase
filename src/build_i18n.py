@@ -25,6 +25,12 @@ for f in sorted(glob.glob('/home/claude/i18n/out*.json')):
     TR.update(json.load(open(f, encoding='utf-8')))
 
 LABEL = {'ko': '한국어', 'en': 'English', 'zh': '中文', 'ja': '日本語'}
+FLAG = {
+    'ko': '<svg viewBox="0 0 36 24" width="20" height="14"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.7)"><path d="M-6 0a6 6 0 0 1 12 0z" fill="#cd2e3a"/><path d="M-6 0a6 6 0 0 0 12 0z" fill="#0047a0"/><circle cx="-3" r="3" fill="#cd2e3a"/><circle cx="3" r="3" fill="#0047a0"/></g><g fill="#000"><g transform="translate(18 12) rotate(-56.3) translate(0 -10)"><rect x="-3" y="-1.6" width="6" height=".8"/><rect x="-3" y="-.4" width="6" height=".8"/><rect x="-3" y=".8" width="6" height=".8"/></g><g transform="translate(18 12) rotate(56.3) translate(0 -10)"><rect x="-3" y="-1.6" width="6" height=".8"/><rect x="-3" y="-.4" width="6" height=".8"/><rect x="-3" y=".8" width="6" height=".8"/></g><g transform="translate(18 12) rotate(123.7) translate(0 -10)"><rect x="-3" y="-1.6" width="6" height=".8"/><rect x="-3" y="-.4" width="6" height=".8"/><rect x="-3" y=".8" width="6" height=".8"/></g><g transform="translate(18 12) rotate(-123.7) translate(0 -10)"><rect x="-3" y="-1.6" width="6" height=".8"/><rect x="-3" y="-.4" width="6" height=".8"/><rect x="-3" y=".8" width="6" height=".8"/></g></g></svg>',
+    'en': '<svg viewBox="0 0 38 20" width="21" height="14"><rect width="38" height="20" fill="#fff"/><g fill="#b22234"><rect width="38" height="1.54"/><rect y="3.08" width="38" height="1.54"/><rect y="6.15" width="38" height="1.54"/><rect y="9.23" width="38" height="1.54"/><rect y="12.3" width="38" height="1.54"/><rect y="15.4" width="38" height="1.54"/><rect y="18.46" width="38" height="1.54"/></g><rect width="15.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.5" cy="2" r=".7"/><circle cx="6" cy="2" r=".7"/><circle cx="9.5" cy="2" r=".7"/><circle cx="13" cy="2" r=".7"/><circle cx="4.2" cy="4.5" r=".7"/><circle cx="7.7" cy="4.5" r=".7"/><circle cx="11.2" cy="4.5" r=".7"/><circle cx="2.5" cy="7" r=".7"/><circle cx="6" cy="7" r=".7"/><circle cx="9.5" cy="7" r=".7"/><circle cx="13" cy="7" r=".7"/><circle cx="4.2" cy="9.3" r=".7"/><circle cx="7.7" cy="9.3" r=".7"/><circle cx="11.2" cy="9.3" r=".7"/></g></svg>',
+    'zh': '<svg viewBox="0 0 30 20" width="21" height="14"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><path d="M5 2l1.18 3.62H10l-3.09 2.24 1.18 3.63L5 9.25 1.91 11.5l1.18-3.63L0 5.62h3.82z"/><circle cx="10" cy="2" r=".9"/><circle cx="12" cy="4" r=".9"/><circle cx="12" cy="7" r=".9"/><circle cx="10" cy="9" r=".9"/></g></svg>',
+    'ja': '<svg viewBox="0 0 30 20" width="21" height="14"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
+}
 SWITCH = """<div id="langsw" style="position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:4px;font:600 12px/1 system-ui,sans-serif">%s</div>
 <script>(function(){var p=location.pathname.split('/').pop()||'index.html',b=p.replace(/\\.(en|zh|ja)\\.html$/,'.html').replace(/\\.html$/,'');
 document.querySelectorAll('#langsw a').forEach(function(a){a.onclick=function(e){e.preventDefault();var l=a.dataset.l;try{localStorage.setItem('mt-lang',l)}catch(_){}location.href=b+(l==='ko'?'':'.'+l)+'.html'+location.search;};});})();</script>"""
@@ -34,8 +40,8 @@ def switch_html(cur):
     out = []
     for l in ['ko', 'en', 'zh', 'ja']:
         on = l == cur
-        out.append('<a href="#" data-l="%s" style="padding:5px 8px;border-radius:6px;text-decoration:none;%s">%s</a>' % (
-            l, 'background:#e8d9b0;color:#222' if on else 'background:rgba(0,0,0,.45);color:#eee', LABEL[l]))
+        out.append('<a href="#" data-l="%s" title="%s" style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:6px;text-decoration:none;%s"><span style="display:inline-flex;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)">%s</span>%s</a>' % (
+            l, LABEL[l], 'background:#e8d9b0;color:#222' if on else 'background:rgba(0,0,0,.45);color:#eee', FLAG[l], LABEL[l]))
     return SWITCH % ''.join(out)
 
 # 한국어 허브: 저장된 언어(또는 첫 방문 시 브라우저 언어)로 이동
