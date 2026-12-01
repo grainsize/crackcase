@@ -374,7 +374,7 @@ const STAGES = [
  ['board', ()=>flags.board&&flags.alm, 'Identify which train crashed. You need the timetable and the sunset time.',
    ['The timetable is on the board at the departure point; sunset time is on the calendar on the station office wall.','Subtract two hours from sunset on the calendar, and find the train that left around then with two locomotives (●●).']],
  ['office', ()=>flags.office, 'Open the station office door. The lock code is the wrecked train’s number.',
-   ['The station office is the small stone building right behind the timetable board. Follow the BUREAU DE GARE sign or check the map (M).','Sunset on May 8 was 19:23. The train that left about two hours earlier with two locomotives was the 17:30 train, number 527.']],
+   ['The station office is the small stone building past the tail of the train: follow the track south from the timetable board. Follow the BUREAU DE GARE sign or check the map (M).','Sunset on May 8 was 19:23. The train that left about two hours earlier with two locomotives was the 17:30 train, number 527.']],
  ['safe', ()=>flags.safe, 'Open the station office safe. The note on the safe gives the code.',
    [()=>ENG()?'Find the lead locomotive’s distance run and wheel diameter in the ledger. One wheel turn covers the circumference (π × diameter).':'Find the lead locomotive’s distance run and wheel diameter in the ledger, then read the cell where they meet on the wall chart.',
     ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000 turns. Rounded to the nearest ten thousand: 637.':'The Matthieu-Murray: 30,000 km, wheels 1.5 m. That cell in the conversion table is 6.37 million turns; the safe code is 637.']],
@@ -694,7 +694,7 @@ function gh(x,z){ const ax=Math.abs(x); let h = ax>10 ? Math.min(7.5,(ax-10)*0.6
   const m = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors:true, roughness:1})); m.receiveShadow=true; scene.add(m); }
 const fallbackTrees = new T.Group();
 /* 풀, 나무 */
-const OFX=6.6, OFZ=-41.8;
+const OFX=7, OFZ=-51;
 { const n=5200, im=new T.InstancedMesh(new T.ConeGeometry(.035,.26,3), M(0x6f9040), n), d=new T.Object3D(), c=new T.Color();
   for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); if((x>OFX-3.4&&x<OFX+3.4&&z>OFZ-2.9&&z<OFZ+2.9)||(x>1.6&&x<3.4&&z>OFZ-.8&&z<-30.5)) d.scale.set(0,0,0); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
   im.receiveShadow=true; scene.add(im);
@@ -1219,7 +1219,16 @@ function navAfterBuild(){ NAV.dirty=true; if(bcState===2){ navBuild(); fixNpcPat
 /* 쿼터뷰 카메라 */
 let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?10:7.5), qvP=.36;
 function qvRot(k){ qvT+=k*Math.PI/2; blip(600,.05,'sine',.05); }
-function quarterCam(dt){ if(!player.g.visible) player.g.visible=true; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
+const ROOMS=[ {in:(x,z)=>inOffice(x,z), cam:()=>[OFX-2.7,3.4,OFZ], at:()=>[OFX+1.5,.15,OFZ], yaw:-Math.PI/2},
+  {in:(x,z)=>inShed1(x,z), cam:()=>[-3.24,3.1,-6], at:()=>[-7.5,.15,-6], yaw:Math.PI/2} ];
+let roomNow=null, roomPrevYaw=0, roomFov0=camera.fov;
+function roomCam(dt){ const r=ROOMS.find(q=>q.in(player.pos.x,player.pos.z))||null;
+  if(r!==roomNow){ if(r&&!roomNow){ roomPrevYaw=qvT; roomFov0=camera.fov; } if(r) qvT=r.yaw; else qvT=roomPrevYaw; roomNow=r; }
+  const fv=r?72:roomFov0; if(Math.abs(camera.fov-fv)>.05){ camera.fov+=(fv-camera.fov)*Math.min(1,dt*4); camera.updateProjectionMatrix(); }
+  if(!r) return false; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
+  const c=r.cam(), t=r.at(), y0=gh(c[0],c[2]), k=1-Math.pow(.002,dt);
+  camPos.lerp(v3.set(c[0],y0+c[1],c[2]),k); look.lerp(v3.set(t[0]*.8+player.pos.x*.2,y0+t[1],t[2]*.7+player.pos.z*.3),k); fadeOccluders(); return true; }
+function quarterCam(dt){ if(!player.g.visible) player.g.visible=true; if(roomCam(dt)) return; let d=qvT-qvYaw; qvYaw+=d*Math.min(1,dt*5); camYaw=qvYaw;
   const inS=(typeof inShed==='function')&&inShed(player.pos.x,player.pos.z), D=inS?Math.min(qvD,6.5):qvD, P=inS?Math.max(qvP,.6):qvP;
   v3.set(player.pos.x+Math.sin(qvYaw)*Math.cos(P)*D, player.pos.y+1+Math.sin(P)*D, player.pos.z+Math.cos(qvYaw)*Math.cos(P)*D);
   const k=1-Math.pow(.003,dt); camPos.lerp(v3,k); look.lerp(v3.set(player.pos.x,player.pos.y+1.3,player.pos.z),k); fadeOccluders(); }
@@ -1281,7 +1290,7 @@ function boxPush(dt,moving){
   /* 끼임 탈출: 움직이려 하는데 1.5초 동안 거의 못 움직이면 가까운 빈 곳으로 옮긴다 */
   if(moving){ stuckT+=dt; if(stuckT>1.5){ const mv=Math.hypot(player.pos.x-stuckP.x,player.pos.z-stuckP.z); if(mv<.12&&boxHit(player.pos.x,player.pos.z,py)) unstick(); stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
   else { stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
-function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=player.pos.x+Math.cos(a/16*6.283)*r, z=player.pos.z+Math.sin(a/16*6.283)*r, y=floorY(x,z);
+function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=player.pos.x+Math.cos(a/16*6.283)*r, z=player.pos.z+Math.sin(a/16*6.283)*r, y=floorY(x,z); if(typeof inShed==='function'&&inShed(x,z)!==inShed(player.pos.x,player.pos.z)) continue;
     if(y===null||y===undefined||Math.abs(y-player.pos.y)>1.2) continue; if(typeof groundAt==='function'&&groundAt(x,z)===null) continue; if(!boxHit(x,z,y)){ player.pos.set(x,y,z); return; } } }
 
 
