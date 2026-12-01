@@ -263,6 +263,14 @@ body.cine #sub{bottom:calc(11vh + 16px)}
  .book .page{padding:12px;min-height:0}
 }
 #prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
+<style>
+#mmap{position:fixed;right:14px;top:100px;width:150px;height:150px;border-radius:50%;z-index:6;cursor:pointer;
+ background:rgba(14,18,22,.72);box-shadow:0 0 0 2px rgba(226,178,87,.75),0 4px 16px rgba(0,0,0,.45)}
+#mmapBig{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,8,10,.72)}
+#mmapBig canvas{max-width:94vw;max-height:84vh;border-radius:14px;box-shadow:0 0 0 2px rgba(226,178,87,.8),0 10px 40px rgba(0,0,0,.6);background:#141a1f}
+#mmapBig .cap{position:absolute;bottom:4vh;left:0;right:0;text-align:center;color:#e8dcc0;font:600 14px/1.4 var(--body,sans-serif)}
+@media (max-width:760px),(pointer:coarse){#mmap{width:104px;height:104px}}
+</style>
 </head>
 <body>
 <canvas id="gl" tabindex="0" aria-label="3D事故现场"></canvas>
@@ -278,7 +286,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
   <a class="btnlink ghost ib" href="index.zh.html" aria-label="案件列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="bl">列表</span></a>
   <button class="ghost ib" id="bHint" type="button" aria-label="提示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="bl">提示</span></button>
   <button class="ghost ib" id="bNote" type="button" aria-label="笔记本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="bl">笔记本</span></button>
-  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="切换视角"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bl">第一人称</span></button>
+  <button class="ghost ib" id="bView" type="button" aria-pressed="false" aria-label="切换视角"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="bl">俯视</span></button>
   <button class="ghost ib" id="bHelp" type="button" aria-label="操作方法"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span class="bl">操作方法</span></button>
   <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="声音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span class="bl">声音</span></button>
 </div>
@@ -767,12 +775,13 @@ function carriage(c,burnt){ const g=new T.Group(), m=burnt?mChar:M(c,{roughness:
   } else { box(2.2,1.7,5,m,0,1.85,0,g); box(2.4,.14,5.2,M(0x2c2a28),0,2.78,0,g); for(const x of[-1.11,1.11])for(let i=0;i<4;i++) box(.04,.6,.75,M(0x1a2228,{metalness:.6,roughness:.2}),x,2.1,-1.8+i*1.2,g); box(2.24,.1,5.02,M(0xd8b24a),0,1.5,0,g); box(2.1,.2,5.2,mIron,0,.9,0,g); }
   for(const z of[-1.6,1.6])for(const s of[-1,1]){ const w=wheelS(.45); w.position.set(s*.72,.45,z); g.add(w);} return g; }
 /* 잔해 배치 */
+function tailLamps(z){ const lm=new T.MeshStandardMaterial({color:0xff4030,emissive:0xff2a14,emissiveIntensity:2.4}); for(const x of[-.75,.75]){ box(.18,.26,.12,M(0x1c1c1c),x,2.05,z,scene); box(.13,.13,.04,lm,x,2.08,z-.07,scene); } const pl=new T.PointLight(0xff4a30,.8,5); pl.position.set(0,2,z-.6); scene.add(pl); }
 const lead = loco({len:2.5,r:.58,by:1.72,ch:1.8,domeZ:.15,color:0x24503a,wheel:0x7a2a22,missingFront:true,axles:[{z:1.05,r:.5},{z:-.68,r:.8,drive:true}]}); lead.position.set(1.7,-.25,20.5); lead.rotation.set(.1,.5,.38); scene.add(lead); col(1.7,20.5,2.4); col(2.6,22.4,1.6); col(.8,18.6,1.8);
 const second = loco({len:3.3,r:.62,by:1.8,ch:1.7,domeZ:.45,color:0x1f3d5c,wheel:0x23492e,axles:[{z:1.5,r:.5},{z:.05,r:.86,drive:true},{z:-1.25,r:.5}]}); second.position.set(.5,.95,13.8); second.rotation.set(-.24,-.12,-.08); scene.add(second); col(.5,13.8,2.3); col(.4,16,1.8); col(.6,11.4,1.9);
 { const t1=tender(0x24503a); t1.position.set(.1,.35,17.2); t1.rotation.set(.12,.8,-.5); scene.add(t1); const t2=tender(0x1f3d5c); t2.position.set(.5,.55,10.3); t2.rotation.set(-.12,-.22,.16); scene.add(t2);
   for(let i=0;i<26;i++) mesh(new T.DodecahedronGeometry(rr(.07,.15),0),M(0x25262a,{roughness:.9,flatShading:true}),rr(-2.6,-.4),.08,rr(16,19.5),scene).rotation.set(rr(0,3),rr(0,3),0); }
 [[.9,1.5,8.2,.3,.5,.5],[-1.6,.5,4.6,-.1,-.7,-.3],[1.3,2.1,3.2,.5,1.1,.2],[.2,.2,-1.5,0,.25,.12],[1.7,.9,-5.4,-.12,-.2,.05]].forEach(([x,y,z,a,b,c])=>{ const g=carriage(0,true); g.position.set(x,y,z); g.rotation.set(a,b,c); scene.add(g); col(x,z,2.1); col(x+Math.sin(b)*1.8,z+Math.cos(b)*1.8,1.5); col(x-Math.sin(b)*1.8,z-Math.cos(b)*1.8,1.5); });
-for(let i=0;i<11;i++){ const z=-16.5-i*5.5, g=carriage([0x2f5a3c,0x7a2f28,0x2c4a6e][i%3]); g.position.set(0,0,z); if(i===0) g.rotation.set(0,.06,.05); scene.add(g); col(0,z,1.6); col(0,z+1.9,1.5); col(0,z-1.9,1.5); }
+for(let i=0;i<6;i++){ const z=-16.5-i*5.5, g=carriage([0x2f5a3c,0x7a2f28,0x2c4a6e][i%3]); g.position.set(0,0,z); if(i===0) g.rotation.set(0,.06,.05); scene.add(g); col(0,z,1.6); col(0,z+1.9,1.5); col(0,z-1.9,1.5); if(i===5) tailLamps(z-2.62); }
 for(let i=0;i<40;i++){ const b=box(rr(.2,1.4),rr(.08,.3),rr(.1,.5),rnd()<.6?mChar:mWood,rr(-6,6),.1,rr(-6,24),scene); b.rotation.set(rr(-.2,.2),rr(0,6),rr(-.2,.2)); b.position.y=gh(b.position.x,b.position.z)+.1; }
 /* 증거: 차축 조각 */
 function fracTex(){ const N=1024, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'), R=N/2, S=R/.14;
@@ -1137,7 +1146,7 @@ $('bSnd').onclick = ()=>{ soundOn=!soundOn; if(master) master.gain.value=soundOn
 
 /* ================= 루프 ================= */
 /* ===== 탭해서 이동: 길 찾기 격자 ===== */
-const QV=true;
+let QV=true;
 const NAV={x0:-30,z0:-90,cs:.4,nx:Math.ceil((30-(-30))/.4),nz:Math.ceil((90-(-90))/.4),w:null,dirty:true};
 function navBuild(){ const N=NAV; N.w=new Uint8Array(N.nx*N.nz);
   for(let j=0;j<N.nz;j++) for(let i=0;i<N.nx;i++){ const x=N.x0+(i+.5)*N.cs, z=N.z0+(j+.5)*N.cs; let ok=1;
@@ -1267,7 +1276,12 @@ function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=play
 
 
 let fp=false, joyMode=false;
-function toggleView(){ fp=!fp; if(!fp){ player.g.visible=true; camYaw=player.yaw+Math.PI; } camPitch=.2; const b=$('bView'); if(b){ b.querySelector('.bl').textContent=fp?'第三人称':'第一人称'; b.setAttribute('aria-pressed',fp); } }
+function toggleView(){ const m=fp?0:(QV?1:2); /* 0 쿼터뷰, 1 등 뒤, 2 1인칭 */
+  if(m===0){ fp=false; QV=true; player.g.visible=true; qvT=qvYaw=camYaw; }
+  else if(m===1){ fp=false; QV=false; player.g.visible=true; camYaw=player.yaw+Math.PI; camPitch=.2; try{ PATH=null; tapMark.visible=false; }catch(e){} }
+  else { fp=true; camPitch=.2; }
+  const name=m===0?'俯视':m===1?'背后':'第一人称', b=$('bView'); if(b){ b.querySelector('.bl').textContent=name; b.setAttribute('aria-pressed',m!==0); }
+  try{ sub(m===0?'视角：斜俯视（从斜上方）':m===1?'视角：背后镜头（用 A·D 转身，画面随之转动）':'视角：第一人称','调查员'); }catch(e){} }
 $('bView').onclick=()=>{ toggleView(); $('gl').focus(); };
 /* 카메라 가림 방지: 머리에서 카메라까지 사이에 물체가 있으면 그 앞으로 당긴다 */
 const _rc=new T.Raycaster(), _hd=new T.Vector3(), _dir=new T.Vector3(); let occl=null, occT=0, occK=1, occTgt=1;
@@ -1343,7 +1357,7 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
     s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);
     const d=Math.hypot(player.pos.x-s.x,player.pos.z-s.z); if(vis&&!isDone&&d<best){ best=d; near=s; }
     v3.set(s.x,s.g.position.y+3.0,s.z).project(camera); const show0=vis&&!isDone&&started&&!cine&&!insp&&v3.z<1&&d<(isDone?10:34)&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05; let show=show0;
-    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
+    if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick','mmap'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
       if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`搜查中<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
@@ -1356,6 +1370,59 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   eg.setAttribute('color',new T.Float32BufferAttribute(ec,3)); sc.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,fog:false})));
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
+</script>
+<script>
+(function(){
+  const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);
+  const ctx=cv.getContext('2d'); let big=null, lastT=0, B=null;
+  const heading=()=> (typeof fp!=='undefined'&&fp)? player.yaw+Math.PI : camYaw;
+  function bounds(){ if(B) return B; let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; const add=(x,z)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);};
+    for(const s of spots) add(s.x,s.z); add(player.pos.x,player.pos.z); B={x0:x0-6,x1:x1+6,z0:z0-6,z1:z1+6}; return B; }
+  function draw(g,W,H,cx,cz,scale,clipR,labels){
+    const c=heading(), Fx=-Math.sin(c), Fz=-Math.cos(c), Rx=Math.cos(c), Rz=-Math.sin(c), ox=W/2, oy=H/2;
+    const P=(x,z)=>{ const dx=x-cx, dz=z-cz; return [ox+(dx*Rx+dz*Rz)*scale, oy-(dx*Fx+dz*Fz)*scale]; };
+    g.clearRect(0,0,W,H); g.save();
+    if(clipR){ g.beginPath(); g.arc(ox,oy,clipR,0,7); g.clip(); g.fillStyle='rgba(14,18,22,.72)'; g.fill(); }
+    g.fillStyle='rgba(170,180,186,.38)';
+    for(const k of colliders){ if(k.r>=6) continue; const [sx,sy]=P(k.x,k.z); const r=Math.max(1.2,k.r*scale); if(sx<-r||sy<-r||sx>W+r||sy>H+r) continue; g.beginPath(); g.arc(sx,sy,r,0,7); g.fill(); }
+    const t=performance.now()/1000; g.font=(labels?'600 13px ':'600 10px ')+getComputedStyle(document.body).fontFamily; g.textAlign='center';
+    const live=[]; for(const s of spots){ let v=false,d=false; try{ v=s.o.show(); d=s.o.done(); }catch(e){} if(v) live.push([s,d]); }
+    for(const [s,d] of live){ if(!d) continue; const [sx,sy]=P(s.x,s.z); g.fillStyle='rgba(150,160,150,.55)'; g.beginPath(); g.arc(sx,sy,labels?4:2.5,0,7); g.fill(); }
+    const placed=[]; for(const [s,d] of live){ if(d) continue; let [sx,sy]=P(s.x,s.z); let edge=false;
+      if(clipR){ const dx=sx-ox, dy=sy-oy, L=Math.hypot(dx,dy); if(L>clipR-7){ sx=ox+dx/L*(clipR-7); sy=oy+dy/L*(clipR-7); edge=true; } }
+      const pr=(labels?6:4)+Math.sin(t*4+s.x)*1.2; g.fillStyle='#e2b257'; g.strokeStyle='rgba(0,0,0,.7)'; g.lineWidth=1.5;
+      g.beginPath(); if(edge){ g.arc(sx,sy,3,0,7); } else g.arc(sx,sy,pr,0,7); g.fill(); g.stroke();
+      if(labels){ const tx=s.o.t, w=g.measureText(tx).width+6, h=16; let ok=null;
+        for(const [dx,dy] of [[0,-11],[0,22],[w/2+10,5],[-w/2-10,5],[0,-27],[0,38]]){ const r=[sx+dx-w/2,sy+dy-h+4,w,h]; if(!placed.some(q=>r[0]<q[0]+q[2]&&q[0]<r[0]+r[2]&&r[1]<q[1]+q[3]&&q[1]<r[1]+r[3])){ ok=[dx,dy,r]; break; } }
+        if(!ok){ const r=[sx-w/2,sy-11-h+4,w,h]; ok=[0,-11,r]; } placed.push(ok[2]);
+        g.lineWidth=3.5; g.strokeStyle='rgba(10,12,14,.9)'; g.strokeText(tx,sx+ok[0],sy+ok[1]); g.fillStyle='#f3e6c4'; g.fillText(tx,sx+ok[0],sy+ok[1]); } }
+    // 主角
+    const [px,py]=P(player.pos.x,player.pos.z), fx=Math.sin(player.yaw), fz=Math.cos(player.yaw), a=Math.atan2((fx*Rx+fz*Rz),(fx*Fx+fz*Fz));
+    g.translate(px,py); g.rotate(a); g.fillStyle='#7fd3ff'; g.strokeStyle='#08121a'; g.lineWidth=1.5; const k=labels?1.6:1;
+    g.beginPath(); g.moveTo(0,-8*k); g.lineTo(5.5*k,6*k); g.lineTo(0,3*k); g.lineTo(-5.5*k,6*k); g.closePath(); g.fill(); g.stroke(); g.restore();
+    if(clipR){ g.save(); g.strokeStyle='rgba(226,178,87,.35)'; g.setLineDash([2,3]); g.beginPath(); g.arc(ox,oy,clipR*.5,0,7); g.stroke(); g.restore(); }
+  }
+  function openBig(){ if(big) return closeBig(); big=document.createElement('div'); big.id='mmapBig';
+    const W=Math.min(innerWidth*.94,900), H=Math.min(innerHeight*.84,700), c2=document.createElement('canvas'), dpr=Math.min(2,devicePixelRatio||1);
+    c2.width=W*dpr; c2.height=H*dpr; c2.style.width=W+'px'; c2.style.height=H+'px'; big.appendChild(c2);
+    const cap=document.createElement('div'); cap.className='cap'; cap.textContent='金色圆点：尚未调查的地点 · 蓝色箭头：你 · 关闭：按 M 或点击任意处'; big.appendChild(cap);
+    big.onclick=closeBig; document.body.appendChild(big); big._c=c2; big._dpr=dpr; big._W=W; big._H=H; }
+  function closeBig(){ if(big){ big.remove(); big=null; } try{ $('gl').focus(); }catch(e){} }
+  window.toggleMap=openBig;
+  cv.addEventListener('click',e=>{ e.stopPropagation(); openBig(); }); cv.addEventListener('pointerdown',e=>e.stopPropagation());
+  addEventListener('keydown',e=>{ if(e.code==='KeyM'&&e.target.tagName!=='INPUT'&&(big||($('modal').hidden&&!cine&&started))){ openBig(); e.preventDefault(); } else if(big&&e.code==='Escape') closeBig(); });
+  function frame(now){ requestAnimationFrame(frame);
+    const on=typeof started!=='undefined'&&started&&!cine&&!insp&&$('top')&&!$('top').hidden; cv.hidden=!on; if(!on){ if(big) closeBig(); return; }
+    if(now-lastT<90) return; lastT=now;
+    const br=$('btns')&&!$('btns').hidden?$('btns').getBoundingClientRect():null; const sz=cv.clientWidth; if(br&&br.width) { cv.style.top=(br.bottom+10)+'px'; }
+    const dpr=Math.min(2,devicePixelRatio||1); if(cv.width!==sz*dpr){ cv.width=sz*dpr; cv.height=sz*dpr; }
+    ctx.setTransform(dpr,0,0,dpr,0,0); draw(ctx,sz,sz,player.pos.x,player.pos.z,sz/56,sz/2-1,false);
+    if(big){ const b=bounds(), c=big._c, g=c.getContext('2d'); g.setTransform(big._dpr,0,0,big._dpr,0,0);
+      const cx=(b.x0+b.x1)/2, cz=(b.z0+b.z1)/2, R=Math.hypot(b.x1-b.x0,b.z1-b.z0)/2; const sc=Math.min(big._W,big._H)/(2*R);
+      g.fillStyle='#141a1f'; g.fillRect(0,0,big._W,big._H); draw(g,big._W,big._H,cx,cz,sc,0,true); }
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
