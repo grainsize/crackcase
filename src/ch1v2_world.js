@@ -1,5 +1,5 @@
 /* ===== 방탈출 소품: 증거 창고, 운행표, 공구함, 잔해 더미, 서류함, 보고 상자, 회전 굽힘 모형 ===== */
-const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>18&&x<24&&z>-46&&z<-41, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
+const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>OFX-3&&x<OFX+3&&z>OFZ-2.5&&z<OFZ+2.5, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
 let shedLamp=null;
 const mPlank=new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=256; const x=c.getContext('2d'); x.fillStyle='#6a4e33'; x.fillRect(0,0,256,256);
   for(let i=0;i<8;i++){ x.fillStyle=`rgba(${rnd()<.5?30:120},${rnd()<.5?20:80},10,.25)`; x.fillRect(i*32,0,32,256); x.fillStyle='rgba(20,12,6,.7)'; x.fillRect(i*32,0,2,256); }
@@ -68,7 +68,7 @@ const tableTex=(()=>{ const c=document.createElement('canvas'); c.width=384; c.h
 const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=340; const x=c.getContext('2d'); x.fillStyle='#e8dcbd'; x.fillRect(0,0,256,340); x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 26px serif'; x.fillText('ALMANACH',128,44); x.font='20px serif'; x.fillText('1842 · MAI',128,76);
   x.font='17px serif'; [['7','4 h 30','19 h 21'],['8','4 h 29','19 h 23'],['9','4 h 27','19 h 24']].forEach((r,i)=>{ x.fillText(r[0]+' mai   ☀ '+r[1]+'   ☾ '+r[2],128,130+i*40); }); x.strokeStyle='#8a2418'; x.lineWidth=3; x.strokeRect(14,150,228,30);
   const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
-{ const g=new T.Group(), H=3; g.position.set(21,gh(21,-43.5),-43.5); scene.add(g);
+{ const g=new T.Group(), H=3; g.position.set(OFX,gh(OFX,OFZ),OFZ); scene.add(g);
   box(.22,H,5,mStone,3,H/2,0,g); box(6,H,.22,mStone,0,H/2,2.5,g); box(6,H,.22,mStone,0,H/2,-2.5,g);
   for(const sz of[-1,1]) box(.22,H,1.8,mStone,-3,H/2,sz*1.6,g); box(.22,.6,1.4,mStone,-3,H-.3,0,g);
   box(6.1,.04,5.1,M(0x6a5a48,{roughness:.9}),0,.02,0,g).userData.nocol=true;
@@ -80,7 +80,7 @@ const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.hei
   officeRoof.position.set(0,H,0); g.add(officeRoof); for(const s2 of[-1,1]){ const r2=box(6.8,.14,3.1,M(0x5a3a2c,{roughness:.9}),0,.7,s2*1.35,officeRoof); r2.rotation.x=s2*.42; }
   officeDoor.position.set(-3,0,-.7); officeDoor.userData.nocol=true; g.add(officeDoor); box(.08,2.35,1.4,mPlank,0,1.17,.7,officeDoor); box(.1,.12,1.3,mTrim,0,.5,.7,officeDoor); box(.1,.12,1.3,mTrim,0,1.9,.7,officeDoor);
   const lk=new T.Group(); lk.position.set(-.08,1.15,1.2); officeDoor.add(lk); box(.06,.2,.16,mBrass,0,0,0,lk); for(let i=0;i<3;i++){ const w=cyl(.022,.022,.03,mIron,-.03,.0,-.04+i*.04,lk,8); w.rotation.z=Math.PI/2; } officeDoor.userData.lock=lk;
-  for(const z of[-44.1,-43.5,-42.9]){ const c={x:18,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
+  for(const z of[OFZ-.6,OFZ,OFZ+.6]){ const c={x:OFX-3,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
   const il=new T.PointLight(0xffd9a0,.9,9,2); il.position.set(.5,2.4,0); g.add(il);
   /* 책상과 장부 */ box(1.7,.08,.85,mWood,1.2,.9,1.6,g); for(const a of[-.75,.75])for(const b of[-.35,.35]) box(.07,.9,.07,mWood,1.2+a,.45,1.6+b,g);
   box(.42,.07,.3,M(0x5a2a1a),1.0,.98,1.55,g); box(.4,.02,.28,M(0xe9dcc0),1.0,1.02,1.55,g); cyl(.03,.03,.1,M(0x1a1a1a),1.5,1.0,1.75,g,8);

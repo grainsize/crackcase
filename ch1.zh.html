@@ -374,7 +374,7 @@ const STAGES = [
  ['board', ()=>flags.board&&flags.alm, '查明出事的是哪趟列车。需要时刻表和日落时间。',
    ['时刻表在出发点的告示板上，日落时间在站务室墙上的日历上。','从日历上的日落时间减去两小时，找出那时由两台机车（●●）牵引出发的列车。']],
  ['office', ()=>flags.office, '打开站务室的门。锁的密码是事故列车的车次。',
-   ['站务室是起点右后方一座石砌的小房子。','5月8日日落时间是19点23分。大约两小时前由两台机车牵引出发的，是17点30分的列车，车次527。']],
+   ['站务室就在时刻表告示牌正后方的小石屋。沿着 BUREAU DE GARE 路标走，或打开地图（M）查看。','5月8日日落时间是19点23分。大约两小时前由两台机车牵引出发的，是17点30分的列车，车次527。']],
  ['safe', ()=>flags.safe, '打开站务室的保险箱。贴在保险箱上的便条会告诉你密码。',
    [()=>ENG()?'在账簿里找出领头机车的行驶里程和车轮直径。车轮转一圈前进一个周长（π×直径）。':'在账簿中找到领头机车的行驶距离和车轮直径，再在墙上的换算表中读出两者交汇的格子。',
     ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000圈。以万为单位四舍五入得637。':'Matthieu-Murray号：30,000 km，车轮1.5 m。换算表里那一格是637万圈，保险箱密码是637。']],
@@ -694,8 +694,9 @@ function gh(x,z){ const ax=Math.abs(x); let h = ax>10 ? Math.min(7.5,(ax-10)*0.6
   const m = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors:true, roughness:1})); m.receiveShadow=true; scene.add(m); }
 const fallbackTrees = new T.Group();
 /* 풀, 나무 */
+const OFX=6.6, OFZ=-41.8;
 { const n=5200, im=new T.InstancedMesh(new T.ConeGeometry(.035,.26,3), M(0x6f9040), n), d=new T.Object3D(), c=new T.Color();
-  for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
+  for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); if((x>OFX-3.4&&x<OFX+3.4&&z>OFZ-2.9&&z<OFZ+2.9)||(x>1.6&&x<3.4&&z>OFZ-.8&&z<-30.5)) d.scale.set(0,0,0); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
   im.receiveShadow=true; scene.add(im);
   const nt=90, tr=new T.InstancedMesh(new T.CylinderGeometry(.18,.28,3,6), M(0x4a3626), nt), lf=new T.InstancedMesh(new T.IcosahedronGeometry(1.6,0), M(0x4f7d3a,{flatShading:true}), nt*3);
   for(let i=0;i<nt;i++){ const s=rnd()<.5?-1:1, x=s*rr(17,40), z=rr(-82,82), y=gh(x,z), k=rr(.8,1.7); d.rotation.set(0,rr(0,6),0); d.scale.set(k,k,k); d.position.set(x,y+1.5*k,z); d.updateMatrix(); tr.setMatrixAt(i,d.matrix);
@@ -809,7 +810,7 @@ function tent(x,z,ry){ const g=new T.Group(); for(const a of[-1.8,1.8])for(const
 const tLog=tent(11.2,-22,-Math.PI/2), tRep=tent(11.2,-31,-Math.PI/2), tLab=tent(-11,-18.5,Math.PI/2);
 box(.3,.05,.4,M(0xf3ead2),-.4,1.02,-.6,tLog); box(.3,.08,.4,M(0x6e2a22),.3,1.03,-.6,tLog); box(.5,.03,.7,M(0xf3ead2),0,1.0,-.6,tRep);
 /* ===== 방탈출 소품: 증거 창고, 운행표, 공구함, 잔해 더미, 서류함, 보고 상자, 회전 굽힘 모형 ===== */
-const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>18&&x<24&&z>-46&&z<-41, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
+const inShed1=(x,z)=>x>-10&&x<-3&&z>-9&&z<-3, inOffice=(x,z)=>x>OFX-3&&x<OFX+3&&z>OFZ-2.5&&z<OFZ+2.5, inShed=(x,z)=>inShed1(x,z)||inOffice(x,z);
 let shedLamp=null;
 const mPlank=new T.MeshStandardMaterial({map:(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=256; const x=c.getContext('2d'); x.fillStyle='#6a4e33'; x.fillRect(0,0,256,256);
   for(let i=0;i<8;i++){ x.fillStyle=`rgba(${rnd()<.5?30:120},${rnd()<.5?20:80},10,.25)`; x.fillRect(i*32,0,32,256); x.fillStyle='rgba(20,12,6,.7)'; x.fillRect(i*32,0,2,256); }
@@ -878,7 +879,7 @@ const tableTex=(()=>{ const c=document.createElement('canvas'); c.width=384; c.h
 const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=340; const x=c.getContext('2d'); x.fillStyle='#e8dcbd'; x.fillRect(0,0,256,340); x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 26px serif'; x.fillText('ALMANACH',128,44); x.font='20px serif'; x.fillText('1842 · MAI',128,76);
   x.font='17px serif'; [['7','4 h 30','19 h 21'],['8','4 h 29','19 h 23'],['9','4 h 27','19 h 24']].forEach((r,i)=>{ x.fillText(r[0]+' mai   ☀ '+r[1]+'   ☾ '+r[2],128,130+i*40); }); x.strokeStyle='#8a2418'; x.lineWidth=3; x.strokeRect(14,150,228,30);
   const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
-{ const g=new T.Group(), H=3; g.position.set(21,gh(21,-43.5),-43.5); scene.add(g);
+{ const g=new T.Group(), H=3; g.position.set(OFX,gh(OFX,OFZ),OFZ); scene.add(g);
   box(.22,H,5,mStone,3,H/2,0,g); box(6,H,.22,mStone,0,H/2,2.5,g); box(6,H,.22,mStone,0,H/2,-2.5,g);
   for(const sz of[-1,1]) box(.22,H,1.8,mStone,-3,H/2,sz*1.6,g); box(.22,.6,1.4,mStone,-3,H-.3,0,g);
   box(6.1,.04,5.1,M(0x6a5a48,{roughness:.9}),0,.02,0,g).userData.nocol=true;
@@ -890,7 +891,7 @@ const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.hei
   officeRoof.position.set(0,H,0); g.add(officeRoof); for(const s2 of[-1,1]){ const r2=box(6.8,.14,3.1,M(0x5a3a2c,{roughness:.9}),0,.7,s2*1.35,officeRoof); r2.rotation.x=s2*.42; }
   officeDoor.position.set(-3,0,-.7); officeDoor.userData.nocol=true; g.add(officeDoor); box(.08,2.35,1.4,mPlank,0,1.17,.7,officeDoor); box(.1,.12,1.3,mTrim,0,.5,.7,officeDoor); box(.1,.12,1.3,mTrim,0,1.9,.7,officeDoor);
   const lk=new T.Group(); lk.position.set(-.08,1.15,1.2); officeDoor.add(lk); box(.06,.2,.16,mBrass,0,0,0,lk); for(let i=0;i<3;i++){ const w=cyl(.022,.022,.03,mIron,-.03,.0,-.04+i*.04,lk,8); w.rotation.z=Math.PI/2; } officeDoor.userData.lock=lk;
-  for(const z of[-44.1,-43.5,-42.9]){ const c={x:18,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
+  for(const z of[OFZ-.6,OFZ,OFZ+.6]){ const c={x:OFX-3,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
   const il=new T.PointLight(0xffd9a0,.9,9,2); il.position.set(.5,2.4,0); g.add(il);
   /* 책상과 장부 */ box(1.7,.08,.85,mWood,1.2,.9,1.6,g); for(const a of[-.75,.75])for(const b of[-.35,.35]) box(.07,.9,.07,mWood,1.2+a,.45,1.6+b,g);
   box(.42,.07,.3,M(0x5a2a1a),1.0,.98,1.55,g); box(.4,.02,.28,M(0xe9dcc0),1.0,1.02,1.55,g); cyl(.03,.03,.1,M(0x1a1a1a),1.5,1.0,1.75,g,8);
@@ -899,6 +900,15 @@ const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.hei
   /* 벽걸이 램프 */ officeLamp.position.set(-2,1.65,2.25); g.add(officeLamp); cyl(.09,.11,.04,mBrass,0,0,0,officeLamp,10); cyl(.07,.07,.2,M(0xd9e4e8,{transparent:true,opacity:.55,roughness:.1}),0,.12,0,officeLamp,10); cyl(.05,.09,.05,mBrass,0,.25,0,officeLamp,10); mesh(new T.TorusGeometry(.05,.01,6,10),mIron,0,.32,0,officeLamp);
   box(.04,.04,.2,mIron,0,.4,.1,officeLamp);
   /* 기관차 명판 */ const pl=new T.Mesh(new T.PlaneGeometry(.7,.35),new T.MeshStandardMaterial({color:0x8a6a2a,metalness:.7,roughness:.35})); pl.position.set(2.88,1.7,.9); pl.rotation.y=-Math.PI/2; g.add(pl); }
+/* 역무실로 가는 길과 이정표 */
+{ const mPath=M(0x8f8166,{roughness:1}); const p1=new T.Mesh(new T.PlaneGeometry(1.5,(-30.6)-(OFZ-.8)),mPath); p1.rotation.x=-Math.PI/2; p1.position.set(2.5,.03,((-30.6)+(OFZ-.8))/2); p1.receiveShadow=true; p1.userData.nocol=true; scene.add(p1);
+  const p2=new T.Mesh(new T.PlaneGeometry(1.4,1.5),mPath); p2.rotation.x=-Math.PI/2; p2.position.set(3.1,.031,OFZ); p2.userData.nocol=true; scene.add(p2);
+  const sg=new T.Group(); sg.position.set(2.2,0,-31.2); scene.add(sg); cyl(.07,.08,2.3,mWood,0,1.15,0,sg,8);
+  const arrowTex=(flip)=>{ const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d'); x.save(); if(flip){ x.translate(512,0); x.scale(-1,1); }
+    x.fillStyle='#3a2a1c'; x.beginPath(); x.moveTo(8,14); x.lineTo(420,14); x.lineTo(500,64); x.lineTo(420,114); x.lineTo(8,114); x.closePath(); x.fill(); x.fillStyle='#e6d6b0'; x.beginPath(); x.moveTo(18,24); x.lineTo(414,24); x.lineTo(484,64); x.lineTo(414,104); x.lineTo(18,104); x.closePath(); x.fill(); x.restore();
+    x.fillStyle='#2a1d12'; x.font='bold 46px serif'; x.textAlign='center'; x.fillText('BUREAU DE GARE',flip?272:240,80); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; };
+  for(const [ry,fl] of [[Math.PI/2,false],[-Math.PI/2,true]]){ const m=new T.Mesh(new T.PlaneGeometry(1.7,.42),new T.MeshStandardMaterial({map:arrowTex(fl),transparent:true,alphaTest:.5,roughness:.9})); m.rotation.y=ry; m.position.set(ry>0?.05:-.05,1.95,-.5); m.userData.nocol=true; sg.add(m); }
+  col(2.2,-31.2,.15); }
 let officeOpenT=-1;
 function openOffice(){ officeOpenT=0; officeDoorCols.forEach(c=>{ const i=colliders.indexOf(c); if(i>=0) colliders.splice(i,1); }); officeDoor.userData.lock.visible=false; try{ NAV.dirty=true; }catch(e){} blip(240,.5,'sawtooth',.08); }
 { const g=new T.Group(); box(.7,.12,.5,mIron,0,.06,0,g); for(const s of[-1,1]) cyl(.04,.04,1.8,mIron,s*.25,.95,0,g,8); box(.7,.12,.3,mIron,0,1.85,0,g); box(.6,.1,.25,mIron,0,1.2,0,g); cyl(.035,.035,.5,M(0x9aa0a6,{metalness:.9,roughness:.3}),0,.9,0,g,8); const h=mesh(new T.TorusGeometry(.22,.025,6,16),mBrass,.45,1.85,0,g); h.rotation.y=Math.PI/2; g.position.set(-10,0,-16.6); scene.add(g); col(-10,-16.6,.6);
@@ -1027,14 +1037,14 @@ const OBJS=[
     ['受伤的乘客','那仓库连窗户都没有，里头肯定漆黑一片。点火的东西大概在司机的工具箱里。司机们总把工具箱的号码设成发车时刻。',300]],
     ()=>{ flags.witness=true; hud(); sub('两台机车，日落前两小时。把时刻表和日落时间对一对。','调查员'); }); }},
  {id:'board', t:'运行时刻表', who:'出发点告示板', verb:'阅读', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
- {id:'alm', t:'日历', who:'站务室墙上的日历', verb:'阅读', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
- {id:'odoor', t:'站务室门', who:'站务室门', verb:'解锁', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
+ {id:'alm', t:'日历', who:'站务室墙上的日历', verb:'阅读', pos:[OFX-3.8,OFZ-1.7], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
+ {id:'odoor', t:'站务室门', who:'站务室门', verb:'解锁', pos:[OFX-3.8,OFZ+0.1], show:()=>!flags.office, done:()=>flags.office,
   act(){ digitLock('站务室门','三位数字锁。门上夹着站长的便条：“密码设为肇事列车的车次。”',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('门开了。书桌、保险箱、墙上的纸张。','调查员'); }); }},
- {id:'olamp', t:'壁灯', who:'站务室壁灯', verb:'取下', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
+ {id:'olamp', t:'壁灯', who:'站务室壁灯', verb:'取下', pos:[OFX-1.7,OFZ+1.4], show:()=>flags.office, done:()=>flags.gotLamp,
   act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
- {id:'desk', t:'运行账簿', who:'站长办公桌', verb:'阅读', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
- {id:'conv', get t(){ return ENG()?'站长便条':'换算表'; }, who:'站务室墙壁', verb:'阅读', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
- {id:'safe', t:'保险箱', who:'站长保险箱', verb:'解锁', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
+ {id:'desk', t:'运行账簿', who:'站长办公桌', verb:'阅读', pos:[OFX+1.2,OFZ+0.9], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
+ {id:'conv', get t(){ return ENG()?'站长便条':'换算表'; }, who:'站务室墙壁', verb:'阅读', pos:[OFX-1.2,OFZ-1.6], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
+ {id:'safe', t:'保险箱', who:'站长保险箱', verb:'解锁', pos:[OFX+1.6,OFZ-1.5], show:()=>flags.office, done:()=>flags.safe,
   act(){ if(flags.safe) return say([['调查员','保险箱空了。',420]]);
     digitLock('站长保险箱','转盘上贴着一张便条：“密码：肇事列车领头机车的车轮至今转过的圈数。以万为单位，三位数。”',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
  {id:'toolbox', t:'工具箱', who:'机车工具箱', verb:'解锁', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
