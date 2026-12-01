@@ -1395,5 +1395,27 @@ hud(); tick();
   requestAnimationFrame(frame);
 })();
 </script>
+<script>
+(function(){
+  const KEY='mt-save-2';
+  const load=()=>{ try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); return v&&v.v===1?v:null; }catch(e){ return null; } };
+  const clear=()=>{ try{ localStorage.removeItem(KEY); }catch(e){} };
+  function save(){ if(!started||finished||cine) return; if(!inv.length&&!Object.keys(flags).length) return;
+    try{ localStorage.setItem(KEY,JSON.stringify({v:1,inv,flags,timeLeft,miss,hints,DIFF,hearIdx:0,pos:[player.pos.x,player.pos.y,player.pos.z],yaw:player.yaw,at:Date.now()})); }catch(e){} }
+  setInterval(()=>{ if(finished) clear(); else save(); },4000);
+  addEventListener('pagehide',()=>{ if(finished) clear(); else save(); });
+  const sv=load(), st=$('bStart'); if(!sv||!st) return;
+  const b=document.createElement('button'); b.type='button'; b.id='bResume';
+  b.textContent='Continue · time left '+fmt(sv.timeLeft)+(sv.DIFF==='e'?' · Engineer':' · Standard');
+  st.textContent='Start over'; st.classList.add('ghost'); st.parentNode.insertBefore(b,st);
+  const fresh=st.onclick; st.onclick=()=>{ clear(); fresh(); };
+  b.onclick=()=>{ DIFF=sv.DIFF==='e'?'e':'n'; fresh(); setTimeout(()=>{ try{ endCine(); }catch(e){}
+    inv.length=0; sv.inv.forEach(k=>inv.push(k)); Object.keys(flags).forEach(k=>delete flags[k]); Object.assign(flags,sv.flags);
+    timeLeft=sv.timeLeft; miss=sv.miss; hints=sv.hints; hearIdx=0;
+    try{ if(flags.toolbox){ openToolbox(); toolLid.userData.torch.visible=false; } if(flags.chest){ chestOpenT=0; chestLid.userData.lock.visible=false; } }catch(e){ console.warn('restore',e); }
+    try{ player.pos.set(sv.pos[0],sv.pos[1],sv.pos[2]); player.yaw=sv.yaw; }catch(e){}
+    try{ NAV.dirty=true; }catch(e){} try{ hud(); }catch(e){} try{ sub('Picking up the investigation where I left off.','Investigator'); }catch(e){} },60); };
+})();
+</script>
 </body>
 </html>
