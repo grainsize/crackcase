@@ -374,7 +374,7 @@ const STAGES = [
  ['board', ()=>flags.board&&flags.alm, '查明出事的是哪趟列车。需要时刻表和日落时间。',
    ['时刻表在出发点的告示板上，日落时间在站务室墙上的日历上。','从日历上的日落时间减去两小时，找出那时由两台机车（●●）牵引出发的列车。']],
  ['office', ()=>flags.office, '打开站务室的门。锁的密码是事故列车的车次。',
-   ['站务室在列车尾部再往前的小石屋：从时刻表告示牌沿铁轨向南走。沿着 BUREAU DE GARE 路标走，或打开地图（M）查看。','5月8日日落时间是19点23分。大约两小时前由两台机车牵引出发的，是17点30分的列车，车次527。']],
+   ['站务室就在时刻表告示牌对面、铁轨另一侧的小石屋。沿着 BUREAU DE GARE 路标走，或打开地图（M）查看。','5月8日日落时间是19点23分。大约两小时前由两台机车牵引出发的，是17点30分的列车，车次527。']],
  ['safe', ()=>flags.safe, '打开站务室的保险箱。贴在保险箱上的便条会告诉你密码。',
    [()=>ENG()?'在账簿里找出领头机车的行驶里程和车轮直径。车轮转一圈前进一个周长（π×直径）。':'在账簿中找到领头机车的行驶距离和车轮直径，再在墙上的换算表中读出两者交汇的格子。',
     ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000圈。以万为单位四舍五入得637。':'Matthieu-Murray号：30,000 km，车轮1.5 m。换算表里那一格是637万圈，保险箱密码是637。']],
@@ -684,8 +684,9 @@ Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:
 scene.add(sun, sun.target);
 
 /* 지형: 절개 구간. 가운데는 평지, 양쪽은 비탈 */
+const OFX=-6.9, OFZ=-31, offNear=(x,z,m)=>x>OFX-3-m&&x<OFX+3+m&&z>OFZ-2.5-m&&z<OFZ+2.5+m;
 function gh(x,z){ const ax=Math.abs(x); let h = ax>10 ? Math.min(7.5,(ax-10)*0.6) : 0;
-  if(ax>2.6) h += (Math.sin(x*1.3+z*.7)+Math.sin(z*.31-x*.5))*0.06*Math.min(1,(ax-2.6)); return h; }
+  if(ax>2.6) h += (Math.sin(x*1.3+z*.7)+Math.sin(z*.31-x*.5))*0.06*Math.min(1,(ax-2.6)); { const dx=Math.max(0,Math.abs(x-OFX)-3.7), dz=Math.max(0,Math.abs(z-OFZ)-3.2), d=Math.hypot(dx,dz); if(d<3.2){ const t=d/3.2; h*=t*t*(3-2*t); } } return h; }
 { const g = new T.PlaneGeometry(90,170,90,170); g.rotateX(-Math.PI/2); const p=g.attributes.position, col=[]; const c=new T.Color();
   for(let i=0;i<p.count;i++){ const x=p.getX(i), z=p.getZ(i), ax=Math.abs(x); p.setY(i, gh(x,z));
     if(ax<2.4) c.setHex(0x4a4038); else if(ax<10) c.setHex(0x5e4b34).lerp(new T.Color(0x4f6230), Math.min(1,(ax-2.4)/9)*rr(.3,.9)); else c.setHex(0x3c6126).lerp(new T.Color(0x5c7c30), rnd());
@@ -694,12 +695,11 @@ function gh(x,z){ const ax=Math.abs(x); let h = ax>10 ? Math.min(7.5,(ax-10)*0.6
   const m = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors:true, roughness:1})); m.receiveShadow=true; scene.add(m); }
 const fallbackTrees = new T.Group();
 /* 풀, 나무 */
-const OFX=7, OFZ=-51;
 { const n=5200, im=new T.InstancedMesh(new T.ConeGeometry(.035,.26,3), M(0x6f9040), n), d=new T.Object3D(), c=new T.Color();
-  for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); if((x>OFX-3.4&&x<OFX+3.4&&z>OFZ-2.9&&z<OFZ+2.9)||(x>1.6&&x<3.4&&z>OFZ-.8&&z<-30.5)) d.scale.set(0,0,0); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
+  for(let i=0;i<n;i++){ const s=rnd()<.5?-1:1, x=s*rr(4.5,28), z=rr(-80,80); d.position.set(x,gh(x,z)+.2,z); d.rotation.set(rr(-.3,.3),rr(0,6),rr(-.3,.3)); const k=rr(.6,1.7); d.scale.set(k,k*rr(.8,1.6),k); if(offNear(x,z,.4)) d.scale.set(0,0,0); d.updateMatrix(); im.setMatrixAt(i,d.matrix); im.setColorAt(i,c.setHSL(rr(.2,.3),rr(.4,.6),rr(.2,.34))); }
   im.receiveShadow=true; scene.add(im);
   const nt=90, tr=new T.InstancedMesh(new T.CylinderGeometry(.18,.28,3,6), M(0x4a3626), nt), lf=new T.InstancedMesh(new T.IcosahedronGeometry(1.6,0), M(0x4f7d3a,{flatShading:true}), nt*3);
-  for(let i=0;i<nt;i++){ const s=rnd()<.5?-1:1, x=s*rr(17,40), z=rr(-82,82), y=gh(x,z), k=rr(.8,1.7); d.rotation.set(0,rr(0,6),0); d.scale.set(k,k,k); d.position.set(x,y+1.5*k,z); d.updateMatrix(); tr.setMatrixAt(i,d.matrix);
+  for(let i=0;i<nt;i++){ const s=rnd()<.5?-1:1, x=s*rr(17,40), z=rr(-82,82), y=gh(x,z); let k=rr(.8,1.7); if(offNear(x,z,4)) k=0; d.rotation.set(0,rr(0,6),0); d.scale.set(k,k,k); d.position.set(x,y+1.5*k,z); d.updateMatrix(); tr.setMatrixAt(i,d.matrix);
     for(let j=0;j<3;j++){ d.position.set(x+rr(-.9,.9)*k,y+(3.2+j*.9)*k,z+rr(-.9,.9)*k); const q=k*rr(.7,1.1); d.scale.set(q,q*.85,q); d.rotation.set(rr(0,3),rr(0,3),0); d.updateMatrix(); lf.setMatrixAt(i*3+j,d.matrix); lf.setColorAt(i*3+j,c.setHSL(rr(.22,.3),rr(.35,.55),rr(.22,.36))); } }
   tr.castShadow=lf.castShadow=true; fallbackTrees.add(tr,lf); scene.add(fallbackTrees); }
 /* 선로 */
@@ -782,7 +782,7 @@ const second = loco({len:3.3,r:.62,by:1.8,ch:1.7,domeZ:.45,color:0x1f3d5c,wheel:
 { const t1=tender(0x24503a); t1.position.set(.1,.35,17.2); t1.rotation.set(.12,.8,-.5); scene.add(t1); const t2=tender(0x1f3d5c); t2.position.set(.5,.55,10.3); t2.rotation.set(-.12,-.22,.16); scene.add(t2);
   for(let i=0;i<26;i++) mesh(new T.DodecahedronGeometry(rr(.07,.15),0),M(0x25262a,{roughness:.9,flatShading:true}),rr(-2.6,-.4),.08,rr(16,19.5),scene).rotation.set(rr(0,3),rr(0,3),0); }
 [[.9,1.5,8.2,.3,.5,.5],[-1.6,.5,4.6,-.1,-.7,-.3],[1.3,2.1,3.2,.5,1.1,.2],[.2,.2,-1.5,0,.25,.12],[1.7,.9,-5.4,-.12,-.2,.05]].forEach(([x,y,z,a,b,c])=>{ const g=carriage(0,true); g.position.set(x,y,z); g.rotation.set(a,b,c); scene.add(g); col(x,z,2.1); col(x+Math.sin(b)*1.8,z+Math.cos(b)*1.8,1.5); col(x-Math.sin(b)*1.8,z-Math.cos(b)*1.8,1.5); });
-for(let i=0;i<6;i++){ const z=-16.5-i*5.5, g=carriage([0x2f5a3c,0x7a2f28,0x2c4a6e][i%3]); g.position.set(0,0,z); if(i===0) g.rotation.set(0,.06,.05); scene.add(g); col(0,z,1.6); col(0,z+1.9,1.5); col(0,z-1.9,1.5); if(i===5) tailLamps(z-2.62); }
+for(let i=0;i<3;i++){ const z=-16.5-i*5.5, g=carriage([0x2f5a3c,0x7a2f28,0x2c4a6e][i%3]); g.position.set(0,0,z); if(i===0) g.rotation.set(0,.06,.05); scene.add(g); col(0,z,1.6); col(0,z+1.9,1.5); col(0,z-1.9,1.5); if(i===2) tailLamps(z-2.62); }
 for(let i=0;i<40;i++){ const b=box(rr(.2,1.4),rr(.08,.3),rr(.1,.5),rnd()<.6?mChar:mWood,rr(-6,6),.1,rr(-6,24),scene); b.rotation.set(rr(-.2,.2),rr(0,6),rr(-.2,.2)); b.position.y=gh(b.position.x,b.position.z)+.1; }
 /* 증거: 차축 조각 */
 function fracTex(){ const N=1024, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'), R=N/2, S=R/.14;
@@ -879,7 +879,7 @@ const tableTex=(()=>{ const c=document.createElement('canvas'); c.width=384; c.h
 const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=340; const x=c.getContext('2d'); x.fillStyle='#e8dcbd'; x.fillRect(0,0,256,340); x.fillStyle='#2a1d12'; x.textAlign='center'; x.font='bold 26px serif'; x.fillText('ALMANACH',128,44); x.font='20px serif'; x.fillText('1842 · MAI',128,76);
   x.font='17px serif'; [['7','4 h 30','19 h 21'],['8','4 h 29','19 h 23'],['9','4 h 27','19 h 24']].forEach((r,i)=>{ x.fillText(r[0]+' mai   ☀ '+r[1]+'   ☾ '+r[2],128,130+i*40); }); x.strokeStyle='#8a2418'; x.lineWidth=3; x.strokeRect(14,150,228,30);
   const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
-{ const g=new T.Group(), H=3; g.position.set(OFX,gh(OFX,OFZ),OFZ); scene.add(g);
+{ const g=new T.Group(), H=3; g.position.set(OFX,gh(OFX,OFZ),OFZ); g.rotation.y=Math.PI; scene.add(g);
   box(.22,H,5,mStone,3,H/2,0,g); box(6,H,.22,mStone,0,H/2,2.5,g); box(6,H,.22,mStone,0,H/2,-2.5,g);
   for(const sz of[-1,1]) box(.22,H,1.8,mStone,-3,H/2,sz*1.6,g); box(.22,.6,1.4,mStone,-3,H-.3,0,g);
   box(6.1,.04,5.1,M(0x6a5a48,{roughness:.9}),0,.02,0,g).userData.nocol=true;
@@ -891,7 +891,7 @@ const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.hei
   officeRoof.position.set(0,H,0); g.add(officeRoof); for(const s2 of[-1,1]){ const r2=box(6.8,.14,3.1,M(0x5a3a2c,{roughness:.9}),0,.7,s2*1.35,officeRoof); r2.rotation.x=s2*.42; }
   officeDoor.position.set(-3,0,-.7); officeDoor.userData.nocol=true; g.add(officeDoor); box(.08,2.35,1.4,mPlank,0,1.17,.7,officeDoor); box(.1,.12,1.3,mTrim,0,.5,.7,officeDoor); box(.1,.12,1.3,mTrim,0,1.9,.7,officeDoor);
   const lk=new T.Group(); lk.position.set(-.08,1.15,1.2); officeDoor.add(lk); box(.06,.2,.16,mBrass,0,0,0,lk); for(let i=0;i<3;i++){ const w=cyl(.022,.022,.03,mIron,-.03,.0,-.04+i*.04,lk,8); w.rotation.z=Math.PI/2; } officeDoor.userData.lock=lk;
-  for(const z of[OFZ-.6,OFZ,OFZ+.6]){ const c={x:OFX-3,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
+  for(const z of[OFZ-.6,OFZ,OFZ+.6]){ const c={x:OFX+3,z,r:.32}; colliders.push(c); officeDoorCols.push(c); }
   const il=new T.PointLight(0xffd9a0,.9,9,2); il.position.set(.5,2.4,0); g.add(il);
   /* 책상과 장부 */ box(1.7,.08,.85,mWood,1.2,.9,1.6,g); for(const a of[-.75,.75])for(const b of[-.35,.35]) box(.07,.9,.07,mWood,1.2+a,.45,1.6+b,g);
   box(.42,.07,.3,M(0x5a2a1a),1.0,.98,1.55,g); box(.4,.02,.28,M(0xe9dcc0),1.0,1.02,1.55,g); cyl(.03,.03,.1,M(0x1a1a1a),1.5,1.0,1.75,g,8);
@@ -901,14 +901,15 @@ const almTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.hei
   box(.04,.04,.2,mIron,0,.4,.1,officeLamp);
   /* 기관차 명판 */ const pl=new T.Mesh(new T.PlaneGeometry(.7,.35),new T.MeshStandardMaterial({color:0x8a6a2a,metalness:.7,roughness:.35})); pl.position.set(2.88,1.7,.9); pl.rotation.y=-Math.PI/2; g.add(pl); }
 /* 역무실로 가는 길과 이정표 */
-{ const mPath=M(0x8f8166,{roughness:1}); const p1=new T.Mesh(new T.PlaneGeometry(1.5,(-30.6)-(OFZ-.8)),mPath); p1.rotation.x=-Math.PI/2; p1.position.set(2.5,.03,((-30.6)+(OFZ-.8))/2); p1.receiveShadow=true; p1.userData.nocol=true; scene.add(p1);
-  const p2=new T.Mesh(new T.PlaneGeometry(1.4,1.5),mPath); p2.rotation.x=-Math.PI/2; p2.position.set(3.1,.031,OFZ); p2.userData.nocol=true; scene.add(p2);
-  const sg=new T.Group(); sg.position.set(2.2,0,-31.2); scene.add(sg); cyl(.07,.08,2.3,mWood,0,1.15,0,sg,8);
+{ const mPath=M(0x8f8166,{roughness:1}), A=[3.2,-33.2], B=[OFX+3.3,OFZ], dx=B[0]-A[0], dz=B[1]-A[1], Lp=Math.hypot(dx,dz), ux=dx/Lp, uz=dz/Lp, th=Math.atan2(-uz,ux);
+  const p1=new T.Mesh(new T.PlaneGeometry(Lp+1,1.5),mPath); p1.rotation.order='YXZ'; p1.rotation.set(-Math.PI/2,th,0); p1.position.set((A[0]+B[0])/2,.035,(A[1]+B[1])/2); p1.receiveShadow=true; p1.userData.nocol=true; scene.add(p1);
+  const sg=new T.Group(); sg.position.set(A[0]-.4,0,A[1]-.6); scene.add(sg); cyl(.07,.08,2.3,mWood,0,1.15,0,sg,8);
   const arrowTex=(flip)=>{ const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d'); x.save(); if(flip){ x.translate(512,0); x.scale(-1,1); }
     x.fillStyle='#3a2a1c'; x.beginPath(); x.moveTo(8,14); x.lineTo(420,14); x.lineTo(500,64); x.lineTo(420,114); x.lineTo(8,114); x.closePath(); x.fill(); x.fillStyle='#e6d6b0'; x.beginPath(); x.moveTo(18,24); x.lineTo(414,24); x.lineTo(484,64); x.lineTo(414,104); x.lineTo(18,104); x.closePath(); x.fill(); x.restore();
     x.fillStyle='#2a1d12'; x.font='bold 46px serif'; x.textAlign='center'; x.fillText('BUREAU DE GARE',flip?272:240,80); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; };
-  for(const [ry,fl] of [[Math.PI/2,false],[-Math.PI/2,true]]){ const m=new T.Mesh(new T.PlaneGeometry(1.7,.42),new T.MeshStandardMaterial({map:arrowTex(fl),transparent:true,alphaTest:.5,roughness:.9})); m.rotation.y=ry; m.position.set(ry>0?.05:-.05,1.95,-.5); m.userData.nocol=true; sg.add(m); }
-  col(2.2,-31.2,.15); }
+  for(const [ry,fl,sg2] of [[th,false,1],[th+Math.PI,true,-1]]){ const m=new T.Mesh(new T.PlaneGeometry(1.7,.42),new T.MeshStandardMaterial({map:arrowTex(fl),transparent:true,alphaTest:.5,roughness:.9})); m.rotation.y=ry; m.position.set(ux*.75+Math.sin(th)*.05*sg2,1.95,uz*.75+Math.cos(th)*.05*sg2); m.userData.nocol=true; sg.add(m); }
+  col(A[0]-.4,A[1]-.6,.15); }
+
 let officeOpenT=-1;
 function openOffice(){ officeOpenT=0; officeDoorCols.forEach(c=>{ const i=colliders.indexOf(c); if(i>=0) colliders.splice(i,1); }); officeDoor.userData.lock.visible=false; try{ NAV.dirty=true; }catch(e){} blip(240,.5,'sawtooth',.08); }
 { const g=new T.Group(); box(.7,.12,.5,mIron,0,.06,0,g); for(const s of[-1,1]) cyl(.04,.04,1.8,mIron,s*.25,.95,0,g,8); box(.7,.12,.3,mIron,0,1.85,0,g); box(.6,.1,.25,mIron,0,1.2,0,g); cyl(.035,.035,.5,M(0x9aa0a6,{metalness:.9,roughness:.3}),0,.9,0,g,8); const h=mesh(new T.TorusGeometry(.22,.025,6,16),mBrass,.45,1.85,0,g); h.rotation.y=Math.PI/2; g.position.set(-10,0,-16.6); scene.add(g); col(-10,-16.6,.6);
@@ -1005,9 +1006,9 @@ function place(file,x,z,h,ry,r){ loadGLB(file).then(gl=>{ const o=gl.scene; o.up
   o.traverse(m=>{ if(m.isMesh){ m.castShadow=m.receiveShadow=true; } }); scene.add(o); }).catch(()=>{}); if(r) col(x,z,r); }
 Promise.all([1,2,3,4,5].map(i=>loadGLB('CommonTree_'+i+'.glb'))).then(gs=>{ scene.remove(fallbackTrees); let sd=5; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const hs=gs.map(g=>{ g.scene.updateMatrixWorld(true); const b=new T.Box3().setFromObject(g.scene); return b.max.y-b.min.y; });
-  for(let i=0;i<80;i++){ const j=i%5, o=gs[j].scene.clone(true), side=r()<.5?-1:1, x=side*(15+r()*26), z=-84+r()*168, s=(6+r()*5)/hs[j]; o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-.1,z); o.rotation.y=r()*6.28;
+  for(let i=0;i<80;i++){ const j=i%5, o=gs[j].scene.clone(true), side=r()<.5?-1:1, x=side*(15+r()*26), z=-84+r()*168, s=(6+r()*5)/hs[j]; if(offNear(x,z,5)) continue; o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-.1,z); o.rotation.y=r()*6.28;
     o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); scene.add(o); } }).catch(()=>{});
-{ let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<34;i++){ const side=r()<.5?-1:1, x=side*(10.5+r()*9), z=-70+r()*130; place(i%3?'Bush_1.glb':(i%2?'Rock_1.glb':'Rock_2.glb'),x,z,i%3?.9+r()*.9:.4+r()*.7,r()*6.28); } }
+{ let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<34;i++){ const side=r()<.5?-1:1, x=side*(10.5+r()*9), z=-70+r()*130; if(!offNear(x,z,2)) place(i%3?'Bush_1.glb':(i%2?'Rock_1.glb':'Rock_2.glb'),x,z,i%3?.9+r()*.9:.4+r()*.7,r()*6.28); } }
 place('Cart.glb',7.2,-26.5,1.5,.7,1.4); place('Barrel.glb',9.6,-18.6,.95,0,.5); place('Barrel.glb',10.3,-19.3,.95,1,.5); place('Crate.glb',9.2,-34.2,.8,.3,.6); place('Crate.glb',9.9,-35,.8,1.1,.6); place('Crate.glb',9.5,-34.6,.75,.6); place('Bags.glb',-7.6,-14.2,.7,2,.7); place('Crate.glb',-6.6,-22.4,.8,.2,.6); place('Barrel.glb',8.8,24.6,.95,0,.5); place('Bags.glb',-8.2,23.2,.7,.5,.7);
 
 const player = person({coat:0x2b3f66,pants:0x8d8676,hatType:'top',hat:0x15161a,sash:0xc9973a});
@@ -1037,14 +1038,14 @@ const OBJS=[
     ['受伤的乘客','那仓库连窗户都没有，里头肯定漆黑一片。点火的东西大概在司机的工具箱里。司机们总把工具箱的号码设成发车时刻。',300]],
     ()=>{ flags.witness=true; hud(); sub('两台机车，日落前两小时。把时刻表和日落时间对一对。','调查员'); }); }},
  {id:'board', t:'运行时刻表', who:'出发点告示板', verb:'阅读', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
- {id:'alm', t:'日历', who:'站务室墙上的日历', verb:'阅读', pos:[OFX-3.8,OFZ-1.7], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
- {id:'odoor', t:'站务室门', who:'站务室门', verb:'解锁', pos:[OFX-3.8,OFZ+0.1], show:()=>!flags.office, done:()=>flags.office,
+ {id:'alm', t:'日历', who:'站务室墙上的日历', verb:'阅读', pos:[OFX+3.8,OFZ+1.7], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
+ {id:'odoor', t:'站务室门', who:'站务室门', verb:'解锁', pos:[OFX+3.8,OFZ-0.1], show:()=>!flags.office, done:()=>flags.office,
   act(){ digitLock('站务室门','三位数字锁。门上夹着站长的便条：“密码设为肇事列车的车次。”',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('门开了。书桌、保险箱、墙上的纸张。','调查员'); }); }},
- {id:'olamp', t:'壁灯', who:'站务室壁灯', verb:'取下', pos:[OFX-1.7,OFZ+1.4], show:()=>flags.office, done:()=>flags.gotLamp,
+ {id:'olamp', t:'壁灯', who:'站务室壁灯', verb:'取下', pos:[OFX+1.7,OFZ-1.4], show:()=>flags.office, done:()=>flags.gotLamp,
   act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
- {id:'desk', t:'运行账簿', who:'站长办公桌', verb:'阅读', pos:[OFX+1.2,OFZ+0.9], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
- {id:'conv', get t(){ return ENG()?'站长便条':'换算表'; }, who:'站务室墙壁', verb:'阅读', pos:[OFX-1.2,OFZ-1.6], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
- {id:'safe', t:'保险箱', who:'站长保险箱', verb:'解锁', pos:[OFX+1.6,OFZ-1.5], show:()=>flags.office, done:()=>flags.safe,
+ {id:'desk', t:'运行账簿', who:'站长办公桌', verb:'阅读', pos:[OFX-1.2,OFZ-0.9], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
+ {id:'conv', get t(){ return ENG()?'站长便条':'换算表'; }, who:'站务室墙壁', verb:'阅读', pos:[OFX+1.2,OFZ+1.6], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
+ {id:'safe', t:'保险箱', who:'站长保险箱', verb:'解锁', pos:[OFX-1.6,OFZ+1.5], show:()=>flags.office, done:()=>flags.safe,
   act(){ if(flags.safe) return say([['调查员','保险箱空了。',420]]);
     digitLock('站长保险箱','转盘上贴着一张便条：“密码：肇事列车领头机车的车轮至今转过的圈数。以万为单位，三位数。”',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
  {id:'toolbox', t:'工具箱', who:'机车工具箱', verb:'解锁', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
@@ -1219,7 +1220,7 @@ function navAfterBuild(){ NAV.dirty=true; if(bcState===2){ navBuild(); fixNpcPat
 /* 쿼터뷰 카메라 */
 let qvYaw=Math.PI, qvT=Math.PI, qvD=(innerHeight>innerWidth?10:7.5), qvP=.36;
 function qvRot(k){ qvT+=k*Math.PI/2; blip(600,.05,'sine',.05); }
-const ROOMS=[ {in:(x,z)=>inOffice(x,z), cam:()=>[OFX-2.7,3.4,OFZ], at:()=>[OFX+1.5,.15,OFZ], yaw:-Math.PI/2},
+const ROOMS=[ {in:(x,z)=>inOffice(x,z), cam:()=>[OFX+2.7,3.4,OFZ], at:()=>[OFX-1.5,.15,OFZ], yaw:Math.PI/2},
   {in:(x,z)=>inShed1(x,z), cam:()=>[-3.24,3.1,-6], at:()=>[-7.5,.15,-6], yaw:Math.PI/2} ];
 let roomNow=null, roomPrevYaw=0, roomFov0=camera.fov;
 function roomCam(dt){ const r=ROOMS.find(q=>q.in(player.pos.x,player.pos.z))||null;
@@ -1238,7 +1239,7 @@ function fadeOccluders(){
   if(!fadeList){ fadeList=[]; const skip=new Set([player.g,tapMark]); try{ for(const c of npcs) skip.add(c.g); }catch(e){} try{ for(const sp of spots) skip.add(sp.g); }catch(e){}
     scene.updateMatrixWorld(true); const ws=new T.Vector3();
     scene.traverse(o=>{ if(!o.isMesh||!o.geometry||Array.isArray(o.material)||!o.material||o.material.depthWrite===false) return; for(let p=o;p;p=p.parent) if(skip.has(p)) return;
-      if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(ws); const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z); if(r>.4&&r<45) fadeList.push(o); }); }
+      { const wp=o.getWorldPosition(new T.Vector3()); if([[0,0],[.45,0],[-.45,0],[0,.45],[0,-.45]].some(([a,b])=>inShed(wp.x+a,wp.z+b))) return; } if(!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(ws); const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z); if(r>.4&&r<45) fadeList.push(o); }); }
   if(--fadeT>0) return; fadeT=3;
   const hits=new Set(); for(const hy of [.5,1.3]){ _hd.set(player.pos.x,player.pos.y+hy,player.pos.z); _dir.subVectors(camPos,_hd); const L=_dir.length(); if(L<.1) continue; _dir.divideScalar(L); _rc.set(_hd,_dir); _rc.near=.25; _rc.far=L; for(const h of _rc.intersectObjects(fadeList,false)) hits.add(h.object); }
   for(const o of [...faded]) if(!hits.has(o)){ o.material=o.userData.fadeOrig; faded.delete(o); }
