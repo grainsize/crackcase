@@ -283,7 +283,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
   <button class="ghost ib" id="bSnd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span class="bl">Sound</span></button>
 </div>
 <div class="hud" id="prompt" hidden></div>
-<div class="hud" id="keys" hidden>W/S forward/back · A/D turn · V first-person · Run Shift · Jump Space · Examine E·Enter·click · Notebook N · Hint H · drag to look</div>
+<div class="hud" id="keys" hidden>W/S forward/back · A/D turn · V first-person · Shift run · Space jump · Examine E·Enter·click · Notebook N · Hint H · drag to look</div>
 <div id="labels"></div>
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
@@ -299,7 +299,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
     <h1>The SS Schenectady Broken in Two</h1>
     <p class="sub">Night of January 16, 1943: Swan Island shipyard, Portland, Oregon, USA.</p>
     <p>Find where the crack began from the patterns on deck fragments, impact-test three plates at several temperatures, compare composition and microstructure, and calculate the forces that split an unloaded ship. Time limit: 30 minutes. At the final hearing, counter each false claim with your analysis.</p>
-    <div class="diff" id="diff" role="radiogroup" aria-label="Difficulty"><button type="button" data-d="n" role="radio"><b>Standard</b><small>Answer by reading the graphs and tables.</small></button><button type="button" data-d="e" role="radio"><b>Engineer</b><small>Calculates grain size number and critical crack length.</small></button></div>
+    <div class="diff" id="diff" role="radiogroup" aria-label="Difficulty"><button type="button" data-d="n" role="radio"><b>Standard</b><small>Answer by reading the graphs and tables.</small></button><button type="button" data-d="e" role="radio"><b>Engineer</b><small>Calculate grain size numbers and critical crack length.</small></button></div>
     <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="index.en.html">Case list</a></div>
   </div>
 </div>
@@ -335,10 +335,10 @@ const ITEMS = {
 };
 const TOOLS=['torch'];
 const COMBOS={};
-const CASE_TEXT='Around 11 p.m. on January 16, 1943, Swan Island shipyard, Portland, Oregon. Moored at the pier after her sea trials, the T2 tanker SS Schenectady broke in two from the deck up with a roar. No cargo, calm water. Textbooks \'The SS Schenectady Broken in Two\', the ship in that often-reprinted photo. It was built under the same wartime emergency program as the Liberty ships, with the same welded hull.';
-const HELP_MOVE='<p><b>Move</b>: WASD or arrow keys, Shift to run, Space to jump. On phones, use the joystick at bottom left. Near a yellow marker press E/Enter or click the prompt at the bottom of the screen ([Investigate] on phones).</p><p><b>View</b>: drag the screen to rotate. Reach the deck by the dock’s gangway ladder.</p>';
+const CASE_TEXT='Around 11 p.m. on January 16, 1943, Swan Island shipyard, Portland, Oregon. Moored at the pier after her sea trials, the T2 tanker SS Schenectady broke in two from the deck up with a roar. No cargo, calm water. She is the ship in the photo so often reprinted in textbooks as “the SS Schenectady broken in two.” She was built under the same wartime emergency program as the Liberty ships, with the same welded hull.';
+const HELP_MOVE='<p><b>Move</b>: WASD or arrow keys, Shift to run, Space to jump. On phones, use the joystick at bottom left. Near a yellow marker press E/Enter or click the prompt at the bottom of the screen ([Examine] on phones).</p><p><b>View</b>: drag the screen to rotate. Climb to the deck by the gangway ladder on the pier.</p>';
 function noteFacts(){ const f=[];
-  if(flags.witness) f.push(['Watch sailor’s account','Around 11 p.m., a single bang like a cannon. No cargo, no wind, no waves. The middle of the ship lifted up and she held, bent, on a single bottom plate.']);
+  if(flags.witness) f.push(['Watchman’s account','Around 11 p.m., a single bang like a cannon. No cargo, no wind, no waves. The middle of the ship lifted up and she held, bent, on a single bottom plate.']);
   if(flags.weather) f.push(['Harbor temperature record','That night: air about −3 ℃, river water about 4 ℃. Light wind.']);
   if(flags.tech) f.push(['Test engineer','Room-temperature tensile tests are fine. Strike notched specimens at different temperatures.']);
   if(flags.tensile) f.push(['Room-temperature tensile test','All three plates exceeded spec in yield strength and elongation. This test shows no difference.']);
@@ -358,7 +358,7 @@ const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}"
 
 const STAGES = [
  ['witness', ()=>flags.witness, 'Hear about that night from the sailor on watch at the pier.',
-   ['A sailor standing on the pier below the gangway.','Go near a yellow marker and press E or [Investigate].']],
+   ['A sailor standing on the pier below the gangway.','Go near a yellow marker and press E or [Examine].']],
  ['weather', ()=>flags.weather, 'Get that night’s temperature log from the harbor master.',
    ['It’s in front of the office at the south end of the pier.','Air and water temperatures are used later in the impact tests and calculations.']],
  ['map', ()=>has('map'), 'Use the V patterns on crack fragments scattered on deck to find the frame where the crack began.',
@@ -367,7 +367,7 @@ const STAGES = [
    ['The test lab is the tent east of the pier.','Frame number 62, found on the crack map.']],
  ['origin', ()=>flags.origin, 'Shine the flashlight on the specimen cut from the crack origin.',
    ['The specimens are on the workbench at the bow end of the pier.','The end the V tips point to is the origin.']],
- ['charpy', ()=>has('charpy'), 'Strike the three plates at various temperatures on the test house’s impact tester to find their transition temperatures.',
+ ['charpy', ()=>has('charpy'), 'Strike the three plates at various temperatures on the test lab’s impact tester to find their transition temperatures.',
    ['Strike each plate at three or four temperatures or more. The temperature where absorbed energy exceeds 20 J (dotted line) is the transition temperature.','Deck D-62 about 41 ℃, side S-58 about 17 ℃, bottom K-60 about −12 ℃.']],
  ['cert', ()=>has('cert'), 'Compare the steel test certificates and micrographs on the lab desk to find out why each plate’s transition temperature differs.',
    [()=>ENG()?'Count the grain boundaries crossing the red test line (0.5 mm) to get the mean intercept length, then find the grain size number with G = −6.64 log₁₀(ℓ/mm) − 3.29.':'Coarser grains and a lower Mn/C ratio mean a higher transition temperature.','D-62: Mn/C 2.0, coarse grains (ASTM 5) → most brittle. K-60: Mn/C 4.8, finest grains (ASTM 8) → toughest.']],
@@ -378,7 +378,7 @@ const STAGES = [
  ['design', ()=>has('design'), 'Compare welded and riveted hulls with the old riveter’s crack-arrest model, then choose the remedies.',
    ['Riveted joints stop cracks between plates. A welded hull is one piece, with nowhere to stop.','Rounded corners, crack arrester strips, and steel chosen by low-temperature impact tests. These three.']],
  ['hear', ()=>finished, 'Hold the hearing outside the Marine Board office. Present the right evidence for each false claim.',
-   ['If you’re short, you may recess and investigate more.','Welders’ fault: crack map and sketch. Overload/waves: crack-tip calculation. Passed tensile test: impact transition curve. Same standard: mill certificates. Go back to rivets: remedy review.']]];
+   ['If you’re short, you may recess and investigate more.','Welders’ fault: crack map and sketch. Overload/waves: crack tip calculation. Passed tensile test: impact transition curve. Same spec: steel certificates. Back to rivets: countermeasure review.']]];
 const has = k => inv.includes(k);
 function take(k){ inv=inv.filter(x=>x!==k); }
 function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
@@ -409,7 +409,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
   } else if(noteTab==='clue'){
     const cl=inv.filter(k=>!TOOLS.includes(k));
     const facts=noteFacts();
-    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>No clues linked yet.</p>'}</div>`;
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>No clues pinned yet.</p>'}</div>`;
   } else {
     body=`<p class="hand">${CASE_TEXT}</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
   }
@@ -434,7 +434,7 @@ function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1} digit up">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}: digit down">▼</button></div>`).join(''); };
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="Digit ${i+1} up">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="Digit ${i+1} down">▼</button></div>`).join(''); };
   openModal(`<div class="eb">Lock</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">You can also type numbers directly.</p><div class="row"><button id="lkOpen" type="button">Open</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
@@ -442,14 +442,14 @@ function digitLock(title, desc, n, ok, onOpen){
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'Clunk. It won’t open. (−20 s)'); }; }
 /* ===== 자물쇠: 순서 ===== */
-const PLATES=[['D-62','Deck D-62','#c0392b'],['S-58','Plate S-58','#d68910'],['K-60','Bottom plate K-60','#2e86c1']];
+const PLATES=[['D-62','Deck D-62','#c0392b'],['S-58','Side S-58','#d68910'],['K-60','Bottom K-60','#2e86c1']];
 function plateSVG(i){ const c=PLATES[i][2]; return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#3a4148"/><path d="M8 18h48v28H8z" fill="#7c8790" stroke="#1d2328"/><path d="M8 18h48v6H8z" fill="${c}" opacity=".85"/><text x="32" y="40" fill="#f1ece2" font-size="11" text-anchor="middle" font-family="sans-serif">${PLATES[i][0]}</text></svg>`; }
 function seqLock(onOpen){
   const order=[2,0,1]; let pick=[];
-  openModal(`<div class="eb">Evidence cabinet lock</div><h2>Order of the three plates</h2><p>On the lid, "Press first the plate that will break first."— reads the committee’s note stuck there.</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">Order pressed: none</p><div class="row"><button class="ghost" id="tReset" type="button">Press again</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
-  const upd=()=>{ $('lockmsg').textContent='Order pressed: '+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'None'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  openModal(`<div class="eb">Evidence cabinet lock</div><h2>Order of the three plates</h2><p>A board note is stuck to the lid: “Press the plates in order, starting with the one that will break first.”</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">Order pressed: none</p><div class="row"><button class="ghost" id="tReset" type="button">Press again</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='Order pressed: '+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'none'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
-    if(pick.length===3){ if(pick.join()==='0,1,2'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='Click, it jams. Wrong order. (−20 s)'; } },10); } } };
+    if(pick.length===3){ if(pick.join()==='0,1,2'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='Click. It catches. Wrong order. (−20 s)'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
 
 /* ===== 기온 기록 ===== */
@@ -457,7 +457,7 @@ function weatherLog(){ flags.weather=true; hud();
   openModal(`<div class="eb">Harbor office</div><h2>Weather record, January 16, 1943</h2><table class="tt"><tr><th>Time</th><th>Air temp.</th><th>River water</th><th>Wind</th></tr><tr><td>15:00</td><td>+2 ℃</td><td>4 ℃</td><td>Weak</td></tr><tr><td>19:00</td><td>−1 ℃</td><td>4 ℃</td><td>Weak</td></tr><tr class="hl"><td>23:00</td><td>−3 ℃</td><td>4 ℃</td><td>Weak</td></tr></table><p class="src">The deck was in cold air; the submerged hull was in 4 ℃ water.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 
 /* ===== 셰브런 지도 ===== */
-const FRAMES=[50,52,54,56,58,60,62,64,66,68,70,72], ROWS=['Deck port','Deck mid','Deck, stbd'];
+const FRAMES=[50,52,54,56,58,60,62,64,66,68,70,72], ROWS=['Deck port','Deck mid','Deck stbd'];
 const CHEV=[[2,1,0],[3,0,0],[4,2,0],[9,1,180],[10,0,180],[11,2,180],[5,1,0]];
 function chevronMap(){
   if(has('map')) return say([['Investigator','The crack map is already drawn.',420]]);
@@ -471,14 +471,14 @@ function chevronMap(){
   openModal(`<div class="eb">On deck · crack fragments</div><h2>Find the origin by chevrons</h2><p>Every broken deck fragment bears V-shaped marks. Formed as a cleavage crack runs, their apex points back toward where the crack <b>came from</b>. The fragments’ positions were plotted on the plan. Click the cell where the crack began.</p>${p}<p id="lockmsg" class="src" role="status">A wrong answer costs 15 seconds. The numbers are frame numbers.</p><div class="row"><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   $('cells').onclick=e=>{ const r=e.target.closest('rect'); if(!r) return; const f=+r.dataset.f;
     if(f===62||f===64){ r.setAttribute('fill','rgba(138,36,24,.3)'); blip(780,.3); setTimeout(()=>{ closeModal(); give('map'); },500); }
-    else penalty(15,`${f} is not the frame. Trace back the way the V’s apex points. (−15 s)`); }; }
+    else penalty(15,`Not frame ${f}. Trace back the way the V’s apex points. (−15 s)`); }; }
 
 /* ===== 충격 시험 (여러 온도) ===== */
 const CPV={0:[5,55,48,16],1:[5,65,25,15],2:[6,80,-2,14]};
 const cpE=(k,T)=>{ const [l,u,t0,c]=CPV[k]; const n=[0,.6,-.8,1.1,-.4,.7,-1,.3,.9][((T+20)/10)|0]||0; return Math.max(2,l+(u-l)/2*(1+Math.tanh((T-t0)/c))+n); };
 const CPT=[-20,-10,0,10,20,30,40,50,60];
 function charpyGame(){
-  if(has('charpy')) return say([['Investigator','Transition curve already drawn.',420]]);
+  if(has('charpy')) return say([['Investigator','The transition curves are already drawn.',420]]);
   flags.cp=flags.cp||{}; let plate=0, T=20;
   const X=t=>40+(t+20)*3.4, Y=e=>200-e*2.1;
   const chart=()=>{ let p=`<svg viewBox="0 0 330 220" class="chart" aria-label="Absorbed impact energy vs. temperature"><path d="M40 20V200H320" stroke="${ink}" fill="none"/>`;
@@ -491,11 +491,11 @@ function charpyGame(){
   const draw=()=>{ $('cpPl').innerHTML=PLATES.map((p,i)=>`<button type="button" class="ghost${plate===i?' on':''}" data-p="${i}" style="border-color:${p[2]}">${p[1]}</button>`).join('');
     $('cpT').textContent=(T>0?'+':'')+T+' ℃'; $('cpChart').innerHTML=chart();
     const n=[0,1,2].map(k=>Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).length); $('cpQ').hidden=!(n.every(x=>x>=3)); };
-  openModal(`<div class="eb">Test lab · pendulum impact tester</div><h2>Impact transition curves of three plates</h2><p>V-notch specimens were cut from each plate. Bring a specimen to the desired temperature, strike it with the pendulum, and you get the absorbed energy. For each plate, <b>Three or more times</b>  strikes each, then plot the curve.</p>
+  openModal(`<div class="eb">Test lab · pendulum impact tester</div><h2>Impact transition curves of three plates</h2><p>V-notch specimens were cut from each plate. Bring a specimen to the desired temperature, strike it with the pendulum, and you get the absorbed energy. Strike each plate <b>three or more times</b> to plot its curve.</p>
    <div class="row" id="cpPl"></div><div class="row" style="align-items:center"><button type="button" class="ghost" id="cpDn">− 10 ℃</button><b id="cpT" style="min-width:70px;text-align:center"></b><button type="button" class="ghost" id="cpUp">+ 10 ℃</button><button type="button" id="cpHit">Drop the pendulum</button></div>
    <div id="cpChart" class="charts"></div><p id="lockmsg" class="src" role="status"></p>
    <fieldset id="cpQ" hidden><legend>Each plate’s 20 J transition temperature?</legend>${PLATES.map((p,i)=>`<label style="display:block;margin:4px 0">${p[1]}: <select id="cpS${i}"><option value="">Select</option>${['−20 ~ −10','−10 ~ 0','0 ~ 10','10 ~ 20','20 ~ 30','30 ~ 40','40 ~ 50','50 ~ 60'].map((o,j)=>`<option value="${j}">${o} ℃</option>`).join('')}</select></label>`).join('')}
-   ${ENG()?`<label style="display:block;margin:8px 0 4px">Engineer: What best explains why the crack stopped at the bottom plate that night (−3 ℃)? <select id="cpE"><option value="">Select</option><option value="0">Because the bottom plate is thicker</option><option value="1">For the bottom plate, −3 ℃ is above its transition temperature (−12 ℃), so it absorbs about 40 J, deforming plastically at the crack tip and soaking up energy, so</option><option value="2">The bottom plate had no base stress at all</option></select></label>`:''}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">Engineer: What best explains why the crack stopped at the bottom plate that night (−3 ℃)? <select id="cpE"><option value="">Select</option><option value="0">Because the bottom plate is thicker</option><option value="1">Because −3 ℃ is above its transition temperature (−12 ℃): it absorbs about 40 J, deforming plastically at the crack tip and soaking up energy</option><option value="2">Because the bottom plate had no background stress at all</option></select></label>`:''}
    <div class="row"><button type="button" id="cpOk">Check answer</button></div></fieldset><div class="row"><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   draw();
   $('cpPl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; plate=+b.dataset.p; draw(); };
@@ -512,56 +512,56 @@ function charpyGame(){
 /* ===== 강재 성적서와 조직 ===== */
 const CERT=[['D-62',.24,.48,.012,.035,.008,'Rimmed steel','A',9,5],['S-58',.21,.63,.011,.030,.006,'Rimmed steel','B',18,7],['K-60',.17,.82,.010,.028,.005,'Semi-killed steel (Al)','C',25,8]];
 function certDoc(){
-  if(has('cert')) return say([['Investigator','Test reports and micrographs are already sorted.',420]]);
+  if(has('cert')) return say([['Investigator','The certificates and micrographs are already sorted out.',420]]);
   const rows=CERT.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(2)}</td><td>${c[2].toFixed(2)}</td><td>${c[3].toFixed(3)}</td><td>${c[4].toFixed(3)}</td><td>${c[5].toFixed(3)}</td><td>${c[6]}</td></tr>`).join('');
-  openModal(`<div class="eb">Test house desk</div><h2>Steel mill certificates and etched micrographs</h2><p>All three plates passed the same classification standard (based on tensile strength). Compare compositions (mass %) and the nital-etched micrographs. Bright areas are ferrite; dark bands are pearlite.</p>
+  openModal(`<div class="eb">Test lab desk</div><h2>Steel certificates and etched micrographs</h2><p>All three plates passed the same classification standard (based on tensile strength). Compare compositions (mass %) and the nital-etched micrographs. Bright areas are ferrite; dark bands are pearlite.</p>
    <table class="tt"><tr><th>Steel plate</th><th>C</th><th>Mn</th><th>P</th><th>S</th><th>N</th><th>Steelmaking</th></tr>${rows}</table>
-   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} Micrographs" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]}  · red line 0.5 mm</figcaption></figure>`).join('')}</div>
-   <fieldset><legend>Which plate has the lowest Mn/C, and which the coarsest grains?</legend>${['Lowest Mn/C ratio','Max grain size'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}: <select id="ce${qi}"><option value="">Select</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
-   ${ENG()?`<label style="display:block;margin:8px 0 4px">Engineer: about how many grain boundaries cross the red line (0.5 mm) in the D-62 photo? ASTM grain size number? <select id="ceG"><option value="">Select</option><option value="0">about 9 → G ≈ 5</option><option value="1">about 18 → G ≈ 7</option><option value="2">About 25 → G ≈ 8</option></select></label>`:''}
-   <label style="display:block;margin:8px 0 4px">Then which has the higher transition temperature? <select id="ceT"><option value="">Select</option><option value="0">Plate with low Mn/C and coarse grains</option><option value="1">High Mn/C, fine-grained plate</option><option value="2">Composition and microstructure don’t matter</option></select></label></fieldset>
+   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} micrograph" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]} · red line 0.5 mm</figcaption></figure>`).join('')}</div>
+   <fieldset><legend>Which plate has the lowest Mn/C, and which the coarsest grains?</legend>${['Lowest Mn/C ratio','Coarsest grains'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}: <select id="ce${qi}"><option value="">Select</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">Engineer: about how many grain boundaries cross the red line (0.5 mm) in the D-62 photo? ASTM grain size number? <select id="ceG"><option value="">Select</option><option value="0">About 9 → G ≈ 5</option><option value="1">About 18 → G ≈ 7</option><option value="2">About 25 → G ≈ 8</option></select></label>`:''}
+   <label style="display:block;margin:8px 0 4px">Then which has the higher transition temperature? <select id="ceT"><option value="">Select</option><option value="0">Plate with low Mn/C and coarse grains</option><option value="1">Plate with high Mn/C and fine grains</option><option value="2">Composition and microstructure don’t matter</option></select></label></fieldset>
    <p id="lockmsg" class="src" role="status">A wrong answer costs 20 s.</p><div class="row"><button type="button" id="ceOk">Summarize</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   $('ceOk').onclick=()=>{ const v=['ce0','ce1','ceT'].map(i=>$(i).value), g=ENG()?$('ceG').value:'0';
-    if(v.some(x=>x==='')||g==='') return $('lockmsg').textContent='Select all that apply.';
+    if(v.some(x=>x==='')||g==='') return $('lockmsg').textContent='Answer every question.';
     if(v[0]!=='0'||v[1]!=='0'||v[2]!=='0'||g!=='0') return penalty(20,'Look again. Mn/C is Mn ÷ C; grains are coarser the fewer boundaries cross the red line. (−20 s)');
     closeModal(); give('cert'); }; }
 
 /* ===== 인장 시험 ===== */
 function tensileTest(){ flags.tensile=true; hud();
-  openModal(`<div class="eb">Test station · Tensile tester</div><h2>Room-temperature tensile test</h2><table class="tt"><tr><th>Steel plate</th><th>Yield strength</th><th>Tensile strength</th><th>Elongation</th></tr><tr><td>D-62</td><td>245 MPa</td><td>440 MPa</td><td>29 %</td></tr><tr><td>S-58</td><td>240 MPa</td><td>430 MPa</td><td>31 %</td></tr><tr><td>K-60</td><td>250 MPa</td><td>445 MPa</td><td>33 %</td></tr></table><p>All three plates exceed the standard. This test, slowly pulling smooth specimens at room temperature, reveals almost no difference.</p><p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Values were created for the game.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
+  openModal(`<div class="eb">Test lab · tensile tester</div><h2>Room-temperature tensile test</h2><table class="tt"><tr><th>Steel plate</th><th>Yield strength</th><th>Tensile strength</th><th>Elongation</th></tr><tr><td>D-62</td><td>245 MPa</td><td>440 MPa</td><td>29 %</td></tr><tr><td>S-58</td><td>240 MPa</td><td>430 MPa</td><td>31 %</td></tr><tr><td>K-60</td><td>250 MPa</td><td>445 MPa</td><td>33 %</td></tr></table><p>All three plates exceed the standard. This test, slowly pulling smooth specimens at room temperature, reveals almost no difference.</p><p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Values were created for the game.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 
 /* ===== 균열 끝 계산 ===== */
 function kcalcGame(){
-  if(has('kcalc')) return say([['Investigator','Calculation already done.',420]]);
-  if(!has('torch')) return say([['Investigator','The corner weld is dark and frosted over; the defect can’t be seen. Need a light.',420]]);
+  if(has('kcalc')) return say([['Investigator','The calculation is already done.',420]]);
+  if(!has('torch')) return say([['Investigator','The corner weld is dark and frosted over; the defect can’t be seen. I need a light.',420]]);
   if(!flags.weather) return say([['Investigator','Without that night’s temperature we can’t calculate. Let’s get the records from the harbor master first.',420]]);
-  const opts=[['Base bending stress from the hull’s own weight versus buoyancy (about 68 MPa)',1],['Residual stress left as the weld cooled (near yield strength)',1],['Thermal stress from the gap between the cold deck and hull in 4 ℃ water',1],['Stress concentration at the square hatch corner',1],['Bending from waves',0],['Cargo weight',0]];
+  const opts=[['Background bending stress from the hull’s own weight versus buoyancy (about 68 MPa)',1],['Residual stress left as the weld cooled (near yield strength)',1],['Thermal stress from the gap between the cold deck and hull in 4 ℃ water',1],['Stress concentration at the square hatch corner',1],['Bending from waves',0],['Cargo weight',0]];
   const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
   let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="Critical crack length vs. temperature"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
   ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">Weld defect 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62 plate critical crack length (mm) — temperature (℃)</text></svg>`;
-  openModal(`<div class="eb">Deck · No. 3 hatch corner</div><h2>Why did it run with no cargo or waves?</h2><p>Under the flashlight, at the toe of the corner weld, a crack-like flaw about <b>10 mm</b> shows a crack-like defect (incomplete penetration). That night the ship lay empty, moored in calm water.</p>
+  openModal(`<div class="eb">Deck · No. 3 hatch corner</div><h2>Why did it run with no cargo or waves?</h2><p>Under the flashlight, a crack-like defect (incomplete penetration) about <b>10 mm</b> long shows at the end of the corner weld. That night the ship lay empty, moored in calm water.</p>
    <fieldset><legend>Select everything that pulled on the crack tip</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <div class="charts">${ENG()?'':ch}</div>
    ${ENG()?`<p class="hand">Local stress near the defect σ ≈ 250 MPa, edge crack Y = 1.12. Fracture toughness K_c of D-62: about 35 MPa√m at −3 ℃, about 95 MPa√m at +50 ℃, above the transition temperature. Critical crack length a_c = (1/π)(K_c/(Yσ))².</p>`:''}
-   <label style="display:block;margin:8px 0">Critical crack length at −3 ℃? <select id="kcA"><option value="">Select</option><option value="0">About 5 mm</option><option value="1">about 18 mm</option><option value="2">About 41 mm</option></select></label>
-   ${ENG()?`<label style="display:block;margin:4px 0">What if +50 ℃? <select id="kcB"><option value="">Select</option><option value="0">About 5 mm</option><option value="1">about 18 mm</option><option value="2">about 37 mm</option></select></label>`:''}
+   <label style="display:block;margin:8px 0">Critical crack length at −3 ℃? <select id="kcA"><option value="">Select</option><option value="0">About 5 mm</option><option value="1">About 18 mm</option><option value="2">About 41 mm</option></select></label>
+   ${ENG()?`<label style="display:block;margin:4px 0">And at +50 ℃? <select id="kcB"><option value="">Select</option><option value="0">About 5 mm</option><option value="1">About 18 mm</option><option value="2">About 37 mm</option></select></label>`:''}
    <p id="lockmsg" class="src" role="status">※ The stress intensity factor K and critical crack length are concepts from Irwin’s work in the 1950s. The 1943 board could not make this calculation. Values are simplified.</p><div class="row"><button type="button" id="kcOk">Check calculation</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   $('kcOk').onclick=()=>{ const sel=opts.map((o,i)=>$('kc'+i).checked?1:0), okSel=sel.every((v,i)=>v===opts[i][1]);
-    const a=$('kcA').value, b=ENG()?$('kcB').value:'2'; if(a===''||b==='') return $('lockmsg').textContent='Select all that apply.';
+    const a=$('kcA').value, b=ENG()?$('kcB').value:'2'; if(a===''||b==='') return $('lockmsg').textContent='Answer every question.';
     if(!okSel) return penalty(20,'Look again. The ship was empty that day and the water calm. So what force remained? (−20 s)');
     if(a!=='0'||b!=='2') return penalty(20,'Recalculate. (−20 s)');
     closeModal(); give('kcalc'); }; }
 
 /* ===== 균열 정지 모형 ===== */
 function arrestGame(){
-  if(has('design')) return say([['Old riveter','You already took the review.',220]]);
+  if(has('design')) return say([['Old riveter','You already took the review, didn’t you?',220]]);
   if(!has('charpy')) return say([['Old riveter','Before I show you the model, go learn how steel plate changes in the cold. The impact tester at the test lab, I mean.',220]]);
   const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'Riveted hull':'Welded hull'}</text></svg>`;
-  const opts=[['Round off the hatch opening corners',1],['Rivet straps (crack arresters) to the deck and sides to stop cracks',1],['Impact-test steel at low temperature and use grades with a low transition temperature (Mn/C↑, grain refinement)',1],['Switch to steel with higher tensile strength',0],['Build up a thicker weld bead',0],['Ships aren’t launched in winter',0]];
-  openModal(`<div class="eb">The old riveter’s model</div><h2>Where does the crack stop?</h2><p>"Even with the same plate, a riveted joint stops the crack between plates. A welded ship is one piece, so there’s nowhere for it to stop." Send a crack through the model.</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">Send a crack</button></div>
+  const opts=[['Round off the hatch opening corners',1],['Rivet straps (crack arresters) to the deck and sides to stop cracks',1],['Impact-test steel at low temperature and use grades with a low transition temperature (Mn/C↑, grain refinement)',1],['Switch to steel with higher tensile strength',0],['Build up a thicker weld bead',0],['Don’t put ships to sea in winter',0]];
+  openModal(`<div class="eb">The old riveter’s model</div><h2>Where does the crack stop?</h2><p>“Even with the same plate, a riveted joint stops the crack between plates. A welded ship is one piece, so there’s nowhere for it to stop.” Send a crack through the model.</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">Send a crack</button></div>
    <fieldset><legend>Select all suitable countermeasures</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
-   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">Decide the remedy</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">Choose countermeasures</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   $('arGo').onclick=()=>{ const a=$('crk0'), b=$('crk1'); a.style.transition='stroke-dashoffset 1.4s linear'; a.style.strokeDashoffset='0'; b.style.transition='stroke-dashoffset .5s linear'; b.style.strokeDashoffset='118'; blip(200,1.2,'sawtooth',.04);
     $('lockmsg').textContent='The welded hull split all the way; the riveted hull stopped at the first seam. The real Schenectady’s crack barely stopped at the tough bottom plate (K-60).'; };
   $('arOk').onclick=()=>{ const ok=opts.every((o,i)=>($('ar'+i).checked?1:0)===o[1]);
@@ -573,27 +573,27 @@ function verdict(){
   try{ const k='mt-score-2'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-2','1'); }catch(e){}
   openModal(`<div class="eb">${score>=90?'Chief Investigator':score>=70?'Investigator':'Trainee Investigator'} · ${ENG()?'Engineer':'Standard'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100 pts</span></div>
     <p>Time taken ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (time limit exceeded)':''} · Mistakes ${miss} · Hints ${hints}</p>
-    <div class="fb"><b>Cause · Ductile-to-brittle transition</b><br>Body-centered cubic ferritic steel, as temperature drops, switches below a certain point to cleavage fracture and breaks absorbing almost no energy. The transition temperature of the deck plate where the crack began was over 40 ℃ above that night’s air temperature.</div>
-    <div class="fb"><b>Material · composition & grains</b><br>High-carbon, low-manganese (low Mn/C) rimmed steel and coarse ferrite grains raise the transition temperature. Even plates passing the same tensile spec differed greatly in impact toughness.</div>
-    <div class="fb"><b>Load · force enough even without cargo</b><br>A 10 mm weld defect sat where hull base stress, weld residual stress, thermal stress from temperature differences and stress concentration at a sharp corner overlapped. That cold night, the plate’s critical crack length was smaller than that.</div>
+    <div class="fb"><b>Cause · Ductile-to-brittle transition</b><br>Body-centered cubic ferritic steel switches to cleavage fracture below a certain temperature and breaks while absorbing almost no energy. The transition temperature of the deck plate where the crack began was over 40 ℃ above that night’s air temperature.</div>
+    <div class="fb"><b>Material · Composition and grains</b><br>High-carbon, low-manganese (low Mn/C) rimmed steel and coarse ferrite grains raise the transition temperature. Even plates passing the same tensile spec differed greatly in impact toughness.</div>
+    <div class="fb"><b>Load · Enough force even without cargo</b><br>A 10 mm weld defect sat where hull background stress, weld residual stress, thermal stress from temperature differences and stress concentration at a sharp corner overlapped. That cold night, the plate’s critical crack length was smaller than that.</div>
     <div class="fb"><b>Structure · A hull with nowhere to stop</b><br>A welded hull is one continuous piece, so a crack is not stopped at plate edges. Rounded corners, crack arresters and low-temperature impact standards became the answer.</div>
-    <h3 style="margin-top:16px">What actually happened</h3><p>The dockside photo textbooks often caption 'The SS Schenectady Broken in Two' actually shows the SS Schenectady. A T2 tanker built under the same wartime emergency program with the same all-welded hull, she is often grouped with the Liberty ships. On the night of January 16, 1943, at the Swan Island pier in Portland, she split open from the deck down and hinged on a single bottom plate, her midsection lifted out of the water. The air was about −3 ℃, the water about 4 ℃. Of the 4,694 welded merchant ships built under the emergency program, 970 suffered cracking (1946 Board of Investigation final report). That November the Liberty ship John P. Gaines broke in two off Alaska; 10 died.</p><p>Williams’s team at the U.S. National Bureau of Standards (NBS) Charpy-tested plates cut from failed ships: plates where cracks started had a high 15 ft·lb transition temperature, while plates where cracks stopped had a low one. This led to today’s low-temperature impact test standards for ship steel.</p>
+    <h3 style="margin-top:16px">What actually happened</h3><p>The SS Schenectady is the ship in the pier photo that textbooks so often present as “the SS Schenectady broken in two.” A T2 tanker built under the same wartime emergency program with the same all-welded hull, she is often grouped with the Liberty ships. On the night of January 16, 1943, at the Swan Island pier in Portland, she split open from the deck down and hinged on a single bottom plate, her midsection lifted out of the water. The air was about −3 ℃, the water about 4 ℃. Of the 4,694 welded merchant ships built under the emergency program, 970 suffered cracking (1946 Board of Investigation final report). That November the Liberty ship John P. Gaines broke in two off Alaska; 10 died.</p><p>Williams’s team at the U.S. National Bureau of Standards (NBS) Charpy-tested plates cut from failed ships: plates where cracks started had a high 15 ft·lb transition temperature, while plates where cracks stopped had a low one. This led to today’s low-temperature impact test standards for ship steel.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Frame numbers, plate numbers, composition/microstructure/test values, defect sizes and calculations, and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.en.html">Next case</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 2화 청문회 대본 (확장판) */
 const HEAR={
- open:[['Board member','This hearing on the SS Schenectady hull failure is now open. We will hear the shipyard, owner and steel mill first; the Investigator will answer with evidence.',230]],
+ open:[['Board member','This hearing on the SS Schenectady hull failure is now open. We will hear the shipyard, owner and steel mill first; the investigator will answer with evidence.',230]],
  rounds:[
   {who:'Shipyard superintendent', p:250, sum:'Welders with a few weeks’ training slapped it together!',
    claim:[['Shipyard superintendent','The cause is obvious. Joints slapped together by welders with a few weeks’ training burst open.',250]],
    ok:['map','sketch'], no:'And that proves it wasn’t the welders’ fault?',
    win:{map:[['Investigator','Trace the V-shaped marks on the deck fragments back and they meet at frame 62, the square corner of a hatch opening. From there the crack did not follow the weld but ran straight across the middle of the plate.',420],['Investigator','The weld flaw was only the trigger; what let the crack run all the way was the plate itself.',420],['Shipyard superintendent','Through the middle of the plate…',250]],
-        sketch:[['Investigator','The fracture surface is flat and shiny with almost no shear lip. The seam didn’t open; the plate split without bending.',420],['Shipyard superintendent','Split apart, they say…',250]]}},
+        sketch:[['Investigator','The fracture surface is flat and shiny with almost no shear lip. The seam didn’t open; the plate split without bending.',420],['Shipyard superintendent','Split, you say…',250]]}},
   {who:'Owner’s agent', p:200, sum:'She must have been overloaded that day, or taken a big force.',
    claim:[['Owner’s agent','A ship doesn’t break by itself. Some great force, cargo or swell, must have acted on her.',200]],
    ok:['kcalc'], no:'That doesn’t prove there was no large force.',
-   win:{kcalc:[['Investigator','The ship was empty and the water calm. Yet hull base stress, welding residual stress, the temperature gap between cold deck and warm water, and a square corner combined to pull the area around the defect close to yield strength.',420],['Investigator','At −3 ℃ that night, the plate could tolerate a crack of just over 5 mm. The corner had a 10 mm defect. No great force was needed.',420],['Owner’s agent','No force needed…',200]]}},
+   win:{kcalc:[['Investigator','The ship was empty and the water calm. Yet hull background stress, welding residual stress, the temperature gap between cold deck and warm water, and a square corner combined to pull the area around the defect close to yield strength.',420],['Investigator','At −3 ℃ that night, the plate could tolerate a crack of just over 5 mm. The corner had a 10 mm defect. No great force was needed.',420],['Owner’s agent','No force needed…',200]]}},
   {who:'Steel mill rep', p:300, sum:'Our steel passed the tensile test. The steel is sound.',
    claim:[['Steel mill rep','Our plate passed every standard tensile test. Strength and elongation both ample. Blaming the steel is absurd.',300]],
    ok:['charpy'], no:'That doesn’t overturn the tensile test results.',
@@ -601,18 +601,18 @@ const HEAR={
   {who:'Steel mill rep', p:300, sum:'They’re plates of the same standard. If one was weak, all should be.',
    claim:[['Steel mill rep','Then why did the bottom plate hold? It’s all the same spec. If the steel were to blame, the whole ship should have shattered.',300]],
    ok:['cert'], no:'That’s no proof the plates differ.', lose:{charpy:'I see the curves differ. Tell me why they differ.'},
-   win:{cert:[['Investigator','The spec only checked tensile strength. Per the mill reports, the deck plate had high carbon and low manganese, Mn/C 2.0, with coarse grains. The bottom plate was 4.8 with the finest grains.',420],['Investigator','So the bottom plate’s transition temperature was −12 ℃. Even that night it stayed tough and held the crack, and the ship hung on, bent, by that one plate.',420],['Steel mill rep','Composition and grain size…',300]]}},
+   win:{cert:[['Investigator','The spec only checked tensile strength. Per the certificates, the deck plate had high carbon and low manganese, Mn/C 2.0, with coarse grains. The bottom plate was 4.8 with the finest grains.',420],['Investigator','So the bottom plate’s transition temperature was −12 ℃. Even that night it stayed tough and held the crack, and the ship hung on, bent, by that one plate.',420],['Steel mill rep','Composition and grain size…',300]]}},
   {who:'Shipyard superintendent', p:250, sum:'Then why not drop welding and go back to rivets?',
    claim:[['Shipyard superintendent','You say the riveted ships were fine. Then just stop welding and go back to rivets, and we’re done, no?',250]],
    ok:['design','record'], no:'That’s no proof that welding can go on.',
-   win:{design:[['Investigator','Rivets helped because they stopped cracks at plate boundaries. Add riveted straps, crack arresters, to a welded hull and you get the same effect.',420],['Investigator','Then round off the hatch corners and pick steel by low-temperature impact tests, while keeping welding’s advantage of fast construction.',420],['Shipyard superintendent',' strips riveted on…',250]],
-        record:[['Investigator','Records show riveted ships used the same steel. They held because the seams between plates stopped cracks, not because welding was the cause. We just need to give cracks a place to stop.',420],['Shipyard superintendent','Where to break it…',250]]}},
+   win:{design:[['Investigator','Rivets helped because they stopped cracks at plate boundaries. Add riveted straps, crack arresters, to a welded hull and you get the same effect.',420],['Investigator','Then round off the hatch corners and pick steel by low-temperature impact tests, while keeping welding’s advantage of fast construction.',420],['Shipyard superintendent','Straps riveted on…',250]],
+        record:[['Investigator','Records show riveted ships used the same steel. They held because the seams between plates stopped cracks, not because welding was the cause. We just need to give cracks a place to stop.',420],['Shipyard superintendent','A place to stop…',250]]}},
   {who:'Board member', p:230, sum:'If it was the weather, then nothing could be done, could it?',
    claim:[['Board member','One last question. If it was the cold weather after all, that’s not something people could have prevented, is it?',230]],
    ok:['charpy','design'], no:'That alone doesn’t prove it could have been prevented.',
    win:{charpy:[['Investigator','The cold wasn’t the problem; using steel whose transition temperature was above its service temperature was. Low-transition steel like the bottom plate held even that night.',420],['Board member','Choosing steel by temperature…',230]],
         design:[['Investigator','It can be prevented. Choose steel by impact-testing it at service temperature, round off the corners, and add strips to stop cracks.',420],['Board member','Very well.',230]]}}],
- end:[['Board member','Let me give the verdict. The Schenectady was not the welders’ fault, nor overloading. On a cold night, plate below its transition temperature split in one stroke from a flaw at a sharp corner, and she broke.',230],['Steel mill rep','…So it was never just about strength.',300],['Investigator','Steel must be judged together with temperature. That lesson became today’s ship steel standards.',420]]};
+ end:[['Board member','Let me give the verdict. The Schenectady was not the welders’ fault, nor overloading. On a cold night, plate chilled below its transition temperature split in one stroke from a flaw at a sharp corner, and she broke.',230],['Steel mill rep','…So it was never just about strength.',300],['Investigator','Steel must be judged together with temperature. That lesson became today’s ship steel standards.',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -1098,7 +1098,7 @@ const OBJS=[
   act(){ say([['Test engineer','Specimens were taken from the three plates the crack ran through: deck D-62, side S-58, bottom K-60.',330],
     ['Test engineer','Pull them at room temperature and all three look fine. But strike notched specimens with a pendulum at different temperatures and the story changes. The mill certificates and micrographs are on the desk too.',330],
     ['Test engineer','I locked the flashlight in the toolbox. The code is the frame number where the crack started. Can’t have people who don’t know that handling the fracture surface.',330]], ()=>{ flags.tech=true; hud(); }); }},
- {id:'map', t:'Crack fragment', who:'Deck fragments by the crack', verb:'Match the pattern', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
+ {id:'map', t:'Crack fragments', who:'Deck fragments by the crack', verb:'Match the pattern', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
  {id:'toolbox', t:'Test lab toolbox', who:'Test lab toolbox', verb:'Unlock', pos:[27.9,-15.2], show:()=>true, done:()=>flags.toolbox,
   act(){ if(flags.toolbox) return say([['Investigator','Already empty.',420]]);
     digitLock('Test lab toolbox','A two-digit combination lock. He said it was set to the frame number where the crack began.',2,'62',()=>{ flags.toolbox=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('torch'); },700); }); }},
@@ -1106,15 +1106,15 @@ const OBJS=[
   act(){ if(!has('torch')&&!flags.origin) return say([['Investigator','It’s dark and frosted over; I can’t see a thing. I need a light.',420]]); startInspect(); }},
  {id:'charpy', t:'Impact tester', who:'Pendulum impact tester at the test lab', verb:'Test', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
  {id:'tensile', t:'Tensile tester', who:'Test lab tensile tester', verb:'Test', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
- {id:'cert', t:'Certificates · Micrographs', who:'Test house desk', verb:'Compare', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
- {id:'kcalc', t:'Hold corner', who:'No. 3 hold corner weld', verb:'Measure defects', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'cert', t:'Certificates & micrographs', who:'Test lab desk', verb:'Compare', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
+ {id:'kcalc', t:'Hatch corner', who:'No. 3 hatch corner weld', verb:'Measure the defect', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
  {id:'rivet', t:'Old riveter', who:'Retired riveter', verb:'View model', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
  {id:'boss', t:'Shipyard superintendent', who:'Shipyard superintendent', verb:'Talk', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
   act(){ say([['Shipyard superintendent','Obviously. Welders trained for a few weeks slapped it together. Rip it all out and redo it.',250],['Investigator','Have you confirmed where the crack began?',420],
     ['Shipyard superintendent','…That’s for the board to look into. The riveted-ship records are in the file cabinet beside me. They say the board locked it so only someone who knows steel plate can open it.',250]], ()=>{ flags.boss=true; hud(); }); }},
- {id:'chest', t:'Evidence file box', who:'Evidence file box', verb:'Unlock', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
+ {id:'chest', t:'Evidence cabinet', who:'Evidence cabinet', verb:'Unlock', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
   act(){ if(flags.chest) return say([['Investigator','The documents are already out.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give('record'),600); }); }},
- {id:'final', t:'Hearing of inquiry', who:'Marine Inspection board hearing room', verb:'Open the hearing', pos:[22.2,-31.4], show:()=>true, done:()=>finished,
+ {id:'final', t:'Inquiry hearing', who:'Marine Board hearing room', verb:'Open the hearing', pos:[22.2,-31.4], show:()=>true, done:()=>finished,
   act(){ if(finished) return verdict(); if(!flags.origin||!has('map')) return say([['Board member','You’d report with no evidence? First find out where the crack started.',230]]);
     startHearing(); }}
 ];
@@ -1178,7 +1178,7 @@ function startInspect(){ if(!fracFace) return; insp={phase:flags.origin?2:1,seen
   ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
   $('ititle').textContent='Fracture surface under flashlight'; $('itxt').textContent='Click the three numbered spots to examine them. Move the mouse to change the view angle.'; $('idone').disabled=true; $('idone').textContent='Check all three spots';
   if(insp.phase===2) toPick(); inspSet(); }
-function toPick(){ insp.phase=2; $('ititle').textContent='Where did the crack start?'; $('itxt').textContent='Of A, B, C and D, tap where the crack first formed. A wrong answer costs 15 s.'; $('idone').disabled=false; $('idone').textContent='Exit'; inspSet(); }
+function toPick(){ insp.phase=2; $('ititle').textContent='Where did the crack start?'; $('itxt').textContent='Of A, B, C and D, click where the crack first formed. A wrong answer costs 15 s.'; $('idone').disabled=false; $('idone').textContent='Exit'; inspSet(); }
 function endInspect(){ if(!insp) return; insp=null; paused=false; player.g.visible=true; if(player.hat) player.hat.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
   ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus(); }
 $('idone').onclick = ()=>{ if(insp&&insp.phase===1&&insp.seen.size===3) toPick(); else endInspect(); };
@@ -1324,7 +1324,7 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
       if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`Searching<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
-  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · tap to examine</span>`; } else pr.hidden=true;
+  else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · click to examine</span>`; } else pr.hidden=true;
   if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
 initPost();
 try{ /* 금속에만 은은한 하늘 반사를 준다 */

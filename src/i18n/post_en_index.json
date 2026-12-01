@@ -1,0 +1,62 @@
+[
+ [
+  "['The SS Schenectady Broken in Two',",
+  "['The SS Schenectady, Broken in Two',"
+ ],
+ [
+  "['Titanic’s seams','1912 · North Atlantic','Rivets and cold brittleness'",
+  "['The Titanic’s Seams','1912 · North Atlantic','Rivets and low-temperature brittleness'"
+ ],
+ [
+  "['Worcester swimming pool',",
+  "['Uster Swimming Pool',"
+ ],
+ [
+  "['Bay Bridge anchor rods',",
+  "['Bay Bridge Anchor Rods',"
+ ],
+ [
+  "in the fracture surface of a rotor part, and approach a new idea: design assuming flaws are there.",
+  "on the fracture surface of the wing pivot fitting, and discover a new idea: design as if flaws are already there."
+ ],
+ [
+  "It had flown barely 100-odd hours. Far too early for fatigue.",
+  "It had flown barely 100 hours or so, far too early for a fatigue failure."
+ ],
+ [
+  "residents said they always saw molasses leaking out.",
+  "residents said molasses was always seeping out."
+ ],
+ [
+  "<meta property=\"og:description\" content=\"Every failure has a reason. A 3D escape-room game where you find clues at historic accident sites, crack locks, and reveal the truth at the hearing.\">",
+  "<meta property=\"og:description\" content=\"Things break for a reason. Search historic accident scenes for clues, crack the locks, and reveal the truth at the hearing in this 3D escape game.\">"
+ ],
+ [
+  "<meta name=\"description\" content=\"Everything that breaks has a reason.",
+  "<meta name=\"description\" content=\"Things break for a reason."
+ ],
+ [
+  "href=\"ch1.en.html\">Start from Ep. 1</a>",
+  "href=\"ch1.en.html\">Start with Episode 1</a>"
+ ],
+ [
+  "Engine three.js · Character and prop 3D models Quaternius (CC0) · Fonts Noto Serif KR, Pretendard (SIL Open Font License 1.1)",
+  "Engine: three.js · Character and prop 3D models: Quaternius (CC0) · Fonts: Noto Serif, Inter, Noto Serif KR, Pretendard (SIL Open Font License 1.1)"
+ ],
+ [
+  "aria-label=\"Case ${nn} ${c[0]}, ${n-1} — clear to unlock\"",
+  "aria-label=\"Case ${nn} ${c[0]}, unlocks after Episode ${n-1}\""
+ ],
+ [
+  "</span>Clear Ep. ${n-1} to unlock</div>",
+  "</span>Solve Episode ${n-1} to unlock</div>"
+ ],
+ [
+  "'Start over from the beginning'",
+  "'Play again from the start'"
+ ],
+ [
+  "`Solved cases <b>${cleared}</b> / 3 · Total <b>${total}</b>`",
+  "`Cases solved <b>${cleared}</b> / 3 · Total score <b>${total}</b>`"
+ ]
+]

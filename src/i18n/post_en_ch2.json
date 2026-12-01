@@ -1,0 +1,246 @@
+[
+ [
+  "V first-person · Run Shift · Jump Space ·",
+  "V first-person · Shift run · Space jump ·"
+ ],
+ [
+  "<small>Calculates grain size number and critical crack length.</small>",
+  "<small>Calculate grain size numbers and critical crack length.</small>"
+ ],
+ [
+  "No cargo, calm water. Textbooks \\'The SS Schenectady Broken in Two\\', the ship in that often-reprinted photo. It was built",
+  "No cargo, calm water. She is the ship in the photo so often reprinted in textbooks as “the SS Schenectady broken in two.” She was built"
+ ],
+ [
+  "click the prompt at the bottom of the screen ([Investigate] on phones)",
+  "click the prompt at the bottom of the screen ([Examine] on phones)"
+ ],
+ [
+  "Reach the deck by the dock’s gangway ladder.",
+  "Climb to the deck by the gangway ladder on the pier."
+ ],
+ [
+  "f.push(['Watch sailor’s account'",
+  "f.push(['Watchman’s account'"
+ ],
+ [
+  "'Go near a yellow marker and press E or [Investigate].'",
+  "'Go near a yellow marker and press E or [Examine].'"
+ ],
+ [
+  "on the test house’s impact tester",
+  "on the test lab’s impact tester"
+ ],
+ [
+  "Passed tensile test: impact transition curve. Same standard: mill certificates. Go back to rivets: remedy review.",
+  "Passed tensile test: impact transition curve. Same spec: steel certificates. Back to rivets: countermeasure review."
+ ],
+ [
+  "Overload/waves: crack-tip calculation.",
+  "Overload/waves: crack tip calculation."
+ ],
+ [
+  "'<p>No clues linked yet.</p>'",
+  "'<p>No clues pinned yet.</p>'"
+ ],
+ [
+  "aria-label=\"${i+1} digit up\"",
+  "aria-label=\"Digit ${i+1} up\""
+ ],
+ [
+  "aria-label=\"${i+1}: digit down\"",
+  "aria-label=\"Digit ${i+1} down\""
+ ],
+ [
+  "['S-58','Plate S-58','#d68910'],['K-60','Bottom plate K-60','#2e86c1']",
+  "['S-58','Side S-58','#d68910'],['K-60','Bottom K-60','#2e86c1']"
+ ],
+ [
+  "<p>On the lid, \"Press first the plate that will break first.\"— reads the committee’s note stuck there.</p>",
+  "<p>A board note is stuck to the lid: “Press the plates in order, starting with the one that will break first.”</p>"
+ ],
+ [
+  ".join(' → '):'None');",
+  ".join(' → '):'none');"
+ ],
+ [
+  "'Click, it jams. Wrong order. (−20 s)'",
+  "'Click. It catches. Wrong order. (−20 s)'"
+ ],
+ [
+  "'Deck, stbd'",
+  "'Deck stbd'"
+ ],
+ [
+  "`${f} is not the frame. Trace back the way the V’s apex points. (−15 s)`",
+  "`Not frame ${f}. Trace back the way the V’s apex points. (−15 s)`"
+ ],
+ [
+  "'Transition curve already drawn.'",
+  "'The transition curves are already drawn.'"
+ ],
+ [
+  "For each plate, <b>Three or more times</b>  strikes each, then plot the curve.",
+  "Strike each plate <b>three or more times</b> to plot its curve."
+ ],
+ [
+  "<option value=\"1\">For the bottom plate, −3 ℃ is above its transition temperature (−12 ℃), so it absorbs about 40 J, deforming plastically at the crack tip and soaking up energy, so</option><option value=\"2\">The bottom plate had no base stress at all</option>",
+  "<option value=\"1\">Because −3 ℃ is above its transition temperature (−12 ℃): it absorbs about 40 J, deforming plastically at the crack tip and soaking up energy</option><option value=\"2\">Because the bottom plate had no background stress at all</option>"
+ ],
+ [
+  "'Test reports and micrographs are already sorted.'",
+  "'The certificates and micrographs are already sorted out.'"
+ ],
+ [
+  "<div class=\"eb\">Test house desk</div><h2>Steel mill certificates and etched micrographs</h2>",
+  "<div class=\"eb\">Test lab desk</div><h2>Steel certificates and etched micrographs</h2>"
+ ],
+ [
+  "alt=\"${c[0]} Micrographs\"",
+  "alt=\"${c[0]} micrograph\""
+ ],
+ [
+  "${c[0]}  · red line 0.5 mm",
+  "${c[0]} · red line 0.5 mm"
+ ],
+ [
+  "['Lowest Mn/C ratio','Max grain size']",
+  "['Lowest Mn/C ratio','Coarsest grains']"
+ ],
+ [
+  "<option value=\"0\">about 9 → G ≈ 5</option><option value=\"1\">about 18 → G ≈ 7</option>",
+  "<option value=\"0\">About 9 → G ≈ 5</option><option value=\"1\">About 18 → G ≈ 7</option>"
+ ],
+ [
+  "<option value=\"1\">High Mn/C, fine-grained plate</option>",
+  "<option value=\"1\">Plate with high Mn/C and fine grains</option>"
+ ],
+ [
+  "g==='') return $('lockmsg').textContent='Select all that apply.';",
+  "g==='') return $('lockmsg').textContent='Answer every question.';"
+ ],
+ [
+  "<div class=\"eb\">Test station · Tensile tester</div>",
+  "<div class=\"eb\">Test lab · tensile tester</div>"
+ ],
+ [
+  "'Calculation already done.'",
+  "'The calculation is already done.'"
+ ],
+ [
+  "the defect can’t be seen. Need a light.'",
+  "the defect can’t be seen. I need a light.'"
+ ],
+ [
+  "['Base bending stress from the hull’s own weight versus buoyancy (about 68 MPa)',1]",
+  "['Background bending stress from the hull’s own weight versus buoyancy (about 68 MPa)',1]"
+ ],
+ [
+  "<p>Under the flashlight, at the toe of the corner weld, a crack-like flaw about <b>10 mm</b> shows a crack-like defect (incomplete penetration).",
+  "<p>Under the flashlight, a crack-like defect (incomplete penetration) about <b>10 mm</b> long shows at the end of the corner weld."
+ ],
+ [
+  "<option value=\"0\">About 5 mm</option><option value=\"1\">about 18 mm</option><option value=\"2\">About 41 mm</option>",
+  "<option value=\"0\">About 5 mm</option><option value=\"1\">About 18 mm</option><option value=\"2\">About 41 mm</option>"
+ ],
+ [
+  "<option value=\"0\">About 5 mm</option><option value=\"1\">about 18 mm</option><option value=\"2\">about 37 mm</option>",
+  "<option value=\"0\">About 5 mm</option><option value=\"1\">About 18 mm</option><option value=\"2\">About 37 mm</option>"
+ ],
+ [
+  "label style=\"display:block;margin:4px 0\">What if +50 ℃?",
+  "label style=\"display:block;margin:4px 0\">And at +50 ℃?"
+ ],
+ [
+  "b==='') return $('lockmsg').textContent='Select all that apply.';",
+  "b==='') return $('lockmsg').textContent='Answer every question.';"
+ ],
+ [
+  "'You already took the review.'",
+  "'You already took the review, didn’t you?'"
+ ],
+ [
+  "['Ships aren’t launched in winter',0]",
+  "['Don’t put ships to sea in winter',0]"
+ ],
+ [
+  "<p>\"Even with the same plate, a riveted joint stops the crack between plates. A welded ship is one piece, so there’s nowhere for it to stop.\" Send",
+  "<p>“Even with the same plate, a riveted joint stops the crack between plates. A welded ship is one piece, so there’s nowhere for it to stop.” Send"
+ ],
+ [
+  ">Decide the remedy</button>",
+  ">Choose countermeasures</button>"
+ ],
+ [
+  "<br>Body-centered cubic ferritic steel, as temperature drops, switches below a certain point to cleavage fracture and breaks absorbing almost no energy.",
+  "<br>Body-centered cubic ferritic steel switches to cleavage fracture below a certain temperature and breaks while absorbing almost no energy."
+ ],
+ [
+  "<b>Material · composition & grains</b>",
+  "<b>Material · Composition and grains</b>"
+ ],
+ [
+  "<b>Load · force enough even without cargo</b><br>A 10 mm weld defect sat where hull base stress,",
+  "<b>Load · Enough force even without cargo</b><br>A 10 mm weld defect sat where hull background stress,"
+ ],
+ [
+  "<p>The dockside photo textbooks often caption 'The SS Schenectady Broken in Two' actually shows the SS Schenectady.",
+  "<p>The SS Schenectady is the ship in the pier photo that textbooks so often present as “the SS Schenectady broken in two.”"
+ ],
+ [
+  "the Investigator will answer with evidence.",
+  "the investigator will answer with evidence."
+ ],
+ [
+  "['Shipyard superintendent','Split apart, they say…',250]",
+  "['Shipyard superintendent','Split, you say…',250]"
+ ],
+ [
+  "Yet hull base stress, welding residual stress,",
+  "Yet hull background stress, welding residual stress,"
+ ],
+ [
+  "Per the mill reports, the deck plate",
+  "Per the certificates, the deck plate"
+ ],
+ [
+  "['Shipyard superintendent',' strips riveted on…',250]",
+  "['Shipyard superintendent','Straps riveted on…',250]"
+ ],
+ [
+  "['Shipyard superintendent','Where to break it…',250]",
+  "['Shipyard superintendent','A place to stop…',250]"
+ ],
+ [
+  "On a cold night, plate below its transition temperature split in one stroke from a flaw at a sharp corner, and she broke.",
+  "On a cold night, plate chilled below its transition temperature split in one stroke from a flaw at a sharp corner, and she broke."
+ ],
+ [
+  "{id:'chest', t:'Evidence file box', who:'Evidence file box'",
+  "{id:'chest', t:'Evidence cabinet', who:'Evidence cabinet'"
+ ],
+ [
+  "{id:'map', t:'Crack fragment',",
+  "{id:'map', t:'Crack fragments',"
+ ],
+ [
+  "t:'Certificates · Micrographs', who:'Test house desk'",
+  "t:'Certificates & micrographs', who:'Test lab desk'"
+ ],
+ [
+  "t:'Hold corner', who:'No. 3 hold corner weld', verb:'Measure defects'",
+  "t:'Hatch corner', who:'No. 3 hatch corner weld', verb:'Measure the defect'"
+ ],
+ [
+  "t:'Hearing of inquiry', who:'Marine Inspection board hearing room'",
+  "t:'Inquiry hearing', who:'Marine Board hearing room'"
+ ],
+ [
+  "<span class=\"pclk\"> · tap to examine</span>",
+  "<span class=\"pclk\"> · click to examine</span>"
+ ],
+ [
+  "'Of A, B, C and D, tap where the crack first formed.",
+  "'Of A, B, C and D, click where the crack first formed."
+ ]
+]

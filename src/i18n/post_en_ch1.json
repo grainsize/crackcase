@@ -1,0 +1,446 @@
+[
+ [
+  "ledger:{n:'Operations ledger'",
+  "ledger:{n:'Locomotive ledger'"
+ ],
+ [
+  "Beach marks spread out from there as the crack grew, and with only about 1/5 of the section left, it snapped at once.",
+  "From there the crack grew, spreading ripple lines (beach marks), and it snapped all at once when only about 1/5 of the section was left."
+ ],
+ [
+  "memo:{n:'Engineer’s report'",
+  "memo:{n:'Engineers’ report'"
+ ],
+ [
+  "A gear rolling at the bottom of the cabinet. Looks like the part missing from the crank model in the shed.",
+  "A gear rolling around the bottom of the file box. Looks like the part missing from the crank model in the shed."
+ ],
+ [
+  "design:{n:'Shoulder test records'",
+  "design:{n:'Corner test records'"
+ ],
+ [
+  "Even in the same iron, a sharp corner multiplies stress several times, exceeding the endurance limit. Only the large-radius (12 mm) corner stays below the limit. Even a harder iron can’t save a sharp corner.",
+  "Even in the same iron, a sharp corner multiplies the stress several times, past the endurance limit. Only the large-radius (12 mm) corner stays below it. Even harder iron can’t save a sharp corner."
+ ],
+ [
+  "'Talk to the passenger with a bandaged arm, in front of the start.'",
+  "'Talk to the passenger with a bandaged arm, just ahead of the starting point.'"
+ ],
+ [
+  "'The station office is a small stone building behind and to the right of the start.'",
+  "'The station office is the small stone building behind and to the right of the starting point.'"
+ ],
+ [
+  "'Find something to light a fire in the toolbox by the locomotive. The code is the accident train’s departure time.'",
+  "'Find something to make a light with in the toolbox by the locomotive. The code is the wrecked train’s departure time.'"
+ ],
+ [
+  "'Departure 17:30, which is 1730 in four digits.'",
+  "'Departure 17:30, or 1730 in four digits.'"
+ ],
+ [
+  "Once you have both, tap the two in turn in the Notebook (N) item slots.",
+  "Once you have both, tap the two in turn under Items in the Notebook (N)."
+ ],
+ [
+  "'Inspect at the storeroom door and the key is used automatically.'",
+  "'Examine the shed door and the key is used automatically.'"
+ ],
+ [
+  "'Search the debris beside the burnt carriage to find the magnifier.'",
+  "'Search the debris pile beside the burnt carriage to find the magnifier.'"
+ ],
+ [
+  "then mark the origin, lines and final fracture zone on the fracture surface.",
+  "then mark the crack origin, beach marks and final fracture zone on the fracture surface."
+ ],
+ [
+  "'The origin is at the edge where the lines converge like concentric circles; the final fracture zone is the rough, shiny area opposite.'",
+  "'The crack origin is at the edge where the ripple lines converge like concentric circles; the final fracture zone is the rough, shiny area opposite.'"
+ ],
+ [
+  "'Open the file box in the clerk’s tent. Press the five photos on the lid in the order things broke.'",
+  "'Open the file box in the clerk’s tent. Press the five photos on the lid in the order the break happened.'"
+ ],
+ [
+  "The crack starts at a tiny spot on the surface, grows leaving bands, and finally snaps off roughly.','Order: smooth edge → tiny spot → one or two bands → bands cover most of the section → rough surface appears.'",
+  "The crack starts at a tiny spot on the surface, grows while leaving ripple lines, and finally snaps off rough.','Order: smooth edge → tiny spot at the corner → one or two ripple lines → ripple lines over most of the section → rough face exposed.'"
+ ],
+ [
+  "'Repair the handle model in the storeroom and turn it. A part is missing.'",
+  "'Repair the crank model in the shed and turn it. A part is missing.'"
+ ],
+ [
+  "'Fit the gear from the cabinet into the rotating bending model in the shed.'",
+  "'Fit the gear from the file box into the rotating bending model in the shed.'"
+ ],
+ [
+  "'Use the crack growth record in the test tent to find how many revolutions the crack took to grow.'",
+  "'Use the crack growth record in the test tent to find how many turns the crack took to grow.'"
+ ],
+ [
+  "'If crack depth is 4× (10→40 mm), ΔK is 2×. See how many times the spacing grows then.'",
+  "'When crack depth is 4× (10→40 mm), ΔK is 2×. See how much the spacing grows then.'"
+ ],
+ [
+  "'Speeding: the sketch. Crystallization: the rotating bending memo. Only a few years: the ledger. Defective part: the expert opinions. Harder iron: the corner test record. Remedy: the opinions or the crack growth record.'",
+  "'Speeding: the sketch. Crystallization: the rotating bending note. Only a few years: the ledger. Defective part: the engineers’ report. Harder iron: the corner test records. Remedy: the engineers’ report or the crack growth record.'"
+ ],
+ [
+  "facts.push(['The engineer’s claim','Vibration made the iron \\'Crystallization\\' — so they say. Really?']);",
+  "facts.push(['The engineer’s claim','He says vibration “crystallized” the iron. Is that really so?']);"
+ ],
+ [
+  "A train hauled by two locomotives, departed about two hours before sunset.",
+  "A train hauled by two locomotives that left about two hours before sunset."
+ ],
+ [
+  "The lead locomotive’s front axle broke, the train piled up and caught fire.",
+  "The lead locomotive’s front axle broke; the train piled up and caught fire."
+ ],
+ [
+  "Fonts: Noto Serif KR, Pretendard (SIL Open Font License 1.1).",
+  "Fonts: Noto Serif, Inter, Noto Serif KR, Pretendard (SIL Open Font License 1.1)."
+ ],
+ [
+  "Two fingers or wheel to zoom in/out.",
+  "Pinch or use the wheel to zoom in and out."
+ ],
+ [
+  "<p class=\"src\">${lv?'More detailed note':'Note'}: opening it costs 1 minute.</p>",
+  "<p class=\"src\">Opening ${lv?'the more detailed note':'the note'} costs 1 minute.</p>"
+ ],
+ [
+  "aria-label=\"${i+1} digit up\"",
+  "aria-label=\"Digit ${i+1} up\""
+ ],
+ [
+  "aria-label=\"${i+1}: digit down\"",
+  "aria-label=\"Digit ${i+1} down\""
+ ],
+ [
+  "<th>Train</th><th>Start</th><th>Locomotive</th><th>Notes</th>",
+  "<th>Train</th><th>Departs</th><th>Engines</th><th>Notes</th>"
+ ],
+ [
+  "${'●'.repeat(t[2])} ${t[2]} engines</td>",
+  "${'●'.repeat(t[2])} ${t[2]}</td>"
+ ],
+ [
+  "<h2>Locomotive log</h2><p>Wrecked train Nº 527 · lead <b>Matthieu-Murray</b>, aft <b>Éclair</b></p>",
+  "<h2>Locomotive ledger</h2><p>Wrecked train Nº 527 · lead <b>Matthieu-Murray</b>, second <b>Éclair</b></p>"
+ ],
+ [
+  "<p class=\"hand\">\"One turn of the wheel covers its circumference (π × diameter). The axle turns once too.\"</p><p class=\"hand\">\"Round the safe code to units of 10,000.\"</p>",
+  "<p class=\"hand\">“One turn of the wheel covers its circumference (π × diameter). The axle turns once with it.”</p><p class=\"hand\">“For the safe code, round to the nearest 10,000.”</p>"
+ ],
+ [
+  "showing other broken axles. \"Breaking happens in order. Press them from first to last.\"</p>",
+  "showing other broken axles. “Breaking happens in order. Press them from first to last.”</p>"
+ ],
+ [
+  "<button class=\"ghost\" id=\"tReset\" type=\"button\">Press again</button>",
+  "<button class=\"ghost\" id=\"tReset\" type=\"button\">Reset</button>"
+ ],
+ [
+  "const PHOTOS=[[0,'Smooth edge'],[1,'Tiny dot at the corner'],[2,'One or two striations'],[4,'Striations cover most of the section'],[5,'Rough face exposed']];",
+  "const PHOTOS=[[0,'Smooth edge'],[1,'Tiny spot at the corner'],[2,'One or two ripple lines'],[4,'Ripple lines over most of the section'],[5,'Rough face exposed']];"
+ ],
+ [
+  "'Click, it jams. Wrong order. (−20 s)'",
+  "'Click. It catches. Wrong order. (−20 s)'"
+ ],
+ [
+  "<small>Fallen fragment</small>",
+  "<small>Broken-off piece</small>"
+ ],
+ [
+  "The crank turns but the shaft spins idle. A gear is missing.",
+  "The crank turns, but the shaft just idles. A gear is missing."
+ ],
+ [
+  "<h2>Axle model with a handle</h2>",
+  "<h2>Axle model with a crank</h2>"
+ ],
+ [
+  "role=\"status\">Turn the handle.</p><div class=\"row\"><button id=\"cTurn\" type=\"button\">Turn one revolution</button>",
+  "role=\"status\">Turn the crank.</p><div class=\"row\"><button id=\"cTurn\" type=\"button\">Turn once</button>"
+ ],
+ [
+  "`${turns} turns done.`",
+  "`Turns so far: ${turns}.`"
+ ],
+ [
+  "<legend>During one turn, the red dot…?</legend>",
+  "<legend>During one turn, what happens to the red dot?</legend>"
+ ],
+ [
+  "data-b=\"0\">about 3.18 million turns</button>",
+  "data-b=\"0\">About 3.18 million</button>"
+ ],
+ [
+  "data-b=\"1\">About 6.37 million times</button>",
+  "data-b=\"1\">About 6.37 million</button>"
+ ],
+ [
+  "data-b=\"2\">About 12.74 million times</button>",
+  "data-b=\"2\">About 12.74 million</button>"
+ ],
+ [
+  "const SHOULDERS=[['Sharp corner (current axle)','r = 1 mm',2.9,110],['Slightly rounded corner','r = 2 mm',2.4,110],['Large curved corner'",
+  "const SHOULDERS=[['Sharp corner (current axle)','r = 1 mm',2.9,110],['Slightly rounded corner','r = 2 mm',2.4,110],['Large-radius corner'"
+ ],
+ [
+  "'This record is only useful to someone who knows how the surface is pulled as the axle turns. Try turning the handle model in the shed first.'",
+  "'This record is only useful to someone who knows how the surface is pulled as the axle turns. Try turning the crank model in the shed first.'"
+ ],
+ [
+  "<h2>Shoulder test records</h2><p class=\"hand\">\"We bent identical iron bars and spun them endlessly. If the peak stress at the corner stayed below the red dashed line, they didn’t break even after 100 million turns.\"",
+  "<h2>Corner test records</h2><p class=\"hand\">“We bent identical iron bars and spun them endlessly. If the peak stress at the corner stayed below the red dashed line, they didn’t break even after 100 million turns.”"
+ ],
+ [
+  "The sharper the corner, the more the stress is raised by the stress concentration factor <b>Kt</b>× concentrated.",
+  "The sharper the corner, the more the stress concentrates, multiplied by the stress concentration factor <b>Kt</b>."
+ ],
+ [
+  "Endurance limit ${s[3]} is larger. It will break someday. (−20 s)",
+  "Above the endurance limit of ${s[3]}. It will break sooner or later. (−20 s)"
+ ],
+ [
+  "'I’ll show these records to whoever has seen the crack origin and lines firsthand. Examine the axle fracture surface first.'",
+  "'I’ll show these records to whoever has seen the crack origin and ripple lines firsthand. Examine the axle fracture surface first.'"
+ ],
+ [
+  "<div class=\"eb\">Test lab tent · Through today’s eyes</div><h2>Crack growth record</h2><p class=\"hand\">\"Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth.\"</p>",
+  "<div class=\"eb\">Test tent · Through today’s eyes</div><h2>Crack growth record</h2><p class=\"hand\">“Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth.”</p>"
+ ],
+ [
+  "ΔK${ENG()?'  (calculate)':''}",
+  "ΔK${ENG()?' (calculate)':''}"
+ ],
+ [
+  "Turns needed for the crack to grow from 0.5 mm to breaking (about 50 mm)?",
+  "Cycles for the crack to grow from 0.5 mm to failure (about 50 mm)?"
+ ],
+ [
+  "<option value=\"0\">about 400,000 cycles</option>",
+  "<option value=\"0\">About 400,000 cycles</option>"
+ ],
+ [
+  "Then, of those 4 million cycles, when did the most turns pass?",
+  "Then, of those 4 million cycles, when did most of them pass?"
+ ],
+ [
+  "<option value=\"1\">Once the crack is large, past 30 mm</option>",
+  "<option value=\"1\">Once the crack was large, past 30 mm</option>"
+ ],
+ [
+  "'Select all that apply.'",
+  "'Please answer all three.'"
+ ],
+ [
+  "Log the distance run and replace on schedule, and the crack is stopped before it grows dangerous.",
+  "Log the distance run and replace axles on schedule, and cracks are caught before they grow dangerous."
+ ],
+ [
+  "Many engineers believed vibration caused 'Crystallization' in the iron.",
+  "Many engineers believed vibration made iron “crystallize.”"
+ ],
+ [
+  "From the axle tests August Wöhler published from the late 1850s to 1870 came today’s S-N curve (Wöhler curve) and 'Endurance limit (fatigue limit)' concept emerged, and stress concentration factor Kt charts were compiled in the 20th century.",
+  "The axle tests August Wöhler published from the late 1850s to 1870 gave rise to today’s S-N curve (Wöhler curve) and the concept of the “endurance limit (fatigue limit),” while stress concentration factor Kt charts were compiled in the 20th century."
+ ],
+ [
+  "open:[['Board member','The inquiry hearing",
+  "open:[['Commissioner','The inquiry hearing"
+ ],
+ [
+  "then the Investigator will answer with evidence.",
+  "then the Investigator shall answer with evidence."
+ ],
+ [
+  "The driver, hurrying with festival passengers, put on speed, a sudden great force fell on it, and the axle broke.",
+  "The driver, hurrying with a train full of festival-goers, put on speed, a sudden great force came on the axle, and it broke."
+ ],
+ [
+  "From long vibration, the iron has \\'Crystallization\\'. Can’t you see the shiny crystals on the fracture?",
+  "Long vibration has “crystallized” the iron. Can’t you see the shiny crystals on the fracture?"
+ ],
+ [
+  "'That has nothing to do with the crystallization theory, does it?'",
+  "'What has that to do with crystallization?'"
+ ],
+ [
+  "The iron didn’t change; the same iron was simply pulled over and over without end.",
+  "The iron didn’t change; the same iron was simply pulled again and again, endlessly."
+ ],
+ [
+  "'The shine is because crystal facets were exposed where it all broke at once at the end.'",
+  "'It shines because crystal facets were exposed where it finally broke all at once.'"
+ ],
+ [
+  "Iron gets tired in so short a time? Nonsense.",
+  "Iron wearing out in so short a time? Nonsense."
+ ],
+ [
+  "'The station ledger. Over a few years it ran 30,000 km,",
+  "'The station office ledger. Few years or not, it ran 30,000 km,"
+ ],
+ [
+  "'What matters isn’t years but number of cycles.'",
+  "'What matters isn’t the years but the number of cycles.'"
+ ],
+ [
+  "'The crack origin where the marks converge is not inside the section",
+  "'The crack origin, where the ripple lines converge, is not inside the section"
+ ],
+ [
+  "'This is the engineers’ report. The broken axles always snapped",
+  "'Here is the engineers’ report. The broken axles always snapped"
+ ],
+ [
+  "'The test house’s corner test records.",
+  "'The test tent’s corner test records."
+ ],
+ [
+  "{who:'Board member', p:230, sum:'We know the cause. So how will we prevent this from now on?',",
+  "{who:'Commissioner', p:230, sum:'We know the cause. Now, how will we prevent this in future?',"
+ ],
+ [
+  "claim:[['Board member','We’ve heard the Investigator out.",
+  "claim:[['Commissioner','We’ve heard the Investigator out."
+ ],
+ [
+  "'The memorandum has the answer.",
+  "'The engineers’ report has the answer."
+ ],
+ [
+  "['Board member','Fix the shape and manage the service life… Very well.',230]",
+  "['Commissioner','Fix the shape and manage the service life… Very well.',230]"
+ ],
+ [
+  "'Crack growth records show about 4 million cycles",
+  "'The crack growth record shows about 4 million cycles"
+ ],
+ [
+  "['Board member','Catch them while small… Very well.',230]",
+  "['Commissioner','Catch them while small… Very well.',230]"
+ ],
+ [
+  "end:[['Board member','I shall give the hearing’s verdict.",
+  "end:[['Commissioner','I shall now give the hearing’s conclusion."
+ ],
+ [
+  "return say([['Board member','Reporting without any evidence?",
+  "return say([['Commissioner','Reporting without any evidence?"
+ ],
+ [
+  "Something to light a fire’d be in the engineer’s toolbox. Engineers always set the toolbox number to the departure time, you know.'",
+  "Something to make a light with should be in the driver’s toolbox. Drivers always set the toolbox code to the departure time, you know.'"
+ ],
+ [
+  "'The stationmaster put the broken axle in the storeroom and the key in the office safe, I hear. Locked the office too.'",
+  "'The stationmaster put the broken axle in the shed and the shed key in the office safe, I hear. Locked the office too.'"
+ ],
+ [
+  "A three-digit lock. The stationmaster’s note is tucked in the door. \"Set to the wrecked train’s number.\"",
+  "A three-digit lock. The stationmaster’s note is tucked in the door: “Set to the wrecked train’s number.”"
+ ],
+ [
+  "sub('The door opened. A desk, a safe, papers on the wall.','Investigator')",
+  "sub('The door opens. A desk, a safe, papers on the wall.','Investigator')"
+ ],
+ [
+  "{id:'desk', t:'Operations ledger'",
+  "{id:'desk', t:'Locomotive ledger'"
+ ],
+ [
+  "A note is stuck on the dial. \"Code: number of turns made so far by the accident train’s lead locomotive wheels. In units of 10,000, three digits.\"",
+  "A note is stuck above the dial: “Code: how many times the wrecked train’s lead locomotive wheels have turned so far. In units of 10,000, three digits.”"
+ ],
+ [
+  "'A four-digit combination lock. The drivers said they set it to the departure time.'",
+  "'A four-digit combination lock. Drivers set it to the departure time, I was told.'"
+ ],
+ [
+  "t:'Evidence storeroom', who:'Evidence shed door'",
+  "t:'Evidence shed', who:'Evidence shed door'"
+ ],
+ [
+  "'The door opened. It’s pitch dark inside; I can’t see anything.'",
+  "'The door opens. It’s pitch dark inside; I can’t see a thing.'"
+ ],
+ [
+  "After long vibration the iron \\'Crystallization\\' and broke like glass. See how one side of the break glitters?",
+  "Long vibration “crystallized” the iron and it broke like glass. See how one side of the break glitters?"
+ ],
+ [
+  "who:'Wreckage pile beside the burned carriage'",
+  "who:'Debris pile beside the burnt carriage'"
+ ],
+ [
+  "who:'Axle piece in the shed', verb:'Check fit'",
+  "who:'Axle pieces in the shed', verb:'Fit together'"
+ ],
+ [
+  "'Too dark to see your own fingertips. You need light.'",
+  "'Too dark to see my own fingertips. I need light.'"
+ ],
+ [
+  "'The fracture surface is blurred by soot and rust. A magnifier is needed to see the grain.'",
+  "'The fracture surface is blurred by soot and rust. I’ll need a magnifier to see the texture.'"
+ ],
+ [
+  "verb:'Turn handle'",
+  "verb:'Turn the crank'"
+ ],
+ [
+  "{id:'lab', t:'Shoulder test records'",
+  "{id:'lab', t:'Corner test records'"
+ ],
+ [
+  "who:'Records in the test lab tent'",
+  "who:'Records in the test tent'"
+ ],
+ [
+  "'The cabinet holds the engineers’ opinions. A part from the test station rolled in there too. It has a picture lock, so even I can’t open it.'",
+  "'The file box holds the engineers’ report. A part from the test tent rolled in there too. It has a picture lock, so even I can’t open it.'"
+ ],
+ [
+  "t:'File cabinet', who:'Clerk’s tent file cabinet'",
+  "t:'File box', who:'File box in the clerk’s tent'"
+ ],
+ [
+  "t:'Hearing of inquiry', who:'Board of Investigation hearing room'",
+  "t:'Inquiry hearing', who:'Commission hearing tent'"
+ ],
+ [
+  "'Dawn, May 9, 1842 — Meudon, France.'",
+  "'Dawn, May 9, 1842. Meudon, France.'"
+ ],
+ [
+  "'The stationmaster locked the broken axle pieces in the evidence storeroom.'",
+  "'The stationmaster locked the broken axle pieces in the evidence shed.'"
+ ],
+ [
+  "'Find where the bands converge like concentric circles.'",
+  "'Find where the ripple lines converge like concentric circles.'"
+ ],
+ [
+  "['Each time the train ran and stopped, what wavy bands (beach marks) were left at the crack front?','Where layered curved lines appear on the smooth area.'",
+  "['Where are the ripple lines (beach marks) left at the crack front each time the train ran and stopped?','Where layered curved lines show on the smooth area.'"
+ ],
+ [
+  "b.setAttribute('aria-label','Show '+p[0]);",
+  "b.setAttribute('aria-label','Mark '+p[0]);"
+ ],
+ [
+  "'Marks spread from the origin; only the opposite 1/5 broke off rough.'",
+  "'Ripple lines spread from the origin; only the opposite 1/5 broke off rough.'"
+ ],
+ [
+  "<small>Held until the crack ate through most of the section</small>",
+  "<small>It held until the crack ate through most of the section</small>"
+ ]
+]

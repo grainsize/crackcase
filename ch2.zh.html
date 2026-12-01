@@ -288,7 +288,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
 <button class="ghost" id="skip" type="button" hidden>跳过 (E)</button>
-<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>三处都要看</button></div></div>
+<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>请查看全部三处</button></div></div>
 <div class="hud" id="dlg" hidden><div id="dwho"></div><div id="dtxt"></div><div id="dnext">按E或点击继续 ▶</div><script>if(matchMedia("(pointer:coarse)").matches) document.getElementById("dnext").textContent="点击屏幕继续 ▶";</script></div>
 <div id="stick" hidden><i></i></div>
 <div id="tbtn" hidden><button id="tJump" type="button">跳跃</button><button id="tAct" type="button">调查</button></div>
@@ -298,7 +298,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
     <div class="eb">材料侦探 · 案件02</div>
     <h1>断成两截的斯克内克塔迪号</h1>
     <p class="sub">1943年1月16日夜，美国俄勒冈州波特兰，斯旺岛造船厂。</p>
-    <p>根据甲板碎片上的纹路找出裂纹的起点,在不同温度下对三块钢板做冲击试验,比较成分和组织,并计算空载的船为何会断裂。限时30分钟。在最后的听证会上,要用分析结果逐一驳倒错误的说法。</p>
+    <p>根据甲板碎片上的纹路找出裂纹的起点，在不同温度下对三块钢板做冲击试验，比较成分和组织，并计算空载的船为何会断裂。限时30分钟。在最后的听证会上，要用分析结果逐一驳倒错误的说法。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="难度"><button type="button" data-d="n" role="radio"><b>普通</b><small>读图表作答。</small></button><button type="button" data-d="e" role="radio"><b>工科生</b><small>计算晶粒度级别与临界裂纹长度。</small></button></div>
     <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
   </div>
@@ -326,20 +326,20 @@ const ENG = () => DIFF==='e';
 const ITEMS = {
   torch:{n:'手电筒', d:'试验所技师的手电筒。在黑暗和冰霜中也能照亮断口。'},
   map:{n:'裂纹地图', d:'沿着甲板碎片上的V形人字纹倒推，会汇聚到62号肋骨、货舱口转角处。裂纹横穿甲板，顺着两侧舷侧板向下延伸，在底板前停住。'},
-  sketch:{n:'断口草图', d:'人字纹的尖端全都指向起点。断面平整,晶面闪亮,几乎没有剪切唇。这是没有弯曲、一下子劈开的解理断裂。'},
+  sketch:{n:'断口草图', d:'人字纹的尖端全都指向起点。断面平整，晶面闪亮，几乎没有剪切唇。这是没有弯曲、一下子劈开的解理断裂。'},
   charpy:{n:'冲击转变曲线', d:'以20 J（15 ft·lb）为准的转变温度：甲板D-62约41 ℃，舷侧板S-58约17 ℃，底板K-60约−12 ℃。那晚−3 ℃时，甲板和舷侧板处于像玻璃一样脆断的一侧，只有底板是韧的。', recon:true},
   cert:{n:'钢材质量证明书与组织', d:'Mn/C 比越低、铁素体晶粒越粗，转变温度越高。D-62 为 Mn/C 2.0·ASTM 5级，S-58 为 3.0·7级，K-60 为 4.8·8级。同一规格的钢材，每块板却各不相同。', recon:true},
-  kcalc:{n:'裂纹尖端计算', d:'既无货物也无风浪，但船体基础应力、焊接残余应力、冰冷甲板与温暖海水的温差，再加上尖角，叠加在一起，使缺陷周围的应力逼近屈服强度。−3 ℃时临界裂纹长度约为5 mm，而货舱角部的焊接缺陷有10 mm。', recon:true},
+  kcalc:{n:'裂纹尖端计算', d:'既无货物也无风浪，但船体基础应力、焊接残余应力、冰冷甲板与较暖河水的温差，再加上尖角，叠加在一起，使缺陷周围的应力逼近屈服强度。−3 ℃时临界裂纹长度约为5 mm，而货舱角部的焊接缺陷有10 mm。', recon:true},
   record:{n:'铆接船 · 冬季记录', d:'用同样钢材建造的铆接船几乎没有横贯船体的裂纹。焊接船的大裂纹大多发生在气温和水温都低的冬季。', recon:true},
   design:{n:'对策审查报告', d:'把货舱口拐角改圆，在甲板和舷侧加装能阻止裂纹的铆接带（止裂带），钢材用低温冲击试验来挑选。'}
 };
 const TOOLS=['torch'];
 const COMBOS={};
-const CASE_TEXT='1943年1月16日晚11点左右，美国俄勒冈州波特兰的斯旺岛船厂。完成试航后系泊在码头的T2油轮斯克内克塔迪号一声巨响，从甲板起断成两截。没有装货，海面平静。教科书上 \'断成两截的斯克内克塔迪号\'的那张常被刊登的照片里的船。它与自由轮同属战时应急计划，采用同样的焊接船体建造。';
+const CASE_TEXT='1943年1月16日晚11点左右，美国俄勒冈州波特兰的斯旺岛船厂。完成试航后系泊在码头的T2油轮斯克内克塔迪号一声巨响，从甲板起断成两截。没有装货，水面平静。教科书上常以“断成两截的斯克内克塔迪号”为题刊登的那张照片，拍的正是这艘船。它与自由轮同属战时应急计划，采用同样的焊接船体建造。';
 const HELP_MOVE='<p><b>移动</b>：WASD或方向键移动，Shift奔跑，Space跳跃。手机使用左下角摇杆。靠近黄色标记时按E·Enter，或点击屏幕下方提示（手机点[调查]）。</p><p><b>视角</b>：拖动屏幕可旋转视角。从码头的舷梯登上甲板。</p>';
 function noteFacts(){ const f=[];
-  if(flags.witness) f.push(['值班船员的证词','晚上11点左右,一声炮响般的巨响。没有货物,没有风浪。船中部被抬起,只靠一块船底板弯折着撑住。']);
-  if(flags.weather) f.push(['港口气温记录','当晚气温约−3 ℃,河水约4 ℃。风很小。']);
+  if(flags.witness) f.push(['值班船员的证词','晚上11点左右，一声炮响般的巨响。没有货物，没有风浪。船中部被抬起，只靠一块底板弯折着撑住。']);
+  if(flags.weather) f.push(['港口气温记录','当晚气温约−3 ℃，河水约4 ℃。风很小。']);
   if(flags.tech) f.push(['试验所技师','常温拉伸试验没问题。改变温度冲击带缺口的试样看看。']);
   if(flags.tensile) f.push(['室温拉伸试验','三块钢板的屈服强度和伸长率都超过规格。这项试验看不出差别。']);
   return f; }
@@ -357,7 +357,7 @@ const ICO = {
 const icon = (k,sz=40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${ICO[k]||''}</svg>`;
 
 const STAGES = [
- ['witness', ()=>flags.witness, '向码头值班水手打听那晚的情况。',
+ ['witness', ()=>flags.witness, '向码头的值班船员打听那晚的情况。',
    ['站在舷梯下码头上的船员。','靠近黄色标记，按E或[调查]。']],
  ['weather', ()=>flags.weather, '向港务管理员要那天晚上的气温记录。',
    ['在码头南端的管理处门前。','气温和水温会在后面的冲击试验和计算中用到。']],
@@ -368,17 +368,17 @@ const STAGES = [
  ['origin', ()=>flags.origin, '用手电筒照一照从裂纹起始处切下的试样。',
    ['试样在码头船首一侧尽头的工作台上。','V形尖端所指的那一端就是起点。']],
  ['charpy', ()=>has('charpy'), '用试验所的冲击试验机在不同温度下冲击三块钢板，求出转变温度。',
-   ['每块钢板都换几个温度,至少打三四次。吸收能量超过20 J(虚线)的温度就是转变温度。','甲板D-62约41 ℃，舷侧板S-58约17 ℃，底板K-60约−12 ℃。']],
- ['cert', ()=>has('cert'), '对比试验所桌上的钢材检验单和组织照片,查明各钢板转变温度为何不同。',
-   [()=>ENG()?'数出与红色测试线(0.5 mm)相交的晶界数,求平均截距长度,再用 G = −6.64 log₁₀(ℓ/mm) − 3.29 求晶粒度级别。':'晶粒越粗、Mn/C比越低，转变温度越高。','D-62:Mn/C 2.0,晶粒粗大(ASTM 5)→ 最脆。K-60:Mn/C 4.8,晶粒最细(ASTM 8)→ 最韧。']],
+   ['每块钢板都换几个温度，至少冲击三四次。吸收能量超过20 J（虚线）的温度就是转变温度。','甲板D-62约41 ℃，舷侧板S-58约17 ℃，底板K-60约−12 ℃。']],
+ ['cert', ()=>has('cert'), '对比试验所桌上的钢材质量证明书和组织照片，查明各钢板转变温度为何不同。',
+   [()=>ENG()?'数出与红色测试线（0.5 mm）相交的晶界数，求平均截距长度，再用 G = −6.64 log₁₀(ℓ/mm) − 3.29 求晶粒度级别。':'晶粒越粗、Mn/C比越低，转变温度越高。','D-62：Mn/C 2.0，晶粒粗大（ASTM 5）→ 最脆。K-60：Mn/C 4.8，晶粒最细（ASTM 8）→ 最韧。']],
  ['chest', ()=>flags.chest, '打开甲板上的证据文件柜。从最先断裂的钢板开始依次按下即可打开。',
-   ['想想冲击转变曲线或质量证明书。转变温度越高的钢板越先断裂。','甲板D-62 → 舷侧S-58 → 底板K-60。']],
+   ['想想冲击转变曲线或质量证明书。转变温度越高的钢板越先断裂。','甲板D-62 → 舷侧板S-58 → 底板K-60。']],
  ['kcalc', ()=>has('kcalc'), '计算一下：货舱口拐角的焊接缺陷处，既无货物也无风浪，裂纹为何会扩展。',
-   [()=>ENG()?'临界裂纹长度 a_c = (1/π)(K_c / (Yσ))²。Y=1.12,σ≈250 MPa,−3 ℃时 K_c≈35 MPa√m。':'从图中读出−3 ℃时的临界裂纹长度,并与10 mm的焊接缺陷比较。','a_c ≈ 5 mm < 10 mm。在寒冷的夜里,仅这个缺陷就足以让裂纹疾驰而过。']],
+   [()=>ENG()?'临界裂纹长度 a_c = (1/π)(K_c / (Yσ))²。Y=1.12，σ≈250 MPa，−3 ℃时 K_c≈35 MPa√m。':'从图中读出−3 ℃时的临界裂纹长度，并与10 mm的焊接缺陷比较。','a_c ≈ 5 mm < 10 mm。在寒冷的夜里,仅这个缺陷就足以让裂纹疾驰而过。']],
  ['design', ()=>has('design'), '用老铆工的止裂模型比较焊接船体与铆接船体，并选择对策。',
    ['铆接接头会在板与板之间截断裂纹。焊接船体是一整块，没有停下的地方。','圆角、止裂带，以及通过低温冲击试验挑选的钢材。就这三项。']],
  ['hear', ()=>finished, '到海事委员会办公室前召开听证会。针对每条错误主张出示恰当的证据。',
-   ['证据不足时，可以暂时休庭继续调查。','焊工之过对裂纹图·草图，超载·风浪对裂纹尖端计算，拉伸试验合格对冲击转变曲线，同一规范对质量证明书，回归铆钉对对策审查书。']]];
+   ['证据不足时，可以暂时休庭继续调查。','“怪焊工”出示裂纹地图或断口草图，“超载·风浪”出示裂纹尖端计算，“拉伸合格”出示冲击转变曲线，“同一规格”出示质量证明书，“改回铆接”出示对策审查报告。']]];
 const has = k => inv.includes(k);
 function take(k){ inv=inv.filter(x=>x!==k); }
 function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length) return; inv.push(...ks); hud(); blip(660,.16); blip(990,.3,'sine',.16,.12); if(quiet) return;
@@ -411,7 +411,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     const facts=noteFacts();
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>还没有关联任何线索。</p>'}</div>`;
   } else {
-    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">现在要做的： <b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
+    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">现在要做的：<b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="合上笔记本">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -424,17 +424,17 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
       if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='这两样好像不能一起用。'; return; }
       noteSel.forEach(take); blip(300,.5,'sawtooth',.03); give(out); }; } }
 function showHelp(){
-  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2>${HELP_MOVE}<p><b>笔记本(N)</b>：查看随身物品、组合使用两件物品、查看线索板。 <b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
+  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2>${HELP_MOVE}<p><b>笔记本（N）</b>：查看随身物品、组合使用两件物品、查看线索板。<b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
 const hintSeen={};
 function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
   const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
-  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'更详细的便条':'便条'}：打开会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'} (−1分钟)</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
+  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">展开${lv?'更详细的便条':'便条'}会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'} (−1分钟)</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
   if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
 
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}位数字调小">▼</button></div>`).join(''); };
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="第${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="第${i+1}位数字减一">▼</button></div>`).join(''); };
   openModal(`<div class="eb">锁</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">也可以直接用数字键输入。</p><div class="row"><button id="lkOpen" type="button">打开看看</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
@@ -442,25 +442,25 @@ function digitLock(title, desc, n, ok, onOpen){
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'咔哒。打不开。（减20秒）'); }; }
 /* ===== 자물쇠: 순서 ===== */
-const PLATES=[['D-62','甲板D-62','#c0392b'],['S-58','侧板S-58','#d68910'],['K-60','底板 K-60','#2e86c1']];
+const PLATES=[['D-62','甲板D-62','#c0392b'],['S-58','舷侧板S-58','#d68910'],['K-60','底板K-60','#2e86c1']];
 function plateSVG(i){ const c=PLATES[i][2]; return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#3a4148"/><path d="M8 18h48v28H8z" fill="#7c8790" stroke="#1d2328"/><path d="M8 18h48v6H8z" fill="${c}" opacity=".85"/><text x="32" y="40" fill="#f1ece2" font-size="11" text-anchor="middle" font-family="sans-serif">${PLATES[i][0]}</text></svg>`; }
 function seqLock(onOpen){
   const order=[2,0,1]; let pick=[];
-  openModal(`<div class="eb">证据柜锁</div><h2>三块钢板的顺序</h2><p>盖子上 "请先按最先会碎的那块板。"——委员会贴的便条上这样写着。</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">按下顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新按</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
-  const upd=()=>{ $('lockmsg').textContent='按下顺序： '+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  openModal(`<div class="eb">证据文件柜的锁</div><h2>三块钢板的顺序</h2><p>盖子上贴着委员会的便条：“从最先会断裂的那块板开始按。”</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${plateSVG(i)}<span>${PLATES[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">按下顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新按</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='按下顺序：'+(pick.length?pick.map(k=>PLATES[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
     if(pick.length===3){ if(pick.join()==='0,1,2'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='咔哒，卡住了。顺序错了。（扣20秒）'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
 
 /* ===== 기온 기록 ===== */
 function weatherLog(){ flags.weather=true; hud();
-  openModal(`<div class="eb">港务管理处</div><h2>1943年1月16日气象记录</h2><table class="tt"><tr><th>时刻</th><th>气温</th><th>河水</th><th>风</th></tr><tr><td>15时</td><td>+2 ℃</td><td>4 ℃</td><td>弱</td></tr><tr><td>19时</td><td>−1 ℃</td><td>4 ℃</td><td>弱</td></tr><tr class="hl"><td>23时</td><td>−3 ℃</td><td>4 ℃</td><td>弱</td></tr></table><p class="src">甲板暴露在冷空气中,浸在水里的船体接触4 ℃的海水。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper'); }
+  openModal(`<div class="eb">港务管理处</div><h2>1943年1月16日气象记录</h2><table class="tt"><tr><th>时刻</th><th>气温</th><th>河水</th><th>风</th></tr><tr><td>15时</td><td>+2 ℃</td><td>4 ℃</td><td>弱</td></tr><tr><td>19时</td><td>−1 ℃</td><td>4 ℃</td><td>弱</td></tr><tr class="hl"><td>23时</td><td>−3 ℃</td><td>4 ℃</td><td>弱</td></tr></table><p class="src">甲板暴露在冷空气中，浸在水里的船体则接触4 ℃的河水。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper'); }
 
 /* ===== 셰브런 지도 ===== */
 const FRAMES=[50,52,54,56,58,60,62,64,66,68,70,72], ROWS=['甲板左','甲板中','甲板右'];
 const CHEV=[[2,1,0],[3,0,0],[4,2,0],[9,1,180],[10,0,180],[11,2,180],[5,1,0]];
 function chevronMap(){
-  if(has('map')) return say([['调查员','裂纹图已经画好了。',420]]);
+  if(has('map')) return say([['调查员','裂纹地图已经画好了。',420]]);
   const cw=44, X=i=>30+i*cw, Y=j=>40+j*46;
   let p=`<svg viewBox="0 0 600 200" class="chart" style="width:100%;max-width:600px" aria-label="甲板图"><rect x="30" y="40" width="${cw*12}" height="138" fill="#e9e1cb" stroke="${ink}"/>`;
   FRAMES.forEach((f,i)=>{ p+=`<text x="${X(i)+cw/2}" y="32" font-size="10" text-anchor="middle">${f}</text>`; if(i) p+=`<path d="M${X(i)} 40v138" stroke="${ink}" opacity=".2"/>`; });
@@ -468,10 +468,10 @@ function chevronMap(){
   p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">3号货舱口</text>`;
   CHEV.forEach(([i,j,r])=>{ const cx=X(i)+cw/2, cy=Y(j)+23; p+=`<g transform="translate(${cx} ${cy}) rotate(${r})" stroke="#8a2418" stroke-width="2" fill="none"><path d="M-10 -8 L-2 0 L-10 8M-2 -8 L6 0 L-2 8"/></g>`; });
   p+=`<g id="cells">`; FRAMES.forEach((f,i)=>{ for(let j=0;j<3;j++) p+=`<rect data-f="${f}" data-j="${j}" x="${X(i)}" y="${Y(j)}" width="${cw}" height="46" fill="transparent" style="cursor:pointer"/>`; }); p+=`</g></svg>`;
-  openModal(`<div class="eb">甲板上 · 裂纹碎片</div><h2>用人字纹找裂纹源</h2><p>每块裂开的甲板碎片上都有V字形花纹。这种花纹在解理裂纹扩展时形成，其顶点指向裂纹 <b>来源方向</b>的方向。碎片原本的位置已标到图纸上。请点击裂纹起始的格子。</p>${p}<p id="lockmsg" class="src" role="status">答错扣15秒。数字是肋骨编号。</p><div class="row"><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
+  openModal(`<div class="eb">甲板上 · 裂纹碎片</div><h2>用人字纹找裂纹源</h2><p>每块裂开的甲板碎片上都有V字形花纹。这种花纹在解理裂纹扩展时形成，其顶点指向裂纹<b>传来的方向</b>。碎片原本的位置已标到图纸上。请点击裂纹起始的格子。</p>${p}<p id="lockmsg" class="src" role="status">答错扣15秒。数字是肋骨编号。</p><div class="row"><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('cells').onclick=e=>{ const r=e.target.closest('rect'); if(!r) return; const f=+r.dataset.f;
     if(f===62||f===64){ r.setAttribute('fill','rgba(138,36,24,.3)'); blip(780,.3); setTimeout(()=>{ closeModal(); give('map'); },500); }
-    else penalty(15,`${f}号肋骨不对。顺着V字尖端所指的方向往回找。（减少15秒）`); }; }
+    else penalty(15,`${f}号肋骨不对。顺着V字尖端所指的方向往回找。（减15秒）`); }; }
 
 /* ===== 충격 시험 (여러 온도) ===== */
 const CPV={0:[5,55,48,16],1:[5,65,25,15],2:[6,80,-2,14]};
@@ -491,17 +491,17 @@ function charpyGame(){
   const draw=()=>{ $('cpPl').innerHTML=PLATES.map((p,i)=>`<button type="button" class="ghost${plate===i?' on':''}" data-p="${i}" style="border-color:${p[2]}">${p[1]}</button>`).join('');
     $('cpT').textContent=(T>0?'+':'')+T+' ℃'; $('cpChart').innerHTML=chart();
     const n=[0,1,2].map(k=>Object.keys(flags.cp).filter(s=>s.startsWith(k+'@')).length); $('cpQ').hidden=!(n.every(x=>x>=3)); };
-  openModal(`<div class="eb">试验所 · 摆锤冲击试验机</div><h2>三块钢板的冲击转变曲线</h2><p>从每块钢板上切取了V形缺口试样。把试样调到所需温度，用摆锤一击，就得到吸收能量。每块钢板 <b>三次以上</b> ，画出曲线。</p>
+  openModal(`<div class="eb">试验所 · 摆锤冲击试验机</div><h2>三块钢板的冲击转变曲线</h2><p>从每块钢板上切取了V形缺口试样。把试样调到所需温度，用摆锤一击，就得到吸收能量。每块钢板请冲击<b>三次以上</b>，画出曲线。</p>
    <div class="row" id="cpPl"></div><div class="row" style="align-items:center"><button type="button" class="ghost" id="cpDn">− 10 ℃</button><b id="cpT" style="min-width:70px;text-align:center"></b><button type="button" class="ghost" id="cpUp">+ 10 ℃</button><button type="button" id="cpHit">放下摆锤</button></div>
    <div id="cpChart" class="charts"></div><p id="lockmsg" class="src" role="status"></p>
-   <fieldset id="cpQ" hidden><legend>各钢板的20 J转变温度是？</legend>${PLATES.map((p,i)=>`<label style="display:block;margin:4px 0">${p[1]}: <select id="cpS${i}"><option value="">选择</option>${['−20 ~ −10','−10 ~ 0','0 ~ 10','10 ~ 20','20 ~ 30','30 ~ 40','40 ~ 50','50 ~ 60'].map((o,j)=>`<option value="${j}">${o} ℃</option>`).join('')}</select></label>`).join('')}
-   ${ENG()?`<label style="display:block;margin:8px 0 4px">工科生：那晚（−3 ℃）裂纹停在底板的最合理原因是？ <select id="cpE"><option value="">选择</option><option value="0">因为底板更厚</option><option value="1">底板在−3 ℃时高于其转变温度(−12 ℃)，吸收能量约有40 J，在裂纹尖端发生塑性变形吸收能量，所以</option><option value="2">船底板根本没有基础应力</option></select></label>`:''}
+   <fieldset id="cpQ" hidden><legend>各钢板的20 J转变温度是？</legend>${PLATES.map((p,i)=>`<label style="display:block;margin:4px 0">${p[1]}：<select id="cpS${i}"><option value="">选择</option>${['−20 ~ −10','−10 ~ 0','0 ~ 10','10 ~ 20','20 ~ 30','30 ~ 40','40 ~ 50','50 ~ 60'].map((o,j)=>`<option value="${j}">${o} ℃</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">工科生：那晚（−3 ℃）裂纹停在底板的最合理原因是？<select id="cpE"><option value="">选择</option><option value="0">因为底板更厚</option><option value="1">因为−3 ℃高于底板的转变温度（−12 ℃），吸收能量约有40 J，能在裂纹尖端塑性变形、消耗能量</option><option value="2">因为底板根本没有基础应力</option></select></label>`:''}
    <div class="row"><button type="button" id="cpOk">核对答案</button></div></fieldset><div class="row"><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   draw();
   $('cpPl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; plate=+b.dataset.p; draw(); };
   $('cpDn').onclick=()=>{ T=Math.max(-20,T-10); draw(); }; $('cpUp').onclick=()=>{ T=Math.min(60,T+10); draw(); };
   $('cpHit').onclick=()=>{ const E=cpE(plate,T); flags.cp[plate+'@'+T]=1; blip(140,.25,'square',.12); blip(E>20?320:900,.15,'triangle',.08,.18);
-    $('lockmsg').textContent=`${PLATES[plate][1]}, ${T} ℃: ${E.toFixed(0)} J. `+(E>35?'试样大幅弯曲，留下灰色纤维状断面。':E>15?'一半弯曲，中间闪闪发亮。':'没有弯曲就断成两截，断面闪闪发亮。'); draw(); };
+    $('lockmsg').textContent=`${PLATES[plate][1]}，${T} ℃：${E.toFixed(0)} J。`+(E>35?'试样大幅弯曲，留下灰色纤维状断面。':E>15?'弯曲了一半，中间部分闪闪发亮。':'没有弯曲就断成两截，断面闪闪发亮。'); draw(); };
   $('cpOk').onclick=()=>{ const ans=[6,3,0], got=[0,1,2].map(i=>$('cpS'+i).value);
     if(got.some(v=>v==='')) return $('lockmsg').textContent='请选择全部三块钢板。';
     const bad=got.map((v,i)=>+v!==ans[i]?PLATES[i][1]:null).filter(Boolean);
@@ -512,18 +512,18 @@ function charpyGame(){
 /* ===== 강재 성적서와 조직 ===== */
 const CERT=[['D-62',.24,.48,.012,.035,.008,'沸腾钢','A',9,5],['S-58',.21,.63,.011,.030,.006,'沸腾钢','B',18,7],['K-60',.17,.82,.010,.028,.005,'半镇静钢（Al）','C',25,8]];
 function certDoc(){
-  if(has('cert')) return say([['调查员','检验报告和组织照片已经整理好了。',420]]);
+  if(has('cert')) return say([['调查员','质量证明书和组织照片已经整理好了。',420]]);
   const rows=CERT.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(2)}</td><td>${c[2].toFixed(2)}</td><td>${c[3].toFixed(3)}</td><td>${c[4].toFixed(3)}</td><td>${c[5].toFixed(3)}</td><td>${c[6]}</td></tr>`).join('');
   openModal(`<div class="eb">试验所书桌</div><h2>钢材质量证明书和腐蚀组织照片</h2><p>三块钢板都通过了同一船级规范（以抗拉强度为准）。请比较成分（质量 %）和硝酸酒精腐蚀后的组织照片。亮的是铁素体，暗色条带是珠光体。</p>
    <table class="tt"><tr><th>钢板</th><th>C</th><th>Mn</th><th>P</th><th>S</th><th>N</th><th>炼钢</th></tr>${rows}</table>
-   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} 组织照片" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]}  · 红线 0.5 mm</figcaption></figure>`).join('')}</div>
-   <fieldset><legend>Mn/C 比最低的钢板和晶粒最粗的钢板是哪块？</legend>${['Mn/C比最低','晶粒最大'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}: <select id="ce${qi}"><option value="">选择</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
-   ${ENG()?`<label style="display:block;margin:8px 0 4px">工科生：D-62照片中与红线(0.5 mm)相交的晶界约有几个？ASTM晶粒度级别是多少？ <select id="ceG"><option value="">选择</option><option value="0">约9个 → G ≈ 5</option><option value="1">约18个 → G ≈ 7</option><option value="2">约25个 → G ≈ 8</option></select></label>`:''}
-   <label style="display:block;margin:8px 0 4px">那么哪一块的转变温度更高？ <select id="ceT"><option value="">选择</option><option value="0">Mn/C低、晶粒粗大的钢板</option><option value="1">Mn/C高、晶粒细的钢板</option><option value="2">成分和组织无关</option></select></label></fieldset>
+   <div class="charts">${CERT.map(c=>`<figure style="margin:0;text-align:center"><img src="img/c2_micro_${c[7]}.jpg" alt="${c[0]} 组织照片" style="width:180px;border:1px solid #b89b6a"><figcaption class="src">${c[0]} · 红线 0.5 mm</figcaption></figure>`).join('')}</div>
+   <fieldset><legend>Mn/C 比最低的钢板和晶粒最粗的钢板是哪块？</legend>${['Mn/C比最低','晶粒最粗'].map((q,qi)=>`<label style="display:block;margin:4px 0">${q}：<select id="ce${qi}"><option value="">选择</option>${CERT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label>`).join('')}
+   ${ENG()?`<label style="display:block;margin:8px 0 4px">工科生：D-62照片中与红线（0.5 mm）相交的晶界约有几个？ASTM晶粒度级别是多少？<select id="ceG"><option value="">选择</option><option value="0">约9个 → G ≈ 5</option><option value="1">约18个 → G ≈ 7</option><option value="2">约25个 → G ≈ 8</option></select></label>`:''}
+   <label style="display:block;margin:8px 0 4px">那么哪一块的转变温度更高？<select id="ceT"><option value="">选择</option><option value="0">Mn/C低、晶粒粗大的钢板</option><option value="1">Mn/C高、晶粒细的钢板</option><option value="2">成分和组织无关</option></select></label></fieldset>
    <p id="lockmsg" class="src" role="status">答错扣20秒。</p><div class="row"><button type="button" id="ceOk">整理</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('ceOk').onclick=()=>{ const v=['ce0','ce1','ceT'].map(i=>$(i).value), g=ENG()?$('ceG').value:'0';
     if(v.some(x=>x==='')||g==='') return $('lockmsg').textContent='请全部选出。';
-    if(v[0]!=='0'||v[1]!=='0'||v[2]!=='0'||g!=='0') return penalty(20,'再看看。Mn/C即Mn ÷ C；穿过红线的晶界越少，晶粒越粗。(减少20秒)');
+    if(v[0]!=='0'||v[1]!=='0'||v[2]!=='0'||g!=='0') return penalty(20,'再看看。Mn/C即Mn ÷ C；穿过红线的晶界越少，晶粒越粗。（减20秒）');
     closeModal(); give('cert'); }; }
 
 /* ===== 인장 시험 ===== */
@@ -534,23 +534,23 @@ function tensileTest(){ flags.tensile=true; hud();
 function kcalcGame(){
   if(has('kcalc')) return say([['调查员','计算已经做完了。',420]]);
   if(!has('torch')) return say([['调查员','拐角焊缝昏暗且覆着霜，看不见缺陷。需要光亮。',420]]);
-  if(!flags.weather) return say([['调查员','不知道那晚的温度就没法计算。先找港口管理员要记录吧。',420]]);
-  const opts=[['由船体自重与浮力之差产生的基础弯曲应力(约68 MPa)',1],['焊缝冷却时留下的残余应力(接近屈服强度)',1],['冰冷的甲板与浸在 4 ℃ 水中的船体之间温差造成的热应力',1],['方形货舱口转角处的应力集中',1],['波浪引起的弯曲',0],['货物重量',0]];
+  if(!flags.weather) return say([['调查员','不知道那晚的温度就没法计算。先找港务管理员要记录吧。',420]]);
+  const opts=[['由船体自重与浮力之差产生的基础弯曲应力（约68 MPa）',1],['焊缝冷却时留下的残余应力（接近屈服强度）',1],['冰冷的甲板与浸在4 ℃水中的船体之间温差造成的热应力',1],['方形货舱口转角处的应力集中',1],['波浪引起的弯曲',0],['货物重量',0]];
   const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
   let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="临界裂纹长度与温度"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
-  ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">焊接缺陷 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62钢板的临界裂纹长度(mm)— 温度(℃)</text></svg>`;
-  openModal(`<div class="eb">甲板 · 3号货舱口拐角</div><h2>没货没浪，裂纹为何会扩展？</h2><p>用手电筒一照，转角焊缝末端有一处长约 <b>10 mm</b>处可见类似裂纹的缺陷（未焊透）。那天晚上，船空载系泊在平静的水面上。</p>
+  ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">焊接缺陷 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62钢板的临界裂纹长度（mm）— 温度（℃）</text></svg>`;
+  openModal(`<div class="eb">甲板 · 3号货舱口拐角</div><h2>没货没浪，裂纹为何会扩展？</h2><p>用手电筒一照，可见拐角焊缝末端有一处长约<b>10 mm</b>的类裂纹缺陷（未焊透）。那天晚上，船空载系泊在平静的水面上。</p>
    <fieldset><legend>选出所有拉扯裂纹尖端的因素</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <div class="charts">${ENG()?'':ch}</div>
    ${ENG()?`<p class="hand">缺陷附近局部应力σ ≈ 250 MPa，边缘裂纹Y = 1.12。D-62的断裂韧性K_c：−3 ℃时约35 MPa√m，超过转变温度的+50 ℃时约95 MPa√m。临界裂纹长度a_c = (1/π)(K_c/(Yσ))²。</p>`:''}
-   <label style="display:block;margin:8px 0">−3 ℃时的临界裂纹长度? <select id="kcA"><option value="">选择</option><option value="0">约5 mm</option><option value="1">约 18 mm</option><option value="2">约41 mm</option></select></label>
-   ${ENG()?`<label style="display:block;margin:4px 0">若是+50 ℃呢？ <select id="kcB"><option value="">选择</option><option value="0">约5 mm</option><option value="1">约 18 mm</option><option value="2">约37 mm</option></select></label>`:''}
+   <label style="display:block;margin:8px 0">−3 ℃时的临界裂纹长度是？<select id="kcA"><option value="">选择</option><option value="0">约5 mm</option><option value="1">约 18 mm</option><option value="2">约41 mm</option></select></label>
+   ${ENG()?`<label style="display:block;margin:4px 0">若是+50 ℃呢？<select id="kcB"><option value="">选择</option><option value="0">约5 mm</option><option value="1">约 18 mm</option><option value="2">约37 mm</option></select></label>`:''}
    <p id="lockmsg" class="src" role="status">※ 应力强度因子K与临界裂纹长度是20世纪50年代Irwin之后才有的概念。1943年的调查组无法进行这种计算。数值已简化。</p><div class="row"><button type="button" id="kcOk">核对计算</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('kcOk').onclick=()=>{ const sel=opts.map((o,i)=>$('kc'+i).checked?1:0), okSel=sel.every((v,i)=>v===opts[i][1]);
     const a=$('kcA').value, b=ENG()?$('kcB').value:'2'; if(a===''||b==='') return $('lockmsg').textContent='请全部选出。';
-    if(!okSel) return penalty(20,'再看看。那天船是空的，水面平静。那么残留的力是什么？(减少20秒)');
-    if(a!=='0'||b!=='2') return penalty(20,'请重新计算。(减少20秒)');
+    if(!okSel) return penalty(20,'再看看。那天船是空的，水面平静。那么仍然存在的力有哪些？（减20秒）');
+    if(a!=='0'||b!=='2') return penalty(20,'请重新计算。（减20秒）');
     closeModal(); give('kcalc'); }; }
 
 /* ===== 균열 정지 모형 ===== */
@@ -558,8 +558,8 @@ function arrestGame(){
   if(has('design')) return say([['老铆工','审查报告你不是已经拿走了吗。',220]]);
   if(!has('charpy')) return say([['老铆工','给你看模型之前，先去弄清钢板遇冷会怎样变化。我说的是试验所那台冲击试验机。',220]]);
   const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'铆接船体':'焊接船体'}</text></svg>`;
-  const opts=[['把货舱口拐角磨圆',1],['在甲板和侧板上用铆钉加装钢带（止裂带）以截断裂纹',1],['钢材须在低温下做冲击试验，选用转变温度低的（Mn/C↑，晶粒细化）',1],['换成抗拉强度更高的钢材',0],['把焊道堆得更厚',0],['冬天不让船下水',0]];
-  openModal(`<div class="eb">老铆工的模型</div><h2>裂纹在哪里止住</h2><p>"即使钢板一样，铆接也能让裂纹在板与板之间断开。焊接的船是一整块，裂纹无处可停。" 让裂纹在模型上传播看看。</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">发送裂纹</button></div>
+  const opts=[['把货舱口拐角磨圆',1],['在甲板和舷侧板上用铆钉加装钢带（止裂带）以截断裂纹',1],['钢材须在低温下做冲击试验，选用转变温度低的（Mn/C↑，晶粒细化）',1],['换成抗拉强度更高的钢材',0],['把焊道堆得更厚',0],['冬天不让船下水',0]];
+  openModal(`<div class="eb">老铆工的模型</div><h2>裂纹在哪里止住</h2><p>“即使钢板一样，铆接也能让裂纹在板与板之间断开。焊接的船是一整块，裂纹无处可停。”让裂纹在模型上传播看看。</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">发送裂纹</button></div>
    <fieldset><legend>请选出所有合适的对策</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">确定对策</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('arGo').onclick=()=>{ const a=$('crk0'), b=$('crk1'); a.style.transition='stroke-dashoffset 1.4s linear'; a.style.strokeDashoffset='0'; b.style.transition='stroke-dashoffset .5s linear'; b.style.strokeDashoffset='118'; blip(200,1.2,'sawtooth',.04);
@@ -574,11 +574,11 @@ function verdict(){
   openModal(`<div class="eb">${score>=90?'首席调查员':score>=70?'调查员':'见习调查员'} · ${ENG()?'工科生':'普通'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100分</span></div>
     <p>用时 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (超出限时)':''} · 失误 ${miss}次 · 提示 ${hints}次</p>
     <div class="fb"><b>原因 · 韧脆转变</b><br>体心立方结构的铁素体钢在温度下降到某一点以下时会转为解理断裂，几乎不吸收能量就断开。裂纹起始的甲板钢板，其转变温度比那晚气温高出40 ℃以上。</div>
-    <div class="fb"><b>材料 · 成分与晶粒</b><br>高碳低锰(Mn/C低)的沸腾钢和粗大的铁素体晶粒会提高转变温度。即使是通过同一拉伸规格的钢板，冲击韧性也大不相同。</div>
+    <div class="fb"><b>材料 · 成分与晶粒</b><br>高碳低锰（Mn/C低）的沸腾钢和粗大的铁素体晶粒会提高转变温度。即使是通过同一拉伸规格的钢板，冲击韧性也大不相同。</div>
     <div class="fb"><b>载荷 · 不装货也足够大的力</b><br>船体基础应力、焊接残余应力、温差热应力和尖角应力集中叠加之处，有一个10 mm的焊接缺陷。寒冷的夜里，那块钢板的临界裂纹长度比它还小。</div>
     <div class="fb"><b>结构 · 无处止裂的船体</b><br>焊接船体是一整块，裂纹不会在板与板的边界停下。圆角、止裂带和低温冲击试验标准成了之后的答案。</div>
-    <h3 style="margin-top:16px">实际结果如何</h3><p>教科书中常被配文为 '断成两截的斯克内克塔迪号'的那张码头照片，主角其实是斯克内克塔迪号。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。</p><p>美国国家标准局(NBS)的Williams团队对从失事船只上切下的钢板进行夏比试验,发现裂纹起始的钢板15 ft·lb转变温度高,而裂纹止住的钢板转变温度低。这直接促成了今天船用钢材的低温冲击试验标准。</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>肋骨编号、钢板编号、成分·组织·试验值、缺陷尺寸与计算值以及台词均为游戏而设。资料： <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
+    <h3 style="margin-top:16px">实际结果如何</h3><p>教科书中常以“断成两截的斯克内克塔迪号”为题介绍的那张码头照片，主角正是斯克内克塔迪号。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。</p><p>美国国家标准局（NBS）的Williams团队对从失事船只上切下的钢板进行夏比试验，发现裂纹起始的钢板15 ft·lb转变温度高,而裂纹止住的钢板转变温度低。这直接促成了今天船用钢材的低温冲击试验标准。</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>肋骨编号、钢板编号、成分·组织·试验值、缺陷尺寸与计算值以及台词均为游戏而设。资料：<a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.zh.html">下一个案件</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 2화 청문회 대본 (확장판) */
@@ -588,31 +588,31 @@ const HEAR={
   {who:'造船厂监工', p:250, sum:'都怪只学了几周的焊工草草了事！',
    claim:[['造船厂监工','原因明摆着。只学了几周的焊工草草焊上的接头裂开了。',250]],
    ok:['map','sketch'], no:'那就能证明不是焊工的错吗？',
-   win:{map:[['调查员','顺着甲板碎片上的V形纹路往回追,会汇聚到62号肋骨处货舱口的方角。此后裂纹没有沿焊缝走,而是横穿钢板中部。',420],['调查员','焊接缺陷只是导火索，让裂纹一路贯穿的是钢板本身。',420],['造船厂监工','钢板正中间……',250]],
-        sketch:[['调查员','断口平整发亮，几乎没有剪切唇。不是接缝裂开，而是钢板没有弯曲就直接劈开了。',420],['造船厂监工','说是裂开了……',250]]}},
+   win:{map:[['调查员','顺着甲板碎片上的V形纹路往回追，会汇聚到62号肋骨处货舱口的方角。此后裂纹没有沿焊缝走，而是横穿钢板中部。',420],['调查员','焊接缺陷只是导火索，让裂纹一路贯穿的是钢板本身。',420],['造船厂监工','钢板正中间……',250]],
+        sketch:[['调查员','断口平整发亮，几乎没有剪切唇。不是接缝裂开，而是钢板没有弯曲就直接劈开了。',420],['造船厂监工','劈开了……',250]]}},
   {who:'船东代理人', p:200, sum:'那天想必是超载了，或者受了很大的力。',
-   claim:[['船东代理人','船不可能自己断开。一定是受了什么大力,不是货物就是涌浪。',200]],
+   claim:[['船东代理人','船不可能自己断开。一定是受了什么大力，不是货物就是涌浪。',200]],
    ok:['kcalc'], no:'这证明不了当时没有大的外力。',
-   win:{kcalc:[['调查员','船是空的,水面平静。但船体基础应力、焊接残余应力、冷甲板与暖海水的温差,再加上方角,叠加起来使缺陷周围的应力接近屈服强度。',420],['调查员','那晚在−3 ℃下，这块钢板能承受的裂纹只有5 mm出头。拐角处却有10 mm的缺陷。根本不需要多大的力。',420],['船东代理人','根本不需要力……',200]]}},
+   win:{kcalc:[['调查员','船是空的，水面平静。但船体基础应力、焊接残余应力、冷甲板与较暖河水的温差，再加上方角，叠加起来使缺陷周围的应力接近屈服强度。',420],['调查员','那晚在−3 ℃下，这块钢板能承受的裂纹只有5 mm出头。拐角处却有10 mm的缺陷。根本不需要多大的力。',420],['船东代理人','不需要大力……',200]]}},
   {who:'钢厂代表', p:300, sum:'我们的钢材通过了拉伸试验。钢材没问题。',
    claim:[['钢厂代表','我们的钢板全部通过了标准拉伸试验。强度和伸长率都足够。怪钢材是说不通的。',300]],
    ok:['charpy'], no:'这推翻不了拉伸试验的结果。',
    win:{charpy:[['调查员','常温下慢慢拉伸的试验看不出来。开缺口、改变温度去冲击，裂纹起始处的甲板钢板在41 ℃以下就已吸收不到20 J而断裂。',420],['调查员','那晚是 −3 ℃。这块钢板跟玻璃没什么两样。',420],['钢厂代表','41度……',300]]}},
-  {who:'钢厂代表', p:300, sum:'都是同一规范的钢板。一块弱，就该块块都弱。',
-   claim:[['钢厂代表','那为什么船底板撑住了?都是同一规格的。要是钢材的问题,整条船早该碎成渣了。',300]],
+  {who:'钢厂代表', p:300, sum:'都是同一规格的钢板。一块弱，就该块块都弱。',
+   claim:[['钢厂代表','那为什么底板撑住了？都是同一规格的。要是钢材的问题，整条船早该碎成渣了。',300]],
    ok:['cert'], no:'这证明不了每块钢板不一样。', lose:{charpy:'曲线不同我看得出。说说为什么不同。'},
-   win:{cert:[['调查员','规格只看抗拉强度。从质保书看，甲板钢板碳多锰少，Mn/C 为 2.0，晶粒也粗。底板为 4.8，晶粒最细。',420],['调查员','所以底板的转变温度是−12 ℃。那晚它依然坚韧，挡住了裂纹，船就靠这一块板折而未断。',420],['钢厂代表','成分和晶粒……',300]]}},
+   win:{cert:[['调查员','规格只看了抗拉强度。从质量证明书看，甲板钢板碳多锰少，Mn/C为2.0，晶粒也粗。底板为4.8，晶粒最细。',420],['调查员','所以底板的转变温度是−12 ℃。那晚它依然坚韧，挡住了裂纹，船就靠这一块板折而未断。',420],['钢厂代表','成分和晶粒……',300]]}},
   {who:'造船厂监工', p:250, sum:'那干脆不用焊接，改回铆接不就行了？',
    claim:[['造船厂监工','你说铆接船都完好无损。那停止焊接、改回铆接不就完了？',250]],
    ok:['design','record'], no:'这证明不了焊接可以继续用。',
-   win:{design:[['调查员','铆钉的好处在于能在板与板的边界截断裂纹。在焊接船体上加装铆接带，也就是止裂带，也能得到同样效果。',420],['调查员','再把货舱口拐角改圆，用低温冲击试验挑选钢材就行。同时保留焊接造得快的优点。',420],['造船厂监工','带加装上去……',250]],
-        record:[['调查员','记录显示铆接船用的也是同样的钢材。铆接船撑住了，是因为板间接缝截断了裂纹，而不是因为焊接是原因。只要给裂纹设置停下来的地方就行。',420],['造船厂监工','要断开的地方……',250]]}},
+   win:{design:[['调查员','铆钉的好处在于能在板与板的边界截断裂纹。在焊接船体上加装铆接带，也就是止裂带，也能得到同样效果。',420],['调查员','再把货舱口拐角改圆，用低温冲击试验挑选钢材就行。同时保留焊接造得快的优点。',420],['造船厂监工','加装铆接带……',250]],
+        record:[['调查员','记录显示铆接船用的也是同样的钢材。铆接船撑住了，是因为板间接缝截断了裂纹，并不是焊接本身出了问题。只要给裂纹设好截断的地方就行。',420],['造船厂监工','截断的地方……',250]]}},
   {who:'调查委员', p:230, sum:'如果是天气所致，那也无可奈何，不是吗？',
    claim:[['调查委员','最后问一句。如果归根结底是天冷的缘故，那就不是人能阻止的事了，不是吗？',230]],
    ok:['charpy','design'], no:'光凭这个证明不了能够防止。',
    win:{charpy:[['调查员','问题不在寒冷，而在于用了转变温度高于使用温度的钢材。像底板那样转变温度低的钢材，那晚也撑住了。',420],['调查委员','按温度挑选钢材……',230]],
         design:[['调查员','可以预防。在使用温度下做冲击试验来选钢材，把拐角做圆，再加装止裂带即可。',420],['调查委员','好。',230]]}}],
- end:[['调查委员','我来下结论。斯克内克塔迪号既不是焊工的错，也不是超载。寒夜里，降到转变温度以下的钢板从尖角处的缺陷一下子裂开，船就断了。',230],['钢厂代表','…钢材看的不只是强度啊。',300],['调查员','钢材必须结合温度来看。这一教训成为今天的船用钢材标准。',420]]};
+ end:[['调查委员','我来下结论。斯克内克塔迪号既不是焊工的错，也不是超载。寒夜里，降到转变温度以下的钢板从尖角处的缺陷一下子裂开，船就断了。',230],['钢厂代表','……原来钢材不能只看强度。',300],['调查员','钢材必须结合温度来看。这一教训成就了今天的船用钢材标准。',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -1078,7 +1078,7 @@ npc({coat:0x5a5048,hatType:'cap',model:'Farmer.glb',rig:{hat:'knit',hatColor:0x6
 const W2=(c,f,bark,hat)=>({coat:c,hatType:'cap',hat:0x3b332b,bark,model:f,rig:{hat:hat||(f==='Worker.glb'?'hard':'knit'),hatColor:f==='Worker.glb'?0xd9d4c4:0x3b332b,colors:{Worker_Yellow:c,Worker_Vest:0x3a3a3a,LightBlue:c,Purple:0x2a2a2a}}});
 const WB=['手指都要冻僵了。','船对折了。我从没见过这种事。','昨晚那声响你听见了吗？','别靠近裂缝。'];
 npc({coat:0x1d2a3f,hatType:'cap',bark:['别靠近码头尽头。','掉进水里撑不了几分钟。'],model:'Worker.glb',rig:{hat:'knit',hatColor:0x1a1a1a,colors:NAVY}},16,-20,0,[[16,-60],[16,-14],[16,30],[16,-14]],1.3);
-npc({coat:0x6a4a3a,hatType:'cap',bark:['人人都说是焊接的错，可我们是照着学的做的。','手冻僵了，焊条都握不住。'],model:'WomanWorker.glb',rig:{h:1.68,hat:'knit',hatColor:0x7a2a2a,colors:{Worker_Yellow:0x3e4c5a,Worker_Vest:0x2a2f36}}},20,0,0,[[20.6,4],[20.6,-30],[25,-40],[20.6,-30]],1.35);
+npc({coat:0x6a4a3a,hatType:'cap',bark:['人人都说是焊接的错，可我们是照着教的做的。','手冻僵了，焊条都握不住。'],model:'WomanWorker.glb',rig:{h:1.68,hat:'knit',hatColor:0x7a2a2a,colors:{Worker_Yellow:0x3e4c5a,Worker_Vest:0x2a2f36}}},20,0,0,[[20.6,4],[20.6,-30],[25,-40],[20.6,-30]],1.35);
 npc(W2(0x6a5a48,'Worker.glb',WB),26,30,0,[[26,34],[26,-4],[30.5,-6],[26,-4]],1.5);
 npc(W2(0x4e5a4a,'Farmer.glb',WB),22,40,0,[[22.5,44],[22.5,6],[17.5,6],[17.5,44]],1.4);
 npc(W2(0x5a4e5e,'Casual.glb',WB),6.8,-30,0,[[6.8,-28],[6.8,-50],[-6.6,-50],[-6.6,-28]],1.2);
@@ -1088,17 +1088,17 @@ npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,bark:['华盛顿来电报了！','
 /* ================= 상호작용 대상 ================= */
 const OBJS=[
  {id:'witness', t:'值班船员', who:'值班船员', verb:'交谈', pos:[13.2,-34.4], show:()=>true, done:()=>flags.witness,
-  act(){ say([['调查员','听说你昨晚值班。发生了什么事?',420],['值班船员','船是空的，系在码头上。没风也没浪。晚上11点左右，响了一声，像放炮一样，就一声。',300],
+  act(){ say([['调查员','听说你昨晚值班。发生了什么事？',420],['值班船员','船是空的，系在码头上。没风也没浪。晚上11点左右，响了一声，像放炮一样，就一声。',300],
     ['值班船员','一点预兆都没有，连嘎吱声都没有。出去一看，甲板横着裂开了，船中间翘了起来，只靠一块底板折着撑住。',300],
     ['值班船员','甲板上散落着裂开的碎片。试验所的技师说，看碎片上的纹路就能知道从哪里开始。手电筒在他的工具箱里。',300]],
     ()=>{ flags.witness=true; hud(); sub('毫无预兆，没有货物也没有浪。先看甲板碎片。','调查员'); }); }},
- {id:'harbor', t:'港口管理员', who:'港口管理员', verb:'查看气温记录', pos:[16.6,-49.2], show:()=>true, done:()=>flags.weather,
-  act(){ if(flags.weather) return weatherLog(); say([['调查员','能看看昨晚的气温记录吗？',420],['港口管理员','百叶箱温度计每隔几小时记录一次。昨晚降到了零下。',330]], weatherLog); }},
+ {id:'harbor', t:'港务管理员', who:'港务管理员', verb:'查看气温记录', pos:[16.6,-49.2], show:()=>true, done:()=>flags.weather,
+  act(){ if(flags.weather) return weatherLog(); say([['调查员','能看看昨晚的气温记录吗？',420],['港务管理员','百叶箱温度计每隔几小时记录一次。昨晚降到了零下。',330]], weatherLog); }},
  {id:'tech', t:'试验所技师', who:'试验所技师', verb:'交谈', pos:[25.4,-12.6], show:()=>true, done:()=>flags.tech,
-  act(){ say([['试验所技师','从裂纹穿过的三块钢板上取了试样：甲板D-62、舷侧S-58、底板K-60。',330],
+  act(){ say([['试验所技师','从裂纹穿过的三块钢板上取了试样：甲板D-62、舷侧板S-58、底板K-60。',330],
     ['试验所技师','在室温下拉伸，三块都没问题。但如果把开了缺口的试样在不同温度下用摆锤冲击，结果就不一样了。桌上还有钢厂质量证明书和组织照片。',330],
     ['试验所技师','我把手电筒锁进工具箱了。密码是裂纹起始处的肋骨编号。不知道这个的人去碰断口可就麻烦了。',330]], ()=>{ flags.tech=true; hud(); }); }},
- {id:'map', t:'裂纹碎片', who:'裂口前的甲板碎片', verb:'图案配对', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
+ {id:'map', t:'裂纹碎片', who:'裂口前的甲板碎片', verb:'拼对纹路', pos:[-1.7,6.7], show:()=>true, done:()=>has('map'), act(){ chevronMap(); }},
  {id:'toolbox', t:'试验所工具箱', who:'试验所工具箱', verb:'解锁', pos:[27.9,-15.2], show:()=>true, done:()=>flags.toolbox,
   act(){ if(flags.toolbox) return say([['调查员','已经空了。',420]]);
     digitLock('试验所工具箱','两位数密码锁。说是设成了裂纹起始处的肋骨编号。',2,'62',()=>{ flags.toolbox=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('torch'); },700); }); }},
@@ -1107,12 +1107,12 @@ const OBJS=[
  {id:'charpy', t:'冲击试验机', who:'试验所的摆锤冲击试验机', verb:'试验', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
  {id:'tensile', t:'拉伸试验机', who:'试验所的拉伸试验机', verb:'试验', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
  {id:'cert', t:'质量证明书·组织照片', who:'试验所书桌', verb:'比较', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
- {id:'kcalc', t:'货舱转角', who:'3号货舱转角焊缝', verb:'测量缺陷', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'kcalc', t:'货舱口拐角', who:'3号货舱口拐角焊缝', verb:'测量缺陷', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
  {id:'rivet', t:'老铆工', who:'退休的铆工', verb:'查看模型', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
  {id:'boss', t:'造船厂监工', who:'造船厂监工', verb:'交谈', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
   act(){ say([['造船厂监工','这不明摆着嘛。只学了几周的焊工随便焊的。全都得换掉。',250],['调查员','您确认过裂纹从哪里开始了吗？',420],
     ['造船厂监工','……那是委员会的事。我旁边的文件柜里有铆接船的记录。听说委员会把它锁上了，只有懂钢板的人才能打开。',250]], ()=>{ flags.boss=true; hud(); }); }},
- {id:'chest', t:'证据文件箱', who:'证据文件箱', verb:'解锁', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
+ {id:'chest', t:'证据文件柜', who:'证据文件柜', verb:'解锁', pos:[2.6,-12.4], show:()=>true, done:()=>flags.chest,
   act(){ if(flags.chest) return say([['调查员','文件已经取出来了。',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give('record'),600); }); }},
  {id:'final', t:'调查听证会', who:'海事委员会听证会场', verb:'召开听证会', pos:[22.2,-31.4], show:()=>true, done:()=>finished,
   act(){ if(finished) return verdict(); if(!flags.origin||!has('map')) return say([['调查委员','没有证据就想报告？先查清裂纹从哪里开始。',230]]);
@@ -1176,9 +1176,9 @@ function inspClick(k){ if(!insp) return;
     else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k-3][0]}不对。再看看V字尖端指向哪边。（减15秒）`; } } }
 function startInspect(){ if(!fracFace) return; insp={phase:flags.origin?2:1,seen:new Set(),mx:0,my:0}; paused=true; keys={}; player.g.visible=false; if(player.hat) player.hat.visible=false;
   ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
-  $('ititle').textContent='手电筒照亮的断口'; $('itxt').textContent='点击三处带编号的位置查看。移动鼠标可改变视角。'; $('idone').disabled=true; $('idone').textContent='三处都要看';
+  $('ititle').textContent='手电筒照亮的断口'; $('itxt').textContent='点击三处带编号的位置查看。移动鼠标可改变视角。'; $('idone').disabled=true; $('idone').textContent='请查看全部三处';
   if(insp.phase===2) toPick(); inspSet(); }
-function toPick(){ insp.phase=2; $('ititle').textContent='裂纹是从哪里开始的?'; $('itxt').textContent='在甲、乙、丙、丁中点出裂纹最先产生的位置。答错扣15秒。'; $('idone').disabled=false; $('idone').textContent='退出'; inspSet(); }
+function toPick(){ insp.phase=2; $('ititle').textContent='裂纹是从哪里开始的？'; $('itxt').textContent='在A、B、C、D中点出裂纹最先产生的位置。答错扣15秒。'; $('idone').disabled=false; $('idone').textContent='退出'; inspSet(); }
 function endInspect(){ if(!insp) return; insp=null; paused=false; player.g.visible=true; if(player.hat) player.hat.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
   ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus(); }
 $('idone').onclick = ()=>{ if(insp&&insp.phase===1&&insp.seen.size===3) toPick(); else endInspect(); };

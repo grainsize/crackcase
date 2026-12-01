@@ -1,0 +1,210 @@
+[
+ [
+  "<h2>Titanic’s seams</h2>",
+  "<h2>The Titanic’s seams</h2>"
+ ],
+ [
+  "<h1>Titanic’s seams</h1>",
+  "<h1>The Titanic’s seams</h1>"
+ ],
+ [
+  "(on phones, [Inspect])",
+  "(on phones, [Examine])"
+ ],
+ [
+  "Long tongs from the submersible’s tool box.",
+  "Long tongs from the submersible’s equipment box."
+ ],
+ [
+  "Use the sample tongs from the tool box to pick up",
+  "Use the specimen tongs from the equipment box to pick up"
+ ],
+ [
+  "Iceberg → seams slip → rivet heads → plates gap apart",
+  "Iceberg → seams slip → rivet heads pop off → plates gap apart"
+ ],
+ [
+  "<p class=\"src\">${lv?'More detailed note':'Note'}: opening it costs 1 minute.</p>",
+  "<p class=\"src\">Opening the ${lv?'more detailed note':'note'} costs 1 minute.</p>"
+ ],
+ [
+  "aria-label=\"${i+1} digit up\"",
+  "aria-label=\"Digit ${i+1} up\""
+ ],
+ [
+  "aria-label=\"${i+1}: digit down\"",
+  "aria-label=\"Digit ${i+1} down\""
+ ],
+ [
+  "if(a===''||b==='') return $('lockmsg').textContent='Select all that apply.';\n    if(a!=='1'",
+  "if(a===''||b==='') return $('lockmsg').textContent='Please answer every question.';\n    if(a!=='1'"
+ ],
+ [
+  "<option value=\"2\">about 120 ft²</option>",
+  "<option value=\"2\">About 120 ft²</option>"
+ ],
+ [
+  "(a 100 m long wound)",
+  "(a 100 m gash)"
+ ],
+ [
+  "<option value=\"2\">Because the weld line melted</option>",
+  "<option value=\"2\">The weld lines melted</option>"
+ ],
+ [
+  "First go measure how big the gap is. Use the sonar at the bow.",
+  "First go measure how big the gaps are. Use the sonar at the bow."
+ ],
+ [
+  "<option value=\"0\">about 40 t</option>",
+  "<option value=\"0\">About 40 t</option>"
+ ],
+ [
+  "into the next compartment, one after another,</option>",
+  "into the next compartment, one after another</option>"
+ ],
+ [
+  "<option value=\"2\">Was fine</option>",
+  "<option value=\"2\">It was no problem</option>"
+ ],
+ [
+  "if(v.some(x=>x==='')) return $('lockmsg').textContent='Select all that apply.';",
+  "if(v.some(x=>x==='')) return $('lockmsg').textContent='Please answer every question.';"
+ ],
+ [
+  "Engineer: by point counting, \"A\": slag volume fraction? (grid points on slag ÷ 100)",
+  "Engineer: by point counting, what is the slag volume fraction of “A”? (points on slag ÷ 100)"
+ ],
+ [
+  "\"A\": slag is roughly how many times that of good wrought iron?",
+  "Roughly how many times as much slag as good wrought iron does “A” have?"
+ ],
+ [
+  "Force acts across the stringers, so it splits along them and the head pops off",
+  "Force acts across the lines, so it splits along them and the head pops off"
+ ],
+ [
+  "Because it’s pricier, so better grade",
+  "Because it was pricier and higher grade"
+ ],
+ [
+  "id=\"gOk\">Analysis summary</button>",
+  "id=\"gOk\">Summarize analysis</button>"
+ ],
+ [
+  "if(v.some(x=>x==='')||p==='') return $('lockmsg').textContent='Select all that apply.';",
+  "if(v.some(x=>x==='')||p==='') return $('lockmsg').textContent='Please answer every question.';"
+ ],
+ [
+  "['head','Rivet heads popped off']",
+  "['head','Rivet heads pop off']"
+ ],
+ [
+  "['flood','Six compartments flooding']",
+  "['flood','Six compartments flood']"
+ ],
+ [
+  "['break','Hull broke from the top down']",
+  "['break','Hull breaks from the top down']"
+ ],
+ [
+  "\"Press what happened that night in order, earliest first.\"",
+  "“Press what happened that night in order, earliest first.”"
+ ],
+ [
+  "id=\"tReset\" type=\"button\">Press again</button>",
+  "id=\"tReset\" type=\"button\">Reset</button>"
+ ],
+ [
+  ".join(' → '):'None');",
+  ".join(' → '):'none');"
+ ],
+ [
+  "<option value=\"0\">around −30 ℃</option>",
+  "<option value=\"0\">Around −30 ℃</option>"
+ ],
+ [
+  "By 1911 standards, this plate was?",
+  "By 1911 standards, this plate was…"
+ ],
+ [
+  "if(v.some(x=>x==='')||m==='') return $('lockmsg').textContent='Select all that apply.';",
+  "if(v.some(x=>x==='')||m==='') return $('lockmsg').textContent='Please answer every question.';"
+ ],
+ [
+  "<option value=\"1\">The upper deck is compressed and the bottom is pulled</option>",
+  "<option value=\"1\">Upper deck in compression, bottom in tension</option>"
+ ],
+ [
+  "if(a===''||b==='') return $('lockmsg').textContent='Select all that apply.';\n    if(a!=='0'",
+  "if(a===''||b==='') return $('lockmsg').textContent='Please answer every question.';\n    if(a!=='0'"
+ ],
+ [
+  "<b>Water’s path · seams</b><br>There was no long gash. Six narrow gaps along the seams where plates overlap, about 1.1 m² in all. Yet at first hundreds of tonnes a minute poured in, and in 2 h 40 min water on the scale of the ship’s own weight.",
+  "<b>Water’s path · Seams</b><br>There was no long gash. Six narrow gaps along the seams where plates overlap, about 1.1 m² in all. Even so, hundreds of tons a minute poured in at first, and over 2 h 40 min the water taken on rivaled the ship’s own weight."
+ ],
+ [
+  "<b>Plates · brittle in icy water</b>",
+  "<b>Plates · Brittle in icy water</b>"
+ ],
+ [
+  "Rather than a single 'culprit',",
+  "Rather than a single “culprit”,"
+ ],
+ [
+  "then answer with the evidence the Investigator gathered on the seabed.",
+  "then answer with the evidence the investigator gathered on the seabed."
+ ],
+ [
+  "just six narrow slits along the seams, totaling about 12 ft²",
+  "just six narrow gaps along the seams, totaling about 12 ft²"
+ ],
+ [
+  "but the gash spanned six.",
+  "but the gaps spanned six."
+ ],
+ [
+  "'I shall conclude. Titanic sank not from one long gash",
+  "'I shall conclude. The Titanic sank not from one long gash"
+ ],
+ [
+  "Equipment case lock follows inquiry rules \"Damage area by sonar (ft²)\". Start with the bow sonar.",
+  "Per inquiry rules, the equipment box lock is set to “the damage area measured by sonar (ft²)”. Start with the bow sonar."
+ ],
+ [
+  "'Support ship · Records officer','Survivors said",
+  "'Support ship · records officer','Survivors said"
+ ],
+ [
+  "['Support ship · Records officer','Per inquiry",
+  "['Support ship · records officer','Per inquiry"
+ ],
+ [
+  "['Support ship · Records officer','Despite",
+  "['Support ship · records officer','Despite"
+ ],
+ [
+  "['Support ship · Reporter','In 1912",
+  "['Support ship · reporter','In 1912"
+ ],
+ [
+  "['Support ship · Reporter','…No one did.",
+  "['Support ship · reporter','…No one did."
+ ],
+ [
+  "Something lies in the mud, but you can’t pick it up with thick gloves.",
+  "Something lies in the mud, but I can’t pick it up with these thick gloves."
+ ],
+ [
+  "A case with a small cutter, polisher and microscope. You need a sample to cut.",
+  "A case with a small cutter, polisher and microscope. I need a sample to cut."
+ ],
+ [
+  "Already opened. Reference specimens and composition sheets sent to the lab.",
+  "Already opened. Sent the reference specimen and composition sheet to the lab."
+ ],
+ [
+  "'Candidate break points '+p[0]",
+  "'Break point candidate '+p[0]"
+ ]
+]

@@ -265,10 +265,10 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 #prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
 </head>
 <body>
-<canvas id="gl" tabindex="0" aria-label="3D事故现场:海底的泰坦尼克号船首部与残骸区"></canvas>
+<canvas id="gl" tabindex="0" aria-label="3D事故现场：海底的泰坦尼克号船首部与残骸区"></canvas>
 
 <div class="hud" id="top" hidden>
-  <div class="eb">案件03 · 北大西洋海底 约 3,800 m</div>
+  <div class="eb">案件03 · 北大西洋海底约3,800 m</div>
   <h2>泰坦尼克号的接缝</h2>
   <div class="tline"><span id="timer">30:00</span><small>剩余时间 · 失误 <b id="miss">0</b></small></div>
   <div id="goal"></div>
@@ -288,7 +288,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
 <button class="ghost" id="skip" type="button" hidden>跳过 (E)</button>
-<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>三处都要看</button></div></div>
+<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>请查看全部三处</button></div></div>
 <div class="hud" id="dlg" hidden><div id="dwho"></div><div id="dtxt"></div><div id="dnext">按E或点击继续 ▶</div><script>if(matchMedia("(pointer:coarse)").matches) document.getElementById("dnext").textContent="点击屏幕继续 ▶";</script></div>
 <div id="stick" hidden><i></i></div>
 <div id="tbtn" hidden><button id="tJump" type="button">跳跃</button><button id="tAct" type="button">调查</button></div>
@@ -298,7 +298,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
     <div class="eb">材料侦探 · 案件03</div>
     <h1>泰坦尼克号的接缝</h1>
     <p class="sub">1912年4月14日夜，首航的泰坦尼克号在北大西洋擦过冰山。船在2小时40分钟内沉没，1,500多人丧生。你要从沉睡海底的船首和残骸区查明，船为何进水如此之快。</p>
-    <p>海底约3,800 m。用声呐探测埋在泥中的舷侧板,计算从小缝隙涌入的水量,在显微镜下数出回收铆钉中的熔渣,并把船体钢板与现代钢并排做冲击试验。限时30分钟。在最后的远程听证会上,要用分析结果逐一驳倒错误的说法。这个案件至今仍有争议。</p>
+    <p>海底约3,800 m。用声呐探测埋在泥中的舷侧板，计算从小缝隙涌入的水量，在显微镜下数出回收铆钉中的熔渣，并把船体钢板与现代钢并排做冲击试验。限时30分钟。在最后的远程听证会上，要用分析结果逐一驳倒错误的说法。这个案件至今仍有争议。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="难度"><button type="button" data-d="n" role="radio"><b>普通</b><small>读图表作答。</small></button><button type="button" data-d="e" role="radio"><b>工科生</b><small>亲自计算进水量、点计数和 Mn/S。</small></button></div>
     <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
   </div>
@@ -326,7 +326,7 @@ function charpySVG(){ const P=[[-40,3],[-20,3.5],[-2,4],[10,6],[25,12],[40,26],[
   for(const t of[-40,0,40,80]) s+=`<text x="${X(t)}" y="153" font-size="8.5" text-anchor="middle" fill="#b5b9b8">${t}</text>`;
   s+=`<polyline fill="none" stroke="#8fc0ea" stroke-width="1.6" stroke-dasharray="4 3" points="${Q.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/><text x="${X(50)}" y="${Y(122)}" font-size="8.5" fill="#8fc0ea" text-anchor="middle">现代船用钢</text>`;
   s+=`<polyline fill="none" stroke="#e2b257" stroke-width="2.2" points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/><circle cx="${X(-2)}" cy="${Y(4)}" r="3.4" fill="#e2b257"/><text x="${X(60)}" y="${Y(74)}" font-size="8.5" fill="#e2b257" text-anchor="middle">泰坦尼克号钢板</text>`;
-  s+='<text x="146" y="172" font-size="9" text-anchor="middle" fill="#b5b9b8">试验温度(°C)</text><text x="10" y="80" font-size="9" fill="#b5b9b8" transform="rotate(-90 10 80)" text-anchor="middle">吸收能量（J）</text></svg>';
+  s+='<text x="146" y="172" font-size="9" text-anchor="middle" fill="#b5b9b8">试验温度（°C）</text><text x="10" y="80" font-size="9" fill="#b5b9b8" transform="rotate(-90 10 80)" text-anchor="middle">吸收能量（J）</text></svg>';
   return s+'<figcaption><b>缺口冲击试验。</b> 在零下2度的海水中，泰坦尼克号钢板的吸收能量仅约4 J，几乎毫无抵抗地断裂。如今的船用钢在同样温度下依然坚韧。曲线根据已发表的测量结果简化重绘。</figcaption></figure>'; }
 
 const TIME_LIMIT = 1800;
@@ -335,14 +335,14 @@ try{ DIFF = localStorage.getItem('mt-diff')==='e' ? 'e' : 'n'; }catch(e){}
 const $ = id => document.getElementById(id);
 const ENG = () => DIFF==='e';
 const ITEMS = {
-  log:{n:'幸存者记录', d:'晚上11点40分,船的右舷前部擦过冰山。只有轻微一震和几秒钟的刮擦声。海水零下2 ℃。船在2小时40分钟内沉没。'},
-  tongs:{n:'试样夹', d:'从潜水器工具箱取出的长夹钳。能夹起泥里的小样品。'},
+  log:{n:'幸存者记录', d:'晚上11点40分，船的右舷前部擦过冰山。只有轻微一震和几秒钟的刮擦声。海水零下2 ℃。船在2小时40分钟内沉没。'},
+  tongs:{n:'试样夹', d:'从潜水器设备箱取出的长夹钳。能夹起泥里的小样品。'},
   rivet:{n:'掉了头的铆钉', d:'在船首接缝附近泥中捡到的熟铁铆钉。铆钉头已脱落，只剩杆身。'},
   section:{n:'铆钉截面草图', d:'黑色熔渣条纹密密麻麻，纹理在铆钉头下方折成直角。裂纹正是从那个转折处开始的。'},
   sonar:{n:'声呐图像', d:'没有长长的破洞。沿钢板搭接的接缝，六道窄缝分布在前部六个舱，合计约 12 ft²（1.1 m²）。'},
-  flood:{n:'进水计算', d:'1.1 m²的缝隙位于水面下约6 m，起初每分钟进水约400 t。随着内外水位差缩小，即使按平均约330 t/分计算，到沉没的2小时40分钟内也约有5.3万t，与船自身重量(排水量约5.2万t)相当(沉没并不一定需要这么多)。', recon:true},
-  compart:{n:'舱室设计', d:'16个水密舱中，设计上前四个进水仍能漂浮。结果打开了六个。舱壁只升到D·E甲板，船首一下沉，水就漫过舱壁。'},
-  chem:{n:'铆钉熔渣分析', d:'优质熟铁的熔渣为2~3 %。回收的部分船首铆钉约为9 %，高出三四倍。在铆钉头处，熔渣条纹与钉身垂直躺卧，一旦有力拉扯铆钉头，就很容易沿条纹裂开。船首的弯曲板材机器够不着，只能使用手工打入的熟铁铆钉。', recon:true},
+  flood:{n:'进水计算', d:'1.1 m²的缝隙位于水面下约6 m，起初每分钟进水约400 t。随着内外水位差缩小，即使按平均约330 t/分计算，到沉没的2小时40分钟内也约有5.3万t，与船自身重量（排水量约5.2万t）相当（沉没并不一定需要这么多）。', recon:true},
+  compart:{n:'舱室设计', d:'16个水密舱中，设计上前四个进水仍能漂浮。结果有六个舱进了水。舱壁只升到D·E甲板，船首一下沉，水就漫过舱壁。'},
+  chem:{n:'铆钉熔渣分析', d:'优质熟铁的熔渣为2~3 %。回收的部分船首铆钉约为9 %，高出三四倍。在铆钉头处，熔渣条纹与钉身垂直排列，一旦有力拉扯铆钉头，就很容易沿条纹裂开。船首的弯曲板材机器够不着，只能使用手工打入的熟铁铆钉。', recon:true},
   charpy:{n:'钢板冲击曲线', d:'泰坦尼克号船体钢板的20 J转变温度约+32 ℃，如今的A36钢约−27 ℃。那晚在−2 ℃海水中，船体钢板仅约4 J，属于像玻璃一样碎裂的一侧。', recon:true},
   steel:{n:'钢板成分分析', d:'船体钢板 S 0.069 %，P 0.045 %，Mn/S 比约 6.8（如今的 A36 约为 15）。含硫多，扁平的 MnS 夹杂物成排分布，晶粒和珠光体也粗大。但按1911年的标准，它仍是一般的优质船用钢板。'},
   plate:{n:'船体碎片记录', d:'残骸区船体碎片的断裂边缘平整，几乎没有弯曲痕迹。但这块碎片并非在撞上冰山时断裂，而是在沉没时船尾翘起、船体从上部断开时碎裂的。'}
@@ -352,7 +352,7 @@ const COMBOS={};
 const CASE_TEXT='1912年4月14日晚11点40分，泰坦尼克号擦过冰山，2小时40分钟后沉没。此刻，调查员正在察看潜水器从约3,800 m深的残骸区回收的样品。水究竟从哪里、为何涌入得如此之快？';
 const HELP_MOVE='<p><b>移动</b>：WASD或方向键移动，Shift奔跑，Space上升。手机用左下角摇杆。靠近黄色标记时按E·Enter，或点击屏幕下方提示（手机点[调查]）。</p><p><b>视角</b>：拖动画面即可旋转。</p>';
 function noteFacts(){ const f=[];
-  if(flags.myth) f.push(['1912年的通说','冰山在船侧撕开了近100 m长的口子。但没有人见过那个洞。']);
+  if(flags.myth) f.push(['1912年的通行说法','冰山在船侧撕开了近100 m长的口子。但没有人见过那个洞。']);
   if(flags.speed) f.push(['车钟','多次收到冰山警告却仍以接近最高速度航行。这能解释为何相撞，却解释不了海水是如何进入的。']);
   return f; }
 const ink='#2b1e12';
@@ -375,13 +375,13 @@ const STAGES = [
  ['radio', ()=>flags.radio, '用潜水器无线电联络支援船，获取那晚的记录。',
    ['就在潜水器旁边的无线电。','靠近黄色标记时按E或Enter。']],
  ['sonar', ()=>has('sonar'), '用船首声呐扫过埋在泥里的右舷侧板，测量缝隙的大小。',
-   ['船首位于残骸区最北端。把声呐滑杆推到底，填好表格。',()=>ENG()?'每道缝的长度(ft) × 宽度(in)/12相加，约为12 ft²。':'把表中面积全部相加约为12 ft²。']],
+   ['船首位于残骸区最北端。把声呐滑杆推到底，填好表格。',()=>ENG()?'每道缝的长度（ft）× 宽度（in）/12相加，约为12 ft²。':'把表中面积全部相加，约为12 ft²。']],
  ['locker', ()=>flags.locker, '打开潜水器的设备箱。密码是声呐测得的缝隙总面积（ft²）。',
-   ['这是一把两位数密码锁。','12.']],
+   ['这是一把两位数密码锁。','12。']],
  ['flood', ()=>has('flood'), '与位置标志浮标上的船舶工程师一起，计算从那些小缝流入的水量。',
-   [()=>ENG()?'Q = C·A·√(2gh)，C≈0.6，A≈1.1 m²，h≈6 m。海水1 m³ ≈ 1 t。':'从图上读出缝隙面积1.1 m²对应的每分钟进水量。','起初约400 t/分。平均330 t/分 × 160分 ≈ 5.3万 t,与船自重相当的水量。']],
- ['section', ()=>flags.section, '从铆接钢板下方的泥里捡起铆钉,在试样盒里纵向切开看看。',
-   ['用工具箱里的样品夹钳把泥里的铆钉夹起来。','截面上纹路弯折、出现裂纹的地方，就是铆钉断开的位置。']],
+   [()=>ENG()?'Q = C·A·√(2gh)，C≈0.6，A≈1.1 m²，h≈6 m。海水1 m³ ≈ 1 t。':'从图上读出缝隙面积1.1 m²对应的每分钟进水量。','起初约400 t/分。平均330 t/分 × 160分 ≈ 5.3万 t，相当于船自重的水量。']],
+ ['section', ()=>flags.section, '从铆接钢板下方的泥里夹起铆钉，在试样箱里纵向切开看看。',
+   ['用设备箱里的试样夹把泥里的铆钉夹起来。','截面上纹路弯折、出现裂纹的地方，就是铆钉断开的位置。']],
  ['chem', ()=>has('chem'), '用试样箱的显微镜测量铆钉中熔渣的含量和方向。',
    [()=>ENG()?'100个网格交点中，落在黑色熔渣上的点数就是体积分数（%）（计点法）。':'比较两张照片中黑色条纹的多少。优质熟铁为2~3 %。','船首铆钉约9 %，钉头处条纹与钉身垂直。']],
  ['case', ()=>flags.case, '打开分析报告箱。按顺序点选那晚发生的事即可打开。',
@@ -424,7 +424,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     const facts=noteFacts();
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>还没有关联任何线索。</p>'}</div>`;
   } else {
-    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">现在要做的： <b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
+    body=`<p class="hand">${CASE_TEXT}</p><p class="hand">现在要做的：<b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="合上笔记本">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -437,17 +437,17 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
       if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='这两样好像不能一起用。'; return; }
       noteSel.forEach(take); blip(300,.5,'sawtooth',.03); give(out); }; } }
 function showHelp(){
-  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2>${HELP_MOVE}<p><b>笔记本(N)</b>：查看随身物品、组合使用两件物品、查看线索板。 <b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
+  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2>${HELP_MOVE}<p><b>笔记本（N）</b>：查看随身物品、组合使用两件物品、查看线索板。<b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
 const hintSeen={};
 function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
   const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
-  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'更详细的便条':'便条'}：打开会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'} (−1分钟)</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
+  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">展开${lv?'更详细的便条':'便条'}会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'} (−1分钟)</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
   if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
 
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}位数字调小">▼</button></div>`).join(''); };
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="第${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="第${i+1}位数字减一">▼</button></div>`).join(''); };
   openModal(`<div class="eb">锁</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">也可以直接用数字键输入。</p><div class="row"><button id="lkOpen" type="button">打开看看</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
@@ -467,19 +467,19 @@ function sonarGame(){
   [292,...BH].forEach((x,i)=>{ const nx=[...BH,10][i]; if(i<7) base+=`<text x="${(x+nx)/2}" y="125" font-size="9" fill="#9fe8d8" text-anchor="middle">${i+1}</text>`; });
   base+='<text x="150" y="141" font-size="8.5" fill="#5fd0b0" text-anchor="middle">数字：从船首数起的水密舱编号 · 横线：板接缝</text>';
   const rows=SLITS.map(s=>`<tr><td>${s[0]}号舱</td><td>${s[1]} ft</td><td>${s[2]} in</td><td>${ENG()?'?':(s[1]*s[2]/12).toFixed(2)+' ft²'}</td></tr>`).join('');
-  openModal(`<div class="eb">声呐</div><h2>淤泥下的右舷外板</h2><p>船首右舷侧板埋在泥里。把扫描杆从船首一直推向船尾,扫过侧板。</p>
+  openModal(`<div class="eb">声呐</div><h2>淤泥下的右舷侧板</h2><p>船首右舷侧板埋在泥里。把扫描杆从船首一直推向船尾，扫过整块侧板。</p>
    <svg id="sv" viewBox="0 0 300 150" style="width:100%;max-width:480px" role="img" aria-label="声呐图像">${base}<g id="slits"></g><line id="sweep" x1="292" x2="292" y1="26" y2="116" stroke="#ffe08a" stroke-width="2"/></svg>
    <label class="src" for="sweepR">扫描位置</label><input id="sweepR" type="range" min="0" max="100" value="0" style="width:100%;max-width:480px;accent-color:#e2b257">
    <div id="sQ" hidden><table class="tt"><tr><th>舱</th><th>缝隙长度</th><th>缝宽</th><th>面积</th></tr>${rows}</table>
-   <label style="display:block;margin:6px 0">所有缝隙的总面积是？ <select id="sA"><option value="">选择</option><option value="0">约1.2 ft²</option><option value="1">约12 ft² (1.1 m²)</option><option value="2">约120 ft²</option><option value="3">约1,000 ft²（长100 m的伤口）</option></select></label>
-   <label style="display:block;margin:6px 0">缝隙为什么沿着接缝产生？ <select id="sB"><option value="">选择</option><option value="0">冰山刺穿了钢板正中</option><option value="1">连接搭接钢板的铆钉脱落或断裂，接缝张开</option><option value="2">因为焊缝熔化了</option></select></label></div>
+   <label style="display:block;margin:6px 0">所有缝隙的总面积是？<select id="sA"><option value="">选择</option><option value="0">约1.2 ft²</option><option value="1">约12 ft² (1.1 m²)</option><option value="2">约120 ft²</option><option value="3">约1,000 ft²（长100 m的伤口）</option></select></label>
+   <label style="display:block;margin:6px 0">缝隙为什么沿着接缝产生？<select id="sB"><option value="">选择</option><option value="0">因为冰山刺穿了钢板正中</option><option value="1">因为连接搭接钢板的铆钉脱落或断裂，接缝张开</option><option value="2">因为焊缝熔化了</option></select></label></div>
    <p id="lockmsg" class="src" role="status">把杆推到底试试。</p><div class="row"><button type="button" id="sOk" hidden>记录</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   let far=292;
   $('sweepR').oninput=e=>{ const x=292-(+e.target.value)/100*282; $('sweep').setAttribute('x1',x); $('sweep').setAttribute('x2',x); if(x<far){ far=x; blip(1200,.03,'sine',.03); }
     $('slits').innerHTML=SL.filter(s=>s[0]+s[2]>=far).map(([sx,sy,l])=>`<rect x="${sx}" y="${sy-2.5}" width="${l}" height="5" rx="2" fill="#ff6a4a"/>`).join('');
-    if(far<20&&$('sQ').hidden){ $('sQ').hidden=false; $('sOk').hidden=false; $('lockmsg').textContent='没有长长的撕裂口。只有六条窄缝沿接缝排成一列。按1912年英制单位(ft、in)记录。'; } };
+    if(far<20&&$('sQ').hidden){ $('sQ').hidden=false; $('sOk').hidden=false; $('lockmsg').textContent='没有长长的撕裂口。只有六条窄缝沿接缝排成一列。按1912年英制单位（ft、in）记录。'; } };
   $('sOk').onclick=()=>{ const a=$('sA').value,b=$('sB').value; if(a===''||b==='') return $('lockmsg').textContent='请全部选出。';
-    if(a!=='1'||b!=='1') return penalty(15,'再看看。面积 = 长 × 宽(in ÷ 12),缝隙全都在横向接缝上。(扣15秒)');
+    if(a!=='1'||b!=='1') return penalty(15,'再看看。面积 = 长 × 宽（in ÷ 12），缝隙全都在横向接缝上。（减15秒）');
     closeModal(); flags.sonar=true; give('sonar'); }; }
 
 /* ===== 침수 계산 ===== */
@@ -489,12 +489,12 @@ function floodGame(){
   const X=a=>40+a*110, Y=q=>190-q*.32; let c=`<svg viewBox="0 0 330 210" class="chart" aria-label="缝隙面积与进水量"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   [0,.5,1,1.5,2,2.5].forEach(a=>c+=`<text x="${X(a)}" y="204" font-size="9" text-anchor="middle">${a}</text>`); [0,100,200,300,400,500].forEach(q=>c+=`<text x="34" y="${Y(q)+3}" font-size="9" text-anchor="end">${q}</text>`);
   c+=`<path d="M${X(0)} ${Y(0)} L${X(1.4)} ${Y(390*1.4)}" stroke="#2e86c1" stroke-width="2"/><path d="M${X(1.1)} 190V${Y(429)}" stroke="${ink}" stroke-dasharray="2 3"/><text x="${X(1.1)+3}" y="185" font-size="9">1.1 m²</text><text x="180" y="13" font-size="10" text-anchor="middle">水下6 m缝隙每分钟进水量（t）— 缝隙面积（m²）</text></svg>`;
-  openModal(`<div class="eb">定位浮标 · 船舶工程师</div><h2>小缝隙,大水量</h2><p class="hand">"16个水密舱中，设计上前四个进水仍能浮着。可缝隙跨了六个舱。问题在于水从那些小缝里进得有多快。"</p>
-   ${ENG()?'<p class="hand">从开口流入的流量 Q = C·A·√(2gh)。流量系数 C ≈ 0.6,缝隙面积 A ≈ 1.1 m²,水面到缝隙的平均深度 h ≈ 6 m,g = 9.8 m/s²。海水1 m³ ≈ 1 t。</p>':`<div class="charts">${c}</div>`}
-   <label style="display:block;margin:6px 0">最初1分钟进了多少水？ <select id="fA"><option value="">选择</option><option value="0">约 40 t</option><option value="1">约400 t</option><option value="2">约4,000 t</option></select></label>
-   <label style="display:block;margin:6px 0">进水后内外水位差减小，进水量会？ <select id="fB"><option value="">选择</option><option value="0">没变</option><option value="1">减小（与√h成正比）</option><option value="2">增加</option></select></label>
-   <label style="display:block;margin:6px 0">若平均每分钟 330 t 持续进水2小时40分钟，这些水与船重（排水量约5万2千 t）相比如何？ <select id="fC"><option value="">选择</option><option value="0">约为船重的1/10</option><option value="1">与船重相当</option><option value="2">船重的10倍</option></select></label>
-   <label style="display:block;margin:6px 0">舱壁没有通到最上层甲板，为什么是问题？ <select id="fD"><option value="">选择</option><option value="0">舱壁只到D·E层甲板，船首下沉时水便越过舱壁顶部，依次漫入下一个舱，</option><option value="1">舱壁太重，船倾斜了</option><option value="2">没有问题</option></select></label>
+  openModal(`<div class="eb">定位浮标 · 船舶工程师</div><h2>小缝隙，大水量</h2><p class="hand">“16个水密舱中，设计上前四个进水仍能浮着。可缝隙跨了六个舱。问题在于水从那些小缝里进得有多快。”</p>
+   ${ENG()?'<p class="hand">从开口流入的流量 Q = C·A·√(2gh)。流量系数 C ≈ 0.6，缝隙面积 A ≈ 1.1 m²，水面到缝隙的平均深度 h ≈ 6 m,g = 9.8 m/s²。海水1 m³ ≈ 1 t。</p>':`<div class="charts">${c}</div>`}
+   <label style="display:block;margin:6px 0">最初1分钟进了多少水？<select id="fA"><option value="">选择</option><option value="0">约40 t</option><option value="1">约400 t</option><option value="2">约4,000 t</option></select></label>
+   <label style="display:block;margin:6px 0">进水后内外水位差减小，进水量会？<select id="fB"><option value="">选择</option><option value="0">不变</option><option value="1">减小（与√h成正比）</option><option value="2">增加</option></select></label>
+   <label style="display:block;margin:6px 0">若平均每分钟 330 t 持续进水2小时40分钟，这些水与船重（排水量约5万2千 t）相比如何？<select id="fC"><option value="">选择</option><option value="0">约为船重的1/10</option><option value="1">与船重相当</option><option value="2">船重的10倍</option></select></label>
+   <label style="display:block;margin:6px 0">舱壁没有通到最上层甲板，为什么是问题？<select id="fD"><option value="">选择</option><option value="0">因为舱壁只到D·E层甲板，船首下沉时水便越过舱壁顶部，依次漫入下一个舱</option><option value="1">因为舱壁太重，船会倾斜</option><option value="2">没有问题</option></select></label>
    <p id="lockmsg" class="src" role="status"><span class="tag" style="margin:0 6px 0 0">重构</span>深度与系数为简化值。</p><div class="row"><button type="button" id="fOk">核对计算</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('fOk').onclick=()=>{ const v=['fA','fB','fC','fD'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='请全部选出。';
     if(v.join()!=='1,1,1,0') return penalty(20,'重新计算。√(2×9.8×6) ≈ 10.8 m/s。（减20秒）');
@@ -504,23 +504,23 @@ function floodGame(){
 function slagGame(){
   if(has('chem')) return say([['调查员','熔渣分析已经做完了。',420]]);
   if(!flags.section) return startInspect();
-  openModal(`<div class="eb">试样盒 · 显微镜</div><h2>铆钉杆身中的熔渣</h2><p>熟铁是铁与玻璃状熔渣一起锻打而成的。将回收的船首铆钉和同时代的优质熟铁(桥梁用)沿杆身方向切开抛光。黑色条纹就是熔渣。红色十字是100个网格交点。</p>
-   <div class="charts"><figure style="margin:0;text-align:center"><img src="img/c3_slag_T.jpg" alt="船首铆钉截面" style="width:220px;border:1px solid #b89b6a"><figcaption class="src">A：船首部铆钉</figcaption></figure><figure style="margin:0;text-align:center"><img src="img/c3_slag_G.jpg" alt="优质熟铁截面" style="width:220px;border:1px solid #b89b6a"><figcaption class="src">B:优质熟铁</figcaption></figure></div>
-   ${ENG()?`<label style="display:block;margin:6px 0">工科生：用计点法求 "A"的熔渣体积分数是?(落在熔渣上的交点数 ÷ 100) <select id="gP"><option value="">选择</option><option value="0">约3 %</option><option value="1">约9 %</option><option value="2">约30 %</option></select></label>`:''}
-   <label style="display:block;margin:6px 0">"A"的熔渣约是优质熟铁的几倍? <select id="gA"><option value="">选择</option><option value="0">差不多</option><option value="1">三四倍</option><option value="2">十倍以上</option></select></label>
-   <label style="display:block;margin:6px 0">截面草图中，铆钉头部的熔渣线与杆身垂直。接缝张开、拉扯头部时会怎样？ <select id="gB"><option value="">选择</option><option value="0">条纹承担载荷，反而更结实</option><option value="1">力与夹杂条带垂直，沿条带轻易裂开，铆钉头脱落</option><option value="2">无关</option></select></label>
-   <label style="display:block;margin:6px 0">为什么只在船首和船尾用熟铁铆钉？ <select id="gC"><option value="">选择</option><option value="0">因为熟铁比钢更强</option><option value="1">弯曲的船首、船尾钢板无法使用液压铆接机,所以用了便于手工铆接的熟铁</option><option value="2">因为更贵，所以是高级货</option></select></label>
+  openModal(`<div class="eb">试样箱 · 显微镜</div><h2>铆钉杆身中的熔渣</h2><p>熟铁是铁与玻璃状熔渣一起锻打而成的。将回收的船首铆钉和同时代的优质熟铁（桥梁用）沿杆身方向切开抛光。黑色条纹就是熔渣。红色十字是100个网格交点。</p>
+   <div class="charts"><figure style="margin:0;text-align:center"><img src="img/c3_slag_T.jpg" alt="船首铆钉截面" style="width:220px;border:1px solid #b89b6a"><figcaption class="src">A：船首铆钉</figcaption></figure><figure style="margin:0;text-align:center"><img src="img/c3_slag_G.jpg" alt="优质熟铁截面" style="width:220px;border:1px solid #b89b6a"><figcaption class="src">B：优质熟铁</figcaption></figure></div>
+   ${ENG()?`<label style="display:block;margin:6px 0">工科生：用计点法求“A”的熔渣体积分数是多少？（落在熔渣上的交点数 ÷ 100）<select id="gP"><option value="">选择</option><option value="0">约3 %</option><option value="1">约9 %</option><option value="2">约30 %</option></select></label>`:''}
+   <label style="display:block;margin:6px 0">“A”的熔渣约是优质熟铁的几倍？<select id="gA"><option value="">选择</option><option value="0">差不多</option><option value="1">三四倍</option><option value="2">十倍以上</option></select></label>
+   <label style="display:block;margin:6px 0">截面草图中，铆钉头部的熔渣条纹与杆身垂直。接缝张开、拉扯头部时会怎样？<select id="gB"><option value="">选择</option><option value="0">条纹承担载荷，反而更结实</option><option value="1">力与条纹垂直，容易沿条纹裂开，铆钉头脱落</option><option value="2">无关</option></select></label>
+   <label style="display:block;margin:6px 0">为什么只在船首和船尾用熟铁铆钉？<select id="gC"><option value="">选择</option><option value="0">因为熟铁比钢更强</option><option value="1">因为弯曲的船首、船尾钢板处放不进液压铆接机，所以用了便于手工铆接的熟铁</option><option value="2">因为更贵，所以是高级货</option></select></label>
    <p id="lockmsg" class="src" role="status">答错扣20秒。 <span class="tag" style="margin:0 6px 0 0">重构</span>照片是按实际测量趋势绘制的。</p><div class="row"><button type="button" id="gOk">分析整理</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('gOk').onclick=()=>{ const v=['gA','gB','gC'].map(i=>$(i).value), p=ENG()?$('gP').value:'1'; if(v.some(x=>x==='')||p==='') return $('lockmsg').textContent='请全部选出。';
-    if(v.join()!=='1,1,1'||p!=='1') return penalty(20,'再看看。数一数交点，比较受力方向与纹路方向。(减少20秒)');
+    if(v.join()!=='1,1,1'||p!=='1') return penalty(20,'再看看。数一数交点，比较受力方向与纹路方向。（减20秒）');
     closeModal(); give('chem'); }; }
 
 /* ===== 그날 밤의 순서 ===== */
 const SEQ=[['ice','冰山擦过'],['shift','接缝错动'],['head','铆钉头脱落'],['seam','板与板之间张开'],['flood','六个舱进水'],['lift','船尾翘起'],['break','船体从上往下断开']];
 function seqLock(onOpen){
   const order=[3,0,6,2,5,1,4]; let pick=[];
-  openModal(`<div class="eb">分析报告箱的锁</div><h2>那晚的顺序</h2><p>这是支援船冶金学家的图案锁。 "请按发生先后依次点选那晚发生的事。"</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}"><span>${SEQ[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">按下顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新按</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
-  const upd=()=>{ $('lockmsg').textContent='按下顺序： '+(pick.length?pick.map(k=>SEQ[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  openModal(`<div class="eb">分析报告箱的锁</div><h2>那晚的顺序</h2><p>这是支援船冶金学家设的图案锁：“请按发生先后依次点选那晚发生的事。”</p><div class="tiles" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}"><span>${SEQ[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">按下顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新按</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='按下顺序：'+(pick.length?pick.map(k=>SEQ[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*90,.06,'square',.06); upd();
     if(pick.length===7){ if(pick.join()==='0,1,2,3,4,5,6'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='顺序错了。（减20秒）'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
@@ -537,33 +537,33 @@ function labGame(){
   const chart=()=>{ let p=`<svg viewBox="0 0 330 220" class="chart"><path d="M40 20V200H320" stroke="${ink}" fill="none"/>`; [-40,-20,0,20,40,60].forEach(t=>p+=`<text x="${X(t)}" y="214" font-size="9" text-anchor="middle">${t}</text>`); [0,40,80,120].forEach(e=>p+=`<text x="34" y="${Y(e)+3}" font-size="9" text-anchor="end">${e}</text>`);
     p+=`<path d="M40 ${Y(20)}H320" stroke="#8a2418" stroke-dasharray="4 3" opacity=".6"/><text x="318" y="${Y(20)-4}" font-size="9" text-anchor="end" fill="#8a2418">20 J</text><path d="M${X(-2)} 20V200" stroke="#2e86c1" stroke-dasharray="2 3"/><text x="${X(-2)+3}" y="30" font-size="9" fill="#2e86c1">海水 −2 ℃</text>`;
     [0,1].forEach(k=>{ const pts=Object.keys(flags.cp3).filter(s=>s.startsWith(k+'@')).map(s=>+s.split('@')[1]).sort((a,b)=>a-b); if(pts.length>1) p+=`<path d="M${pts.map(t=>X(t)+' '+Y(cp3(k,t))).join(' L')}" stroke="${PL3[k][1]}" stroke-width="1.6" fill="none"/>`; pts.forEach(t=>p+=`<circle cx="${X(t)}" cy="${Y(cp3(k,t))}" r="3.4" fill="${PL3[k][1]}"/>`); });
-    return p+`<text x="180" y="12" font-size="10" text-anchor="middle">吸收能量(J)— 温度(℃)</text></svg>`; };
+    return p+`<text x="180" y="12" font-size="10" text-anchor="middle">吸收能量（J）— 温度（℃）</text></svg>`; };
   const draw=()=>{ $('lpPl').innerHTML=PL3.map((p,i)=>`<button type="button" class="ghost${plate===i?' on':''}" data-p="${i}" style="border-color:${p[1]}">${p[0]}</button>`).join(''); $('lpT').textContent=(T>0?'+':'')+T+' ℃'; $('lpChart').innerHTML=chart();
     $('lpQ').hidden=![0,1].every(k=>Object.keys(flags.cp3).filter(s=>s.startsWith(k+'@')).length>=3); };
-  openModal(`<div class="eb">支援船实验室 · 远程试验</div><h2>船体钢板有何不同</h2><p>在多个温度下冲击回收的船体钢板和如今船舶·结构用 A36 钢板的V形缺口试样。每块板至少三次。</p>
+  openModal(`<div class="eb">支援船实验室 · 远程试验</div><h2>船体钢板有何不同</h2><p>在多个温度下冲击回收的船体钢板和如今船舶·结构用 A36 钢板的V形缺口试样。每块板至少冲击三次。</p>
    <div class="row" id="lpPl"></div><div class="row" style="align-items:center"><button type="button" class="ghost" id="lpDn">− 10 ℃</button><b id="lpT" style="min-width:70px;text-align:center"></b><button type="button" class="ghost" id="lpUp">+ 10 ℃</button><button type="button" id="lpHit">放下摆锤</button></div>
    <div id="lpChart" class="charts"></div>
    <div id="lpQ" hidden><table class="tt"><tr><th>钢板</th><th>C</th><th>Mn</th><th>P</th><th>S</th><th>Mn/S</th></tr><tr><td>泰坦尼克号船体</td><td>0.21</td><td>0.47</td><td>0.045</td><td>0.069</td><td>${ENG()?'?':'6.8'}</td></tr><tr><td>A36</td><td>0.20</td><td>0.55</td><td>0.012</td><td>0.037</td><td>${ENG()?'?':'14.9'}</td></tr></table>
-   <label style="display:block;margin:6px 0">泰坦尼克号钢板的20 J转变温度是？ <select id="lA"><option value="">选择</option><option value="0">−30 ℃上下</option><option value="1">0 ℃上下</option><option value="2">+30 ℃左右</option></select></label>
-   ${ENG()?`<label style="display:block;margin:6px 0">工科生：两块钢板的 Mn/S 比是？ <select id="lM"><option value="">选择</option><option value="0">泰坦尼克号 6.8，A36 14.9</option><option value="1">泰坦尼克号 14.9，A36 6.8</option><option value="2">两者都约为10</option></select></label>`:''}
-   <label style="display:block;margin:6px 0">是什么抬高了泰坦尼克号钢板的转变温度? <select id="lB"><option value="">选择</option><option value="0">碳太少了</option><option value="1">硫、磷含量高且Mn/S低,扁平MnS夹杂物多;空冷又使晶粒和珠光体粗大</option><option value="2">钢板太厚了</option></select></label>
-   <label style="display:block;margin:6px 0">按1911年的标准，这块钢板是？ <select id="lC"><option value="">选择</option><option value="0">按当时规格也属于不合格品</option><option value="1">按当时标准是普通的优质船用钢板。只是当时不了解低温脆性</option></select></label></div>
+   <label style="display:block;margin:6px 0">泰坦尼克号钢板的20 J转变温度是？<select id="lA"><option value="">选择</option><option value="0">−30 ℃上下</option><option value="1">0 ℃上下</option><option value="2">+30 ℃上下</option></select></label>
+   ${ENG()?`<label style="display:block;margin:6px 0">工科生：两块钢板的 Mn/S 比是？<select id="lM"><option value="">选择</option><option value="0">泰坦尼克号 6.8，A36 14.9</option><option value="1">泰坦尼克号 14.9，A36 6.8</option><option value="2">两者都约为10</option></select></label>`:''}
+   <label style="display:block;margin:6px 0">是什么抬高了泰坦尼克号钢板的转变温度？<select id="lB"><option value="">选择</option><option value="0">碳太少了</option><option value="1">硫、磷含量高且Mn/S低，扁平MnS夹杂物多；空冷又使晶粒和珠光体粗大</option><option value="2">钢板太厚了</option></select></label>
+   <label style="display:block;margin:6px 0">按1911年的标准，这块钢板是？<select id="lC"><option value="">选择</option><option value="0">按当时规格也属于不合格品</option><option value="1">按当时标准是普通的优质船用钢板。只是当时不了解低温脆性</option></select></label></div>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="lOk" hidden>整理</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   draw();
   $('lpPl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; plate=+b.dataset.p; draw(); };
   $('lpDn').onclick=()=>{ T=Math.max(-40,T-10); draw(); }; $('lpUp').onclick=()=>{ T=Math.min(60,T+10); draw(); };
   $('lpHit').onclick=()=>{ const E=cp3(plate,T); flags.cp3[plate+'@'+T]=1; blip(140,.25,'square',.12); $('lockmsg').textContent=`${PL3[plate][0]}, ${T} ℃: ${E.toFixed(0)} J.`; draw(); if(!$('lpQ').hidden) $('lOk').hidden=false; };
   $('lOk').onclick=()=>{ const v=['lA','lB','lC'].map(i=>$(i).value), m=ENG()?$('lM').value:'0'; if(v.some(x=>x==='')||m==='') return $('lockmsg').textContent='请全部选出。';
-    if(v.join()!=='2,1,1'||m!=='0') return penalty(20,'再看看：曲线穿过20 J虚线时的温度，以及Mn ÷ S。（扣20秒）');
+    if(v.join()!=='2,1,1'||m!=='0') return penalty(20,'再看看：曲线穿过20 J虚线时的温度，以及Mn ÷ S。（减20秒）');
     closeModal(); give(['charpy','steel']); }; }
 
 /* ===== 선체 조각: 언제 깨졌나 ===== */
 function plateGame(){
   if(has('plate')) return say([['调查员','这块碎片已经记录过了。',420]]);
   const sv=`<svg viewBox="0 0 300 120" class="chart" aria-label="下沉时弯曲的船体"><path d="M0 70H300" stroke="#2e86c1" stroke-dasharray="3 3"/><path d="M20 60 L150 66 L285 40 L285 52 L150 80 L20 88Z" fill="#5a6066" stroke="${ink}"/><text x="40" y="104" font-size="9">船首（进水，下沉）</text><text x="200" y="30" font-size="9">船尾（翘起）</text><text x="148" y="58" font-size="9" text-anchor="middle">?</text></svg>`;
-  openModal(`<div class="eb">残骸区 · 大块船体碎片</div><h2>这条边缘是什么时候断的</h2><p>断边平整，几乎没有弯曲痕迹，就像冰水中的钢板像玻璃一样碎裂。而这块碎片来自船首与船尾之间，船断成两截的地方。</p><div class="charts">${sv}</div>
-   <label style="display:block;margin:6px 0">船首进水、船尾翘起时，船中部的船体会？ <select id="pA"><option value="">选择</option><option value="0">上甲板受拉，船底受压</option><option value="1">上层甲板受压，底部受拉</option><option value="2">完全不受力</option></select></label>
-   <label style="display:block;margin:6px 0">那这块碎片的脆性断裂又怎么解释？ <select id="pB"><option value="">选择</option><option value="0">冰山撞击时舷侧钢板被撞碎的痕迹</option><option value="1">沉没末期船体自上而下断开时留下的痕迹。与进水路径不同</option></select></label>
+  openModal(`<div class="eb">残骸区 · 大块船体碎片</div><h2>这条边缘是什么时候断的</h2><p>断边平整，几乎没有弯曲痕迹，正是冰水中的钢板像玻璃一样碎裂的样子。而这块碎片来自船首与船尾之间，船断成两截的地方。</p><div class="charts">${sv}</div>
+   <label style="display:block;margin:6px 0">船首进水、船尾翘起时，船中部的船体会？<select id="pA"><option value="">选择</option><option value="0">上层甲板受拉，船底受压</option><option value="1">上层甲板受压，船底受拉</option><option value="2">完全不受力</option></select></label>
+   <label style="display:block;margin:6px 0">那这块碎片的脆性断裂又怎么解释？<select id="pB"><option value="">选择</option><option value="0">冰山撞击时舷侧钢板被撞碎的痕迹</option><option value="1">沉没末期船体自上而下断开时留下的痕迹。与进水路径不同</option></select></label>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="pOk">记录</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
   $('pOk').onclick=()=>{ const a=$('pA').value,b=$('pB').value; if(a===''||b==='') return $('lockmsg').textContent='请全部选出。';
     if(a!=='0'||b!=='1') return penalty(15,'再看看。想象一根两端支撑方式不同的长梁。（减15秒）');
@@ -574,12 +574,12 @@ function verdict(){
   try{ const k='mt-score-3'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-3','1'); }catch(e){}
   openModal(`<div class="eb">${score>=90?'首席调查员':score>=70?'调查员':'见习调查员'} · ${ENG()?'工科生':'普通'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100分</span></div>
     <p>用时 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (超出限时)':''} · 失误 ${miss}次 · 提示 ${hints}次</p>
-    <div class="fb"><b>进水路径 · 接缝</b><br>并没有长长的撕裂口。沿着钢板搭接的接缝有六道窄缝，合计约 1.1 m²。可起初每分钟仍有数百吨水涌入，2小时40分钟内进水量与船重相当。</div>
+    <div class="fb"><b>进水路径 · 接缝</b><br>并没有长长的撕裂口。沿着钢板搭接的接缝有六道窄缝，合计约 1.1 m²。即便如此，起初每分钟仍有数百吨水涌入，2小时40分钟内进水量与船重相当。</div>
     <div class="fb"><b>铆钉 · 熔渣与方向</b><br>弯曲的船首板使用手工打入的熟铁铆钉，其中部分熔渣含量是正常的三四倍。铆钉头处熔渣条纹与钉身垂直，接缝张开拉扯铆钉头时，便沿条纹裂开。</div>
     <div class="fb"><b>钢板 · 冰水中的脆性</b><br>船体钢板含硫高、Mn/S低，转变温度偏高，在−2 ℃海水中约4 J就会断裂。不过按当时标准，它是普通的优质钢板，这种脆性主要在沉没末期船体断裂时才显现出来。</div>
-    <div class="fb"><b>教训 · 材料与设计并重</b><br>只能承受四个舱进水的设计、没有通到顶部的舱壁、参差不齐的铆钉质量、对低温韧性的无知，这些叠加在一起。与其说是某个单一的 '元凶'，不如说是多重弱点的叠加酿成了悲剧。</div>
-    <h3 style="margin-top:16px">实际结果如何</h3><p>1985年在海底发现残骸后，1996年的声呐调查证实：船首右舷外板的损伤并非一道长长的裂口，而是沿接缝分布的六条窄缝，总面积与设计师Wilding在1912年估算的约12 ft²（1.1 m²）相近。1998年，密苏里大学罗拉分校研究团队报告船体钢板Mn/S比仅为6.8，−2 ℃时冲击能量约4 J；美国国家标准与技术研究院（NIST）的Foecke（T. Foecke）则报告熟铁铆钉熔渣含量高，且在铆钉头处方向发生转折。铆钉假说至今仍有争议。</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>每条缝隙的大小、进水计算中的深度和系数、冲击曲线的形状、熔渣照片以及对白均为游戏而作。资料: <a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
+    <div class="fb"><b>教训 · 材料与设计并重</b><br>只能承受四个舱进水的设计、没有通到顶部的舱壁、参差不齐的铆钉质量、对低温韧性的无知，这些叠加在一起。与其说是某个单一的“元凶”，不如说是多重弱点的叠加酿成了悲剧。</div>
+    <h3 style="margin-top:16px">实际结果如何</h3><p>1985年在海底发现残骸后，1996年的声呐调查证实：船首右舷侧板的损伤并非一道长长的裂口，而是沿接缝分布的六条窄缝，总面积与设计师Wilding在1912年估算的约12 ft²（1.1 m²）相近。1998年，密苏里大学罗拉分校研究团队报告船体钢板Mn/S比仅为6.8，−2 ℃时冲击能量约4 J；美国国家标准与技术研究院（NIST）的T. Foecke则报告熟铁铆钉熔渣含量高，且在铆钉头处方向发生转折。铆钉假说至今仍有争议。</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>每条缝隙的大小、进水计算中的深度和系数、冲击曲线的形状、熔渣照片以及对白均为游戏而设。资料：<a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
     <div class="row"><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 3화 청문회 대본 (확장판) */
@@ -599,23 +599,23 @@ const HEAR={
    claim:[['造船厂代表','我们的铆钉，几百万颗都是精心打的。只是冰山推得太猛了。',250]],
    ok:['chem'], no:'那说的不是铆钉吧？', lose:{section:'就凭一颗掉了头的铆钉，你想证明什么？'},
    win:{chem:[['调查员','部分船首熟铁铆钉的熔渣含量是优质熟铁的三四倍。而且在铆钉头处，熔渣条纹与钉身垂直。',420],['调查员','接缝张开、拉扯铆钉头时，铆钉沿着那些条纹开裂，头部脱落，钢板之间随之张开。因为机器够不到弯曲的船首，那里用的是手工打入的熟铁铆钉。',420],['造船厂代表','手工打入的熟铁……',250]]}},
-  {who:'造船厂代表', p:250, sum:'那就是钢板是次品。是钢厂的错。',
+  {who:'造船厂代表', p:250, sum:'那么钢板就是次品。是钢厂的错。',
    claim:[['造船厂代表','你说钢板在冰水里像玻璃一样碎。那就是供应劣质钢板的钢厂的责任。',250]],
    ok:['steel','charpy'], no:'这证明不了钢板是次品。',
-   win:{steel:[['调查员','从成分看，含硫多，Mn/S 低至 6.8，晶粒也粗，转变温度偏高。但按1911年的标准，它是一般的优质船用钢板。',420],['调查员','不是次品,而是当时没人知道低温脆性。',420],['造船厂代表','我们不知道……',250]],
+   win:{steel:[['调查员','从成分看，含硫多，Mn/S 低至 6.8，晶粒也粗，转变温度偏高。但按1911年的标准，它是一般的优质船用钢板。',420],['调查员','不是次品，而是当时没人知道低温脆性。',420],['造船厂代表','没人知道……',250]],
         charpy:[['调查员','钢板的20 J转变温度约+32 ℃，远高于今天钢材的−27 ℃。但这是当时所有钢材的局限，规范也没有对此作出要求。',420],['造船厂代表','那个年代的钢板都……',250]]}},
   {who:'支援船 · 调查负责人', p:230, sum:'既然钢板像玻璃一样碎了，那不就是冰山把舷侧钢板撞得粉碎了吗？',
-   claim:[['支援船 · 调查负责人','我只问一点。钢板若真那么脆，撞上冰山时侧板难道不会碎成片吗？',230]],
+   claim:[['支援船 · 调查负责人','我只问一点。钢板若真那么脆，撞上冰山时舷侧板难道不会碎成片吗？',230]],
    ok:['plate','sonar'], no:'光凭这个，证明不了它没有碎成片。',
    win:{plate:[['调查员','平整断裂的碎片来自船体断成两截的位置。按通行说法，船首进水、船尾翘起，上层甲板被拉伸，船体从上部断开时形成了这些碎片。',420],['调查员','海水是从接缝进入的，钢板的脆性是在沉没末期才显现的。',420],['支援船 · 调查负责人','原来时间点不同。',230]],
         sonar:[['调查员','舷侧板上没有被撞碎的洞。所有缝隙都沿着接缝产生。',420],['支援船 · 调查负责人','只有接缝……',230]]}},
   {who:'支援船 · 调查负责人', p:230, sum:'那么，我们该从这场悲剧中学到什么？',
    claim:[['支援船 · 调查负责人','最后，我们该改变什么？',230]],
    ok:['compart','chem','charpy'], no:'这很难算是教训。',
-   win:{compart:[['调查员','舱壁必须延伸到最上层甲板,并且设计成即使几个舱进水也能支撑。只怪罪某一种材料,同样的事还会重演。',420],['支援船 · 调查负责人','好。',230]],
+   win:{compart:[['调查员','舱壁必须延伸到最上层甲板，并且设计成即使几个舱进水也能支撑。只怪罪某一种材料，同样的事还会重演。',420],['支援船 · 调查负责人','好。',230]],
         chem:[['调查员','每一道接缝都和整艘船一样重要。要均匀地管控铆钉质量，越是手难以够到的地方，越要使用可靠的材料。',420],['支援船 · 调查负责人','好。',230]],
         charpy:[['调查员','材料必须在使用温度下试验后再选。要在冰海航行的船，就得用在该温度下仍有韧性的钢材。',420],['支援船 · 调查负责人','好。',230]]}}],
- end:[['支援船 · 调查负责人','我来下结论。泰坦尼克号不是被一道长口子撕开,而是因沿接缝裂开的一条条窄缝而沉没。这是铆钉与钢板的弱点加上舱室设计局限共同造成的。',230],['造船厂代表','……原来没有单一的元凶。',250],['调查员','最小的零件和最大的设计，必须一起守护这艘船。',420]]};
+ end:[['支援船 · 调查负责人','我来下结论。泰坦尼克号不是被一道长口子撕开，而是因沿接缝裂开的一条条窄缝而沉没。这是铆钉与钢板的弱点加上舱室设计局限共同造成的。',230],['造船厂代表','……原来没有单一的元凶。',250],['调查员','最小的零件和最大的设计，必须一起守护这艘船。',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -1021,12 +1021,12 @@ npc({coat:0xb84a3a,hatType:'cap',bark:DB,model:'WomanWorker.glb',rig:{h:1.68,hat
 const OBJS=[
  {id:'radio', t:'潜水器无线电', who:'支援船无线电', verb:'通话', pos:[30,-30.6], show:()=>true, done:()=>flags.radio,
   act(){ say([['调查员','支援船，已抵达海底。请先读1912年的记录。',420],['支援船 · 记录员','幸存者说撞击比想象的轻。晚上11点40分左右，轻轻一震，接着是几秒钟的刮擦声。',320],
-    ['调查员','可船连三个小时都没撑住。我们来算算水从哪里、进了多少。',420],['支援船 · 记录员','设备箱密码按调查规定设置 "声呐测得的损伤面积（ft²）"。请先用船首方向的声呐。',320]],
+    ['调查员','可船连三个小时都没撑住。我们来算算水从哪里、进了多少。',420],['支援船 · 记录员','设备箱密码已按调查规定设为“声呐测得的损伤面积（ft²）”。请先去用船首那边的声呐。',320]],
     ()=>{ flags.radio=true; give('log'); }); }},
- {id:'sonar', t:'声呐', who:'船首右舷声呐', verb:'扫视侧板', pos:[11.1,85.4], show:()=>true, done:()=>has('sonar'), act(){ sonarGame(); }},
- {id:'locker', t:'装备箱', who:'潜水器装备箱', verb:'解锁', pos:[25.2,-28.6], show:()=>true, done:()=>flags.locker,
+ {id:'sonar', t:'声呐', who:'船首右舷声呐', verb:'扫描侧板', pos:[11.1,85.4], show:()=>true, done:()=>has('sonar'), act(){ sonarGame(); }},
+ {id:'locker', t:'设备箱', who:'潜水器设备箱', verb:'解锁', pos:[25.2,-28.6], show:()=>true, done:()=>flags.locker,
   act(){ if(flags.locker) return say([['调查员','已经空了。',420]]);
-    digitLock('潜水器装备箱','两位数密码锁。说是设成了用声呐测得的缝隙面积，单位为平方英尺(ft²)。',2,'12',()=>{ flags.locker=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('tongs'); },700); }); }},
+    digitLock('潜水器设备箱','两位数密码锁。说是设成了用声呐测得的缝隙面积，单位为平方英尺（ft²）。',2,'12',()=>{ flags.locker=true; openToolbox(); setTimeout(()=>{ toolLid.userData.torch.visible=false; give('tongs'); },700); }); }},
  {id:'compart', t:'船舶工程师', who:'位置标志浮标无线电 · 船舶工程师', verb:'进水计算', pos:[-22,12.4], show:()=>true, done:()=>has('flood'), act(){ floodGame(); }},
  {id:'rivetdig', t:'铆接钢板', who:'残骸区的铆接钢板', verb:'翻找泥地', pos:[-9.6,-14.2], show:()=>true, done:()=>has('rivet')||flags.section,
   act(){ if(has('rivet')||flags.section) return say([['调查员','铆钉已经捡到了。一排孔都空着。',420]]);
@@ -1035,15 +1035,15 @@ const OBJS=[
  {id:'section', t:'试样箱', who:'潜水器试样箱', verb:'剖开铆钉看看', pos:[34.6,-26.6], show:()=>true, done:()=>has('chem'),
   act(){ if(!has('rivet')&&!flags.section) return say([['调查员','装有小型切割机、抛光机和显微镜的箱子。需要有可切的样品。',420]]); slagGame(); }},
  {id:'myth', t:'浮标无线电', who:'位置标志浮标无线电', verb:'通话', pos:[-26,-27.6], show:()=>true, done:()=>flags.myth,
-  act(){ say([['支援船 · 记者','1912年的报纸写道，冰山把船侧撕开了近100米长的口子。大家都信了。',380],['调查员','有人亲眼见过那个洞吗？',420],['支援船 · 记者','…没有。船首部在淤泥里埋了几十年。',380]], ()=>{ flags.myth=true; hud(); }); }},
+  act(){ say([['支援船 · 记者','1912年的报纸写道，冰山把船侧撕开了近100米长的口子。大家都信了。',380],['调查员','有人亲眼见过那个洞吗？',420],['支援船 · 记者','……没有。船首部在淤泥里埋了几十年。',380]], ()=>{ flags.myth=true; hud(); }); }},
  {id:'speed', t:'车钟', who:'残骸区的车钟', verb:'查看', pos:[-16.2,-42.2], show:()=>true, done:()=>flags.speed,
   act(){ say([['调查员','驾驶台的车钟。指针在全速前进附近。',420],['支援船 · 记录员','尽管多次收到冰山警报，船仍以接近最高航速行驶。',320]], ()=>{ flags.speed=true; hud(); }); }},
- {id:'plate', t:'船体碎片', who:'残骸区中的大块船体', verb:'查看边缘', pos:[5.2,-35.6], show:()=>true, done:()=>has('plate'), act(){ plateGame(); }},
+ {id:'plate', t:'船体碎片', who:'残骸区的大块船体碎片', verb:'查看边缘', pos:[5.2,-35.6], show:()=>true, done:()=>has('plate'), act(){ plateGame(); }},
  {id:'case', t:'分析报告箱', who:'潜水器前的分析报告箱', verb:'解锁', pos:[30.6,-17.2], show:()=>true, done:()=>flags.case,
   act(){ if(flags.case) return say([['调查员','已经打开了。基准试样和成分表已送往实验室。',420]]); seqLock(()=>{ flags.case=true; chestOpenT=0; chestLid.userData.lock.visible=false; sub('里面装有现代A36钢板的标准试样和成分表。送去支援船的实验室吧。','调查员'); hud(); }); }},
  {id:'lab', t:'实验室无线电', who:'支援船实验室无线电', verb:'远程试验', pos:[33.2,-21.4], show:()=>true, done:()=>has('charpy')&&has('steel'), act(){ labGame(); }},
  {id:'final', t:'远程听证会', who:'潜水器舱口无线电终端', verb:'召开听证会', pos:[26.6,-24], show:()=>true, done:()=>finished,
-  act(){ if(finished) return verdict(); if(!has('sonar')||!flags.section) return say([['支援船 · 调查负责人','没有证据就想报告?先亲自去看看侧板的缝隙和回收的铆钉。',230]]);
+  act(){ if(finished) return verdict(); if(!has('sonar')||!flags.section) return say([['支援船 · 调查负责人','没有证据就想报告？先亲自去看看舷侧板的缝隙和回收的铆钉。',230]]);
     startHearing(); }}
 ];
 const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
@@ -1078,7 +1078,7 @@ const SHOTS=[
  {d:6.5, p0:[42,46,-36], p1:[34,24,4], l0:[0,10,50], l1:[0,13,70], s:'1912年4月15日凌晨，泰坦尼克号沉入北大西洋。'},
  {d:6, p0:[9,24,132], p1:[4,21.5,121], l0:[0,19,104], l1:[0,18.5,96], s:'水深约3,800多米。船首部插在淤泥中，笔直地立着。'},
  {d:6, p0:[-26,6,-52], p1:[-16,4.5,-38], l0:[-10,1,-26], l1:[-4,.8,-20], s:'断裂的船体之间铺开一片残骸区。铆钉和钢板碎片散落在淤泥上。'},
- {d:5.5, p0:[19,4,-43], p1:[20,3.6,-41.5], l0:[25,1.9,-34], l1:[27,2,-27], s:'船为什么沉得这么快?限时15分钟。'}];
+ {d:5.5, p0:[19,4,-43], p1:[20,3.6,-41.5], l0:[25,1.9,-34], l1:[27,2,-27], s:'船为什么沉得这么快？限时30分钟。'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
 function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
@@ -1088,7 +1088,7 @@ $('skip').onclick = endCine;
 
 /* ================= 리벳 단면 관찰 ================= */
 const OBS=[['黑色条纹','杆身上密布着黑色条纹，是混在熟铁中的熔渣。看起来比平常多得多。',[-.13,.025]],
- ['弯折的纤维流线','到了铆钉头处，条纹几乎直角转弯，沿着头部绕行。钉身与钉头的纹理互相交错。',[.16,.075]],
+ ['弯折的纹理','到了铆钉头处，条纹几乎直角转弯，沿着头部绕行。钉身与钉头的纹理互相交错。',[.16,.075]],
  ['钉头下裂纹','钉身与钉头交接处下方有一道细裂纹。正是纹理转折的地方。',[.1,-.1]]];
 const PICK=[['A',[-.2,-.02]],['B',[.1,-.05]],['C',[.2,.02]],['D',[-.05,.03]]], PICK_OK=1;
 const INSP_D=.62, INSP_SW=.35, INSP_V=.22;
@@ -1101,12 +1101,12 @@ function inspClick(k){ if(!insp) return;
   if(insp.phase===1&&k<3){ insp.seen.add(k); blip(520+k*90,.14); $('ititle').textContent=(k+1)+'. '+OBS[k][0]; $('itxt').textContent=OBS[k][1];
     if(insp.seen.size===3){ $('idone').disabled=false; $('idone').textContent='选出断裂处'; } inspSet(); return; }
   if(insp.phase===2&&k>=3){ if(k-3===PICK_OK){ flags.section=true; blip(780,.3); endInspect(); give('section'); }
-    else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k-3][0]}不对。再看看纹路弯折、出现裂纹的地方。(减少15秒)`; } } }
+    else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k-3][0]}不对。再看看纹路弯折、出现裂纹的地方。（减15秒）`; } } }
 function startInspect(){ if(!fracFace) return; insp={phase:flags.section?2:1,seen:new Set(),mx:0,my:0}; paused=true; keys={}; player.g.visible=false; if(player.hat) player.hat.visible=false;
   ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
-  $('ititle').textContent='纵向切开并抛光的铆钉截面'; $('itxt').textContent='点击三处带编号的位置查看。移动鼠标可改变视角。'; $('idone').disabled=true; $('idone').textContent='三处都要看';
+  $('ititle').textContent='纵向切开并抛光的铆钉截面'; $('itxt').textContent='点击三处带编号的位置查看。移动鼠标可改变视角。'; $('idone').disabled=true; $('idone').textContent='请查看全部三处';
   if(insp.phase===2) toPick(); inspSet(); }
-function toPick(){ insp.phase=2; $('ititle').textContent='冰山擦过时,铆钉在哪里断开?'; $('itxt').textContent='在甲、乙、丙、丁中点出铆钉断开的位置。答错扣15秒。'; $('idone').disabled=false; $('idone').textContent='退出'; inspSet(); }
+function toPick(){ insp.phase=2; $('ititle').textContent='冰山擦过时，铆钉在哪里断开？'; $('itxt').textContent='在A、B、C、D中点出铆钉断开的位置。答错扣15秒。'; $('idone').disabled=false; $('idone').textContent='退出'; inspSet(); }
 function endInspect(){ if(!insp) return; insp=null; paused=false; player.g.visible=true; if(player.hat) player.hat.visible=true; $('insp').hidden=true; $('vig').hidden=true; mks.forEach(m=>{ m.hidden=true; m.dataset.on=''; }); inspLight.visible=false;
   ['top','btns','keys','stick','tbtn'].forEach(i=>$(i).hidden=false); canvas.focus(); }
 $('idone').onclick = ()=>{ if(insp&&insp.phase===1&&insp.seen.size===3) toPick(); else endInspect(); };

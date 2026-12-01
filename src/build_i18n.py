@@ -84,6 +84,29 @@ POST = {
 }
 
 
+SVG_TR = {
+    '끊어진 앵커 로드': ('Broken anchor rod', '断裂的锚杆', '破断したアンカーロッド'),
+    '날개 회전축 부품': ('Wing pivot fitting', '机翼转轴部件', '主翼回転軸の部品'),
+    '뒤쪽 압력 격벽': ('Aft pressure bulkhead', '后压力隔框', '後部圧力隔壁'),
+    '바퀴 타이어 안쪽': ('Inside the wheel tyre', '车轮轮箍内侧', '車輪タイヤの内側'),
+    '스테인리스 고정봉': ('Stainless steel hanger', '不锈钢吊杆', 'ステンレス吊り金具'),
+    '창문 모서리': ('Window corner', '舷窗拐角', '窓の角'),
+}
+
+
+def build_svgs():
+    import glob as g
+    for f in g.glob(f'{SEASON}/img/c*.svg'):
+        if re.search(r'\.(en|zh|ja)\.svg$', f):
+            continue
+        src = open(f, encoding='utf-8').read()
+        for i, lang in enumerate(LANGS):
+            t = src
+            for k, v in SVG_TR.items():
+                t = t.replace('>' + k + '<', '>' + v[i] + '<')
+            open(f[:-4] + f'.{lang}.svg', 'w', encoding='utf-8').write(t)
+
+
 def clean(s):
     s = re.sub(r"\n?<script>\(function\(\)\{try\{var l=localStorage.getItem\('mt-lang'\).*?</script>", '', s, flags=re.S)
     s = re.sub(r'<div id="langsw".*?</script>\n?', '', s, flags=re.S)
@@ -101,15 +124,24 @@ def localize(page, lang):
     s = s.replace('family=Noto+Serif+KR:wght@700;900', GF[lang] + '&family=Noto+Serif+KR:wght@700;900')
     # 내부 링크를 같은 언어판으로
     s = re.sub(r'(?<=[\'"/(])(ch\d+|index|case)\.html', lambda m: f'{m.group(1)}.{lang}.html', s)
+    s = s.replace('성효경TV', 'Sung Hyokyung TV')
+    s = re.sub(r"'(c\d+)\.svg'", lambda m: f"'{m.group(1)}.{lang}.svg'", s)
     for a, b2 in POST.get(lang, []):
         s = s.replace(a, b2)
-    s = s.replace('성효경TV', 'Sung Hyokyung TV')
+    pf = f'/home/claude/i18n/post_{lang}_{page}.json'
+    if os.path.exists(pf):
+        for a, b2 in json.load(open(pf, encoding='utf-8')):
+            if s.count(a) != 1:
+                print('POST skip', lang, page, s.count(a), a[:60])
+                continue
+            s = s.replace(a, b2)
     if page in ('index', 'case'):
         s = s.replace('</body>', switch_html(lang) + '\n</body>', 1)
     return s, missing
 
 
 def main():
+    build_svgs()
     allmiss = {}
     for page in PAGES:
         for lang in LANGS:

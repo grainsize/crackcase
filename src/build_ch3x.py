@@ -30,7 +30,7 @@ rep('\nfunction worldTick(','\n'+R('ch3x_world.js')+'\nfunction worldTick(')
 between('/* 조사 표식 */','/* ================= 입력 ================= */',R('ch3x_objs.js')+'\n')
 rep("if(e.code==='KeyE'||e.code==='Enter') interact(); if(e.code==='KeyN') showNote(); });","if(e.code==='KeyE'||e.code==='Enter') interact(); if(e.code==='KeyN') showNote(); if(e.code==='KeyH') showHint(); });")
 s=re.sub(r"function interact\(\)\{.*?\n","function interact(){ if(!near||searching||finished&&near.o.id!=='final') return; near.o.act(); }\n",s,count=1)
-rep("s:'배는 왜 그렇게 빨리 물에 잠겼을까. 쓸 수 있는 조사 점수는 8점이다.'}","s:'배는 왜 그렇게 빨리 물에 잠겼을까. 제한 시간은 15분이다.'}")
+rep("s:'배는 왜 그렇게 빨리 물에 잠겼을까. 쓸 수 있는 조사 점수는 8점이다.'}","s:'배는 왜 그렇게 빨리 물에 잠겼을까. 제한 시간은 30분이다.'}")
 between('/* ================= 파단면 관찰 ================= */','/* ================= 소리',R('ch3x_insp.js'))
 rep("m.hidden=false; m.style.left=","m.hidden=!m.dataset.on; m.style.left=")
 # 루프: 1화 루프에서 창고·모형 부분을 빼고 2화 소품으로 바꾼다

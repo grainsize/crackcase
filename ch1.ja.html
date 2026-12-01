@@ -297,7 +297,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
   <div class="card">
     <div class="eb">材料探偵 · 事件01</div>
     <h1>ヴェルサイユの車軸</h1>
-    <p class="sub">1842年5月8日、パリへ戻る列車の先頭機関車の車軸が折れた。翌日の明け方、あなたは政府調査委員会の調査官として現場に到着した。</p>
+    <p class="sub">1842年5月8日、パリへ戻る列車の先頭機関車の車軸が折れました。翌日の明け方、あなたは政府調査委員会の調査官として現場に到着しました。</p>
     <p>乗客の証言と運行表から事故列車を突き止め、施錠された駅務室と金庫を開け、真っ暗な証拠倉庫で折れた車軸を自分の手で合わせてみましょう。制限時間は30分。最後の聴聞会では、でたらめな主張ごとに集めた証拠を突きつけて覆さなければなりません。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="難易度"><button type="button" data-d="n" role="radio"><b>一般</b><small>換算表と係数が与えられます。初めての方へ。</small></button><button type="button" data-d="e" role="radio"><b>工学徒</b><small>自分で計算しグラフを読みます。質問が多めです。</small></button></div>
     <div class="row"><button id="bStart" type="button">現場に入る</button><a class="btnlink ghost" href="index.ja.html">事件一覧</a></div>
@@ -333,7 +333,7 @@ const ITEMS = {
   ledger:{n:'運行帳簿', d:'事故列車の先頭機関車Matthieu-Murrayは約3万km走っていた。車輪（直径1.5 m）は約637万回転し、車輪が1回転するたびに車軸表面の曲げも1回反転する。', recon:true},
   sketch:{n:'破面スケッチ', d:'き裂起点はジャーナル肩の角の表面。そこからビーチマーク（波状の縞）が広がりながらき裂が成長し、断面の約1/5だけが残ったところで一気に破断した。'},
   memo:{n:'技術者の意見書', d:'折れた車軸はいつも直径が急に細くなる角で破断した。車軸ごとに走行距離を記録し、決まった距離で交換しようという意見。', recon:true},
-  gear:{n:'真鍮の歯車', d:'書類棚の底に転がっていた歯車。倉庫のハンドル模型から抜けた部品のようだ。'},
+  gear:{n:'真鍮の歯車', d:'書類箱の底に転がっていた歯車。倉庫のハンドル模型から抜けた部品のようだ。'},
   crank:{n:'回転曲げメモ', d:'たわんだまま回る軸の表面の一点は、一回転ごとに引っ張られ、押される。荷重は大きくなくても果てしなく繰り返される。'},
   growth:{n:'き裂進展記録', d:'き裂深さが4倍になるとΔKは2倍、1回転あたりの進展量は8倍。パリス則の指数m ≈ 3。0.5 mmから破断まで約400万回、その4分の3はき裂が5 mm未満のうちに過ぎた。残り約240万回はき裂の発生にかかった。', recon:true},
   design:{n:'角部試験記録', d:'同じ鉄でも角が鋭いと応力が数倍に集中し、疲労限度を超える。大きな曲線(半径12 mm)の角だけが限度を下回る。もっと硬い鉄に替えても鋭い角はもたない。', recon:true}
@@ -362,13 +362,13 @@ function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length
 /* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
 const STAGES = [
  ['witness', ()=>flags.witness, '事故を経験した乗客を探して話を聞いてみてください。',
-   ['スタート地点の前方、腕に包帯を巻いた乗客に話しかけよう。','黄色い目印のある人や物をタップすると、その前まで歩いてすぐ調べます。']],
- ['board', ()=>flags.board&&flags.alm, '事故列車がどれか突き止めよう。運行表と日没時刻が必要です。',
+   ['出発地点の前方、腕に包帯を巻いた乗客に話しかけてください。','黄色い目印のある人や物をタップすると、その前まで歩いてすぐ調べます。']],
+ ['board', ()=>flags.board&&flags.alm, '事故列車がどれかを突き止めてください。運行表と日没時刻が必要です。',
    ['運行表は出発地点の掲示板に、日没時刻は駅務室の壁のカレンダーにあります。','カレンダーの日没時刻から2時間引き、その頃に機関車2両(●●)で出発した列車を探してください。']],
- ['office', ()=>flags.office, '駅務室の扉を開けよう。錠の番号は事故列車の番号だ。',
-   ['駅務室はスタート地点の右後方にある、石造りの小さな建物です。','5月8日の日没は19時23分。その2時間ほど前に機関車2両で出た列車は17時30分発、番号は527です。']],
+ ['office', ()=>flags.office, '駅務室の扉を開けてください。錠の番号は事故列車の番号です。',
+   ['駅務室は出発地点の右後方にある、石造りの小さな建物です。','5月8日の日没は19時23分。その2時間ほど前に機関車2両で出た列車は17時30分発、番号は527です。']],
  ['safe', ()=>flags.safe, '駅務室の金庫を開けてください。金庫に貼られたメモが番号を教えてくれます。',
-   [()=>ENG()?'台帳で先頭機関車の走行距離と車輪径を探してください。車輪が1回転すると円周（π×直径）だけ進みます。':'帳簿で先頭機関車の走行距離と車輪の直径を探し、壁の換算表で両者が交わるマスを読んでください。',
+   [()=>ENG()?'帳簿で先頭機関車の走行距離と車輪の直径を探してください。車輪が1回転すると円周（π×直径）だけ進みます。':'帳簿で先頭機関車の走行距離と車輪の直径を探し、壁の換算表で両者が交わるマスを読んでください。',
     ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000回。万の位で四捨五入すると637です。':'Matthieu-Murray号は3万km、車輪1.5 m。換算表のそのマスは637万回、金庫の番号は637です。']],
  ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, '機関車の横の工具箱で火を点けるものを探してください。番号は事故列車の出発時刻です。',
    ['工具箱は壊れた機関車の右側にあります。','出発時刻17時30分、4桁で1730です。']],
@@ -378,19 +378,19 @@ const STAGES = [
    ['証拠倉庫は線路の左、焼けた客車の裏手にある木造の倉庫です。','倉庫の扉の前で調べると鍵が自動で使われます。']],
  ['lens', ()=>has('lens')||flags.origin, '破面を見るには拡大鏡が必要です。鉄道技師が何かをなくしたそうです。',
    ['鉄道技師は線路の奥の端にいます。拡大鏡をどこで落としたか聞いてみてください。','焼けた客車の横のがれきの山を探すと拡大鏡が見つかります。']],
- ['axle', ()=>flags.origin, '倉庫の中の折れた車軸2つを合わせ、破面で起点・縞・最終破断部を指し示してください。',
-   ['2つの破片は互いに鏡に映した形です。溝(キー溝)とさびの跡が同じ位置で合うように回してみてください。','起点は縞が同心円のように集まる縁、最終破断部は反対側の粗く光る所です。']],
- ['chest', ()=>flags.chest, '書記テントの書類箱を開けよう。ふたの写真5枚を壊れた順に押すと開く。',
-   ['破面のスケッチを思い出してください。き裂は表面の小さな点から始まり、縞を残しながら成長し、最後に荒々しく切れます。','順序:滑らかな角 → 小さな点 → 縞が一、二重 → 縞が断面の大部分 → 荒い面が現れる。']],
+ ['axle', ()=>flags.origin, '倉庫にある折れた車軸の2つの破片を合わせ、破面でき裂起点・ビーチマーク・最終破断部を指し示してください。',
+   ['2つの破片は互いに鏡に映した形です。溝(キー溝)とさびの跡が同じ位置で合うように回してみてください。','き裂起点は縞が同心円のように集まる縁、最終破断部は反対側の粗く光る所です。']],
+ ['chest', ()=>flags.chest, '書記テントの書類箱を開けてください。ふたの写真5枚を壊れていく順に押すと開きます。',
+   ['破面のスケッチを思い出してください。き裂は表面の小さな点から始まり、縞を残しながら成長し、最後に荒々しく切れます。','順序：滑らかな角 → 角の小さな点 → 縞が1、2本 → 縞が断面の大部分 → 粗い面が現れる。']],
  ['crank', ()=>flags.crank, '倉庫のハンドル模型を直して回してみてください。部品が一つ足りません。',
-   ['書類棚から出た歯車を倉庫の回転曲げ模型にはめよう。','模型を回し、赤い点が曲がりの外側(引張)と内側(圧縮)を行き来する様子を見てください。']],
- ['design', ()=>has('design'), '試験所テントで角の試験記録を読み、折れなかったはずの角の形を選ぼう。',
+   ['書類箱から出た歯車を倉庫の回転曲げ模型にはめてください。','模型を回し、赤い点が曲がりの外側(引張)と内側(圧縮)を行き来する様子を見てください。']],
+ ['design', ()=>has('design'), '試験所テントで角部試験記録を読み、折れなかったはずの角の形を選んでください。',
    [()=>ENG()?'基本応力50 MPaに応力集中係数Ktを掛けた値が疲労限度（110 MPa）より低くなければなりません。Ktはr/dでグラフから読み取ります。':'各形状のKtに50を掛けてみてください。その値がグラフの疲労限度110より低ければ、いつまで回っても破断しません。',
     '鋭い角 2.9×50=145、少し丸めた角 2.4×50=120、大きな曲線 1.5×50=75。硬い鉄は限度が130に上がっても145には耐えられません。答えは大きな曲線です。']],
- ['growth', ()=>has('growth'), '試験所テントのき裂進展記録で、き裂の成長にかかった回転数を求めよう。',
-   [()=>ENG()?'da/dN = C(ΔK)^mを0.5 mmから50 mmまで積分しよう。m=3ならN = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½)。':'き裂深さが4倍（10→40 mm）ならΔKは2倍です。そのとき間隔が何倍になるか見てください。','m ≈ 3、約400万回。637万回から引くと、約240万回がき裂の発生にかかりました。']],
- ['hear', ()=>finished, '調査委員会のテントで聴聞会を開こう。でたらめな主張ごとに適切な証拠を突きつけて覆すこと。',
-   ['主張と真っ向から矛盾する証拠を選んでください。足りなければ一旦休廷してさらに調べても構いません。','速度超過にはスケッチ、結晶化には回転曲げメモ、数年しかには帳簿、不良品には意見書、硬い鉄には角の試験記録、対策には意見書かき裂進展記録が対抗します。']]];
+ ['growth', ()=>has('growth'), '試験所テントのき裂進展記録で、き裂の成長にかかった回転数を求めてください。',
+   [()=>ENG()?'da/dN = C(ΔK)^mを0.5 mmから50 mmまで積分してください。m=3ならN = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½)。':'き裂深さが4倍（10→40 mm）ならΔKは2倍です。そのとき間隔が何倍になるか見てください。','m ≈ 3、約400万回。637万回から引くと、約240万回がき裂の発生にかかりました。']],
+ ['hear', ()=>finished, '調査委員会のテントで聴聞会を開いてください。でたらめな主張ごとに適切な証拠を突きつけて覆さなければなりません。',
+   ['主張と真っ向から矛盾する証拠を選んでください。足りなければ一旦休廷してさらに調べても構いません。','「速度超過」にはスケッチ、「結晶化」には回転曲げメモ、「数年しか」には帳簿、「不良品」には意見書、「硬い鉄」には角部試験記録、「対策」には意見書かき裂進展記録が有効です。']]];
 const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
 function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -412,16 +412,16 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
   let body='';
   if(noteTab==='inv'){
     const slots=inv.map(k=>`<button type="button" class="slot" data-k="${k}">${icon(k,42)}<span>${ITEMS[k].n}</span></button>`).join('')+Array.from({length:Math.max(0,8-inv.length)},()=>`<div class="slot empty"></div>`).join('');
-    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">アイテムを押すと詳しく見られます。2つを順に押すと一緒に使えます。</div><div class="row"><button type="button" id="nCombine" disabled>組み合わせる</button></div>`;
+    body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">アイテムを押すと詳しく見られます。2つを順に押すと組み合わせられます。</div><div class="row"><button type="button" id="nCombine" disabled>組み合わせる</button></div>`;
   } else if(noteTab==='clue'){
     const cl=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k));
     const facts=[]; if(flags.witness) facts.push(['乗客の証言','前の機関車が突然崩れ落ちた。機関車2両で牽く列車で、日没の2時間ほど前に出発した。']);
     if(flags.board) facts.push(['運行表','15:30 Nº312 ●● / 17:00 Nº418 ● / 17:30 Nº527 ●● ★ / 18:00 Nº634 ●● ★ / 19:00 Nº709 ●']);
-    if(flags.alm) facts.push(['暦','5月8日の日の出4時29分、日の入り19時23分。']);
-    if(flags.eng) facts.push(['技術者の主張','振動で鉄が \'結晶化\'したという。本当だろうか？']);
-    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>まだ結び付けた手がかりがありません。</p>'}</div>`;
+    if(flags.alm) facts.push(['カレンダー','5月8日の日の出4時29分、日の入り19時23分。']);
+    if(flags.eng) facts.push(['技術者の主張','振動で鉄が「結晶化」したという。本当だろうか？']);
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>まだ貼った手がかりがありません。</p>'}</div>`;
   } else {
-    body=`<p class="hand">1842年5月8日の夕方、ヴェルサイユからパリへ向かう祭りの列車。先頭機関車の前車軸が折れ、列車は崩れ落ちて火を噴いた。客車の扉は外から施錠されていた。</p><p class="hand">今やること： <b>${goalText()}</b></p><p class="src">難易度：${ENG()?'工学徒':'一般'} · ミス ${miss}回 · ヒント ${hints}回</p>`;
+    body=`<p class="hand">1842年5月8日の夕方、ヴェルサイユからパリへ向かう祭りの列車。先頭機関車の前車軸が折れ、列車は崩れ落ちて火を噴いた。客車の扉は外から施錠されていた。</p><p class="hand">今やること：<b>${goalText()}</b></p><p class="src">難易度：${ENG()?'工学徒':'一般'} · ミス ${miss}回 · ヒント ${hints}回</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="手帳を閉じる">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -434,7 +434,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
       if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='この二つは一緒に使えなさそうだ。'; return; }
       noteSel.forEach(take); if(out==='lamplit') flags.lampLit=true; blip(300,.5,'sawtooth',.03); give(out); }; } }
 function showHelp(){
-  openModal(`<div class="eb">操作方法</div><h2>現場の歩き方</h2><p><b>移動</b>：行きたい場所をタップ（クリック）すると道を探して歩きます。黄色い印をタップするとその前まで行ってすぐ調べます。キーボードのWASDも使えます。</p><p><b>視点</b>:画面をドラッグすると回転し、上下にドラッグすると高さが変わります。二本指またはホイールで拡大・縮小。</p><p><b>手帳(N)</b>：所持品を見る、二つの物を組み合わせる、手がかりボードを確認する。 <b>ヒント（H）</b>：助手のメモ。見るたびに1分減ります。</p><p><b>ルール</b>：制限時間30分。錠前を間違えると時間が減ります。時間切れ後も続けられますが、スコアが下がります。</p><p class="src">人物・木・小物の3Dモデル：Quaternius（CC0）。エンジン：three.js。フォント：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">閉じる</button></div>`); }
+  openModal(`<div class="eb">操作方法</div><h2>現場の歩き方</h2><p><b>移動</b>：行きたい場所をタップ（クリック）すると道を探して歩きます。黄色い印をタップするとその前まで行ってすぐ調べます。キーボードのWASDも使えます。</p><p><b>視点</b>：画面をドラッグすると回転し、上下にドラッグすると高さが変わります。二本指またはホイールで拡大・縮小。</p><p><b>手帳（N）</b>：所持品を見たり、二つの物を組み合わせたり、手がかりボードを確認したりします。<b>ヒント（H）</b>：助手のメモ。見るたびに1分減ります。</p><p><b>ルール</b>：制限時間30分。錠を間違えると時間が減ります。時間切れ後も続けられますが、点数が下がります。</p><p class="src">人物・木・小物の3Dモデル：Quaternius（CC0）。エンジン：three.js。フォント：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">閉じる</button></div>`); }
 const hintSeen={};
 function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
   const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
@@ -444,7 +444,7 @@ function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}桁目の数字を上げる">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}番目の数字を下げる">▼</button></div>`).join(''); };
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}桁目の数字を上げる">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}桁目の数字を下げる">▼</button></div>`).join(''); };
   openModal(`<div class="eb">錠</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">数字キーで直接入力してもかまいません。</p><div class="row"><button id="lkOpen" type="button">開けてみる</button><button class="ghost" data-close type="button">下がる</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
@@ -458,13 +458,13 @@ function timetable(){ flags.board=true; hud();
    <table class="tt"><tr><th>列車</th><th>出発</th><th>機関車</th><th>備考</th></tr>${TRAINS.map(t=>`<tr><td>Nº ${t[0]}</td><td>${t[1].replace(' h ',':')}</td><td>${'●'.repeat(t[2])} ${t[2]}両</td><td class="fete">${t[3]?'★ 噴水祭り特別列車':''}</td></tr>`).join('')}</table>
    <p class="src">●● は機関車2両が先頭で牽く列車です。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
 function almanac(){ flags.alm=true; hud();
-  openModal(`<div class="eb">駅務室の壁</div><h2>1842年の暦 · 5月</h2><table class="tt"><tr><th>日付</th><th>日の出</th><th>日没</th></tr><tr><td>5月7日</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>5月8日</td><td>4:29</td><td>19:23</td></tr><tr><td>5月9日</td><td>4:27</td><td>19:24</td></tr></table><p class="src">パリ地方時基準。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
+  openModal(`<div class="eb">駅務室の壁</div><h2>1842年のカレンダー · 5月</h2><table class="tt"><tr><th>日付</th><th>日の出</th><th>日没</th></tr><tr><td>5月7日</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>5月8日</td><td>4:29</td><td>19:23</td></tr><tr><td>5月9日</td><td>4:27</td><td>19:24</td></tr></table><p class="src">パリ地方時基準。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
 function ledgerDoc(){ flags.readLedger=true; hud();
-  openModal(`<div class="eb">駅務室の机</div><h2>機関車運行台帳</h2><p>事故列車 Nº 527 · 先頭 <b>Matthieu-Murray</b>、後 <b>Éclair</b></p>
+  openModal(`<div class="eb">駅務室の机</div><h2>機関車運行帳簿</h2><p>事故列車 Nº 527 · 先頭 <b>Matthieu-Murray</b>、後 <b>Éclair</b></p>
    <table class="tt"><tr><th>機関車</th><th>走行距離</th><th>車輪の直径</th></tr><tr><td>Matthieu-Murray</td><td>30,000 km</td><td>1.5 m</td></tr><tr><td>Éclair</td><td>20,000 km</td><td>1.8 m</td></tr><tr><td>Le Rapide</td><td>10,000 km</td><td>1.2 m</td></tr></table>
    <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>帳簿の数字はゲーム用に作ったものです。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
 function convTable(){
-  if(ENG()) return openModal(`<div class="eb">駅務室の壁</div><h2>駅長のメモ</h2><p class="hand">"車輪が1回転すると車輪の周長（π × 直径）だけ進む。車軸も同じだけ回る。"</p><p class="hand">"金庫の番号は万単位で四捨五入して。"</p><p class="src">工学徒難易度では換算表が破れています。自分で計算してください。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper');
+  if(ENG()) return openModal(`<div class="eb">駅務室の壁</div><h2>駅長のメモ</h2><p class="hand">「車輪が1回転すると車輪の周長（π × 直径）だけ進む。車軸も同じだけ回る。」</p><p class="hand">「金庫の番号は万の位で四捨五入して。」</p><p class="src">難易度「工学徒」では換算表が破れています。自分で計算してください。</p><div class="row"><button data-close type="button">閉じる</button></div>`,'paper');
   const D=[[1.2,[265,531,796]],[1.5,[212,424,637]],[1.8,[177,354,531]]];
   openModal(`<div class="eb">駅務室の壁</div><h2>車輪回転数換算表</h2><p>走行距離ごとの車輪の回転数（単位：万回）</p><table class="tt"><tr><th>車輪の直径</th><th>1万 km</th><th>2万 km</th><th>3万 km</th></tr>${D.map(([d,r])=>`<tr><td>${d} m</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="row"><button data-close type="button">閉じる</button></div>`,'paper'); }
 
@@ -477,13 +477,13 @@ function photo(st){ const cx=30,cy=30,R=24, ox=7, oy=34; let g=`<rect width="60"
   if(st===1) g+=`<path d="M5 40 L9 33" stroke="#1d1a16" stroke-width="1.4"/><circle cx="7" cy="34" r="1.6" fill="#c0392b"/>`;
   if(st===0) g+=`<path d="M6 38 q1 -3 0 -6" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`;
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`; }
-const PHOTOS=[[0,'滑らかな角'],[1,'隅の小さな点'],[2,'筋が一、二本'],[4,'縞模様が断面の大部分'],[5,'粗い面が現れる']];
+const PHOTOS=[[0,'滑らかな角'],[1,'角の小さな点'],[2,'縞が1、2本'],[4,'縞が断面の大部分'],[5,'粗い面が現れる']];
 function seqLock(onOpen){
   const order=[3,0,4,1,2]; let pick=[];
-  openModal(`<div class="eb">書類箱の錠</div><h2>銀板写真五枚</h2><p>蓋に銀板写真が五枚挟まっている。他の折れた車軸を写したものだ。 "壊れ方には順序がある。最初から最後まで順に押したまえ。"</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">押した順番：なし</p><div class="row"><button class="ghost" id="tReset" type="button">押し直す</button><button class="ghost" data-close type="button">下がる</button></div>`,'lock');
-  const upd=()=>{ $('lockmsg').textContent='押した順番： '+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'なし'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  openModal(`<div class="eb">書類箱の錠</div><h2>ダゲレオタイプ5枚</h2><p>ふたに銀板写真が5枚はめ込まれている。ほかの折れた車軸を写したものだ。「壊れ方には順序がある。始めから終わりまで順に押すこと。」</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">押した順番：なし</p><div class="row"><button class="ghost" id="tReset" type="button">押し直す</button><button class="ghost" data-close type="button">下がる</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='押した順番：'+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'なし'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
-    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='カチッ、引っかかる。順番が違う。（20秒減）'; } },10); } } };
+    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='カチッ、引っかかる。順番が違う。（20秒減少）'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
 
 /* ===== 차축 두 조각 맞추기 ===== */
@@ -492,8 +492,8 @@ function halfSVG(id){ return `<svg viewBox="-60 -60 120 120" width="150" height=
   <circle cx="-46" cy="14" r="5" fill="#c0392b"/><path d="M20 22 l16 6 l-4 10 z" fill="#d8d4c8"/></g></svg>`; }
 function matchGame(onDone){
   let a=ENG()?135:90, fx=ENG()?-1:1;
-  openModal(`<div class="eb">倉庫内 · 折れた車軸</div><h2>二つの破片を合わせてみよう</h2><p>左は車輪側の破片、右は外れた破片だ。同じ車軸なら、溝、さびの跡、赤い点が必ず同じ位置で合うはずだ。${ENG()?' 合わさる二つの面は互いに鏡に映した形だということを忘れずに。':''}</p>
-   <div class="match"><div>${halfSVG('hl')}<small>車輪側</small></div><div>${halfSVG('hr')}<small>落ちた破片</small></div></div>
+  openModal(`<div class="eb">倉庫内 · 折れた車軸</div><h2>2つの破片を突き合わせてみてください</h2><p>左は車輪側の破片、右は外れた破片だ。同じ車軸なら、溝、さびの跡、赤い点が必ず同じ位置で合うはずだ。${ENG()?' 合わさる二つの面は互いに鏡に映した形であることを忘れないでください。':''}</p>
+   <div class="match"><div>${halfSVG('hl')}<small>車輪側</small></div><div>${halfSVG('hr')}<small>外れた破片</small></div></div>
    <div class="row" style="justify-content:center"><button type="button" class="ghost" id="mL">⟲ 45°</button><button type="button" class="ghost" id="mR">⟳ 45°</button>${ENG()?'<button type="button" class="ghost" id="mF">⇋ 裏返す</button>':''}</div>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">合わせる</button><button class="ghost" data-close type="button">下がる</button></div>`);
   const draw=()=>{ $('hr').setAttribute('transform',`scale(${fx},1) rotate(${a})`); }; draw();
@@ -506,8 +506,8 @@ function matchGame(onDone){
 function crankGame(){
   if(!flags.gearIn){ if(!has('gear')) return say([['調査官','ハンドルを回しても軸が空回りする。歯車がひとつ抜けている。',420]]);
     take('gear'); flags.gearIn=true; hud(); crankAxle.userData.gear.forEach(c=>c.visible=true); blip(400,.1,'square',.08); blip(600,.1,'square',.08,.1); }
-  openModal(`<div class="eb">倉庫の中の模型</div><h2>取っ手付きの車軸模型</h2><p>歯車をはめると軸が回る。軸はわずかにたわんだまま回り、表面の赤い点にかかる力が針で示される。</p>
-   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="回転する軸の断面"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">曲げの外側:引張</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">曲がりの内側：押し(圧縮)</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
+  openModal(`<div class="eb">倉庫の中の模型</div><h2>ハンドル付きの車軸模型</h2><p>歯車をはめると軸が回る。軸はわずかにたわんだまま回り、表面の赤い点にかかる力が針で示される。</p>
+   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="回転する軸の断面"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">曲げの外側：引張</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">曲げの内側：圧縮</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
    <div class="gauge"><div id="gneedle"></div><span>引張</span><span>圧縮</span></div></div>
    <p id="lockmsg" class="src" role="status">ハンドルを回してみてください。</p><div class="row"><button id="cTurn" type="button">1回転させる</button><button class="ghost" data-close type="button">下がる</button></div><div id="cQ"></div>`);
   let busy=false, turns=0;
@@ -516,7 +516,7 @@ function crankGame(){
       $('gneedle').style.transform=`translateY(${-Math.cos(a)*40}px)`; if(Math.abs(Math.sin(a*2))<.05) blip(Math.cos(a)>0?520:300,.04,'triangle',.04);
       if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`${turns}回転させた。`;
         if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>1回転する間に、赤い点は？</legend><div class="row"><button type="button" class="ghost" data-a="0">ずっと引っ張られるだけだ</button><button type="button" class="ghost" data-a="1">1回引っ張られ、1回押される</button><button type="button" class="ghost" data-a="2">何の力も受けない</button></div></fieldset>`
-          +(ENG()?`<fieldset id="cQ2" hidden><legend>帳簿どおり車輪が637万回転したなら、肩の隅の表面は引張を何回受けたか?</legend><div class="row"><button type="button" class="ghost" data-b="0">約318万回</button><button type="button" class="ghost" data-b="1">約637万回</button><button type="button" class="ghost" data-b="2">約1,274万回</button></div></fieldset>`:''); } };
+          +(ENG()?`<fieldset id="cQ2" hidden><legend>帳簿どおり車輪が637万回転したなら、肩の角の表面は何回引っ張られたか？</legend><div class="row"><button type="button" class="ghost" data-b="0">約318万回</button><button type="button" class="ghost" data-b="1">約637万回</button><button type="button" class="ghost" data-b="2">約1,274万回</button></div></fieldset>`:''); } };
     requestAnimationFrame(f); };
   $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.a!==undefined){ if(b.dataset.a==='1'){ if(ENG()){ $('cQ2').hidden=false; b.closest('fieldset').disabled=true; blip(700,.1); } else { closeModal(); flags.crank=true; give('crank'); } } else penalty(10,'もう一度回して針を見てください。（10秒減少）'); }
@@ -533,13 +533,13 @@ function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox=
 function ktChart(){ const pts=[[.005,3.4],[.0083,2.9],[.0167,2.4],[.03,2.0],[.05,1.75],[.1,1.5],[.15,1.4],[.2,1.35]], X=v=>40+v*1300, Y=k=>180-(k-1)*55;
   let p=`<svg viewBox="0 0 320 210" class="chart" aria-label="応力集中係数のグラフ"><path d="M40 20V180H300" stroke="${ink}" fill="none"/>`;
   for(const v of[0,.05,.1,.15,.2]) p+=`<text x="${X(v)}" y="195" font-size="9" text-anchor="middle">${v}</text>`; for(const k of[1,1.5,2,2.5,3]) p+=`<text x="34" y="${Y(k)+3}" font-size="9" text-anchor="end">${k}</text><path d="M40 ${Y(k)}H300" stroke="${ink}" opacity=".12"/>`;
-  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d (隅の半径 ÷ 車軸直径)</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
+  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d（角の半径 ÷ 車軸直径）</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
 function designGame(){
-  if(!flags.crank) return say([['試験所助手','この記録は、軸が回るとき表面がどう引っ張られるかを知る方にしか役に立ちません。まず倉庫の取っ手付き模型を回してみてください。',300]]);
-  if(has('design')) return say([['試験所助手','記録はもうお持ちになりました。',300]]);
+  if(!flags.crank) return say([['試験所助手','この記録は、軸が回るとき表面がどう引っ張られるかを知る方にしか役に立ちません。まず倉庫のハンドル模型を回してみてください。',300]]);
+  if(has('design')) return say([['試験所助手','記録はもうお渡ししました。',300]]);
   const rows=SHOULDERS.map((s,i)=>`<button type="button" class="ev pick" data-i="${i}"><b>${'ABCD'[i]}. ${s[0]}</b><small>${s[1]}${ENG()?'':` · Kt ${s[2]}`}${i===3?'':' · 疲労限度 110'}</small></button>`).join('');
-  openModal(`<div class="eb">試験所テント</div><h2>角部試験記録</h2><p class="hand">"同じ鉄棒を曲げたまま果てしなく回した。角にかかる最大応力が赤い点線より下なら、1億回回しても切れなかった。" 車軸の肩にかかる基本曲げ応力は約 <b>50 MPa</b>、車軸直径dは <b>120 mm</b>。角が鋭いほど、応力は応力集中係数 <b>Kt</b>倍に集中する。</p>
-   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>いつまで回っても切れない車軸は?</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">間違えると20秒減ります。※ 1842年にはこうした単位やグラフはありませんでしたが、理解のため現代の方式で描いています。値は簡略化しています。実際には切欠き感度を考慮し、Ktより少し小さい値(Kf)を使います。</p><div class="row"><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
+  openModal(`<div class="eb">試験所テント</div><h2>角部試験記録</h2><p class="hand">「同じ鉄棒を曲げたまま果てしなく回した。角にかかる最大応力が赤い点線より下なら、1億回回しても切れなかった。」車軸の肩にかかる基本曲げ応力は約 <b>50 MPa</b>、車軸直径dは <b>120 mm</b>。角が鋭いほど、応力は応力集中係数 <b>Kt</b>倍に集中する。</p>
+   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>いつまで回っても折れない車軸は？</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">間違えると20秒減ります。※ 1842年にはこうした単位やグラフはありませんでしたが、理解のため現代の方式で描いています。値は簡略化しています。実際には切欠き感度を考慮し、Ktより少し小さい値(Kf)を使います。</p><div class="row"><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
   $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
     if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
     else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa。疲労限度 ${s[3]}より大きい。いつか折れる。（20秒減少）`); }; }
@@ -547,21 +547,21 @@ function designGame(){
 /* ===== 균열 성장 기록 (파리 법칙) ===== */
 const GROW=[[10,18.0,0.020],[20,25.4,0.057],[30,31.2,0.106],[40,36.0,0.163]];
 function growthGame(){
-  if(has('growth')) return say([['試験所助手','成長記録はもう持っていかれました。',300]]);
+  if(has('growth')) return say([['試験所助手','進展記録はもうお渡ししました。',300]]);
   if(!flags.origin) return say([['試験所助手','この記録は、き裂の起点と縞を直接見た方にお見せしましょう。まず車軸の破面を見てきてください。',300]]);
   const X=l=>40+(l-1.2)*260, Y=l=>190-(l+1.9)*150; let c=`<svg viewBox="0 0 330 215" class="chart" aria-label="き裂進展速度と応力拡大係数範囲"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   [15,20,30,40].forEach(k=>c+=`<text x="${X(Math.log10(k))}" y="204" font-size="9" text-anchor="middle">${k}</text>`); [0.01,0.03,0.1,0.3].forEach(v=>c+=`<text x="34" y="${Y(Math.log10(v))+3}" font-size="9" text-anchor="end">${v}</text>`);
   GROW.forEach(g=>c+=`<circle cx="${X(Math.log10(g[1]))}" cy="${Y(Math.log10(g[2]))}" r="4" fill="#8a2418"/>`);
   c+=`<text x="180" y="13" font-size="10" text-anchor="middle">ストライエーション間隔da/dN（µm/回）— ΔK（MPa√m）、対数目盛</text></svg>`;
-  openModal(`<div class="eb">試験所のテント · 今日の目</div><h2>き裂進展記録</h2><p class="hand">"破面の滑らかな領域を大きく拡大すると、車輪が1回転するごとにき裂先端が一段ずつ進んだ細い筋（ストライエーション）が見える。深さごとにその間隔を測った。"</p>
+  openModal(`<div class="eb">試験所のテント · 今日の目</div><h2>き裂進展記録</h2><p class="hand">「破面の滑らかな領域を大きく拡大すると、車輪が1回転するごとにき裂先端が一段ずつ進んだ細い筋（ストライエーション）が見える。深さごとにその間隔を測った。」</p>
    <table class="tt"><tr><th>き裂深さa</th><th>ΔK${ENG()?' (自分で計算)':''}</th><th>ストライエーション間隔</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
    ${ENG()?'<p class="hand">ΔK = Y·Δσ·√(πa)、Y ≈ 0.7、角部応力範囲Δσ ≈ 145 MPa（圧縮側は除き、引張側σ_maxのみ）。</p>':''}<div class="charts">${c}</div>
-   <label style="display:block;margin:6px 0">ΔKが2倍(10 → 40 mm)になるとき、間隔は何倍、指数mは? <select id="gm"><option value="">選ぶ</option><option value="0">2倍、m ≈ 1</option><option value="1">4倍、m ≈ 2</option><option value="2">8倍、m ≈ 3</option></select></label>
-   <label style="display:block;margin:6px 0">き裂が0.5 mmから破断時（約50 mm）まで育つのにかかった回転数は？${ENG()?' （C = 3.5×10⁻¹² m/回、ΔKはMPa√m）':' （助手の計算表：約400万回）'} <select id="gn"><option value="">選ぶ</option><option value="0">約40万回</option><option value="1">約400万回</option><option value="2">約4,000万回</option></select></label>
-   <label style="display:block;margin:6px 0">では、その400万回のうち最も多くの回転が過ぎたのはいつ? <select id="gw"><option value="">選ぶ</option><option value="0">き裂が5 mm未満の小さいうち</option><option value="1">き裂が30 mmを超えた大きい時期</option><option value="2">均等に分かれる</option></select></label>
+   <label style="display:block;margin:6px 0">ΔKが2倍（10 → 40 mm）になるとき、間隔は何倍で、指数mは？ <select id="gm"><option value="">選ぶ</option><option value="0">2倍、m ≈ 1</option><option value="1">4倍、m ≈ 2</option><option value="2">8倍、m ≈ 3</option></select></label>
+   <label style="display:block;margin:6px 0">き裂が0.5 mmから破断時（約50 mm）まで成長するのにかかった回転数は？${ENG()?' （C = 3.5×10⁻¹² m/回、ΔKはMPa√m）':' （助手の計算表：約400万回）'} <select id="gn"><option value="">選ぶ</option><option value="0">約40万回</option><option value="1">約400万回</option><option value="2">約4,000万回</option></select></label>
+   <label style="display:block;margin:6px 0">では、その400万回のうち最も多くの回転が過ぎたのはいつ？ <select id="gw"><option value="">選ぶ</option><option value="0">き裂が5 mm未満の小さいうち</option><option value="1">き裂が30 mmを超えて大きくなってから</option><option value="2">均等に分かれる</option></select></label>
    <p id="lockmsg" class="src" role="status">※ ストライエーションは電子顕微鏡（1950年代以降）で見えるもので、da/dN = C(ΔK)^m は1960年代のパリス則です。中程度のΔK域ではストライエーション間隔は1回転あたりの進展量にほぼ等しく、0.1 µmより細いものは実際には見えにくいです。値は単純化しています。</p><div class="row"><button type="button" id="gOk">まとめる</button><button class="ghost" data-close type="button">下がる</button></div>`,'paper wide');
   $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='すべて選んでください。';
-    if(v.join()!=='2,1,0') return penalty(20,'もう一度見てください。間隔の比、そして小さなき裂はとてもゆっくり育つという点。（20秒減）');
+    if(v.join()!=='2,1,0') return penalty(20,'もう一度見てください。間隔の比、そして小さなき裂はとてもゆっくり成長するという点。（20秒減少）');
     closeModal(); give('growth'); }; }
 
 function verdict(){
@@ -572,8 +572,8 @@ function verdict(){
     <div class="fb"><b>原因 · 疲労</b><br>滑らかな面の波模様(ビーチマーク)はき裂が長い時間をかけて少しずつ進んだ跡で、粗い面は残った断面が耐えきれず一気に切れた所です。最終破断部が小さいほど、かかった力は小さく繰り返しは長かったことを意味します。</div>
     <div class="fb"><b>き裂起点 · ジャーナル肩の角</b><br>直径が急に変わる角には応力が集まります（応力集中）。回転曲げでは表面の応力が最大なので、き裂は表面から始まり内部へ成長します。</div>
     <div class="fb"><b>対策 · 形と管理</b><br>角を大きな曲線に削れば、角の応力は疲労限度より下がります。より硬い鉄だけでは足りません。走行距離を記録して決まった時期に交換すれば、き裂が危険な大きさになる前に防げます。</div>
-    <h3 style="margin-top:16px">実際はどうなったか</h3><p>当時は金属疲労という概念がありませんでした。多くの技術者は、振動が鉄を '結晶化'させると信じていました。しかし鉄をはじめ金属は、もともと小さな結晶粒の集まった結晶質です。破れた面が光ったのは、最後に一気に切れた所で結晶面が現れたからです。1843年、ウィリアム・ランキンは、き裂がジャーナル首部の鋭い角から始まり中心へ少しずつ進むと説明し、肩を大きな曲線にするよう提案しました。</p><p>1850年代末から1870年までにアウグスト・ヴェーラーが発表した車軸試験の結果から、今日のS-N曲線（ヴェーラー曲線）と '疲労限度' 概念が生まれ、応力集中係数Ktのグラフは20世紀に整理されました。ゲーム内のグラフは、その考えを1842年の現場に持ち込んで分かりやすく描いたものです。</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>列車番号、運行表、台帳の数字、試験記録の値、錠と台詞はゲームのために作ったものです。資料： <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
+    <h3 style="margin-top:16px">実際はどうなったか</h3><p>当時は金属疲労という概念がありませんでした。多くの技術者は、振動が鉄を「結晶化」させると信じていました。しかし鉄をはじめとする金属は、もともと小さな結晶粒の集まった結晶質です。折れた面が光ったのは、最後に一気に切れた所で結晶面が現れたからです。1843年、ウィリアム・ランキンは、き裂がジャーナル首部の鋭い角から始まり中心へ少しずつ進むと説明し、肩を大きな曲線にするよう提案しました。</p><p>1850年代末から1870年までにアウグスト・ヴェーラーが発表した車軸試験の結果から、今日のS-N曲線（ヴェーラー曲線）と「疲労限度」の概念が生まれ、応力集中係数Ktのグラフは20世紀に整理されました。ゲーム内のグラフは、その考えを1842年の現場に持ち込んで分かりやすく描いたものです。</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>列車番号、運行表、帳簿の数字、試験記録の値、錠と台詞はゲームのために作ったものです。資料：<a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.ja.html">次の事件</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a><button id="again" type="button" class="ghost">最初からやり直す</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
@@ -585,26 +585,26 @@ const HEAR={
    ok:['sketch'], no:'そんなものでは速度超過でなかった証明にはならん。',
    win:{sketch:[['調査官','車軸の破面です。大部分がなめらかで、波のような縞が幾重にもあります。一瞬で折れたのなら、断面全体がざらついているはずです。',420],['調査官','しかも最後に切れた荒い部分は断面の1/5だけです。大きな力がかかったなら、残りの断面がずっと広いうちに切れていたでしょう。',420],['鉄道会社の重役','うむ…そ、それは…',200]]}},
   {who:'鉄道技師', p:250, sum:'鉄が長年の振動で結晶化して、ガラスのように割れたのだ。',
-   claim:[['鉄道技師','速度超過ではないとしよう。ならば答えはひとつだ。鉄が長年の振動で \'結晶化\'してしまったのだ。断面に光る結晶が見えんかね?',250]],
-   ok:['crank'], no:'それは結晶化の話とは関係ないのではないかね？', lose:{sketch:'あの断面の輝きを見たまえ。まさに結晶化の証拠だ!'},
+   claim:[['鉄道技師','速度超過ではないとしよう。ならば答えはひとつだ。鉄が長年の振動で「結晶化」してしまったのだ。断面に光る結晶が見えんかね？',250]],
+   ok:['crank'], no:'それは結晶化の話とは関係ないのではないかね？', lose:{sketch:'あの断面の輝きを見たまえ。まさに結晶化の証拠だ！'},
    win:{crank:[['調査官','まず訂正させてください。鉄ははじめから小さな結晶粒がぎっしり集まった結晶質です。新しい車軸も同じです。振動が鉄を結晶に変えることはありません。',420],['調査官','回転曲げ模型で確かめました。曲がったまま回る軸の表面の一点は、1回転ごとに引っ張られては押されます。鉄が変わったのではなく、同じ鉄が果てしなく繰り返し引っ張られたのです。',420],['調査官','光っているのは、最後に一気に切れた部分で結晶面が現れたからです。',420],['鉄道技師','鉄が変わったのではなく…繰り返しのせいだと？',250]]}},
   {who:'鉄道会社の重役', p:200, sum:'あの車軸は数年しか使っとらん。そんなに早くへたるはずがない。',
    claim:[['鉄道会社の重役','繰り返しだとしよう。だがあの車軸はたった数年使っただけの代物だ。そんな短い間に鉄が疲れるなど、筋が通るかね？',200]],
    ok:['ledger'], no:'それで何回繰り返されたかどうしてわかる？',
-   win:{ledger:[['調査官','駅務室の帳簿です。数年で3万 kmを走り、直径1.5 mの車輪は637万回転しました。車軸の表面は637万回引っ張られ、押されたのです。',420],['調査官','大事なのは年数ではなく繰り返し回数です。',420],['鉄道会社の重役','637万回とは…',200]]}},
+   win:{ledger:[['調査官','駅務室の帳簿です。数年とはいえ3万 kmを走り、直径1.5 mの車輪は637万回転しました。車軸の表面は637万回引っ張られ、押されたのです。',420],['調査官','大事なのは年数ではなく繰り返し回数です。',420],['鉄道会社の重役','637万回とは…',200]]}},
   {who:'鉄道会社の重役', p:200, sum:'ならば最初から不良な鉄だったのだろう。どこで割れてもおかしくなかった。',
    claim:[['鉄道会社の重役','よろしい。それでも最初から中に傷のある不良品だったのだろう。ならば鍛冶屋の責任で、我々の責任ではない。',200]],
    ok:['sketch','memo'], no:'それで不良品ではないという証明になるのかね？',
    win:{sketch:[['調査官','縞が集まるき裂起点は断面の内部ではなく外表面、直径が急に細くなる肩の角です。内部に隠れた欠陥から始まったのではありません。',420],['鉄道会社の重役','角だと…？',200]],
-        memo:[['調査官','技術者たちの意見書です。折れた車軸はいつも、直径が急に細くなる同じ角で切れていました。不良品なら、どこで割れてもおかしくなかったはずです。',420],['鉄道会社の重役','いつも同じ場所で…',200]]}},
+        memo:[['調査官','技術者たちの意見書です。折れた車軸はいつも、直径が急に細くなる同じ角で切れていました。不良品なら、ばらばらの場所で割れていたはずです。',420],['鉄道会社の重役','いつも同じ場所で…',200]]}},
   {who:'鉄道技師', p:250, sum:'ならば、もっと硬い鉄で車軸を作ればよいのではないか？',
    claim:[['鉄道技師','繰り返しと角か、認めよう。ならば解決策は簡単だ。もっと硬い鉄で作ればよいのではないか？',250]],
    ok:['design'], no:'それは硬い鉄が役に立たん証拠にはならん。',
    win:{design:[['調査官','試験所の角部試験の記録です。鋭い角では応力が約3倍に集中して145 MPaになります。疲労限度130の硬い鉄でも耐えられません。',420],['調査官','角を大きな曲線に削れば、同じ鉄でも75 MPaまで下がり、限度110を下回ります。材料より先に形です。',420],['鉄道技師','鉄を変えるのではなく…形を変えよ。',250]]}},
-  {who:'調査委員', p:230, sum:'原因はわかった。では今後こうしたことをどう防ぐのだ?',
-   claim:[['調査委員','調査官の説明はよく分かった。最後に聞こう。形を直しても、実際の線路では衝撃や傷で応力が限度を超えることがあるのではないか。同じことを二度と起こさぬには、ほかに何をすべきかね?',230]],
+  {who:'調査委員', p:230, sum:'原因はわかった。では今後こうしたことをどう防ぐのだ？',
+   claim:[['調査委員','調査官の説明はよく分かった。最後に聞こう。形を直しても、実際の線路では衝撃や傷で応力が限度を超えることがあるのではないか。同じことを二度と起こさぬには、ほかに何をすべきかね？',230]],
    ok:['memo','growth'], ask:'形以外に必要な対策が書かれた証拠を出してください。', no:'それだけでは対策にならん。',
-   win:{memo:[['調査官','意見書に答えがあります。車軸ごとに走行距離を記録しておき、き裂が危険な大きさに育つ前に、決まった距離で交換するのです。',420],['調査委員','形を直し、寿命を管理する…よろしい。',230]],
+   win:{memo:[['調査官','意見書に答えがあります。車軸ごとに走行距離を記録しておき、き裂が危険な大きさに成長する前に、決まった距離で交換するのです。',420],['調査委員','形を直し、寿命を管理する…よろしい。',230]],
         growth:[['調査官','き裂進展の記録を見ると、0.5 mmから破断まで約400万回かかり、その4分の3はき裂が5 mm未満の小さいうちに過ぎていました。',420],['調査官','小さいうちに見つければ時間は十分あります。決まった距離ごとに車軸を外して角を検査し、き裂が見えたら交換すればいいのです。',420],['調査委員','小さいうちに見つける…よろしい。',230]]}}],
  end:[['調査委員','聴聞会の結論を申し渡す。車軸は速度超過でも結晶化でも不良品でもなく、繰り返し荷重によって鋭い角で成長したき裂のために折れたのだ。',230],['鉄道技師','…鉄は疲れるのですね。私たちはそれを知らなかった。',250],['調査官','鉄が疲れるこの現象を、人々はのちに疲労と呼ぶようになります。',420]]};
 
@@ -618,7 +618,7 @@ function hearPresent(){ const r=HEAR.rounds[hearIdx];
   openModal(`<div class="eb">聴聞会 · ${hearIdx+1} / ${HEAR.rounds.length}</div><h2>${r.who}の主張</h2><blockquote class="claim">“${r.sum}”</blockquote><p>${r.ask||'この主張を覆す証拠を突きつけてください。'}</p><div class="evid" id="evid">${cards||'<p class="src">持っている証拠がありません。</p>'}</div><p id="lockmsg" class="src" role="status">間違った証拠を出すと20秒減ります。</p><div class="row"><button class="ghost" data-close type="button">証拠をもっと探してくる（しばし休廷）</button></div>`);
   $('evid').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const k=b.dataset.k; $('modal').hidden=true;
     if(r.ok.includes(k)){ blip(880,.12,'square',.12); blip(1320,.3,'sine',.14,.1); const flash=$('fade'); flash.style.background='#fff'; flash.style.opacity='.85'; setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.style.background='',400); },120);
-      say([['調査官','異議あり!',420]].concat(r.win[k]||r.win._), ()=>{ hearIdx++; hearRound(); }); }
+      say([['調査官','異議あり！',420]].concat(r.win[k]||r.win._), ()=>{ hearIdx++; hearRound(); }); }
     else { miss++; timeLeft=Math.max(0,timeLeft-20); hud(); blip(160,.35,'sawtooth',.12);
       say([[r.who,(r.lose&&r.lose[k])||r.no||'それがこの件と何の関係があるのかね？考え直しなさい。',r.p||250]], ()=>hearPresent()); } }; }
 function hearEnd(){ finished=true; hud(); blip(520,.1); blip(660,.1,'sine',.15,.1); blip(880,.4,'sine',.15,.2); say(HEAR.end, verdict); }
@@ -1012,30 +1012,30 @@ npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,pants:0x3a3a3a,bark:['パリから
 /* ================= 상호작용 대상 ================= */
 const OBJS=[
  {id:'witness', t:'負傷した乗客', who:'負傷した乗客', verb:'話す', pos:[7.2,-13.6], show:()=>true, done:()=>flags.witness,
-  act(){ say([['調査官','昨日あの列車に乗っておられましたね?',420],['負傷した乗客','前から三両目の客車でした。先頭の機関車がいきなり前へ崩れ落ちましてな。衝突なんぞありませんでした。',300],
-    ['負傷した乗客','機関車2両が引くお祭り列車でしたよ。日没の2時間ほど前に出ました。番号は…思い出せませんな。',300],
+  act(){ say([['調査官','昨日あの列車に乗っておられましたね？',420],['負傷した乗客','前から三両目の客車でした。先頭の機関車がいきなり前へ崩れ落ちましてな。衝突なんぞありませんでした。',300],
+    ['負傷した乗客','機関車2両が牽くお祭り列車でしたよ。日没の2時間ほど前に出ました。番号は…思い出せませんな。',300],
     ['負傷した乗客','駅長が折れた車軸を倉庫に入れて、倉庫の鍵は駅務室の金庫に入れたそうだ。駅務室も鍵をかけてしまった。',300],
     ['負傷した乗客','あの倉庫は窓もなくて真っ暗だろうよ。火をつける物なら機関士の工具箱にあるだろう。機関士たちは工具箱の番号をいつも発車時刻に合わせておくんじゃ。',300]],
     ()=>{ flags.witness=true; hud(); sub('機関車2両、日没の2時間前。運行表と日没時刻を照らし合わせよう。','調査官'); }); }},
  {id:'board', t:'運行表', who:'出発地点の掲示板', verb:'読む', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
- {id:'alm', t:'暦', who:'駅務室の壁のカレンダー', verb:'読む', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
- {id:'odoor', t:'駅務室の扉', who:'駅務室の扉', verb:'錠前を開ける', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
-  act(){ digitLock('駅務室の扉','3桁の数字錠。扉に駅長のメモが挟まっている。 "事故列車の番号に合わせてある。"',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('扉が開いた。机、金庫、壁の紙。','調査官'); }); }},
+ {id:'alm', t:'カレンダー', who:'駅務室の壁のカレンダー', verb:'読む', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
+ {id:'odoor', t:'駅務室の扉', who:'駅務室の扉', verb:'錠を開ける', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
+  act(){ digitLock('駅務室の扉','3桁の数字錠。扉に駅長のメモが挟まっている。「事故列車の番号に合わせてある。」',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('扉が開いた。机、金庫、壁の紙。','調査官'); }); }},
  {id:'olamp', t:'壁掛けランプ', who:'駅務室の壁掛けランプ', verb:'取り外す', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
   act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
  {id:'desk', t:'運行帳簿', who:'駅長の机', verb:'読む', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
  {id:'conv', get t(){ return ENG()?'駅長のメモ':'換算表'; }, who:'駅務室の壁', verb:'読む', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
- {id:'safe', t:'金庫', who:'駅長の金庫', verb:'錠前を開ける', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
+ {id:'safe', t:'金庫', who:'駅長の金庫', verb:'錠を開ける', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
   act(){ if(flags.safe) return say([['調査官','金庫は空だ。',420]]);
-    digitLock('駅長の金庫','ダイヤルの上にメモが貼ってある。 "番号:事故列車の先頭機関車の車輪がこれまでに回った回数。万回単位、3桁。"',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
- {id:'toolbox', t:'工具箱', who:'機関車の工具箱', verb:'錠前を開ける', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
+    digitLock('駅長の金庫','ダイヤルの上にメモが貼ってある。「番号：事故列車の先頭機関車の車輪がこれまでに回った回数。万回単位、3桁。」',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
+ {id:'toolbox', t:'工具箱', who:'機関車の工具箱', verb:'錠を開ける', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
   act(){ if(flags.gotMatch) return say([['調査官','もう空だ。',420]]);
     digitLock('機関車の工具箱','4桁の数字錠がかかっている。機関士たちは出発時刻に合わせておくと言っていた。',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
- {id:'shed', t:'証拠倉庫', who:'証拠倉庫の扉', verb:'開く', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
+ {id:'shed', t:'証拠倉庫', who:'証拠倉庫の扉', verb:'開ける', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
   act(){ if(flags.shed) return; if(!has('key')) return say([['調査官','しっかり錠がかかっている。鍵は駅務室の金庫にあると言っていた。',420]]);
     take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'扉が開いた。ランプの明かりに車軸の破片と模型が見える。':'扉が開いた。中は真っ暗で何も見えない。','調査官'); }},
  {id:'engineer', t:'鉄道技師', who:'鉄道技師', verb:'話す', pos:[-6.2,23.4], show:()=>true, done:()=>flags.eng,
-  act(){ say([['調査官','車軸はなぜ折れたとお考えですか？',420],['鉄道技師','わかりきったことだ。鉄が長い振動で \'結晶化\'して、ガラスのように割れたのだ。断面の片側が光っているだろう？',250],['調査官','（おかしい。鉄はもともと小さな結晶の集まった結晶質だ。振動が鉄を結晶に変えることはできない。光るのには別の理由があるはずだ。）',420],
+  act(){ say([['調査官','車軸はなぜ折れたとお考えですか？',420],['鉄道技師','わかりきったことだ。鉄が長年の振動で「結晶化」して、ガラスのように割れたのだ。断面の片側が光っているだろう？',250],['調査官','（おかしい。鉄はもともと小さな結晶の集まった結晶質だ。振動が鉄を結晶に変えることはできない。光るのには別の理由があるはずだ。）',420],
     ['鉄道技師','自分の目で見たいなら拡大鏡が要るだろう。だが、わしの拡大鏡は昨夜、焼けた客車のそばで落としてしまった。見つけたら使ってかまわん。',250]], ()=>{ flags.eng=true; hud(); }); }},
  {id:'debris', t:'残骸の山', who:'焼けた客車の横の残骸の山', verb:'探る', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
   act(){ if(has('lens')||flags.origin) return say([['調査官','これ以上は何も出ない。',420]]);
@@ -1049,11 +1049,11 @@ const OBJS=[
  {id:'lab', t:'角部試験記録', who:'試験所助手', verb:'記録を見る', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
  {id:'growth', t:'き裂進展記録', who:'試験所テントの記録', verb:'読む', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
  {id:'clerk', t:'鉄道会社の書記', who:'鉄道会社の書記', verb:'話す', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
-  act(){ say([['鉄道会社の書記','書類棚には技術者たちの意見書が入っています。試験所の部品もひとつ転がり込みました。絵合わせ錠なので私にも開けられません。',330],['鉄道会社の書記','壊れる順番を知る者だけが開けられるそうです。車軸をじかに見た人ならわかるでしょう。',330]], ()=>{ flags.clerk=true; hud(); }); }},
- {id:'chest', t:'書類棚', who:'書記テントの書類棚', verb:'錠前を開ける', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
+  act(){ say([['鉄道会社の書記','書類箱には技術者たちの意見書が入っています。試験所の部品もひとつ紛れ込みました。写真の錠なので私にも開けられません。',330],['鉄道会社の書記','壊れる順番を知る者だけが開けられるそうです。車軸をじかに見た人ならわかるでしょう。',330]], ()=>{ flags.clerk=true; hud(); }); }},
+ {id:'chest', t:'書類箱', who:'書記テントの書類箱', verb:'錠を開ける', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
   act(){ if(flags.chest) return say([['調査官','書類はもう取り出した。',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['memo','gear']),600); }); }},
  {id:'final', t:'調査聴聞会', who:'調査委員会の聴聞会場', verb:'聴聞会を開く', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
-  act(){ if(finished) return verdict(); if(!flags.origin) return say([['調査委員','証拠もなしに報告するつもりか?まず車軸の破面を見てきたまえ。',230]]);
+  act(){ if(finished) return verdict(); if(!flags.origin) return say([['調査委員','証拠もなしに報告するつもりか？まず車軸の破面を見てきたまえ。',230]]);
     startHearing(); }}
 ];
 const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
@@ -1098,20 +1098,20 @@ $('skip').onclick = endCine;
 
 /* ================= 파단면 관찰 (확대경): 영역 짚기 ================= */
 const PICK=[['A',[-.121,-.044]],['B',[-.045,-.005]],['C',[.1,.05]],['D',[-.02,-.1]]];
-const IQ=[['き裂はどこから始まったのか?','縞が同心円のように集まる所を探してください。',[0],'き裂起点'],
- ['最後に一気に切れたのはどこ?','擦れた跡がなく、粗くてきらきらした部分です。',[2],'最終破断部'],
- ['運行と停止が切り替わるたびに、き裂の先端に残った波状の縞(ビーチマーク)は?','滑らかな面の上に幾重にも曲がった線が見える所です。',[1,3],'ビーチマーク']];
+const IQ=[['き裂はどこから始まったのか？','縞が同心円のように集まる所を探してください。',[0],'き裂起点'],
+ ['最後に一気に切れたのはどこ？','擦れた跡がなく、粗くてきらきらした部分です。',[2],'最終破断部'],
+ ['運行と停止が切り替わるたびに、き裂の先端に残った波状の縞（ビーチマーク）は？','滑らかな面の上に幾重にも曲がった線が見える所です。',[1,3],'ビーチマーク']];
 const inspPts=PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003));
 const inspLight=new T.PointLight(0xfff0d8,1.1,3,2); inspLight.visible=false; scene.add(inspLight);
 let insp=null;
-const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','表示 '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
+const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','マーカー '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
 function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=insp?'1':''; const lab=insp&&insp.ans[k]; m.textContent=PICK[k][0]+(lab?' · '+lab:''); m.classList.toggle('seen',!!lab); }); }
 function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+' 間違えると15秒減ります。マウスを動かすと見る角度が変わります。'; }
 function inspClick(k){ if(!insp||insp.q>=IQ.length) return; const q=IQ[insp.q];
   if(q[2].includes(k)){ insp.ans[k]=q[3]; blip(620+insp.q*120,.16); insp.q++; inspSet();
     if(insp.q<IQ.length) inspAsk(); else inspFinish(); }
   else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k][0]}ではない。${q[1]} （15秒減少）`; } }
-function inspFinish(){ $('ititle').textContent='3つの領域をすべて指摘した'; $('itxt').textContent='起点から縞が広がり、反対側の1/5だけが粗く破断した。'; $('idone').textContent='スケッチする';
+function inspFinish(){ $('ititle').textContent='3つの領域をすべて指摘した'; $('itxt').textContent='き裂起点から縞が広がり、反対側の1/5だけが粗く破断した。'; $('idone').textContent='スケッチする';
   insp.doneAll=true; }
 function engQ(){ openModal(`<div class="eb">工学徒の質問</div><h2>最終破断部の大きさが語ること</h2><p>最終破断部（粗い面）は断面の約1/5。ここから何がわかる？</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>大きな力が短くかかった</b><small>残った断面が広いうちにすでに耐えられなかった</small></button><button type="button" class="ev" data-a="1"><b>小さな力が長く繰り返された</b><small>き裂が断面の大部分を食うまで耐えた</small></button><button type="button" class="ev" data-a="2"><b>わからない</b><small>大きさと力は関係ない</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
   $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'考え直してください。残った断面が小さいのは、それだけ小さな断面でも耐えられるほど力が小さかったということです。（15秒減少）'); }; }
@@ -1337,7 +1337,7 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
   if(chestOpenT>=0&&chestOpenT<1){ chestOpenT=Math.min(1,chestOpenT+dt*1.5); chestLid.rotation.x=-1.5*(1-Math.pow(1-chestOpenT,3)); }
   lensGlint.material.opacity=.4+.6*Math.max(0,Math.sin(t*3)); crankAxle.rotation.x+=flags.gearIn?dt*1.2:0;
   if(searching){ searching.t+=rdt; if(searching.t>=1.4){ const f=searching.fin; searching=null; paused=false; f(); } }
-  if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('制限時間が過ぎた。調査は続けられるが、スコアが減る。'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
+  if(started&&!cine&&!finished){ timeLeft-=rdt; if(timeLeft<=0){ timeLeft=0; if(!timeUpSaid){ timeUpSaid=true; sub('制限時間が過ぎた。調査は続けられるが、点数が下がる。'); } } const sec=Math.ceil(timeLeft); if(sec!==tick.sec){ tick.sec=sec; $('timer').textContent=fmt(timeLeft); $('timer').classList.toggle('low',timeLeft<120); } }
   near=null; let best=2.4;
   for(const s of spots){ const o=s.o, vis=o.show(), isDone=o.done(); s.g.visible=vis&&!isDone;
     s.d.position.y=2.5+Math.sin(t*2+s.x)*.12; s.d.rotation.y=t*1.5; s.r.scale.setScalar(1+Math.sin(t*3+s.z)*.06);

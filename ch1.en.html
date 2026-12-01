@@ -330,13 +330,13 @@ const ITEMS = {
   lamplit:{n:'Lit lamp', d:'A lit hand lamp. It can light up dark places.'},
   key:{n:'Shed key', d:'The evidence shed key, taken from the station office safe.'},
   lens:{n:'Magnifier', d:'A brass magnifier dropped by an engineer. The lens is intact.'},
-  ledger:{n:'Operations ledger', d:'The lead locomotive, Matthieu-Murray, had run about 30,000 km. Its wheels (1.5 m diameter) had turned about 6.37 million times, and each turn reverses the bending at the axle surface once.', recon:true},
-  sketch:{n:'Fracture surface sketch', d:'Crack origin: the surface at the journal shoulder corner. Beach marks spread out from there as the crack grew, and with only about 1/5 of the section left, it snapped at once.'},
-  memo:{n:'Engineer’s report', d:'Broken axles always failed at a corner where the diameter suddenly steps down. Proposal: log each axle’s mileage and replace it at a set distance.', recon:true},
-  gear:{n:'Brass gear', d:'A gear rolling at the bottom of the cabinet. Looks like the part missing from the crank model in the shed.'},
+  ledger:{n:'Locomotive ledger', d:'The lead locomotive, Matthieu-Murray, had run about 30,000 km. Its wheels (1.5 m diameter) had turned about 6.37 million times, and each turn reverses the bending at the axle surface once.', recon:true},
+  sketch:{n:'Fracture surface sketch', d:'Crack origin: the surface at the journal shoulder corner. From there the crack grew, spreading ripple lines (beach marks), and it snapped all at once when only about 1/5 of the section was left.'},
+  memo:{n:'Engineers’ report', d:'Broken axles always failed at a corner where the diameter suddenly steps down. Proposal: log each axle’s mileage and replace it at a set distance.', recon:true},
+  gear:{n:'Brass gear', d:'A gear rolling around the bottom of the file box. Looks like the part missing from the crank model in the shed.'},
   crank:{n:'Rotating bending note', d:'A point on the surface of a bent, spinning axle is pulled, then pushed, every turn. The load is not large, but it repeats endlessly.'},
   growth:{n:'Crack growth record', d:'When crack depth quadruples, ΔK doubles and growth per turn rises 8-fold. Paris law exponent m ≈ 3. About 4 million cycles from 0.5 mm to failure, three quarters of them while the crack was under 5 mm. The remaining ~2.4 million cycles went into initiating the crack.', recon:true},
-  design:{n:'Shoulder test records', d:'Even in the same iron, a sharp corner multiplies stress several times, exceeding the endurance limit. Only the large-radius (12 mm) corner stays below the limit. Even a harder iron can’t save a sharp corner.', recon:true}
+  design:{n:'Corner test records', d:'Even in the same iron, a sharp corner multiplies the stress several times, past the endurance limit. Only the large-radius (12 mm) corner stays below it. Even harder iron can’t save a sharp corner.', recon:true}
 };
 const ink='#2b1e12';
 const ICO = {
@@ -362,35 +362,35 @@ function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length
 /* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
 const STAGES = [
  ['witness', ()=>flags.witness, 'Find a passenger who lived through the accident and hear their story.',
-   ['Talk to the passenger with a bandaged arm, in front of the start.','Tap a person or object with a yellow marker to walk up and examine it right away.']],
+   ['Talk to the passenger with a bandaged arm, just ahead of the starting point.','Tap a person or object with a yellow marker to walk up and examine it right away.']],
  ['board', ()=>flags.board&&flags.alm, 'Identify which train crashed. You need the timetable and the sunset time.',
    ['The timetable is on the board at the departure point; sunset time is on the calendar on the station office wall.','Subtract two hours from sunset on the calendar, and find the train that left around then with two locomotives (●●).']],
  ['office', ()=>flags.office, 'Open the station office door. The lock code is the wrecked train’s number.',
-   ['The station office is a small stone building behind and to the right of the start.','Sunset on May 8 was 19:23. The train that left about two hours earlier with two locomotives was the 17:30 train, number 527.']],
+   ['The station office is the small stone building behind and to the right of the starting point.','Sunset on May 8 was 19:23. The train that left about two hours earlier with two locomotives was the 17:30 train, number 527.']],
  ['safe', ()=>flags.safe, 'Open the station office safe. The note on the safe gives the code.',
    [()=>ENG()?'Find the lead locomotive’s distance run and wheel diameter in the ledger. One wheel turn covers the circumference (π × diameter).':'Find the lead locomotive’s distance run and wheel diameter in the ledger, then read the cell where they meet on the wall chart.',
     ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000 turns. Rounded to the nearest ten thousand: 637.':'The Matthieu-Murray: 30,000 km, wheels 1.5 m. That cell in the conversion table is 6.37 million turns; the safe code is 637.']],
- ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, 'Find something to light a fire in the toolbox by the locomotive. The code is the accident train’s departure time.',
-   ['The toolbox is on the right side of the wrecked locomotive.','Departure 17:30, which is 1730 in four digits.']],
+ ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, 'Find something to make a light with in the toolbox by the locomotive. The code is the wrecked train’s departure time.',
+   ['The toolbox is on the right side of the wrecked locomotive.','Departure 17:30, or 1730 in four digits.']],
  ['lamp', ()=>has('lamplit')||flags.lampLit, 'It’s pitch dark in the shed. Select the lamp and matches together from your Notebook to light it.',
-   ['The lamp hangs on the station office wall. Once you have both, tap the two in turn in the Notebook (N) item slots.','Notebook → Items → tap the oil lamp and matchbox, then [Combine].']],
+   ['The lamp hangs on the station office wall. Once you have both, tap the two in turn under Items in the Notebook (N).','Notebook → Items → tap the oil lamp and matchbox, then [Combine].']],
  ['shed', ()=>flags.shed, 'Open the evidence shed door with the key from the safe.',
-   ['The evidence shed is the wooden shed left of the tracks, behind the burnt carriages.','Inspect at the storeroom door and the key is used automatically.']],
+   ['The evidence shed is the wooden shed left of the tracks, behind the burnt carriages.','Examine the shed door and the key is used automatically.']],
  ['lens', ()=>has('lens')||flags.origin, 'You need a magnifier to examine the fracture surface. A railway engineer says he lost something.',
-   ['The railway engineer is at the far end of the track. Ask him where he dropped his magnifier.','Search the debris beside the burnt carriage to find the magnifier.']],
- ['axle', ()=>flags.origin, 'Fit the two broken axle pieces in the shed together, then mark the origin, lines and final fracture zone on the fracture surface.',
-   ['The two pieces are mirror images. Rotate them so the keyway and rust marks meet at the same spot.','The origin is at the edge where the lines converge like concentric circles; the final fracture zone is the rough, shiny area opposite.']],
- ['chest', ()=>flags.chest, 'Open the file box in the clerk’s tent. Press the five photos on the lid in the order things broke.',
-   ['Recall the fracture surface sketch. The crack starts at a tiny spot on the surface, grows leaving bands, and finally snaps off roughly.','Order: smooth edge → tiny spot → one or two bands → bands cover most of the section → rough surface appears.']],
- ['crank', ()=>flags.crank, 'Repair the handle model in the storeroom and turn it. A part is missing.',
-   ['Fit the gear from the cabinet into the rotating bending model in the shed.','Rotate the model and watch the red dot move between the outer side of the bend (tension) and the inner side (compression).']],
+   ['The railway engineer is at the far end of the track. Ask him where he dropped his magnifier.','Search the debris pile beside the burnt carriage to find the magnifier.']],
+ ['axle', ()=>flags.origin, 'Fit the two broken axle pieces in the shed together, then mark the crack origin, beach marks and final fracture zone on the fracture surface.',
+   ['The two pieces are mirror images. Rotate them so the keyway and rust marks meet at the same spot.','The crack origin is at the edge where the ripple lines converge like concentric circles; the final fracture zone is the rough, shiny area opposite.']],
+ ['chest', ()=>flags.chest, 'Open the file box in the clerk’s tent. Press the five photos on the lid in the order the break happened.',
+   ['Recall the fracture surface sketch. The crack starts at a tiny spot on the surface, grows while leaving ripple lines, and finally snaps off rough.','Order: smooth edge → tiny spot at the corner → one or two ripple lines → ripple lines over most of the section → rough face exposed.']],
+ ['crank', ()=>flags.crank, 'Repair the crank model in the shed and turn it. A part is missing.',
+   ['Fit the gear from the file box into the rotating bending model in the shed.','Rotate the model and watch the red dot move between the outer side of the bend (tension) and the inner side (compression).']],
  ['design', ()=>has('design'), 'Read the corner test records in the test tent and choose the corner shape that would not have broken.',
    [()=>ENG()?'Base stress 50 MPa times the stress concentration factor Kt must stay below the endurance limit (110 MPa). Read Kt from the graph using r/d.':'Multiply each shape’s Kt by 50. The result must be below the graph’s endurance limit of 110 for the axle to turn forever without breaking.',
     'Sharp corner 2.9×50=145, slightly rounded 2.4×50=120, large radius 1.5×50=75. Harder iron raises the limit to 130, still short of 145. The answer is the large radius.']],
- ['growth', ()=>has('growth'), 'Use the crack growth record in the test tent to find how many revolutions the crack took to grow.',
-   [()=>ENG()?'Integrate da/dN = C(ΔK)^m from 0.5 mm to 50 mm. With m=3, N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½).':'If crack depth is 4× (10→40 mm), ΔK is 2×. See how many times the spacing grows then.','m ≈ 3, about 4 million cycles. Subtract from 6.37 million: about 2.4 million cycles were needed for the crack to form.']],
+ ['growth', ()=>has('growth'), 'Use the crack growth record in the test tent to find how many turns the crack took to grow.',
+   [()=>ENG()?'Integrate da/dN = C(ΔK)^m from 0.5 mm to 50 mm. With m=3, N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½).':'When crack depth is 4× (10→40 mm), ΔK is 2×. See how much the spacing grows then.','m ≈ 3, about 4 million cycles. Subtract from 6.37 million: about 2.4 million cycles were needed for the crack to form.']],
  ['hear', ()=>finished, 'Hold the hearing in the commission tent. Overturn each false claim with the right evidence.',
-   ['Choose evidence that directly contradicts the claim. If you lack it, you may recess and investigate further.','Speeding: the sketch. Crystallization: the rotating bending memo. Only a few years: the ledger. Defective part: the expert opinions. Harder iron: the corner test record. Remedy: the opinions or the crack growth record.']]];
+   ['Choose evidence that directly contradicts the claim. If you lack it, you may recess and investigate further.','Speeding: the sketch. Crystallization: the rotating bending note. Only a few years: the ledger. Defective part: the engineers’ report. Harder iron: the corner test records. Remedy: the engineers’ report or the crack growth record.']]];
 const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
 function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -415,13 +415,13 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     body=`<div class="slots" id="slots">${slots}</div><div id="ndetail" class="ndetail">Click an item to examine it. Click two in turn to use them together.</div><div class="row"><button type="button" id="nCombine" disabled>Combine</button></div>`;
   } else if(noteTab==='clue'){
     const cl=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k));
-    const facts=[]; if(flags.witness) facts.push(['Passenger’s testimony','The lead locomotive suddenly collapsed. A train hauled by two locomotives, departed about two hours before sunset.']);
+    const facts=[]; if(flags.witness) facts.push(['Passenger’s testimony','The lead locomotive suddenly collapsed. A train hauled by two locomotives that left about two hours before sunset.']);
     if(flags.board) facts.push(['Timetable','15:30 Nº312 ●● / 17:00 Nº418 ● / 17:30 Nº527 ●● ★ / 18:00 Nº634 ●● ★ / 19:00 Nº709 ●']);
     if(flags.alm) facts.push(['Calendar','May 8: sunrise 4:29, sunset 19:23.']);
-    if(flags.eng) facts.push(['The engineer’s claim','Vibration made the iron \'Crystallization\' — so they say. Really?']);
+    if(flags.eng) facts.push(['The engineer’s claim','He says vibration “crystallized” the iron. Is that really so?']);
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>No clues linked yet.</p>'}</div>`;
   } else {
-    body=`<p class="hand">Evening of May 8, 1842: a festival train from Versailles to Paris. The lead locomotive’s front axle broke, the train piled up and caught fire. The carriage doors were locked from outside.</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
+    body=`<p class="hand">Evening of May 8, 1842: a festival train from Versailles to Paris. The lead locomotive’s front axle broke; the train piled up and caught fire. The carriage doors were locked from outside.</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="Close notebook">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -434,17 +434,17 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
       if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='These two don’t seem to work together.'; return; }
       noteSel.forEach(take); if(out==='lamplit') flags.lampLit=true; blip(300,.5,'sawtooth',.03); give(out); }; } }
 function showHelp(){
-  openModal(`<div class="eb">Controls</div><h2>How to move around the scene</h2><p><b>Move</b>: tap (click) where you want to go and you’ll walk there. Tap a yellow marker to go right up and examine it. WASD keys work too.</p><p><b>View</b>: drag to rotate, drag up/down to change height. Two fingers or wheel to zoom in/out.</p><p><b>Notebook (N)</b>: view items, combine two items, and check the clue board. <b>Hint (H)</b>: assistant’s note. Each look costs 1 minute.</p><p><b>Rules</b>: 30-minute time limit. Wrong lock answers cost time. You can keep going after time runs out, but your score drops.</p><p class="src">3D models of characters, trees and props: Quaternius (CC0). Engine: three.js. Fonts: Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">Close</button></div>`); }
+  openModal(`<div class="eb">Controls</div><h2>How to move around the scene</h2><p><b>Move</b>: tap (click) where you want to go and you’ll walk there. Tap a yellow marker to go right up and examine it. WASD keys work too.</p><p><b>View</b>: drag to rotate, drag up/down to change height. Pinch or use the wheel to zoom in and out.</p><p><b>Notebook (N)</b>: view items, combine two items, and check the clue board. <b>Hint (H)</b>: assistant’s note. Each look costs 1 minute.</p><p><b>Rules</b>: 30-minute time limit. Wrong lock answers cost time. You can keep going after time runs out, but your score drops.</p><p class="src">3D models of characters, trees and props: Quaternius (CC0). Engine: three.js. Fonts: Noto Serif, Inter, Noto Serif KR, Pretendard (SIL Open Font License 1.1).</p><div class="row"><button data-close type="button">Close</button></div>`); }
 const hintSeen={};
 function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
   const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
-  openModal(`<div class="eb">Assistant Leblanc’s note</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'More detailed note':'Note'}: opening it costs 1 minute.</p><div class="row"><button id="hYes" type="button">${lv?'Show more detail':'Open the note'} (−1 min)</button><button class="ghost" data-close type="button">Close</button></div>`:'<div class="row"><button data-close type="button">Close</button></div>'}`,'slip');
+  openModal(`<div class="eb">Assistant Leblanc’s note</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">Opening ${lv?'the more detailed note':'the note'} costs 1 minute.</p><div class="row"><button id="hYes" type="button">${lv?'Show more detail':'Open the note'} (−1 min)</button><button class="ghost" data-close type="button">Close</button></div>`:'<div class="row"><button data-close type="button">Close</button></div>'}`,'slip');
   if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
 
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1} digit up">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}: digit down">▼</button></div>`).join(''); };
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="Digit ${i+1} up">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="Digit ${i+1} down">▼</button></div>`).join(''); };
   openModal(`<div class="eb">Lock</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">You can also type numbers directly.</p><div class="row"><button id="lkOpen" type="button">Open</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
@@ -455,16 +455,16 @@ function digitLock(title, desc, n, ok, onOpen){
 /* ===== 문서 ===== */
 function timetable(){ flags.board=true; hud();
   openModal(`<div class="eb">Departure point notice board</div><h2>Timetable</h2><p>Versailles Rive Gauche → Paris · Sunday, May 8, 1842</p>
-   <table class="tt"><tr><th>Train</th><th>Start</th><th>Locomotive</th><th>Notes</th></tr>${TRAINS.map(t=>`<tr><td>Nº ${t[0]}</td><td>${t[1].replace(' h ',':')}</td><td>${'●'.repeat(t[2])} ${t[2]} engines</td><td class="fete">${t[3]?'★ Fountain Festival Special':''}</td></tr>`).join('')}</table>
+   <table class="tt"><tr><th>Train</th><th>Departs</th><th>Engines</th><th>Notes</th></tr>${TRAINS.map(t=>`<tr><td>Nº ${t[0]}</td><td>${t[1].replace(' h ',':')}</td><td>${'●'.repeat(t[2])} ${t[2]}</td><td class="fete">${t[3]?'★ Fountain Festival Special':''}</td></tr>`).join('')}</table>
    <p class="src">●● marks a train pulled by two locomotives at the front.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 function almanac(){ flags.alm=true; hud();
   openModal(`<div class="eb">Station office wall</div><h2>1842 calendar · May</h2><table class="tt"><tr><th>Date</th><th>Sunrise</th><th>Sunset</th></tr><tr><td>May 7</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>May 8</td><td>4:29</td><td>19:23</td></tr><tr><td>May 9</td><td>4:27</td><td>19:24</td></tr></table><p class="src">Paris local time.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 function ledgerDoc(){ flags.readLedger=true; hud();
-  openModal(`<div class="eb">Station office desk</div><h2>Locomotive log</h2><p>Wrecked train Nº 527 · lead <b>Matthieu-Murray</b>, aft <b>Éclair</b></p>
+  openModal(`<div class="eb">Station office desk</div><h2>Locomotive ledger</h2><p>Wrecked train Nº 527 · lead <b>Matthieu-Murray</b>, second <b>Éclair</b></p>
    <table class="tt"><tr><th>Locomotive</th><th>Distance run</th><th>Wheel diameter</th></tr><tr><td>Matthieu-Murray</td><td>30,000 km</td><td>1.5 m</td></tr><tr><td>Éclair</td><td>20,000 km</td><td>1.8 m</td></tr><tr><td>Le Rapide</td><td>10,000 km</td><td>1.2 m</td></tr></table>
    <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>The numbers in the ledger were made up for the game.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 function convTable(){
-  if(ENG()) return openModal(`<div class="eb">Station office wall</div><h2>Stationmaster’s note</h2><p class="hand">"One turn of the wheel covers its circumference (π × diameter). The axle turns once too."</p><p class="hand">"Round the safe code to units of 10,000."</p><p class="src">On Engineer difficulty the conversion chart is torn. Calculate it yourself.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper');
+  if(ENG()) return openModal(`<div class="eb">Station office wall</div><h2>Stationmaster’s note</h2><p class="hand">“One turn of the wheel covers its circumference (π × diameter). The axle turns once with it.”</p><p class="hand">“For the safe code, round to the nearest 10,000.”</p><p class="src">On Engineer difficulty the conversion chart is torn. Calculate it yourself.</p><div class="row"><button data-close type="button">Close</button></div>`,'paper');
   const D=[[1.2,[265,531,796]],[1.5,[212,424,637]],[1.8,[177,354,531]]];
   openModal(`<div class="eb">Station office wall</div><h2>Wheel revolution conversion chart</h2><p>Wheel revolutions by distance run (unit: 10,000)</p><table class="tt"><tr><th>Wheel diameter</th><th>10,000 km</th><th>20,000 km</th><th>30,000 km</th></tr>${D.map(([d,r])=>`<tr><td>${d} m</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="row"><button data-close type="button">Close</button></div>`,'paper'); }
 
@@ -477,13 +477,13 @@ function photo(st){ const cx=30,cy=30,R=24, ox=7, oy=34; let g=`<rect width="60"
   if(st===1) g+=`<path d="M5 40 L9 33" stroke="#1d1a16" stroke-width="1.4"/><circle cx="7" cy="34" r="1.6" fill="#c0392b"/>`;
   if(st===0) g+=`<path d="M6 38 q1 -3 0 -6" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`;
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`; }
-const PHOTOS=[[0,'Smooth edge'],[1,'Tiny dot at the corner'],[2,'One or two striations'],[4,'Striations cover most of the section'],[5,'Rough face exposed']];
+const PHOTOS=[[0,'Smooth edge'],[1,'Tiny spot at the corner'],[2,'One or two ripple lines'],[4,'Ripple lines over most of the section'],[5,'Rough face exposed']];
 function seqLock(onOpen){
   const order=[3,0,4,1,2]; let pick=[];
-  openModal(`<div class="eb">File box lock</div><h2>Five daguerreotypes</h2><p>Five daguerreotypes are tucked into the lid, showing other broken axles. "Breaking happens in order. Press them from first to last."</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">Order pressed: none</p><div class="row"><button class="ghost" id="tReset" type="button">Press again</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
+  openModal(`<div class="eb">File box lock</div><h2>Five daguerreotypes</h2><p>Five daguerreotypes are tucked into the lid, showing other broken axles. “Breaking happens in order. Press them from first to last.”</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">Order pressed: none</p><div class="row"><button class="ghost" id="tReset" type="button">Reset</button><button class="ghost" data-close type="button">Step back</button></div>`,'lock');
   const upd=()=>{ $('lockmsg').textContent='Order pressed: '+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'None'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
-    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='Click, it jams. Wrong order. (−20 s)'; } },10); } } };
+    if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='Click. It catches. Wrong order. (−20 s)'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
 
 /* ===== 차축 두 조각 맞추기 ===== */
@@ -493,7 +493,7 @@ function halfSVG(id){ return `<svg viewBox="-60 -60 120 120" width="150" height=
 function matchGame(onDone){
   let a=ENG()?135:90, fx=ENG()?-1:1;
   openModal(`<div class="eb">Inside the shed · Broken axle</div><h2>Fit the two pieces together</h2><p>Left is the wheel-side piece, right is the piece that broke off. If it’s the same axle, the groove, rust marks and red dot must meet at exactly the same spot.${ENG()?' Remember: the two mating faces are mirror images of each other.':''}</p>
-   <div class="match"><div>${halfSVG('hl')}<small>Wheel side</small></div><div>${halfSVG('hr')}<small>Fallen fragment</small></div></div>
+   <div class="match"><div>${halfSVG('hl')}<small>Wheel side</small></div><div>${halfSVG('hr')}<small>Broken-off piece</small></div></div>
    <div class="row" style="justify-content:center"><button type="button" class="ghost" id="mL">⟲ 45°</button><button type="button" class="ghost" id="mR">⟳ 45°</button>${ENG()?'<button type="button" class="ghost" id="mF">⇋ Flip</button>':''}</div>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">Fit together</button><button class="ghost" data-close type="button">Step back</button></div>`);
   const draw=()=>{ $('hr').setAttribute('transform',`scale(${fx},1) rotate(${a})`); }; draw();
@@ -504,26 +504,26 @@ function matchGame(onDone){
 
 /* ===== 회전 굽힘 모형 ===== */
 function crankGame(){
-  if(!flags.gearIn){ if(!has('gear')) return say([['Investigator','The crank turns but the shaft spins idle. A gear is missing.',420]]);
+  if(!flags.gearIn){ if(!has('gear')) return say([['Investigator','The crank turns, but the shaft just idles. A gear is missing.',420]]);
     take('gear'); flags.gearIn=true; hud(); crankAxle.userData.gear.forEach(c=>c.visible=true); blip(400,.1,'square',.08); blip(600,.1,'square',.08,.1); }
-  openModal(`<div class="eb">Model in the shed</div><h2>Axle model with a handle</h2><p>With the gear fitted, the axle turns. It spins slightly bent, and a needle shows the force on the red dot on its surface.</p>
+  openModal(`<div class="eb">Model in the shed</div><h2>Axle model with a crank</h2><p>With the gear fitted, the axle turns. It spins slightly bent, and a needle shows the force on the red dot on its surface.</p>
    <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="Cross-section of a rotating axle"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">Outer side of bend: tension</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">Inner side of bend: compression</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
    <div class="gauge"><div id="gneedle"></div><span>Tension</span><span>Compression</span></div></div>
-   <p id="lockmsg" class="src" role="status">Turn the handle.</p><div class="row"><button id="cTurn" type="button">Turn one revolution</button><button class="ghost" data-close type="button">Step back</button></div><div id="cQ"></div>`);
+   <p id="lockmsg" class="src" role="status">Turn the crank.</p><div class="row"><button id="cTurn" type="button">Turn once</button><button class="ghost" data-close type="button">Step back</button></div><div id="cQ"></div>`);
   let busy=false, turns=0;
   $('cTurn').onclick=()=>{ if(busy) return; busy=true; const t0=performance.now();
     const f=now=>{ const a=Math.min(1,(now-t0)/1600)*Math.PI*2; const x=100+70*Math.sin(a), y=100-70*Math.cos(a); const d=$('cdot'); if(!d) return; d.setAttribute('cx',x); d.setAttribute('cy',y);
       $('gneedle').style.transform=`translateY(${-Math.cos(a)*40}px)`; if(Math.abs(Math.sin(a*2))<.05) blip(Math.cos(a)>0?520:300,.04,'triangle',.04);
-      if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`${turns} turns done.`;
-        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>During one turn, the red dot…?</legend><div class="row"><button type="button" class="ghost" data-a="0">It is only ever pulled</button><button type="button" class="ghost" data-a="1">Pulled once, pushed once</button><button type="button" class="ghost" data-a="2">It bears no load at all</button></div></fieldset>`
-          +(ENG()?`<fieldset id="cQ2" hidden><legend>If the wheels turned 6.37 million times per the ledger, how many times was the shoulder corner surface pulled in tension?</legend><div class="row"><button type="button" class="ghost" data-b="0">about 3.18 million turns</button><button type="button" class="ghost" data-b="1">About 6.37 million times</button><button type="button" class="ghost" data-b="2">About 12.74 million times</button></div></fieldset>`:''); } };
+      if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`Turns so far: ${turns}.`;
+        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>During one turn, what happens to the red dot?</legend><div class="row"><button type="button" class="ghost" data-a="0">It is only ever pulled</button><button type="button" class="ghost" data-a="1">Pulled once, pushed once</button><button type="button" class="ghost" data-a="2">It bears no load at all</button></div></fieldset>`
+          +(ENG()?`<fieldset id="cQ2" hidden><legend>If the wheels turned 6.37 million times per the ledger, how many times was the shoulder corner surface pulled in tension?</legend><div class="row"><button type="button" class="ghost" data-b="0">About 3.18 million</button><button type="button" class="ghost" data-b="1">About 6.37 million</button><button type="button" class="ghost" data-b="2">About 12.74 million</button></div></fieldset>`:''); } };
     requestAnimationFrame(f); };
   $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.a!==undefined){ if(b.dataset.a==='1'){ if(ENG()){ $('cQ2').hidden=false; b.closest('fieldset').disabled=true; blip(700,.1); } else { closeModal(); flags.crank=true; give('crank'); } } else penalty(10,'Turn it again and watch the needle. (−10 s)'); }
     else if(b.dataset.b!==undefined){ if(b.dataset.b==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'One pull per revolution. (−10 s)'); } }; }
 
 /* ===== 모서리 시험 기록 (S-N과 응력집중) ===== */
-const SHOULDERS=[['Sharp corner (current axle)','r = 1 mm',2.9,110],['Slightly rounded corner','r = 2 mm',2.4,110],['Large curved corner','r = 12 mm',1.5,110],['Harder iron + sharp corner','r = 1 mm, endurance limit 130',2.9,130]];
+const SHOULDERS=[['Sharp corner (current axle)','r = 1 mm',2.9,110],['Slightly rounded corner','r = 2 mm',2.4,110],['Large-radius corner','r = 12 mm',1.5,110],['Harder iron + sharp corner','r = 1 mm, endurance limit 130',2.9,130]];
 function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox="0 0 320 215" class="chart" aria-label="Stress vs. cycles graph">`;
   p+=`<path d="M40 25V190H300" stroke="${ink}" fill="none"/>`; for(let l=4;l<=8;l++) p+=`<text x="${X(l)}" y="205" font-size="10" text-anchor="middle">10<tspan dy="-4" font-size="7">${l}</tspan></text><path d="M${X(l)} 190v4" stroke="${ink}"/>`;
   for(const s of[50,100,150,200,250]) p+=`<text x="34" y="${Y(s)+3}" font-size="9" text-anchor="end">${s}</text><path d="M40 ${Y(s)}h-3" stroke="${ink}"/>`;
@@ -535,32 +535,32 @@ function ktChart(){ const pts=[[.005,3.4],[.0083,2.9],[.0167,2.4],[.03,2.0],[.05
   for(const v of[0,.05,.1,.15,.2]) p+=`<text x="${X(v)}" y="195" font-size="9" text-anchor="middle">${v}</text>`; for(const k of[1,1.5,2,2.5,3]) p+=`<text x="34" y="${Y(k)+3}" font-size="9" text-anchor="end">${k}</text><path d="M40 ${Y(k)}H300" stroke="${ink}" opacity=".12"/>`;
   p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d (corner radius ÷ axle diameter)</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
 function designGame(){
-  if(!flags.crank) return say([['Lab assistant','This record is only useful to someone who knows how the surface is pulled as the axle turns. Try turning the handle model in the shed first.',300]]);
+  if(!flags.crank) return say([['Lab assistant','This record is only useful to someone who knows how the surface is pulled as the axle turns. Try turning the crank model in the shed first.',300]]);
   if(has('design')) return say([['Lab assistant','You’ve already taken the records.',300]]);
   const rows=SHOULDERS.map((s,i)=>`<button type="button" class="ev pick" data-i="${i}"><b>${'ABCD'[i]}. ${s[0]}</b><small>${s[1]}${ENG()?'':` · Kt ${s[2]}`}${i===3?'':' · endurance limit 110'}</small></button>`).join('');
-  openModal(`<div class="eb">Test tent</div><h2>Shoulder test records</h2><p class="hand">"We bent identical iron bars and spun them endlessly. If the peak stress at the corner stayed below the red dashed line, they didn’t break even after 100 million turns." Base bending stress at the axle shoulder is about <b>50 MPa</b>, axle diameter d is <b>120 mm</b>. The sharper the corner, the more the stress is raised by the stress concentration factor <b>Kt</b>× concentrated.</p>
+  openModal(`<div class="eb">Test tent</div><h2>Corner test records</h2><p class="hand">“We bent identical iron bars and spun them endlessly. If the peak stress at the corner stayed below the red dashed line, they didn’t break even after 100 million turns.” Base bending stress at the axle shoulder is about <b>50 MPa</b>, axle diameter d is <b>120 mm</b>. The sharper the corner, the more the stress concentrates, multiplied by the stress concentration factor <b>Kt</b>.</p>
    <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>Which axle won’t break even if it turns forever?</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">A wrong answer costs 20 seconds. ※ Such units and graphs did not exist in 1842; they are drawn in modern form to aid understanding. Values are simplified. In practice, a value slightly below Kt (Kf) is used to account for notch sensitivity.</p><div class="row"><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
   $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
     if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
-    else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa. Endurance limit ${s[3]} is larger. It will break someday. (−20 s)`); }; }
+    else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa. Above the endurance limit of ${s[3]}. It will break sooner or later. (−20 s)`); }; }
 
 /* ===== 균열 성장 기록 (파리 법칙) ===== */
 const GROW=[[10,18.0,0.020],[20,25.4,0.057],[30,31.2,0.106],[40,36.0,0.163]];
 function growthGame(){
   if(has('growth')) return say([['Lab assistant','You’ve already taken the growth record.',300]]);
-  if(!flags.origin) return say([['Lab assistant','I’ll show these records to whoever has seen the crack origin and lines firsthand. Examine the axle fracture surface first.',300]]);
+  if(!flags.origin) return say([['Lab assistant','I’ll show these records to whoever has seen the crack origin and ripple lines firsthand. Examine the axle fracture surface first.',300]]);
   const X=l=>40+(l-1.2)*260, Y=l=>190-(l+1.9)*150; let c=`<svg viewBox="0 0 330 215" class="chart" aria-label="Crack growth rate vs. stress intensity range"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   [15,20,30,40].forEach(k=>c+=`<text x="${X(Math.log10(k))}" y="204" font-size="9" text-anchor="middle">${k}</text>`); [0.01,0.03,0.1,0.3].forEach(v=>c+=`<text x="34" y="${Y(Math.log10(v))+3}" font-size="9" text-anchor="end">${v}</text>`);
   GROW.forEach(g=>c+=`<circle cx="${X(Math.log10(g[1]))}" cy="${Y(Math.log10(g[2]))}" r="4" fill="#8a2418"/>`);
   c+=`<text x="180" y="13" font-size="10" text-anchor="middle">Striation spacing da/dN (µm/cycle) vs. ΔK (MPa√m), log scale</text></svg>`;
-  openModal(`<div class="eb">Test lab tent · Through today’s eyes</div><h2>Crack growth record</h2><p class="hand">"Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth."</p>
-   <table class="tt"><tr><th>Crack depth a</th><th>ΔK${ENG()?'  (calculate)':''}</th><th>Striation spacing</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
+  openModal(`<div class="eb">Test tent · Through today’s eyes</div><h2>Crack growth record</h2><p class="hand">“Magnify the smooth zone of the fracture surface enough and you see fine lines (striations), each marking one step of the crack tip per wheel turn. Their spacing was measured at each depth.”</p>
+   <table class="tt"><tr><th>Crack depth a</th><th>ΔK${ENG()?' (calculate)':''}</th><th>Striation spacing</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
    ${ENG()?'<p class="hand">ΔK = Y·Δσ·√(πa), Y ≈ 0.7, corner stress range Δσ ≈ 145 MPa (compression ignored; tensile σ_max only).</p>':''}<div class="charts">${c}</div>
    <label style="display:block;margin:6px 0">When ΔK doubles (10 → 40 mm), how many times larger is the spacing, and what is exponent m? <select id="gm"><option value="">Select</option><option value="0">2×, m ≈ 1</option><option value="1">4×, m ≈ 2</option><option value="2">8×, m ≈ 3</option></select></label>
-   <label style="display:block;margin:6px 0">Turns needed for the crack to grow from 0.5 mm to breaking (about 50 mm)?${ENG()?' (C = 3.5×10⁻¹² m/cycle, ΔK in MPa√m)':' (Assistant’s tally: about 4 million cycles)'} <select id="gn"><option value="">Select</option><option value="0">about 400,000 cycles</option><option value="1">About 4 million cycles</option><option value="2">About 40 million cycles</option></select></label>
-   <label style="display:block;margin:6px 0">Then, of those 4 million cycles, when did the most turns pass? <select id="gw"><option value="">Select</option><option value="0">While the crack was still under 5 mm</option><option value="1">Once the crack is large, past 30 mm</option><option value="2">Evenly split</option></select></label>
+   <label style="display:block;margin:6px 0">Cycles for the crack to grow from 0.5 mm to failure (about 50 mm)?${ENG()?' (C = 3.5×10⁻¹² m/cycle, ΔK in MPa√m)':' (Assistant’s tally: about 4 million cycles)'} <select id="gn"><option value="">Select</option><option value="0">About 400,000 cycles</option><option value="1">About 4 million cycles</option><option value="2">About 40 million cycles</option></select></label>
+   <label style="display:block;margin:6px 0">Then, of those 4 million cycles, when did most of them pass? <select id="gw"><option value="">Select</option><option value="0">While the crack was still under 5 mm</option><option value="1">Once the crack was large, past 30 mm</option><option value="2">Evenly split</option></select></label>
    <p id="lockmsg" class="src" role="status">※ Striations are visible only by electron microscope (from the 1950s), and da/dN = C(ΔK)^m is the Paris law of the 1960s. In the mid-ΔK range, striation spacing roughly equals growth per cycle; striations finer than 0.1 µm are hard to see. Values are simplified.</p><div class="row"><button type="button" id="gOk">Summarize</button><button class="ghost" data-close type="button">Step back</button></div>`,'paper wide');
-  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='Select all that apply.';
+  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='Please answer all three.';
     if(v.join()!=='2,1,0') return penalty(20,'Look again: the ratio of spacings, and the fact that a small crack grows very slowly. (−20 s)');
     closeModal(); give('growth'); }; }
 
@@ -571,42 +571,42 @@ function verdict(){
     <p>Time taken ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (time limit exceeded)':''} · Mistakes ${miss} · Hints ${hints}</p>
     <div class="fb"><b>Cause · fatigue</b><br>The ripple lines on the smooth area (beach marks) show the crack grew little by little over a long time; the rough area is where the remaining section couldn’t hold and broke at once. The smaller the final fracture zone, the smaller the load and the longer the cycling.</div>
     <div class="fb"><b>Crack origin · journal shoulder corner</b><br>Stress gathers at a corner where the diameter changes abruptly (stress concentration). In rotating bending the surface stress is highest, so cracks start at the surface and grow inward.</div>
-    <div class="fb"><b>Remedy · Shape and maintenance</b><br>Cut the corner to a large curve and the corner stress drops below the endurance limit. Harder iron alone is not enough. Log the distance run and replace on schedule, and the crack is stopped before it grows dangerous.</div>
-    <h3 style="margin-top:16px">What actually happened</h3><p>There was no concept of metal fatigue then. Many engineers believed vibration caused 'Crystallization' in the iron. But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>From the axle tests August Wöhler published from the late 1850s to 1870 came today’s S-N curve (Wöhler curve) and 'Endurance limit (fatigue limit)' concept emerged, and stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
+    <div class="fb"><b>Remedy · Shape and maintenance</b><br>Cut the corner to a large curve and the corner stress drops below the endurance limit. Harder iron alone is not enough. Log the distance run and replace axles on schedule, and cracks are caught before they grow dangerous.</div>
+    <h3 style="margin-top:16px">What actually happened</h3><p>There was no concept of metal fatigue then. Many engineers believed vibration made iron “crystallize.” But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>The axle tests August Wöhler published from the late 1850s to 1870 gave rise to today’s S-N curve (Wöhler curve) and the concept of the “endurance limit (fatigue limit),” while stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Train numbers, timetable, ledger figures, test record values, locks and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.en.html">Next case</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
 const HEAR={
- open:[['Board member','The inquiry hearing into the Versailles railway disaster is now open. We will first hear the railway company and the engineers, then the Investigator will answer with evidence.',230]],
+ open:[['Commissioner','The inquiry hearing into the Versailles railway disaster is now open. We will first hear the railway company and the engineers, then the Investigator shall answer with evidence.',230]],
  rounds:[
   {who:'Railway director', p:200, sum:'The driver was speeding. A sudden great force snapped the axle.',
-   claim:[['Railway director','A regrettable affair, but the cause is clear. The driver, hurrying with festival passengers, put on speed, a sudden great force fell on it, and the axle broke.',200]],
+   claim:[['Railway director','A regrettable affair, but the cause is clear. The driver, hurrying with a train full of festival-goers, put on speed, a sudden great force came on the axle, and it broke.',200]],
    ok:['sketch'], no:'That doesn’t prove the train wasn’t speeding.',
    win:{sketch:[['Investigator','This is the axle fracture surface. Most of it is smooth, with layer upon layer of wave-like marks. If it had snapped all at once, the whole section would be rough.',420],['Investigator','Besides, the rough final break is only 1/5 of the section. Had a huge force acted, it would have snapped while far more section remained.',420],['Railway director','Uh… w-well, that…',200]]}},
   {who:'Railway engineer', p:250, sum:'Years of vibration crystallized the iron, so it broke like glass.',
-   claim:[['Railway engineer','Say it wasn’t speeding. Then there’s only one answer. From long vibration, the iron has \'Crystallization\'. Can’t you see the shiny crystals on the fracture?',250]],
-   ok:['crank'], no:'That has nothing to do with the crystallization theory, does it?', lose:{sketch:'See how that section glitters? That’s proof of crystallization!'},
-   win:{crank:[['Investigator','First, a correction. Iron is crystalline from the start, a dense mass of tiny grains. A new axle is the same. Vibration does not turn iron into crystals.',420],['Investigator','We confirmed it with the rotating bending model. A point on the surface of a bent, spinning axle is pulled and then pushed every revolution. The iron didn’t change; the same iron was simply pulled over and over without end.',420],['Investigator','The shine is because crystal facets were exposed where it all broke at once at the end.',420],['Railway engineer','The iron didn’t change… it was the repetition?',250]]}},
+   claim:[['Railway engineer','Say it wasn’t speeding. Then there’s only one answer. Long vibration has “crystallized” the iron. Can’t you see the shiny crystals on the fracture?',250]],
+   ok:['crank'], no:'What has that to do with crystallization?', lose:{sketch:'See how that section glitters? That’s proof of crystallization!'},
+   win:{crank:[['Investigator','First, a correction. Iron is crystalline from the start, a dense mass of tiny grains. A new axle is the same. Vibration does not turn iron into crystals.',420],['Investigator','We confirmed it with the rotating bending model. A point on the surface of a bent, spinning axle is pulled and then pushed every revolution. The iron didn’t change; the same iron was simply pulled again and again, endlessly.',420],['Investigator','It shines because crystal facets were exposed where it finally broke all at once.',420],['Railway engineer','The iron didn’t change… it was the repetition?',250]]}},
   {who:'Railway director', p:200, sum:'That axle was only a few years old. It couldn’t tire out so fast.',
-   claim:[['Railway director','Repetition, fine. But that axle was only a few years old. Iron gets tired in so short a time? Nonsense.',200]],
+   claim:[['Railway director','Repetition, fine. But that axle was only a few years old. Iron wearing out in so short a time? Nonsense.',200]],
    ok:['ledger'], no:'And how does that tell you how many times it repeated?',
-   win:{ledger:[['Investigator','The station ledger. Over a few years it ran 30,000 km, and its 1.5 m wheels turned 6.37 million times. The axle surface was pulled and pushed 6.37 million times.',420],['Investigator','What matters isn’t years but number of cycles.',420],['Railway director','6.37 million times…',200]]}},
+   win:{ledger:[['Investigator','The station office ledger. Few years or not, it ran 30,000 km, and its 1.5 m wheels turned 6.37 million times. The axle surface was pulled and pushed 6.37 million times.',420],['Investigator','What matters isn’t the years but the number of cycles.',420],['Railway director','6.37 million times…',200]]}},
   {who:'Railway director', p:200, sum:'Then it must have been bad iron from the start. It could have broken anywhere.',
    claim:[['Railway director','Fine. But it must have been defective, flawed inside from the start. Then it’s the forge’s fault, not ours.',200]],
    ok:['sketch','memo'], no:'Does that prove it wasn’t a defective part?',
-   win:{sketch:[['Investigator','The crack origin where the marks converge is not inside the section but on the outer surface, at the shoulder corner where the diameter suddenly drops. It did not start from a hidden internal flaw.',420],['Railway director','A corner…?',200]],
-        memo:[['Investigator','This is the engineers’ report. The broken axles always snapped at the same corner where the diameter suddenly drops. If they were defective, they’d have broken anywhere.',420],['Railway director','Always in the same spot…',200]]}},
+   win:{sketch:[['Investigator','The crack origin, where the ripple lines converge, is not inside the section but on the outer surface, at the shoulder corner where the diameter suddenly drops. It did not start from a hidden internal flaw.',420],['Railway director','A corner…?',200]],
+        memo:[['Investigator','Here is the engineers’ report. The broken axles always snapped at the same corner where the diameter suddenly drops. If they were defective, they’d have broken anywhere.',420],['Railway director','Always in the same spot…',200]]}},
   {who:'Railway engineer', p:250, sum:'Then why not just make the axle of harder iron?',
    claim:[['Railway engineer','Repetition and corners, I’ll grant you. Then the fix is simple. Why not just make it of harder iron?',250]],
    ok:['design'], no:'That’s no proof that hard iron is useless.',
-   win:{design:[['Investigator','The test house’s corner test records. At a sharp corner, stress concentrates about threefold, reaching 145 MPa. Even hard iron, with an endurance limit of 130, can’t hold.',420],['Investigator','Machine the corner to a large radius and the same iron drops to 75 MPa, below the limit of 110. Shape comes before material.',420],['Railway engineer','Don’t change the iron… change the shape.',250]]}},
-  {who:'Board member', p:230, sum:'We know the cause. So how will we prevent this from now on?',
-   claim:[['Board member','We’ve heard the Investigator out. One last question. Even with a better shape, won’t shocks and scratches on the real line sometimes push stress past the limit? What more must be done so this never happens again?',230]],
+   win:{design:[['Investigator','The test tent’s corner test records. At a sharp corner, stress concentrates about threefold, reaching 145 MPa. Even hard iron, with an endurance limit of 130, can’t hold.',420],['Investigator','Machine the corner to a large radius and the same iron drops to 75 MPa, below the limit of 110. Shape comes before material.',420],['Railway engineer','Don’t change the iron… change the shape.',250]]}},
+  {who:'Commissioner', p:230, sum:'We know the cause. Now, how will we prevent this in future?',
+   claim:[['Commissioner','We’ve heard the Investigator out. One last question. Even with a better shape, won’t shocks and scratches on the real line sometimes push stress past the limit? What more must be done so this never happens again?',230]],
    ok:['memo','growth'], ask:'Present evidence listing measures beyond the shape.', no:'That alone is no remedy.',
-   win:{memo:[['Investigator','The memorandum has the answer. Log each axle’s mileage and replace it at a set distance, before any crack can grow to a dangerous size.',420],['Board member','Fix the shape and manage the service life… Very well.',230]],
-        growth:[['Investigator','Crack growth records show about 4 million cycles from 0.5 mm to failure, and three quarters of them passed while the crack was under 5 mm.',420],['Investigator','Catch it while it’s small and there’s plenty of time. Pull the axles at set distances, inspect the corners, and replace any with a crack.',420],['Board member','Catch them while small… Very well.',230]]}}],
- end:[['Board member','I shall give the hearing’s verdict. The axle broke not from speed, nor crystallization, nor a defect, but from a crack grown at a sharp corner under repeated loading.',230],['Railway engineer','…Iron gets tired. We never knew that.',250],['Investigator','This tiring of iron is what people would later come to call fatigue.',420]]};
+   win:{memo:[['Investigator','The engineers’ report has the answer. Log each axle’s mileage and replace it at a set distance, before any crack can grow to a dangerous size.',420],['Commissioner','Fix the shape and manage the service life… Very well.',230]],
+        growth:[['Investigator','The crack growth record shows about 4 million cycles from 0.5 mm to failure, and three quarters of them passed while the crack was under 5 mm.',420],['Investigator','Catch it while it’s small and there’s plenty of time. Pull the axles at set distances, inspect the corners, and replace any with a crack.',420],['Commissioner','Catch them while small… Very well.',230]]}}],
+ end:[['Commissioner','I shall now give the hearing’s conclusion. The axle broke not from speed, nor crystallization, nor a defect, but from a crack grown at a sharp corner under repeated loading.',230],['Railway engineer','…Iron gets tired. We never knew that.',250],['Investigator','This tiring of iron is what people would later come to call fatigue.',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -1014,46 +1014,46 @@ const OBJS=[
  {id:'witness', t:'Injured passenger', who:'Injured passenger', verb:'Talk', pos:[7.2,-13.6], show:()=>true, done:()=>flags.witness,
   act(){ say([['Investigator','You were on that train yesterday, weren’t you?',420],['Injured passenger','I was in the third carriage from the front. The lead engine suddenly slumped forward. There was no collision.',300],
     ['Injured passenger','It was the festival train, pulled by two engines. Left about two hours before sunset. The number… I can’t recall.',300],
-    ['Injured passenger','The stationmaster put the broken axle in the storeroom and the key in the office safe, I hear. Locked the office too.',300],
-    ['Injured passenger','No windows in that shed, it’ll be pitch dark. Something to light a fire’d be in the engineer’s toolbox. Engineers always set the toolbox number to the departure time, you know.',300]],
+    ['Injured passenger','The stationmaster put the broken axle in the shed and the shed key in the office safe, I hear. Locked the office too.',300],
+    ['Injured passenger','No windows in that shed, it’ll be pitch dark. Something to make a light with should be in the driver’s toolbox. Drivers always set the toolbox code to the departure time, you know.',300]],
     ()=>{ flags.witness=true; hud(); sub('Two engines, two hours before sunset. Match the timetable with the sunset time.','Investigator'); }); }},
  {id:'board', t:'Timetable', who:'Departure point notice board', verb:'Read', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
  {id:'alm', t:'Calendar', who:'Calendar on the station office wall', verb:'Read', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
  {id:'odoor', t:'Station office door', who:'Station office door', verb:'Unlock', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
-  act(){ digitLock('Station office door','A three-digit lock. The stationmaster’s note is tucked in the door. "Set to the wrecked train’s number."',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('The door opened. A desk, a safe, papers on the wall.','Investigator'); }); }},
+  act(){ digitLock('Station office door','A three-digit lock. The stationmaster’s note is tucked in the door: “Set to the wrecked train’s number.”',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('The door opens. A desk, a safe, papers on the wall.','Investigator'); }); }},
  {id:'olamp', t:'Wall lamp', who:'Station office wall lamp', verb:'Detach', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
   act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
- {id:'desk', t:'Operations ledger', who:'Stationmaster’s desk', verb:'Read', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
+ {id:'desk', t:'Locomotive ledger', who:'Stationmaster’s desk', verb:'Read', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
  {id:'conv', get t(){ return ENG()?'Stationmaster’s note':'Conversion chart'; }, who:'Station office wall', verb:'Read', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
  {id:'safe', t:'Safe', who:'Stationmaster’s safe', verb:'Unlock', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
   act(){ if(flags.safe) return say([['Investigator','The safe is empty.',420]]);
-    digitLock('Stationmaster’s safe','A note is stuck on the dial. "Code: number of turns made so far by the accident train’s lead locomotive wheels. In units of 10,000, three digits."',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
+    digitLock('Stationmaster’s safe','A note is stuck above the dial: “Code: how many times the wrecked train’s lead locomotive wheels have turned so far. In units of 10,000, three digits.”',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
  {id:'toolbox', t:'Toolbox', who:'Locomotive toolbox', verb:'Unlock', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
   act(){ if(flags.gotMatch) return say([['Investigator','Already empty.',420]]);
-    digitLock('Locomotive toolbox','A four-digit combination lock. The drivers said they set it to the departure time.',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
- {id:'shed', t:'Evidence storeroom', who:'Evidence shed door', verb:'Open', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
+    digitLock('Locomotive toolbox','A four-digit combination lock. Drivers set it to the departure time, I was told.',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
+ {id:'shed', t:'Evidence shed', who:'Evidence shed door', verb:'Open', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
   act(){ if(flags.shed) return; if(!has('key')) return say([['Investigator','It’s firmly locked. They said the key is in the station office safe.',420]]);
-    take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'The door opens. In the lamplight: the axle pieces and a model.':'The door opened. It’s pitch dark inside; I can’t see anything.','Investigator'); }},
+    take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'The door opens. In the lamplight: the axle pieces and a model.':'The door opens. It’s pitch dark inside; I can’t see a thing.','Investigator'); }},
  {id:'engineer', t:'Railway engineer', who:'Railway engineer', verb:'Talk', pos:[-6.2,23.4], show:()=>true, done:()=>flags.eng,
-  act(){ say([['Investigator','Why do you think the axle broke?',420],['Railway engineer','It’s plain enough. After long vibration the iron \'Crystallization\' and broke like glass. See how one side of the break glitters?',250],['Investigator','(Strange. Iron is already crystalline, made of tiny crystals. Vibration can’t turn iron into crystals. There must be another reason it sparkles.)',420],
+  act(){ say([['Investigator','Why do you think the axle broke?',420],['Railway engineer','It’s plain enough. Long vibration “crystallized” the iron and it broke like glass. See how one side of the break glitters?',250],['Investigator','(Strange. Iron is already crystalline, made of tiny crystals. Vibration can’t turn iron into crystals. There must be another reason it sparkles.)',420],
     ['Railway engineer','If you want to see for yourself, you’ll need a magnifier. But I dropped mine by the burnt carriage last night. Find it and it’s yours to use.',250]], ()=>{ flags.eng=true; hud(); }); }},
- {id:'debris', t:'Debris pile', who:'Wreckage pile beside the burned carriage', verb:'Search', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
+ {id:'debris', t:'Debris pile', who:'Debris pile beside the burnt carriage', verb:'Search', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
   act(){ if(has('lens')||flags.origin) return say([['Investigator','Nothing more to find.',420]]);
     searching={t:0, fin:()=>{ lensGlint.visible=false; give('lens'); }}; paused=true; keys={}; blip(300,.2,'triangle',.06); }},
- {id:'axle', t:'Broken axle', who:'Axle piece in the shed', verb:'Check fit', pos:[-6.1,-7.3], show:()=>flags.shed, done:()=>flags.origin,
-  act(){ if(!flags.lampLit) return say([['Investigator','Too dark to see your own fingertips. You need light.',420]]);
-    if(!flags.matched) return matchGame(()=>{ if(has('lens')) startInspect(); else say([['Investigator','The fracture surface is blurred by soot and rust. A magnifier is needed to see the grain.',420]]); });
+ {id:'axle', t:'Broken axle', who:'Axle pieces in the shed', verb:'Fit together', pos:[-6.1,-7.3], show:()=>flags.shed, done:()=>flags.origin,
+  act(){ if(!flags.lampLit) return say([['Investigator','Too dark to see my own fingertips. I need light.',420]]);
+    if(!flags.matched) return matchGame(()=>{ if(has('lens')) startInspect(); else say([['Investigator','The fracture surface is blurred by soot and rust. I’ll need a magnifier to see the texture.',420]]); });
     if(!has('lens')&&!flags.origin) return say([['Investigator','Soot and rust cover it and the texture is blurred. I’d better look closely with a magnifier.',420]]); startInspect(); }},
- {id:'crank', t:'Rotating bending model', who:'Model in the shed', verb:'Turn handle', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
+ {id:'crank', t:'Rotating bending model', who:'Model in the shed', verb:'Turn the crank', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
   act(){ if(!flags.lampLit) return say([['Investigator','Too dark to tell what’s there.',420]]); crankGame(); }},
- {id:'lab', t:'Shoulder test records', who:'Lab assistant', verb:'View records', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
- {id:'growth', t:'Crack growth record', who:'Records in the test lab tent', verb:'Read', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
+ {id:'lab', t:'Corner test records', who:'Lab assistant', verb:'View records', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
+ {id:'growth', t:'Crack growth record', who:'Records in the test tent', verb:'Read', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
  {id:'clerk', t:'Railway company clerk', who:'Railway company clerk', verb:'Talk', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
-  act(){ say([['Railway company clerk','The cabinet holds the engineers’ opinions. A part from the test station rolled in there too. It has a picture lock, so even I can’t open it.',330],['Railway company clerk','Only someone who knows the order of breaking can open it, they say. Anyone who’s examined the axle would know.',330]], ()=>{ flags.clerk=true; hud(); }); }},
- {id:'chest', t:'File cabinet', who:'Clerk’s tent file cabinet', verb:'Unlock', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
+  act(){ say([['Railway company clerk','The file box holds the engineers’ report. A part from the test tent rolled in there too. It has a picture lock, so even I can’t open it.',330],['Railway company clerk','Only someone who knows the order of breaking can open it, they say. Anyone who’s examined the axle would know.',330]], ()=>{ flags.clerk=true; hud(); }); }},
+ {id:'chest', t:'File box', who:'File box in the clerk’s tent', verb:'Unlock', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
   act(){ if(flags.chest) return say([['Investigator','The documents are already out.',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['memo','gear']),600); }); }},
- {id:'final', t:'Hearing of inquiry', who:'Board of Investigation hearing room', verb:'Open the hearing', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
-  act(){ if(finished) return verdict(); if(!flags.origin) return say([['Board member','Reporting without any evidence? Go look at the axle’s fracture surface first.',230]]);
+ {id:'final', t:'Inquiry hearing', who:'Commission hearing tent', verb:'Open the hearing', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
+  act(){ if(finished) return verdict(); if(!flags.origin) return say([['Commissioner','Reporting without any evidence? Go look at the axle’s fracture surface first.',230]]);
     startHearing(); }}
 ];
 const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
@@ -1085,9 +1085,9 @@ $('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.
 
 /* ================= 도입 연출 ================= */
 const SHOTS=[
- {d:5.5, p0:[15,17,-56], p1:[10,10,-30], l0:[0,2,-6], l1:[0,2,8], s:'Dawn, May 9, 1842 — Meudon, France.'},
+ {d:5.5, p0:[15,17,-56], p1:[10,10,-30], l0:[0,2,-6], l1:[0,2,8], s:'Dawn, May 9, 1842. Meudon, France.'},
  {d:6, p0:[-9,3,5], p1:[-7.5,4.2,18], l0:[1,2,9], l1:[1.5,1.6,19.5], s:'Last night, a Versailles–Paris train derailed here.'},
- {d:5.5, p0:[1.6,2.6,-10.5], p1:[.2,2.1,-8.2], l0:[-3,1.3,-6], l1:[-3,1.2,-6], s:'The stationmaster locked the broken axle pieces in the evidence storeroom.'},
+ {d:5.5, p0:[1.6,2.6,-10.5], p1:[.2,2.1,-8.2], l0:[-3,1.3,-6], l1:[-3,1.2,-6], s:'The stationmaster locked the broken axle pieces in the evidence shed.'},
  {d:5.5, p0:[5,2.1,-41.5], p1:[3.2,2.7,-40.5], l0:[2,1.5,-36], l1:[1.5,1.7,-28], s:'You have 30 minutes. Identify the wrecked train, open the locked door, and find the cause.'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
@@ -1098,22 +1098,22 @@ $('skip').onclick = endCine;
 
 /* ================= 파단면 관찰 (확대경): 영역 짚기 ================= */
 const PICK=[['A',[-.121,-.044]],['B',[-.045,-.005]],['C',[.1,.05]],['D',[-.02,-.1]]];
-const IQ=[['Where did the crack start?','Find where the bands converge like concentric circles.',[0],'Crack origin'],
+const IQ=[['Where did the crack start?','Find where the ripple lines converge like concentric circles.',[0],'Crack origin'],
  ['Where did it all break at once at the end?','A rough, glittering area with no signs of rubbing.',[2],'Final fracture zone'],
- ['Each time the train ran and stopped, what wavy bands (beach marks) were left at the crack front?','Where layered curved lines appear on the smooth area.',[1,3],'Beach marks']];
+ ['Where are the ripple lines (beach marks) left at the crack front each time the train ran and stopped?','Where layered curved lines show on the smooth area.',[1,3],'Beach marks']];
 const inspPts=PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003));
 const inspLight=new T.PointLight(0xfff0d8,1.1,3,2); inspLight.visible=false; scene.add(inspLight);
 let insp=null;
-const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','Show '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
+const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','Mark '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
 function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=insp?'1':''; const lab=insp&&insp.ans[k]; m.textContent=PICK[k][0]+(lab?' · '+lab:''); m.classList.toggle('seen',!!lab); }); }
 function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+' A wrong answer costs 15 s. Move the mouse to change the viewing angle.'; }
 function inspClick(k){ if(!insp||insp.q>=IQ.length) return; const q=IQ[insp.q];
   if(q[2].includes(k)){ insp.ans[k]=q[3]; blip(620+insp.q*120,.16); insp.q++; inspSet();
     if(insp.q<IQ.length) inspAsk(); else inspFinish(); }
   else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k][0]} is not it. ${q[1]} (−15 s)`; } }
-function inspFinish(){ $('ititle').textContent='All three zones identified'; $('itxt').textContent='Marks spread from the origin; only the opposite 1/5 broke off rough.'; $('idone').textContent='Sketch';
+function inspFinish(){ $('ititle').textContent='All three zones identified'; $('itxt').textContent='Ripple lines spread from the origin; only the opposite 1/5 broke off rough.'; $('idone').textContent='Sketch';
   insp.doneAll=true; }
-function engQ(){ openModal(`<div class="eb">Engineer question</div><h2>What the size of the final fracture zone tells us</h2><p>The final fracture zone (rough area) is about 1/5 of the section. What does this tell you?</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>A large force for a short time</b><small>It already failed while the remaining section was large</small></button><button type="button" class="ev" data-a="1"><b>A small force repeated for a long time</b><small>Held until the crack ate through most of the section</small></button><button type="button" class="ev" data-a="2"><b>Can’t tell</b><small>Size has nothing to do with force</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
+function engQ(){ openModal(`<div class="eb">Engineer question</div><h2>What the size of the final fracture zone tells us</h2><p>The final fracture zone (rough area) is about 1/5 of the section. What does this tell you?</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>A large force for a short time</b><small>It already failed while the remaining section was large</small></button><button type="button" class="ev" data-a="1"><b>A small force repeated for a long time</b><small>It held until the crack ate through most of the section</small></button><button type="button" class="ev" data-a="2"><b>Can’t tell</b><small>Size has nothing to do with force</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
   $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'Think again. A small remaining section means the force was small enough for that small section to hold. (−15 s)'); }; }
 function startInspect(){ if(!fracFace) return; insp={q:flags.origin?3:0,ans:{},mx:0,my:0}; if(flags.origin) IQ.forEach((q,i)=>insp.ans[q[2][0]]=q[3]);
   paused=true; keys={}; player.g.visible=false;

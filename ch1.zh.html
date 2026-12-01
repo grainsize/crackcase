@@ -288,7 +288,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 <div id="sub" hidden role="status"></div>
 <div id="fade"></div><div id="lbT" hidden></div><div id="lbB" hidden></div><div id="vig" hidden></div>
 <button class="ghost" id="skip" type="button" hidden>跳过 (E)</button>
-<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>三处都要看</button></div></div>
+<div class="hud" id="insp" hidden><div id="ititle"></div><div id="itxt"></div><div class="row" style="margin-top:8px"><button id="idone" type="button" disabled>请查看全部三处</button></div></div>
 <div class="hud" id="dlg" hidden><div id="dwho"></div><div id="dtxt"></div><div id="dnext">按E或点击继续 ▶</div><script>if(matchMedia("(pointer:coarse)").matches) document.getElementById("dnext").textContent="点击屏幕继续 ▶";</script></div>
 <div id="stick" hidden><i></i></div>
 <div id="tbtn" hidden><button id="tJump" type="button" hidden>跳跃</button><button id="tRotL" type="button" aria-label="视角向左旋转">⟲</button><button id="tRotR" type="button" aria-label="视角向右旋转">⟳</button><button id="tAct" type="button">调查</button></div>
@@ -297,7 +297,7 @@ body.cine #sub{bottom:calc(11vh + 16px)}
   <div class="card">
     <div class="eb">材料侦探 · 案件01</div>
     <h1>凡尔赛的车轴</h1>
-    <p class="sub">1842年5月8日，一列返回巴黎的列车，其前导机车的车轴断了。次日拂晓，你作为政府调查委员会的调查员抵达现场。</p>
+    <p class="sub">1842年5月8日，一列返回巴黎的列车，领头机车的车轴断了。次日拂晓，你作为政府调查委员会的调查员抵达现场。</p>
     <p>根据乘客证词和时刻表找出肇事列车，打开上锁的站务室和保险箱，在漆黑的证物仓库里亲手拼合断裂的车轴。限时30分钟。在最后的听证会上，要用收集到的证据逐一驳倒错误主张。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="难度"><button type="button" data-d="n" role="radio"><b>普通</b><small>提供换算表和系数。适合初次游玩。</small></button><button type="button" data-d="e" role="radio"><b>工科生</b><small>亲自计算、读图。问题更多。</small></button></div>
     <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
@@ -328,15 +328,15 @@ const ITEMS = {
   matches:{n:'火柴盒', d:'司机工具箱里的白磷火柴。没剩几根了。'},
   lamp:{n:'油灯', d:'挂在站务室墙上的手提灯。油是满的，灯却灭了。'},
   lamplit:{n:'点亮的灯', d:'点亮的手提灯。可以照亮黑暗的地方。'},
-  key:{n:'仓库钥匙', d:'从站务室保险柜里取出的证物仓库钥匙。'},
+  key:{n:'仓库钥匙', d:'从站务室保险箱里取出的证物仓库钥匙。'},
   lens:{n:'放大镜', d:'技术人员掉落的黄铜放大镜。镜片完好无损。'},
-  ledger:{n:'运行账簿', d:'事故列车的头车机车Matthieu-Murray已行驶约3万公里。车轮（直径1.5 m）转了约637万圈，车轮每转一圈，车轴表面的弯曲就反转一次。', recon:true},
-  sketch:{n:'断口草图', d:'裂纹源在轴颈台肩拐角的表面。贝壳纹从那里扩展、裂纹随之长大，截面只剩约1/5时一下子断开。'},
+  ledger:{n:'运行账簿', d:'事故列车的领头机车Matthieu-Murray已行驶约3万 km。车轮（直径1.5 m）转了约637万圈，车轮每转一圈，车轴表面的弯曲就反转一次。', recon:true},
+  sketch:{n:'断口草图', d:'裂纹源位于轴颈的轴肩拐角表面。裂纹从那里扩展，留下层层波浪状条纹（贝壳纹），截面只剩约1/5时一下子断开。'},
   memo:{n:'技师意见书', d:'断裂的车轴总是在直径骤然变小的拐角处断开。建议记录每根车轴的行驶里程，到规定里程就更换。', recon:true},
-  gear:{n:'黄铜齿轮', d:'在文件柜底部滚动的齿轮。像是仓库里摇柄模型上缺的零件。'},
+  gear:{n:'黄铜齿轮', d:'在文件箱底部滚来滚去的齿轮。像是仓库里摇柄模型上缺的零件。'},
   crank:{n:'旋转弯曲笔记', d:'弯着旋转的轴，表面上的一点每转一圈都被拉一次、压一次。载荷不大，却无休止地重复。'},
   growth:{n:'裂纹扩展记录', d:'裂纹深度变为4倍时，ΔK变为2倍，每转扩展量变为8倍。Paris公式指数m ≈ 3。从0.5 mm到断裂约400万次，其中四分之三发生在裂纹不足5 mm时。其余约240万次用于裂纹萌生。', recon:true},
-  design:{n:'转角试验记录', d:'即使是同样的铁,转角尖锐时应力会成倍集中,超过疲劳极限。只有大圆弧(半径12 mm)转角能降到极限以下。换成更硬的铁,尖角也撑不住。', recon:true}
+  design:{n:'拐角试验记录', d:'即使是同样的铁，拐角尖锐时应力会成倍集中，超过疲劳极限。只有大圆弧（半径12 mm）拐角能降到极限以下。换成更硬的铁，尖角也撑不住。', recon:true}
 };
 const ink='#2b1e12';
 const ICO = {
@@ -361,36 +361,36 @@ function give(k, quiet){ const ks=[].concat(k).filter(x=>!has(x)); if(!ks.length
 
 /* ===== 진행 단계 (목표 문구와 힌트는 같은 표에서 나온다) ===== */
 const STAGES = [
- ['witness', ()=>flags.witness, '找到经历过事故的乘客,听听他们的讲述。',
-   ['和起点前方那位手臂缠着绷带的乘客交谈。','点击带黄色标记的人或物,就会走到跟前直接调查。']],
+ ['witness', ()=>flags.witness, '找到经历过事故的乘客，听听他们的讲述。',
+   ['和起点前方那位手臂缠着绷带的乘客交谈。','点击带黄色标记的人或物，就会走到跟前直接调查。']],
  ['board', ()=>flags.board&&flags.alm, '查明出事的是哪趟列车。需要时刻表和日落时间。',
-   ['时刻表在出发点的告示板上,日落时间在站务室墙上的日历上。','从日历上的日落时间减去两小时,找出那时由两台机车(●●)牵引出发的列车。']],
+   ['时刻表在出发点的告示板上，日落时间在站务室墙上的日历上。','从日历上的日落时间减去两小时，找出那时由两台机车（●●）牵引出发的列车。']],
  ['office', ()=>flags.office, '打开站务室的门。锁的密码是事故列车的车次。',
    ['站务室是起点右后方一座石砌的小房子。','5月8日日落时间是19点23分。大约两小时前由两台机车牵引出发的，是17点30分的列车，车次527。']],
  ['safe', ()=>flags.safe, '打开站务室的保险箱。贴在保险箱上的便条会告诉你密码。',
-   [()=>ENG()?'在账簿里找出前导机车的行驶里程和车轮直径。车轮转一圈前进一个周长（π×直径）。':'在账簿中找到领头机车的行驶距离和车轮直径,再在墙上的换算表中读出两者交汇的格子。',
-    ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000转。按万位四舍五入得637。':'Matthieu-Murray号：30,000 km，车轮1.5 m。换算表里那一格是637万转，保险柜密码是637。']],
+   [()=>ENG()?'在账簿里找出领头机车的行驶里程和车轮直径。车轮转一圈前进一个周长（π×直径）。':'在账簿中找到领头机车的行驶距离和车轮直径，再在墙上的换算表中读出两者交汇的格子。',
+    ()=>ENG()?'30,000 km ÷ (3.14 × 1.5 m) ≈ 6,366,000圈。以万为单位四舍五入得637。':'Matthieu-Murray号：30,000 km，车轮1.5 m。换算表里那一格是637万圈，保险箱密码是637。']],
  ['toolbox', ()=>has('matches')||has('lamplit')||flags.lampLit, '在机车旁的工具箱里找点火的东西。密码是事故列车的发车时间。',
-   ['工具箱在损毁机车的右侧。','发车时间17点30分,四位数就是1730。']],
- ['lamp', ()=>has('lamplit')||flags.lampLit, '仓库里一片漆黑。在笔记本里同时选中灯和火柴来点灯。',
-   ['灯挂在站务室墙上。两样都拿到后，在笔记本(N)的物品栏里依次点击这两件。','笔记本 → 物品 → 依次点选油灯和火柴盒，然后[组合使用]。']],
+   ['工具箱在损毁机车的右侧。','发车时间17点30分，四位数就是1730。']],
+ ['lamp', ()=>has('lamplit')||flags.lampLit, '仓库里一片漆黑。在笔记本里选中油灯和火柴，组合使用来点灯。',
+   ['灯挂在站务室墙上。两样都拿到后，在笔记本（N）的物品栏里依次点击这两件。','笔记本 → 物品 → 依次点选油灯和火柴盒，然后[组合使用]。']],
  ['shed', ()=>flags.shed, '用保险箱里的钥匙打开证物仓库的门。',
    ['证物仓库是铁轨左侧、烧毁车厢后面的木棚。','在仓库门前调查，钥匙会自动使用。']],
  ['lens', ()=>has('lens')||flags.origin, '需要放大镜才能细看断口。一位铁路技师说他丢了东西。',
-   ['铁路技师在轨道后端。听听他把放大镜掉在哪儿了。','翻找烧毁车厢旁的残骸堆，就能找到放大镜。']],
- ['axle', ()=>flags.origin, '把仓库里断成两截的车轴拼起来，在断口上指出裂纹源、纹路和瞬断区。',
-   ['两块碎片互为镜像。旋转它们，让键槽和锈痕在同一位置对上。','裂纹源在纹路像同心圆般汇聚的边缘，瞬断区是对面粗糙发亮的地方。']],
- ['chest', ()=>flags.chest, '打开书记帐篷里的文件箱。按损坏的先后顺序点击箱盖上的五张照片即可打开。',
-   ['回想一下断口草图。裂纹从表面一个小点开始,留下条纹逐渐扩展,最后粗糙地断开。','顺序:光滑边缘 → 小点 → 一两层条纹 → 条纹占截面大部分 → 露出粗糙面。']],
- ['crank', ()=>flags.crank, '修好仓库里的摇柄模型转一转。少了一个零件。',
-   ['把文件柜里找到的齿轮装进仓库里的旋转弯曲模型。','旋转模型，观察红点在弯曲外侧(受拉)和内侧(受压)之间来回移动。']],
- ['design', ()=>has('design'), '在试验帐篷里阅读转角试验记录，选出不会断裂的转角形状。',
+   ['铁路技师在铁轨后方的尽头。听听他把放大镜掉在哪儿了。','翻找烧毁车厢旁的残骸堆，就能找到放大镜。']],
+ ['axle', ()=>flags.origin, '把仓库里断成两截的车轴拼起来，在断口上指出裂纹源、条纹和瞬断区。',
+   ['两块碎片互为镜像。旋转它们，让键槽和锈痕在同一位置对上。','裂纹源在条纹像同心圆般汇聚的边缘，瞬断区是对面粗糙发亮的地方。']],
+ ['chest', ()=>flags.chest, '打开文书帐篷里的文件箱。按损坏的先后顺序点击箱盖上的五张照片即可打开。',
+   ['回想一下断口草图。裂纹从表面一个小点开始，留下条纹逐渐扩展，最后粗糙地断开。','顺序：光滑边缘 → 小点 → 一两层条纹 → 条纹占截面大部分 → 露出粗糙面。']],
+ ['crank', ()=>flags.crank, '修好仓库里的摇柄模型，转一转试试。少了一个零件。',
+   ['把文件箱里找到的齿轮装进仓库里的旋转弯曲模型。','旋转模型，观察红点在弯曲外侧（受拉）和内侧（受压）之间来回移动。']],
+ ['design', ()=>has('design'), '在试验所帐篷里阅读拐角试验记录，选出不会断裂的拐角形状。',
    [()=>ENG()?'基础应力50 MPa乘以应力集中系数Kt，须低于疲劳极限（110 MPa）。Kt按r/d从图中读取。':'把各形状的Kt乘以50。结果必须低于图中的疲劳极限110，才能无限次旋转也不断。',
-    '尖角 2.9×50=145,稍加修圆 2.4×50=120,大圆弧 1.5×50=75。更硬的铁极限升到130也扛不住145。答案是大圆弧。']],
+    '尖角 2.9×50=145，稍加修圆 2.4×50=120，大圆弧 1.5×50=75。更硬的铁极限升到130也扛不住145。答案是大圆弧。']],
  ['growth', ()=>has('growth'), '利用试验所帐篷里的裂纹扩展记录，求出裂纹扩展所需的转数。',
-   [()=>ENG()?'将da/dN = C(ΔK)^m从0.5 mm积分到50 mm。当m=3时，N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½)。':'裂纹深度变为4倍（10→40 mm）时，ΔK变为2倍。看看那时间距变成几倍。','m ≈ 3,约400万次。从637万次中减去,约240万次用于萌生裂纹。']],
+   [()=>ENG()?'将da/dN = C(ΔK)^m从0.5 mm积分到50 mm。当m=3时，N = 2/(C(YΔσ√π)³)·(a₀^−½ − a_f^−½)。':'裂纹深度变为4倍（10→40 mm）时，ΔK变为2倍。看看那时间距变成几倍。','m ≈ 3，约400万次。从637万次中减去，约240万次用于萌生裂纹。']],
  ['hear', ()=>finished, '到调查委员会帐篷召开听证会。每条错误主张都要出示恰当的证据推翻。',
-   ['请选择与主张正面冲突的证据。如果不够，可以暂时休庭继续调查。','超速对草图，结晶化对旋转弯曲笔记，才几年对账簿，次品对意见书，更硬的铁对拐角试验记录，对策对意见书或裂纹扩展记录。']]];
+   ['请选择与主张正面冲突的证据。如果不够，可以暂时休庭继续调查。','“超速”用断口草图，“结晶化”用旋转弯曲笔记，“才用几年”用运行账簿，“次品”用意见书，“更硬的铁”用拐角试验记录，“对策”用意见书或裂纹扩展记录反驳。']]];
 const curStage = () => STAGES.find(s=>!s[1]()) || STAGES[STAGES.length-1];
 function goalText(){ return curStage()[2]; }
 const fmt = s => { s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -417,11 +417,11 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     const cl=inv.filter(k=>!['matches','lamp','lamplit','key','lens','gear'].includes(k));
     const facts=[]; if(flags.witness) facts.push(['乘客的证词','前面的机车突然塌了下去。这是一列由两台机车牵引的列车，在日落前约两小时发车。']);
     if(flags.board) facts.push(['运行时刻表','15:30 Nº312 ●● / 17:00 Nº418 ● / 17:30 Nº527 ●● ★ / 18:00 Nº634 ●● ★ / 19:00 Nº709 ●']);
-    if(flags.alm) facts.push(['日历','5月8日日出时间4点29分,日落时间19点23分。']);
-    if(flags.eng) facts.push(['技师的主张','振动使铁 \'结晶化\'了，据说是这样。真的吗？']);
-    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>还没有关联任何线索。</p>'}</div>`;
+    if(flags.alm) facts.push(['日历','5月8日日出时间4点29分，日落时间19点23分。']);
+    if(flags.eng) facts.push(['技师的主张','据说振动使铁“结晶化”了。真的吗？']);
+    body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>还没有贴上任何线索。</p>'}</div>`;
   } else {
-    body=`<p class="hand">1842年5月8日傍晚,一列从凡尔赛开往巴黎的节日列车。领头机车的前轴断裂,列车倾覆起火。车厢门是从外面锁上的。</p><p class="hand">现在要做的： <b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
+    body=`<p class="hand">1842年5月8日傍晚，一列从凡尔赛开往巴黎的节日列车。领头机车的前轴断裂，列车倾覆起火。车厢门是从外面锁上的。</p><p class="hand">现在要做的：<b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="合上笔记本">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -434,23 +434,23 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
       if(!out){ blip(200,.2,'triangle',.08); $('ndetail').textContent='这两样好像不能一起用。'; return; }
       noteSel.forEach(take); if(out==='lamplit') flags.lampLit=true; blip(300,.5,'sawtooth',.03); give(out); }; } }
 function showHelp(){
-  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2><p><b>移动</b>：点击想去的地方，就会自动寻路走过去。点击黄色标记，会走到跟前直接调查。也可用键盘 WASD。</p><p><b>视角</b>:拖动画面可旋转,上下拖动可改变高度。双指或滚轮可拉近/拉远。</p><p><b>笔记本(N)</b>：查看随身物品、组合使用两件物品、查看线索板。 <b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
+  openModal(`<div class="eb">操作方法</div><h2>现场移动方法</h2><p><b>移动</b>：点击想去的地方，就会自动寻路走过去。点击黄色标记，会走到跟前直接调查。也可用键盘 WASD。</p><p><b>视角</b>：拖动画面可旋转，上下拖动可改变高度。双指或滚轮可拉近/拉远。</p><p><b>笔记本（N）</b>：查看随身物品、组合使用两件物品、查看线索板。<b>提示（H）</b>：助手的便条。每看一次减少1分钟。</p><p><b>规则</b>：限时30分钟。开锁答错会扣时间。时间到了仍可继续，但分数会降低。</p><p class="src">人物、树木、道具3D模型：Quaternius（CC0）。引擎：three.js。字体：Noto Serif KR、Pretendard（SIL Open Font License 1.1）。</p><div class="row"><button data-close type="button">关闭</button></div>`); }
 const hintSeen={};
 function showHint(){ if(finished) return; const st=curStage(), lv=hintSeen[st[0]]||0, H=st[3].map(h=>typeof h==='function'?h():h);
   const shown=H.slice(0,lv).map((h,i)=>`<p class="hand">${i+1}. ${h}</p>`).join('');
-  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">${lv?'更详细的便条':'便条'}：打开会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'} (−1分钟)</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
+  openModal(`<div class="eb">助手勒布朗的便条</div><h2>${st[2]}</h2>${shown}${lv<H.length?`<p class="src">展开${lv?'更详细的便条':'便条'}会扣1分钟。</p><div class="row"><button id="hYes" type="button">${lv?'查看更多':'展开便条'}（−1分钟）</button><button class="ghost" data-close type="button">关闭</button></div>`:'<div class="row"><button data-close type="button">关闭</button></div>'}`,'slip');
   if($('hYes')) $('hYes').onclick=()=>{ hints++; timeLeft=Math.max(0,timeLeft-60); hintSeen[st[0]]=lv+1; hud(); blip(500,.1,'triangle',.05); showHint(); }; }
 
 /* ===== 자물쇠: 숫자 다이얼 ===== */
 function digitLock(title, desc, n, ok, onOpen){
   let v=Array(n).fill(0);
-  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}位数字调小">▼</button></div>`).join(''); };
-  openModal(`<div class="eb">锁</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">也可以直接用数字键输入。</p><div class="row"><button id="lkOpen" type="button">打开看看</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
+  const draw=()=>{ $('dials').innerHTML=v.map((d,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="第${i+1}位数字加一">▲</button><b>${d}</b><button type="button" data-i="${i}" data-d="-1" aria-label="第${i+1}位数字减一">▼</button></div>`).join(''); };
+  openModal(`<div class="eb">锁</div><h2>${title}</h2><p>${desc}</p><div id="dials" class="dials"></div><p id="lockmsg" class="src" role="status">也可以直接用数字键输入。</p><div class="row"><button id="lkOpen" type="button">打开看看</button><button class="ghost" data-close type="button">离开</button></div>`,'lock');
   draw(); let cur=0;
   $('dials').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; v[i]=(v[i]+(+b.dataset.d)+10)%10; cur=i; blip(900,.03,'square',.04); draw(); };
   const kd=e=>{ if($('modal').hidden){ removeEventListener('keydown',kd); return; } if(/^Digit\d$/.test(e.code)){ v[cur]=+e.code.slice(5); cur=(cur+1)%n; blip(900,.03,'square',.04); draw(); } };
   addEventListener('keydown',kd);
-  $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'咔哒。打不开。（减20秒）'); }; }
+  $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'咔哒。打不开。（扣20秒）'); }; }
 
 /* ===== 문서 ===== */
 function timetable(){ flags.board=true; hud();
@@ -460,11 +460,11 @@ function timetable(){ flags.board=true; hud();
 function almanac(){ flags.alm=true; hud();
   openModal(`<div class="eb">站务室墙壁</div><h2>1842年日历 · 5月</h2><table class="tt"><tr><th>日期</th><th>日出</th><th>日落</th></tr><tr><td>5月7日</td><td>4:30</td><td>19:21</td></tr><tr class="hl"><td>5月8日</td><td>4:29</td><td>19:23</td></tr><tr><td>5月9日</td><td>4:27</td><td>19:24</td></tr></table><p class="src">以巴黎地方时为准。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper'); }
 function ledgerDoc(){ flags.readLedger=true; hud();
-  openModal(`<div class="eb">站务室书桌</div><h2>机车运行账簿</h2><p>肇事列车 Nº 527 · 车头 <b>Matthieu-Murray</b>，后 <b>Éclair</b></p>
+  openModal(`<div class="eb">站务室书桌</div><h2>机车运行账簿</h2><p>肇事列车 Nº 527 · 领头 <b>Matthieu-Murray</b>，后接 <b>Éclair</b></p>
    <table class="tt"><tr><th>机车</th><th>行驶距离</th><th>车轮直径</th></tr><tr><td>Matthieu-Murray</td><td>30,000 km</td><td>1.5 m</td></tr><tr><td>Éclair</td><td>20,000 km</td><td>1.8 m</td></tr><tr><td>Le Rapide</td><td>10,000 km</td><td>1.2 m</td></tr></table>
    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>账簿上的数字是为游戏编写的。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper'); }
 function convTable(){
-  if(ENG()) return openModal(`<div class="eb">站务室墙壁</div><h2>站长的便条</h2><p class="hand">"车轮转一圈就前进一个周长（π × 直径）。车轴也转同样的圈数。"</p><p class="hand">"保险箱密码以万为单位四舍五入。"</p><p class="src">工科生难度下换算表被撕掉了。请自己计算。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper');
+  if(ENG()) return openModal(`<div class="eb">站务室墙壁</div><h2>站长的便条</h2><p class="hand">“车轮转一圈就前进一个周长（π × 直径）。车轴也转同样的圈数。”</p><p class="hand">“保险箱密码以万为单位四舍五入。”</p><p class="src">工科生难度下换算表被撕掉了。请自己计算。</p><div class="row"><button data-close type="button">关闭</button></div>`,'paper');
   const D=[[1.2,[265,531,796]],[1.5,[212,424,637]],[1.8,[177,354,531]]];
   openModal(`<div class="eb">站务室墙壁</div><h2>车轮转数换算表</h2><p>按行驶里程计的车轮转数（单位：万次）</p><table class="tt"><tr><th>车轮直径</th><th>1万 km</th><th>2万 km</th><th>3万 km</th></tr>${D.map(([d,r])=>`<tr><td>${d} m</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="row"><button data-close type="button">关闭</button></div>`,'paper'); }
 
@@ -477,11 +477,11 @@ function photo(st){ const cx=30,cy=30,R=24, ox=7, oy=34; let g=`<rect width="60"
   if(st===1) g+=`<path d="M5 40 L9 33" stroke="#1d1a16" stroke-width="1.4"/><circle cx="7" cy="34" r="1.6" fill="#c0392b"/>`;
   if(st===0) g+=`<path d="M6 38 q1 -3 0 -6" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`;
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`; }
-const PHOTOS=[[0,'光滑边缘'],[1,'拐角处的小点'],[2,'一两道辉纹'],[4,'辉纹占断面大部分'],[5,'露出粗糙的面']];
+const PHOTOS=[[0,'光滑边缘'],[1,'拐角处的小点'],[2,'一两层条纹'],[4,'条纹占截面大部分'],[5,'露出粗糙面']];
 function seqLock(onOpen){
   const order=[3,0,4,1,2]; let pick=[];
-  openModal(`<div class="eb">文件箱锁</div><h2>五张银版照片</h2><p>盖子里夹着五张银版照片,拍的是其他断裂的车轴。 "破坏是有顺序的。请从头到尾依次点击。"</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">按下顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新按</button><button class="ghost" data-close type="button">后退</button></div>`,'lock');
-  const upd=()=>{ $('lockmsg').textContent='按下顺序： '+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
+  openModal(`<div class="eb">文件箱锁</div><h2>五张银版照片</h2><p>盖子上嵌着五张银版照片，拍的是其他断裂的车轴。“断裂是有顺序的。请从头到尾依次点击。”</p><div class="tiles photos" id="tiles">${order.map(i=>`<button type="button" class="tile" data-k="${i}">${photo(PHOTOS[i][0])}<span>${PHOTOS[i][1]}</span></button>`).join('')}</div><p id="lockmsg" class="src" role="status">点击顺序：无</p><div class="row"><button class="ghost" id="tReset" type="button">重新点击</button><button class="ghost" data-close type="button">离开</button></div>`,'lock');
+  const upd=()=>{ $('lockmsg').textContent='点击顺序：'+(pick.length?pick.map(k=>PHOTOS[k][1]).join(' → '):'无'); document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',pick.includes(+b.dataset.k))); };
   $('tiles').onclick=e=>{ const b=e.target.closest('.tile'); if(!b||pick.includes(+b.dataset.k)) return; pick.push(+b.dataset.k); blip(600+pick.length*110,.06,'square',.06); upd();
     if(pick.length===5){ if(pick.join()==='0,1,2,3,4'){ blip(780,.3); closeModal(); onOpen(); } else { penalty(20); pick=[]; setTimeout(()=>{ if($('lockmsg')){ upd(); $('lockmsg').textContent='咔哒，卡住了。顺序错了。（扣20秒）'; } },10); } } };
   $('tReset').onclick=()=>{ pick=[]; upd(); }; }
@@ -492,38 +492,38 @@ function halfSVG(id){ return `<svg viewBox="-60 -60 120 120" width="150" height=
   <circle cx="-46" cy="14" r="5" fill="#c0392b"/><path d="M20 22 l16 6 l-4 10 z" fill="#d8d4c8"/></g></svg>`; }
 function matchGame(onDone){
   let a=ENG()?135:90, fx=ENG()?-1:1;
-  openModal(`<div class="eb">仓库内 · 断裂的车轴</div><h2>把两块对在一起</h2><p>左边是车轮侧的碎块，右边是断落的碎块。如果是同一根车轴，凹槽、锈痕和红点必须恰好在同一位置对上。${ENG()?' 别忘了：相对的两个面互为镜像。':''}</p>
-   <div class="match"><div>${halfSVG('hl')}<small>车轮侧</small></div><div>${halfSVG('hr')}<small>掉落的碎片</small></div></div>
+  openModal(`<div class="eb">仓库内 · 断裂的车轴</div><h2>把两块对在一起</h2><p>左边是车轮侧的碎块，右边是断落的碎块。如果是同一根车轴，凹槽、锈痕和红点必须恰好在同一位置对上。${ENG()?'别忘了：相对的两个面互为镜像。':''}</p>
+   <div class="match"><div>${halfSVG('hl')}<small>车轮侧</small></div><div>${halfSVG('hr')}<small>断落的碎块</small></div></div>
    <div class="row" style="justify-content:center"><button type="button" class="ghost" id="mL">⟲ 45°</button><button type="button" class="ghost" id="mR">⟳ 45°</button>${ENG()?'<button type="button" class="ghost" id="mF">⇋ 翻转</button>':''}</div>
-   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">对接</button><button class="ghost" data-close type="button">后退</button></div>`);
+   <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="mOk">对上试试</button><button class="ghost" data-close type="button">离开</button></div>`);
   const draw=()=>{ $('hr').setAttribute('transform',`scale(${fx},1) rotate(${a})`); }; draw();
   $('mL').onclick=()=>{ a=(a-45+360)%360; blip(700,.03,'square',.04); draw(); }; $('mR').onclick=()=>{ a=(a+45)%360; blip(700,.03,'square',.04); draw(); };
   if($('mF')) $('mF').onclick=()=>{ fx=-fx; blip(500,.05,'square',.04); draw(); };
   $('mOk').onclick=()=>{ if(a===0&&fx===1){ blip(520,.1); blip(780,.3,'sine',.15,.08); closeModal(); flags.matched=true; sub('严丝合缝。两块是同一根车轴。现在用放大镜看看断口吧。','调查员'); setTimeout(onDone,900); }
-    else penalty(10,'对不上。凹槽和锈迹不在同一位置。（减10秒）'); }; }
+    else penalty(10,'对不上。凹槽和锈迹不在同一位置。（扣10秒）'); }; }
 
 /* ===== 회전 굽힘 모형 ===== */
 function crankGame(){
   if(!flags.gearIn){ if(!has('gear')) return say([['调查员','转动摇柄，轴却空转。少了一个齿轮。',420]]);
     take('gear'); flags.gearIn=true; hud(); crankAxle.userData.gear.forEach(c=>c.visible=true); blip(400,.1,'square',.08); blip(600,.1,'square',.08,.1); }
-  openModal(`<div class="eb">仓库里的模型</div><h2>带摇把的车轴模型</h2><p>装上齿轮，轴就转起来。轴微微弯着旋转，表面红点所受的力由指针显示。</p>
-   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="旋转轴的截面"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">弯曲外侧:拉伸</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">弯曲内侧：受压(压缩)</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
+  openModal(`<div class="eb">仓库里的模型</div><h2>带摇柄的车轴模型</h2><p>装上齿轮，轴就转起来。轴微微弯着旋转，表面红点所受的力由指针显示。</p>
+   <div class="crank"><svg viewBox="0 0 200 200" width="180" height="180" aria-label="旋转轴的截面"><circle cx="100" cy="100" r="70" fill="#59646c" stroke="#f1ece2"/><line x1="20" y1="100" x2="180" y2="100" stroke="#f1ece2" stroke-dasharray="4 4" opacity=".4"/><text x="100" y="22" fill="#f29a85" font-size="12" text-anchor="middle">弯曲外侧：受拉（拉伸）</text><text x="100" y="190" fill="#8fc0ea" font-size="12" text-anchor="middle">弯曲内侧：受压（压缩）</text><circle id="cdot" cx="100" cy="30" r="8" fill="#e04a3a"/></svg>
    <div class="gauge"><div id="gneedle"></div><span>拉伸</span><span>压缩</span></div></div>
-   <p id="lockmsg" class="src" role="status">转动手柄试试。</p><div class="row"><button id="cTurn" type="button">转一圈</button><button class="ghost" data-close type="button">后退</button></div><div id="cQ"></div>`);
+   <p id="lockmsg" class="src" role="status">转动摇柄试试。</p><div class="row"><button id="cTurn" type="button">转一圈</button><button class="ghost" data-close type="button">离开</button></div><div id="cQ"></div>`);
   let busy=false, turns=0;
   $('cTurn').onclick=()=>{ if(busy) return; busy=true; const t0=performance.now();
     const f=now=>{ const a=Math.min(1,(now-t0)/1600)*Math.PI*2; const x=100+70*Math.sin(a), y=100-70*Math.cos(a); const d=$('cdot'); if(!d) return; d.setAttribute('cx',x); d.setAttribute('cy',y);
       $('gneedle').style.transform=`translateY(${-Math.cos(a)*40}px)`; if(Math.abs(Math.sin(a*2))<.05) blip(Math.cos(a)>0?520:300,.04,'triangle',.04);
-      if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`${turns}圈已转完。`;
-        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>转一圈的过程中，红点会？</legend><div class="row"><button type="button" class="ghost" data-a="0">一直只受拉</button><button type="button" class="ghost" data-a="1">拉一次，压一次</button><button type="button" class="ghost" data-a="2">完全不受力</button></div></fieldset>`
-          +(ENG()?`<fieldset id="cQ2" hidden><legend>按账本记录车轮转了637万圈，轴肩拐角表面受拉多少次？</legend><div class="row"><button type="button" class="ghost" data-b="0">约318万转</button><button type="button" class="ghost" data-b="1">约637万次</button><button type="button" class="ghost" data-b="2">约1274万次</button></div></fieldset>`:''); } };
+      if(a<Math.PI*2) requestAnimationFrame(f); else { busy=false; turns++; $('lockmsg').textContent=`已转了${turns}圈。`;
+        if(turns>=1&&!$('cQ').innerHTML) $('cQ').innerHTML=`<fieldset><legend>转一圈的过程中，红点会怎样？</legend><div class="row"><button type="button" class="ghost" data-a="0">一直只受拉</button><button type="button" class="ghost" data-a="1">拉一次，压一次</button><button type="button" class="ghost" data-a="2">完全不受力</button></div></fieldset>`
+          +(ENG()?`<fieldset id="cQ2" hidden><legend>若按账簿记录车轮转了637万圈，轴肩拐角表面受拉了多少次？</legend><div class="row"><button type="button" class="ghost" data-b="0">约318万次</button><button type="button" class="ghost" data-b="1">约637万次</button><button type="button" class="ghost" data-b="2">约1,274万次</button></div></fieldset>`:''); } };
     requestAnimationFrame(f); };
   $('cQ').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.a!==undefined){ if(b.dataset.a==='1'){ if(ENG()){ $('cQ2').hidden=false; b.closest('fieldset').disabled=true; blip(700,.1); } else { closeModal(); flags.crank=true; give('crank'); } } else penalty(10,'再转一次，看指针。（扣10秒）'); }
-    else if(b.dataset.b!==undefined){ if(b.dataset.b==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'每转一圈只拉一次。（减少10秒）'); } }; }
+    else if(b.dataset.b!==undefined){ if(b.dataset.b==='1'){ closeModal(); flags.crank=true; give('crank'); } else penalty(10,'每转一圈只拉一次。（扣10秒）'); } }; }
 
 /* ===== 모서리 시험 기록 (S-N과 응력집중) ===== */
-const SHOULDERS=[['尖锐拐角（现用车轴）','r = 1 mm',2.9,110],['稍加修圆的转角','r = 2 mm',2.4,110],['大圆弧拐角','r = 12 mm',1.5,110],['更硬的铁 + 尖锐拐角','r = 1 mm,疲劳极限130',2.9,130]];
+const SHOULDERS=[['尖锐拐角（现用车轴）','r = 1 mm',2.9,110],['稍加修圆的拐角','r = 2 mm',2.4,110],['大圆弧拐角','r = 12 mm',1.5,110],['更硬的铁 + 尖锐拐角','r = 1 mm，疲劳极限130',2.9,130]];
 function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox="0 0 320 215" class="chart" aria-label="应力与循环次数图">`;
   p+=`<path d="M40 25V190H300" stroke="${ink}" fill="none"/>`; for(let l=4;l<=8;l++) p+=`<text x="${X(l)}" y="205" font-size="10" text-anchor="middle">10<tspan dy="-4" font-size="7">${l}</tspan></text><path d="M${X(l)} 190v4" stroke="${ink}"/>`;
   for(const s of[50,100,150,200,250]) p+=`<text x="34" y="${Y(s)+3}" font-size="9" text-anchor="end">${s}</text><path d="M40 ${Y(s)}h-3" stroke="${ink}"/>`;
@@ -533,34 +533,34 @@ function snChart(){ const X=l=>40+(l-4)*65, Y=s=>190-s*.55; let p=`<svg viewBox=
 function ktChart(){ const pts=[[.005,3.4],[.0083,2.9],[.0167,2.4],[.03,2.0],[.05,1.75],[.1,1.5],[.15,1.4],[.2,1.35]], X=v=>40+v*1300, Y=k=>180-(k-1)*55;
   let p=`<svg viewBox="0 0 320 210" class="chart" aria-label="应力集中系数图"><path d="M40 20V180H300" stroke="${ink}" fill="none"/>`;
   for(const v of[0,.05,.1,.15,.2]) p+=`<text x="${X(v)}" y="195" font-size="9" text-anchor="middle">${v}</text>`; for(const k of[1,1.5,2,2.5,3]) p+=`<text x="34" y="${Y(k)+3}" font-size="9" text-anchor="end">${k}</text><path d="M40 ${Y(k)}H300" stroke="${ink}" opacity=".12"/>`;
-  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d (圆角半径 ÷ 车轴直径)</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
+  p+=`<path d="M${pts.map(([v,k])=>X(v)+' '+Y(k)).join(' L')}" stroke="#8a2418" stroke-width="2.2" fill="none"/><text x="170" y="208" font-size="10" text-anchor="middle">r / d（拐角半径 ÷ 车轴直径）</text><text x="44" y="16" font-size="10">Kt</text></svg>`; return p; }
 function designGame(){
-  if(!flags.crank) return say([['试验所助手','这份记录只对懂得轴转动时表面如何受拉的人有用。先去仓库转转那个带摇把的模型吧。',300]]);
+  if(!flags.crank) return say([['试验所助手','这份记录只对懂得轴转动时表面如何受拉的人有用。先去仓库转转那个带摇柄的模型吧。',300]]);
   if(has('design')) return say([['试验所助手','记录您已经拿走了。',300]]);
   const rows=SHOULDERS.map((s,i)=>`<button type="button" class="ev pick" data-i="${i}"><b>${'ABCD'[i]}. ${s[0]}</b><small>${s[1]}${ENG()?'':` · Kt ${s[2]}`}${i===3?'':' · 疲劳极限 110'}</small></button>`).join('');
-  openModal(`<div class="eb">试验帐篷</div><h2>转角试验记录</h2><p class="hand">"把同样的铁棒弯着无休止地旋转。转角处的最大应力若在红色虚线以下，转1亿次也不会断。" 车轴轴肩处的基础弯曲应力约为 <b>50 MPa</b>，车轴直径d为 <b>120 mm</b>。拐角越尖锐，应力就被放大为应力集中系数 <b>Kt</b>倍集中。</p>
-   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>哪根车轴无限旋转也不会断？</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">答错扣20秒。※ 1842年还没有这样的单位和图表,为便于理解按今天的方式绘制。数值已简化。实际上会考虑缺口敏感度,使用比Kt略小的值(Kf)。</p><div class="row"><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
+  openModal(`<div class="eb">试验所帐篷</div><h2>拐角试验记录</h2><p class="hand">“把同样的铁棒弯着无休止地旋转。拐角处的最大应力若在红色虚线以下，转1亿次也不会断。”车轴轴肩处的基础弯曲应力约为 <b>50 MPa</b>，车轴直径d为 <b>120 mm</b>。拐角越尖锐，应力就会集中放大到应力集中系数 <b>Kt</b> 倍。</p>
+   <div class="charts">${snChart()}${ENG()?ktChart():''}</div><p>哪根车轴无限旋转也不会断？</p><div class="evid" id="dz">${rows}</div><p id="lockmsg" class="src" role="status">答错扣20秒。※ 1842年还没有这样的单位和图表，为便于理解按今天的方式绘制。数值已简化。实际上会考虑缺口敏感度，使用比Kt略小的值（Kf）。</p><div class="row"><button class="ghost" data-close type="button">离开</button></div>`,'paper wide');
   $('dz').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; const s=SHOULDERS[+b.dataset.i], peak=Math.round(s[2]*50);
     if(+b.dataset.i===2){ blip(780,.3); closeModal(); give('design'); }
-    else penalty(20,`${'ABCD'[+b.dataset.i]}: ${s[2]} × 50 = ${peak} MPa。疲劳极限 ${s[3]}大。迟早会断。（减少20秒）`); }; }
+    else penalty(20,`${'ABCD'[+b.dataset.i]}：${s[2]} × 50 = ${peak} MPa，大于疲劳极限 ${s[3]}。迟早会断。（扣20秒）`); }; }
 
 /* ===== 균열 성장 기록 (파리 법칙) ===== */
 const GROW=[[10,18.0,0.020],[20,25.4,0.057],[30,31.2,0.106],[40,36.0,0.163]];
 function growthGame(){
-  if(has('growth')) return say([['试验所助手','生长记录您已经拿走了。',300]]);
-  if(!flags.origin) return say([['试验所助手','这份记录要给亲眼看过裂纹源和纹路的人看。请先去看看车轴断口。',300]]);
+  if(has('growth')) return say([['试验所助手','裂纹扩展记录您已经拿走了。',300]]);
+  if(!flags.origin) return say([['试验所助手','这份记录要给亲眼看过裂纹源和条纹的人看。请先去看看车轴断口。',300]]);
   const X=l=>40+(l-1.2)*260, Y=l=>190-(l+1.9)*150; let c=`<svg viewBox="0 0 330 215" class="chart" aria-label="裂纹扩展速率与应力强度因子范围"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   [15,20,30,40].forEach(k=>c+=`<text x="${X(Math.log10(k))}" y="204" font-size="9" text-anchor="middle">${k}</text>`); [0.01,0.03,0.1,0.3].forEach(v=>c+=`<text x="34" y="${Y(Math.log10(v))+3}" font-size="9" text-anchor="end">${v}</text>`);
   GROW.forEach(g=>c+=`<circle cx="${X(Math.log10(g[1]))}" cy="${Y(Math.log10(g[2]))}" r="4" fill="#8a2418"/>`);
   c+=`<text x="180" y="13" font-size="10" text-anchor="middle">疲劳辉纹间距da/dN（µm/次）— ΔK（MPa√m），对数坐标</text></svg>`;
-  openModal(`<div class="eb">试验所帐篷 · 今天的眼光</div><h2>裂纹扩展记录</h2><p class="hand">"把断口光滑区放大到极致，可以看到细线（疲劳辉纹）——车轮每转一圈，裂纹尖端就前进一格。在各个深度测量了它们的间距。"</p>
-   <table class="tt"><tr><th>裂纹深度a</th><th>ΔK${ENG()?' (自行计算)':''}</th><th>疲劳辉纹间距</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
+  openModal(`<div class="eb">试验所帐篷 · 今日视角</div><h2>裂纹扩展记录</h2><p class="hand">“把断口光滑区放大到极致，可以看到细线（疲劳辉纹）——车轮每转一圈，裂纹尖端就前进一格。在各个深度测量了它们的间距。”</p>
+   <table class="tt"><tr><th>裂纹深度a</th><th>ΔK${ENG()?'（自行计算）':''}</th><th>疲劳辉纹间距</th></tr>${GROW.map(g=>`<tr><td>${g[0]} mm</td><td>${ENG()?'?':g[1]+' MPa√m'}</td><td>${g[2]} µm</td></tr>`).join('')}</table>
    ${ENG()?'<p class="hand">ΔK = Y·Δσ·√(πa)，Y ≈ 0.7，拐角应力范围Δσ ≈ 145 MPa（不计压缩部分，只计拉伸σ_max）。</p>':''}<div class="charts">${c}</div>
-   <label style="display:block;margin:6px 0">ΔK变为2倍(10 → 40 mm)时，间距变为几倍？指数m是多少？ <select id="gm"><option value="">选择</option><option value="0">2倍,m ≈ 1</option><option value="1">4倍，m ≈ 2</option><option value="2">8倍，m ≈ 3</option></select></label>
+   <label style="display:block;margin:6px 0">ΔK变为2倍（10 → 40 mm）时，间距变为几倍？指数m是多少？ <select id="gm"><option value="">选择</option><option value="0">2倍，m ≈ 1</option><option value="1">4倍，m ≈ 2</option><option value="2">8倍，m ≈ 3</option></select></label>
    <label style="display:block;margin:6px 0">裂纹从0.5 mm长到断裂时（约50 mm）所需的转数？${ENG()?' （C = 3.5×10⁻¹² m/次，ΔK单位为MPa√m）':' （助手的计算表：约400万次）'} <select id="gn"><option value="">选择</option><option value="0">约40万次</option><option value="1">约400万次</option><option value="2">约4,000万次</option></select></label>
-   <label style="display:block;margin:6px 0">那么在这400万次中，转数最多的是哪个阶段？ <select id="gw"><option value="">选择</option><option value="0">裂纹还不足5 mm的小阶段</option><option value="1">裂纹超过30 mm的较大时期</option><option value="2">平均分布</option></select></label>
-   <p id="lockmsg" class="src" role="status">※ 疲劳辉纹要靠电子显微镜（1950年代以后）才能看到，da/dN = C(ΔK)^m 是1960年代的Paris公式。在中等ΔK区间，辉纹间距大致等于每转的扩展量；细于0.1 µm的辉纹实际很难看清。数值已简化。</p><div class="row"><button type="button" id="gOk">整理</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
-  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='请全部选出。';
+   <label style="display:block;margin:6px 0">那么在这400万次中，转数最多的是哪个阶段？ <select id="gw"><option value="">选择</option><option value="0">裂纹还不足5 mm的早期</option><option value="1">裂纹超过30 mm之后</option><option value="2">平均分布</option></select></label>
+   <p id="lockmsg" class="src" role="status">※ 疲劳辉纹要靠电子显微镜（1950年代以后）才能看到，da/dN = C(ΔK)^m 是1960年代的Paris公式。在中等ΔK区间，辉纹间距大致等于每转的扩展量；细于0.1 µm的辉纹实际很难看清。数值已简化。</p><div class="row"><button type="button" id="gOk">整理</button><button class="ghost" data-close type="button">离开</button></div>`,'paper wide');
+  $('gOk').onclick=()=>{ const v=['gm','gn','gw'].map(i=>$(i).value); if(v.some(x=>x==='')) return $('lockmsg').textContent='请全部选择。';
     if(v.join()!=='2,1,0') return penalty(20,'再看看：间距之比，以及小裂纹长得非常慢这一点。（扣20秒）');
     closeModal(); give('growth'); }; }
 
@@ -568,45 +568,45 @@ function verdict(){
   const tl=Math.max(0,timeLeft), score=Math.max(10,Math.min(100,Math.round(60+40*tl/TIME_LIMIT)-miss*3-hints*4+(ENG()?5:0)));
   try{ const k='mt-score-1'; if(score>(+localStorage.getItem(k)||0)) localStorage.setItem(k,score); localStorage.setItem('mt-done-1','1'); }catch(e){}
   openModal(`<div class="eb">${score>=90?'首席调查员':score>=70?'调查员':'见习调查员'} · ${ENG()?'工科生':'普通'}</div><div class="score">${score}<span style="font-size:1rem;opacity:.7"> / 100分</span></div>
-    <p>用时 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?' (超出限时)':''} · 失误 ${miss}次 · 提示 ${hints}次</p>
-    <div class="fb"><b>原因 · 疲劳</b><br>光滑面上的波纹(贝壳纹)是裂纹长期一点点扩展的痕迹，粗糙面则是剩余截面撑不住而一次性断开的地方。瞬断区越小，说明载荷越小、循环越久。</div>
-    <div class="fb"><b>裂纹源 · 轴颈台肩拐角</b><br>直径突变的拐角处应力会集中（应力集中）。旋转弯曲时表面应力最大，因此裂纹从表面萌生并向内扩展。</div>
-    <div class="fb"><b>对策 · 形状与维护</b><br>把转角加工成大圆弧，转角应力就降到疲劳极限以下。仅靠更硬的铁不够。记录行驶里程并按期更换，就能在裂纹长到危险尺寸前加以阻止。</div>
-    <h3 style="margin-top:16px">实际结果如何</h3><p>当时还没有金属疲劳的概念。许多技术人员认为振动会使铁 '结晶化'。然而铁等金属本来就是由细小晶粒组成的晶体。断面闪亮，是因为最后一下子断开的地方露出了晶面。1843年，威廉·兰金解释说，裂纹从轴颈根部的尖角开始，慢慢向中心推进，并建议把轴肩做成大圆弧。</p><p>从奥古斯特·沃勒在1850年代末至1870年间发表的车轴试验结果中，诞生了今天的S-N曲线（沃勒曲线）和 '疲劳极限' 概念出现了，应力集中系数Kt图表则是在20世纪整理出来的。游戏中的图表是把这一思路带回1842年现场并简化绘制的。</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>列车编号、时刻表、账簿数字、试验记录数值、锁和台词均为游戏而创作。资料： <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
+    <p>用时 ${fmt(TIME_LIMIT-tl)}${timeLeft<=0?'（超出限时）':''} · 失误 ${miss}次 · 提示 ${hints}次</p>
+    <div class="fb"><b>原因 · 疲劳</b><br>光滑面上的波浪状条纹（贝壳纹）是裂纹长期一点点扩展的痕迹，粗糙面则是剩余截面撑不住而一次性断开的地方。瞬断区越小，说明载荷越小、循环越久。</div>
+    <div class="fb"><b>裂纹源 · 轴颈的轴肩拐角</b><br>直径突变的拐角处应力会集中（应力集中）。旋转弯曲时表面应力最大，因此裂纹从表面萌生并向内扩展。</div>
+    <div class="fb"><b>对策 · 形状与维护</b><br>把拐角加工成大圆弧，拐角应力就降到疲劳极限以下。仅靠更硬的铁不够。记录行驶里程并按期更换，就能在裂纹长到危险尺寸前加以阻止。</div>
+    <h3 style="margin-top:16px">实际结果如何</h3><p>当时还没有金属疲劳的概念。许多技术人员认为振动会使铁“结晶化”。然而铁等金属本来就是由细小晶粒组成的晶体。断面闪亮，是因为最后一下子断开的地方露出了晶面。1843年，威廉·兰金解释说，裂纹从轴颈根部的尖角开始，慢慢向中心推进，并建议把轴肩做成大圆弧。</p><p>奥古斯特·沃勒在1850年代末至1870年间发表的车轴试验结果，催生了今天的S-N曲线（沃勒曲线）和“疲劳极限”概念；应力集中系数Kt图表则是在20世纪整理出来的。游戏中的图表是把这一思路带回1842年现场并简化绘制的。</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>列车编号、时刻表、账簿数字、试验记录数值、锁和台词均为游戏而创作。资料：<a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.zh.html">下一个案件</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
 const HEAR={
- open:[['调查委员','凡尔赛铁路惨案调查听证会现在开始。先听取铁路公司和技术人员方的意见，再由调查员用证据作答。',230]],
+ open:[['调查委员','凡尔赛铁路惨案调查听证会现在开始。先听取铁路公司和技师方的意见，再由调查员用证据作答。',230]],
  rounds:[
   {who:'铁路公司董事', p:200, sum:'司机超速了。一瞬间的巨大力量把车轴折断了。',
    claim:[['铁路公司董事','事情令人遗憾，但原因很清楚。司机载着节日游客赶时间而加速，一瞬间受到巨大的力，车轴就断了。',200]],
    ok:['sketch'], no:'这可证明不了列车没有超速。',
-   win:{sketch:[['调查员','这是车轴断口。大部分光滑，有一层层波纹状的条纹。如果是一下子断的，整个截面应该都很粗糙。',420],['调查员','而且最后断开的粗糙部分只占截面的1/5。如果受过巨大外力,早在剩余截面大得多时就断了。',420],['铁路公司董事','呃……这、这个……',200]]}},
-  {who:'铁路技师', p:250, sum:'铁经过长年振动结晶化了,所以像玻璃一样碎了。',
-   claim:[['铁路技师','就算不是超速吧。那答案只有一个：铁因长年振动而 \'结晶化\'了。断面上那些闪亮的晶粒你没看见吗？',250]],
-   ok:['crank'], no:'这跟结晶化的说法没关系吧？', lose:{sketch:'看那断面闪闪发亮,这就是结晶化的证据!'},
+   win:{sketch:[['调查员','这是车轴断口。大部分光滑，有一层层波纹状的条纹。如果是一下子断的，整个截面应该都很粗糙。',420],['调查员','而且最后断开的粗糙部分只占截面的1/5。如果受过巨大外力，早在剩余截面大得多时就断了。',420],['铁路公司董事','呃……这、这个……',200]]}},
+  {who:'铁路技师', p:250, sum:'铁经过长年振动“结晶化”了，所以像玻璃一样碎了。',
+   claim:[['铁路技师','就算不是超速吧。那答案只有一个：铁因长年振动而“结晶化”了。断面上那些闪亮的晶粒你没看见吗？',250]],
+   ok:['crank'], no:'这跟结晶化的说法没关系吧？', lose:{sketch:'看那断面闪闪发亮，这就是结晶化的证据！'},
    win:{crank:[['调查员','先纠正一点。铁从一开始就是由细小晶粒紧密聚集而成的晶体，新车轴也一样。振动不会把铁变成晶体。',420],['调查员','我们用旋转弯曲模型确认过了。弯着旋转的车轴，表面上的一点每转一圈都被拉一次、压一次。铁并没有变，是同样的铁被无休止地反复拉伸。',420],['调查员','发亮是因为在最后一次性断开的部分露出了晶面。',420],['铁路技师','不是铁变了……而是因为反复？',250]]}},
-  {who:'铁路公司董事', p:200, sum:'那根车轴才用了几年，不可能这么快就疲了。',
+  {who:'铁路公司董事', p:200, sum:'那根车轴才用了几年，不可能这么快就累垮。',
    claim:[['铁路公司董事','就算是反复吧。可那根车轴才用了几年。这么短的时间铁就会累？说得通吗？',200]],
    ok:['ledger'], no:'凭那个怎么知道反复了多少次？',
-   win:{ledger:[['调查员','这是站务室的账簿。几年间跑了3万 km,直径1.5 m的车轮转了637万圈。车轴表面被拉伸又压缩了637万次。',420],['调查员','重要的不是年数，而是循环次数。',420],['铁路公司董事','637万次……',200]]}},
+   win:{ledger:[['调查员','这是站务室的账簿。虽然只用了几年，却跑了3万 km，直径1.5 m的车轮转了637万圈。车轴表面被拉伸又压缩了637万次。',420],['调查员','重要的不是年数，而是循环次数。',420],['铁路公司董事','637万次……',200]]}},
   {who:'铁路公司董事', p:200, sum:'那肯定一开始就是劣质铁。在哪儿都可能断。',
    claim:[['铁路公司董事','好吧。但那肯定是一开始内部就有瑕疵的次品。那就是锻造厂的责任，不是我们的。',200]],
    ok:['sketch','memo'], no:'这就能证明不是次品了吗？',
-   win:{sketch:[['调查员','纹路汇聚的裂纹源不在截面内部，而在外表面——直径突然变小的轴肩转角处。并不是从内部隐藏的缺陷开始的。',420],['铁路公司董事','转角…？',200]],
-        memo:[['调查员','这是技师们的意见书。断掉的车轴总是在直径突然变小的同一个转角处断开。如果是次品，在哪里断都有可能。',420],['铁路公司董事','总是在同一个位置……',200]]}},
+   win:{sketch:[['调查员','条纹汇聚的裂纹源不在截面内部，而在外表面——直径突然变小的轴肩拐角处。并不是从内部隐藏的缺陷开始的。',420],['铁路公司董事','拐角……',200]],
+        memo:[['调查员','这是技师们的意见书。断掉的车轴总是在直径突然变小的同一个拐角处断开。如果是次品，在哪里断都有可能。',420],['铁路公司董事','总是在同一个位置……',200]]}},
   {who:'铁路技师', p:250, sum:'那用更硬的铁做车轴不就行了？',
    claim:[['铁路技师','反复与拐角，我承认。那解决办法很简单。用更硬的铁来做不就行了？',250]],
    ok:['design'], no:'这证明不了坚硬的铁没用。',
-   win:{design:[['调查员','这是试验所的拐角试验记录。尖锐拐角处应力集中约3倍，达到145 MPa。连疲劳极限为130的硬铁也扛不住。',420],['调查员','把转角加工成大圆弧，同样的铁也能降到75 MPa，低于极限110。形状比材料更重要。',420],['铁路技师','不是换铁……而是改形状。',250]]}},
-  {who:'调查委员', p:230, sum:'原因已经清楚了。那今后要如何防止这种事?',
+   win:{design:[['调查员','这是试验所的拐角试验记录。尖锐拐角处应力集中约3倍，达到145 MPa。连疲劳极限为130的硬铁也扛不住。',420],['调查员','把拐角加工成大圆弧，同样的铁也能降到75 MPa，低于极限110。形状比材料更重要。',420],['铁路技师','不是换铁……而是改形状。',250]]}},
+  {who:'调查委员', p:230, sum:'原因已经清楚了。那今后要如何防止这种事？',
    claim:[['调查委员','调查员的说明我们听清楚了。最后问一句。即便改了形状，实际线路上不也会因冲击和划痕使应力超过极限吗？要想不再发生同样的事，还得做些什么？',230]],
-   ok:['memo','growth'], ask:'请出示写有形状以外还需采取措施的证据。', no:'光凭这个算不上对策。',
+   ok:['memo','growth'], ask:'请出示写有形状之外其他对策的证据。', no:'光凭这个算不上对策。',
    win:{memo:[['调查员','意见书里有答案。记录每根车轴的行驶里程，在裂纹长到危险尺寸之前，到规定里程就更换。',420],['调查委员','改进形状，管理寿命……很好。',230]],
-        growth:[['调查员','裂纹扩展记录显示，裂纹从0.5 mm到断裂约用了400万次，其中四分之三发生在不足5 mm的小裂纹阶段。',420],['调查员','趁裂纹还小时发现，时间就很充裕。每到规定里程就拆下车轴检查拐角，发现裂纹就更换。',420],['调查委员','趁小发现……好。',230]]}}],
- end:[['调查委员','我宣布听证会结论。车轴断裂既非超速，也非结晶化，更非次品，而是反复载荷下在尖锐拐角处扩展的裂纹所致。',230],['铁路技师','……铁也会疲劳。我们竟然不知道。',250],['调查员','铁会“累”的这种现象，后来人们称之为疲劳。',420]]};
+        growth:[['调查员','裂纹扩展记录显示，裂纹从0.5 mm到断裂约用了400万次，其中四分之三发生在不足5 mm的小裂纹阶段。',420],['调查员','趁裂纹还小时发现，时间就很充裕。每到规定里程就拆下车轴检查拐角，发现裂纹就更换。',420],['调查委员','趁小发现……很好。',230]]}}],
+ end:[['调查委员','我宣布听证会结论。车轴断裂既非超速，也非结晶化，更非次品，而是反复载荷下在尖锐拐角处扩展的裂纹所致。',230],['铁路技师','……铁也会累。我们竟然不知道。',250],['调查员','铁会“累”的这种现象，后来人们称之为疲劳。',420]]};
 
 /* ================= 청문회: 증거 제시 ================= */
 let hearIdx = 0;
@@ -1007,35 +1007,35 @@ npc(G,5,0,0,[[5,-8],[5.5,14],[7,26],[5.5,14]],1.25); npc(G,-5,10,0,[[-5,24],[-6,
 let wi=0; const W=(c)=>{ const f=['Worker.glb','Farmer.glb','Casual.glb'][wi++%3]; return {coat:c,hatType:'cap',hat:0x3b332b,pants:0x5a5146,bark:['先把这边的残骸清掉吧。','小心，还烫着呢。','再拿水来！','活了这么大岁数，头一回见这种事。'],model:f,rig:{hat:f==='Casual.glb'?'cap':null,hatColor:0x3b332b,colors:{Worker_Yellow:c,Worker_Vest:0x5a5146,LightBlue:c}}}; };
 npc(W(0x7a6a52),-1.8,-11,0,[[-1.8,-11],[-1.8,6],[-7.5,6],[-7.5,-1.2],[-1.8,-1.2]],3.4); npc(W(0x8a5a3a),4,16,0,[[4.2,17],[8,10],[4.5,3],[8,10]],1.5);
 npc(W(0x5f6a4e),-3,-30,0,[[-3.5,-30],[-4,-12],[-8.5,-24]],5.2); npc(W(0x6a5a68),7,6,0,[[7.5,7],[6.5,-5],[9,-17],[6.5,-5]],1.6);
-npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,pants:0x3a3a3a,bark:['巴黎来电报了！','让一让，有急事！'],model:'Casual.glb',rig:{hat:'cap',hatColor:0x2a2a2a,h:1.6}},3,-25,0,[[3.5,-26],[4,-9],[4.4,19],[4,-9]],4.6);    // 跑来跑去的传令员
+npc({coat:0x9a4a3a,hatType:'cap',hat:0x2a2a2a,pants:0x3a3a3a,bark:['巴黎来消息了！','让一让，有急事！'],model:'Casual.glb',rig:{hat:'cap',hatColor:0x2a2a2a,h:1.6}},3,-25,0,[[3.5,-26],[4,-9],[4.4,19],[4,-9]],4.6);    // 跑来跑去的传令员
 
 /* ================= 상호작용 대상 ================= */
 const OBJS=[
  {id:'witness', t:'受伤的乘客', who:'受伤的乘客', verb:'交谈', pos:[7.2,-13.6], show:()=>true, done:()=>flags.witness,
-  act(){ say([['调查员','您昨天坐了那趟列车吧?',420],['受伤的乘客','我在前面第三节车厢。前头的机车突然往前一栽。根本没撞上什么。',300],
-    ['受伤的乘客','那是两台机车牵引的节庆列车，大约日落前两小时出发的。编号嘛……我记不起来了。',300],
-    ['受伤的乘客','听说站长把断轴放进了仓库，仓库钥匙放进了站务室的保险柜，站务室也锁上了。',300],
+  act(){ say([['调查员','您昨天坐了那趟列车吧？',420],['受伤的乘客','我在前面第三节车厢。前头的机车突然往前一栽。根本没撞上什么。',300],
+    ['受伤的乘客','那是两台机车牵引的节日列车，大约日落前两小时出发的。编号嘛……我记不起来了。',300],
+    ['受伤的乘客','听说站长把断轴放进了仓库，仓库钥匙放进了站务室的保险箱，站务室也锁上了。',300],
     ['受伤的乘客','那仓库连窗户都没有，里头肯定漆黑一片。点火的东西大概在司机的工具箱里。司机们总把工具箱的号码设成发车时刻。',300]],
     ()=>{ flags.witness=true; hud(); sub('两台机车，日落前两小时。把时刻表和日落时间对一对。','调查员'); }); }},
  {id:'board', t:'运行时刻表', who:'出发点告示板', verb:'阅读', pos:[4.2,-34.8], show:()=>true, done:()=>flags.board&&flags.office, act(){ timetable(); }},
  {id:'alm', t:'日历', who:'站务室墙上的日历', verb:'阅读', pos:[17.2,-45.2], show:()=>true, done:()=>flags.alm&&flags.office, act(){ almanac(); }},
  {id:'odoor', t:'站务室门', who:'站务室门', verb:'解锁', pos:[17.2,-43.4], show:()=>!flags.office, done:()=>flags.office,
-  act(){ digitLock('站务室门','三位数字锁。门缝里夹着站长的便条。 "密码设为肇事列车的编号。"',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('门开了。书桌、保险箱、墙上的纸张。','调查员'); }); }},
+  act(){ digitLock('站务室门','三位数字锁。门上夹着站长的便条：“密码设为肇事列车的车次。”',3,'527',()=>{ flags.office=true; openOffice(); hud(); sub('门开了。书桌、保险箱、墙上的纸张。','调查员'); }); }},
  {id:'olamp', t:'壁灯', who:'站务室壁灯', verb:'取下', pos:[19.3,-42.1], show:()=>flags.office, done:()=>flags.gotLamp,
   act(){ flags.gotLamp=true; officeLamp.visible=false; give('lamp'); }},
  {id:'desk', t:'运行账簿', who:'站长办公桌', verb:'阅读', pos:[22.2,-42.6], show:()=>flags.office, done:()=>flags.readLedger&&flags.safe, act(){ ledgerDoc(); }},
  {id:'conv', get t(){ return ENG()?'站长便条':'换算表'; }, who:'站务室墙壁', verb:'阅读', pos:[19.8,-45.1], show:()=>flags.office, done:()=>flags.safe, act(){ convTable(); }},
  {id:'safe', t:'保险箱', who:'站长保险箱', verb:'解锁', pos:[22.6,-45.0], show:()=>flags.office, done:()=>flags.safe,
-  act(){ if(flags.safe) return say([['调查员','保险柜空了。',420]]);
-    digitLock('站长保险箱','转盘上贴着一张便条。 "密码:事故列车领头机车的车轮至今转过的圈数。以万为单位,三位数。"',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
+  act(){ if(flags.safe) return say([['调查员','保险箱空了。',420]]);
+    digitLock('站长保险箱','转盘上贴着一张便条：“密码：肇事列车领头机车的车轮至今转过的圈数。以万为单位，三位数。”',3,'637',()=>{ flags.safe=true; hud(); setTimeout(()=>give(['key','ledger']),500); }); }},
  {id:'toolbox', t:'工具箱', who:'机车工具箱', verb:'解锁', pos:[3.4,6.9], show:()=>true, done:()=>flags.gotMatch,
   act(){ if(flags.gotMatch) return say([['调查员','已经空了。',420]]);
-    digitLock('机车工具箱','上着一把四位数密码锁。司机们说密码设的是发车时间。',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
+    digitLock('机车工具箱','上着一把四位数密码锁。听说司机们会把密码设成发车时间。',4,'1730',()=>{ openToolbox(); setTimeout(()=>{ flags.gotMatch=true; give('matches'); },700); }); }},
  {id:'shed', t:'证物仓库', who:'证物仓库门', verb:'打开', pos:[-1.9,-6], show:()=>true, done:()=>flags.shed,
   act(){ if(flags.shed) return; if(!has('key')) return say([['调查员','锁得紧紧的。听说钥匙在站务室的保险箱里。',420]]);
     take('key'); flags.shed=true; openShed(); hud(); sub(flags.lampLit?'门开了。灯光下可见车轴碎块和模型。':'门开了。里面漆黑一片，什么都看不见。','调查员'); }},
  {id:'engineer', t:'铁路技师', who:'铁路技师', verb:'交谈', pos:[-6.2,23.4], show:()=>true, done:()=>flags.eng,
-  act(){ say([['调查员','您认为车轴为什么会断？',420],['铁路技师','显而易见。铁经长期振动 \'结晶化\'了，所以像玻璃一样碎了。断面一侧不是闪闪发亮吗？',250],['调查员','（奇怪。铁本来就是由细小晶体组成的晶体。振动不可能把铁变成晶体。闪亮一定另有原因。）',420],
+  act(){ say([['调查员','您认为车轴为什么会断？',420],['铁路技师','显而易见。铁经长期振动“结晶化”了，所以像玻璃一样碎了。断面一侧不是闪闪发亮吗？',250],['调查员','（奇怪。铁本来就是由细小晶粒组成的晶体。振动不可能把铁变成晶体。闪亮一定另有原因。）',420],
     ['铁路技师','想亲眼看的话得有放大镜。可我的放大镜昨晚掉在烧毁的车厢旁边了。找到了就拿去用吧。',250]], ()=>{ flags.eng=true; hud(); }); }},
  {id:'debris', t:'残骸堆', who:'烧毁车厢旁的残骸堆', verb:'翻找', pos:[-3.3,2.2], show:()=>true, done:()=>has('lens')||flags.origin,
   act(){ if(has('lens')||flags.origin) return say([['调查员','没有更多发现了。',420]]);
@@ -1044,16 +1044,16 @@ const OBJS=[
   act(){ if(!flags.lampLit) return say([['调查员','黑得伸手不见五指。必须点亮灯火。',420]]);
     if(!flags.matched) return matchGame(()=>{ if(has('lens')) startInspect(); else say([['调查员','断口被煤烟和锈蚀弄得模糊不清。需要放大镜才能看清纹理。',420]]); });
     if(!has('lens')&&!flags.origin) return say([['调查员','被烟灰和锈覆盖，纹理模糊。得用放大镜凑近看看。',420]]); startInspect(); }},
- {id:'crank', t:'旋转弯曲模型', who:'仓库里的模型', verb:'转动手柄', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
+ {id:'crank', t:'旋转弯曲模型', who:'仓库里的模型', verb:'转动摇柄', pos:[-7.2,-5.4], show:()=>flags.shed, done:()=>flags.crank,
   act(){ if(!flags.lampLit) return say([['调查员','太暗了，看不清有什么。',420]]); crankGame(); }},
- {id:'lab', t:'转角试验记录', who:'试验所助手', verb:'查看记录', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
+ {id:'lab', t:'拐角试验记录', who:'试验所助手', verb:'查看记录', pos:[-9.4,-18.5], show:()=>true, done:()=>has('design'), act(){ designGame(); }},
  {id:'growth', t:'裂纹扩展记录', who:'试验所帐篷里的记录', verb:'阅读', pos:[-8.4,-20.4], show:()=>true, done:()=>has('growth'), act(){ growthGame(); }},
  {id:'clerk', t:'铁路公司文书', who:'铁路公司文书', verb:'交谈', pos:[9.4,-22.9], show:()=>true, done:()=>flags.clerk,
-  act(){ say([['铁路公司文书','文件柜里有工程师们的意见书。试验所的一个零件也滚进去了。那是图案锁，我也打不开。',330],['铁路公司文书','据说只有知道断裂顺序的人才能打开。亲自看过车轴的人应该知道吧。',330]], ()=>{ flags.clerk=true; hud(); }); }},
- {id:'chest', t:'文件柜', who:'书记员帐篷的文件柜', verb:'解锁', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
+  act(){ say([['铁路公司文书','文件箱里有技师们的意见书。试验所的一个零件也滚进去了。那是照片锁，我也打不开。',330],['铁路公司文书','据说只有知道断裂顺序的人才能打开。亲自看过车轴的人应该知道吧。',330]], ()=>{ flags.clerk=true; hud(); }); }},
+ {id:'chest', t:'文件箱', who:'文书帐篷里的文件箱', verb:'解锁', pos:[9.7,-20.4], show:()=>true, done:()=>flags.chest,
   act(){ if(flags.chest) return say([['调查员','文件已经取出来了。',420]]); seqLock(()=>{ flags.chest=true; chestOpenT=0; chestLid.userData.lock.visible=false; setTimeout(()=>give(['memo','gear']),600); }); }},
  {id:'final', t:'调查听证会', who:'调查委员会听证会场', verb:'召开听证会', pos:[9.6,-30.0], show:()=>true, done:()=>finished,
-  act(){ if(finished) return verdict(); if(!flags.origin) return say([['调查委员','连证据都没有就想报告?先去看看车轴的断口。',230]]);
+  act(){ if(finished) return verdict(); if(!flags.origin) return say([['调查委员','连证据都没有就想报告？先去看看车轴的断口。',230]]);
     startHearing(); }}
 ];
 const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
@@ -1098,23 +1098,23 @@ $('skip').onclick = endCine;
 
 /* ================= 파단면 관찰 (확대경): 영역 짚기 ================= */
 const PICK=[['A',[-.121,-.044]],['B',[-.045,-.005]],['C',[.1,.05]],['D',[-.02,-.1]]];
-const IQ=[['裂纹是从哪里开始的?','找出条纹像同心圆一样汇聚的地方。',[0],'裂纹源'],
- ['最后一下子断开的地方在哪?','是没有磨损痕迹、粗糙发亮的区域。',[2],'瞬断区'],
- ['每当运行与停止切换时,裂纹前端留下的波浪状条纹(贝壳纹)是?','光滑面上可见层层弯曲线条的地方。',[1,3],'贝壳纹']];
+const IQ=[['裂纹是从哪里开始的？','找出条纹像同心圆一样汇聚的地方。',[0],'裂纹源'],
+ ['最后一下子断开的地方在哪？','是没有磨损痕迹、粗糙发亮的区域。',[2],'瞬断区'],
+ ['每当运行与停止切换时，裂纹前端留下的波浪状条纹（贝壳纹）在哪？','光滑面上可以看到层层弧线的地方。',[1,3],'贝壳纹']];
 const inspPts=PICK.map(p=>new T.Vector3(p[1][0],p[1][1],.003));
 const inspLight=new T.PointLight(0xfff0d8,1.1,3,2); inspLight.visible=false; scene.add(inspLight);
 let insp=null;
-const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','显示 '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
+const mks=PICK.map(p=>{ const b=document.createElement('button'); b.type='button'; b.className='mk pick'; b.textContent=p[0]; b.hidden=true; b.setAttribute('aria-label','标记 '+p[0]); b.onclick=()=>inspClick(PICK.indexOf(p)); document.body.appendChild(b); return b; });
 function inspSet(){ mks.forEach((m,k)=>{ m.dataset.on=insp?'1':''; const lab=insp&&insp.ans[k]; m.textContent=PICK[k][0]+(lab?' · '+lab:''); m.classList.toggle('seen',!!lab); }); }
-function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+' 答错扣15秒。移动鼠标可改变视角。'; }
+function inspAsk(){ const q=IQ[insp.q]; $('ititle').textContent=(insp.q+1)+'/3 · '+q[0]; $('itxt').textContent=q[1]+'答错扣15秒。移动鼠标可改变视角。'; }
 function inspClick(k){ if(!insp||insp.q>=IQ.length) return; const q=IQ[insp.q];
   if(q[2].includes(k)){ insp.ans[k]=q[3]; blip(620+insp.q*120,.16); insp.q++; inspSet();
     if(insp.q<IQ.length) inspAsk(); else inspFinish(); }
-  else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`${PICK[k][0]}不对。${q[1]} （减少15秒）`; } }
+  else { miss++; timeLeft=Math.max(0,timeLeft-15); hud(); blip(160,.35,'sawtooth',.12); $('itxt').textContent=`不是${PICK[k][0]}。${q[1]}（扣15秒）`; } }
 function inspFinish(){ $('ititle').textContent='三个区域都指出来了'; $('itxt').textContent='条纹从裂纹源扩展开来，只有对侧1/5粗糙地断开。'; $('idone').textContent='绘制草图';
   insp.doneAll=true; }
 function engQ(){ openModal(`<div class="eb">工科生提问</div><h2>瞬断区大小说明了什么</h2><p>瞬断区（粗糙面）约占截面的1/5。由此可以知道什么？</p><div class="evid" id="eq"><button type="button" class="ev" data-a="0"><b>大的力短时间作用</b><small>剩余截面还很大时就已经撑不住了</small></button><button type="button" class="ev" data-a="1"><b>小的力长期反复作用</b><small>一直撑到裂纹吃掉大部分截面</small></button><button type="button" class="ev" data-a="2"><b>无法判断</b><small>大小与力无关</small></button></div><p id="lockmsg" class="src" role="status"></p>`,'paper');
-  $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'再想想。剩余截面小，说明力小到这么小的截面也能撑住。（减15秒）'); }; }
+  $('eq').onclick=e=>{ const b=e.target.closest('.ev'); if(!b) return; if(b.dataset.a==='1'){ closeModal(); give('sketch'); } else penalty(15,'再想想。剩余截面小，说明力小到这么小的截面也能撑住。（扣15秒）'); }; }
 function startInspect(){ if(!fracFace) return; insp={q:flags.origin?3:0,ans:{},mx:0,my:0}; if(flags.origin) IQ.forEach((q,i)=>insp.ans[q[2][0]]=q[3]);
   paused=true; keys={}; player.g.visible=false;
   ['top','btns','keys','stick','tbtn','prompt'].forEach(i=>$(i).hidden=true); $('insp').hidden=false; $('vig').hidden=false; inspLight.visible=true;
