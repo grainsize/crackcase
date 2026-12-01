@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>재료 탐정 1화 베르사유의 차축</title>
 <meta name="description" content="1842년 베르사유 열차 사고. 부러진 차축의 단면에서 피로 균열의 흔적을 찾아내세요.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="재료 탐정 · 성효경TV">
@@ -269,7 +270,26 @@ body.cine #sub{bottom:calc(11vh + 16px)}
 #mmapBig{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,8,10,.72)}
 #mmapBig canvas{max-width:94vw;max-height:84vh;border-radius:14px;box-shadow:0 0 0 2px rgba(226,178,87,.8),0 10px 40px rgba(0,0,0,.6);background:#141a1f}
 #mmapBig .cap{position:absolute;bottom:4vh;left:0;right:0;text-align:center;color:#e8dcc0;font:600 14px/1.4 var(--body,sans-serif)}
-@media (max-width:760px),(pointer:coarse){#mmap{width:104px;height:104px}}
+@media (max-width:760px),(pointer:coarse){#mmap{width:96px;height:96px;right:10px}}
+#mmapBig .cap{padding:0 16px} @media (max-width:760px){#mmapBig .cap{font-size:12px;bottom:2vh}}
+</style>
+<style>
+html,body{overscroll-behavior:none}
+#gl,canvas,#stick,#tbtn,#btns,#mmap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+#top,#stick{transform:translateX(env(safe-area-inset-left,0px))}
+#btns,#mmap{transform:translateX(calc(-1 * env(safe-area-inset-right,0px)))}
+#tbtn{transform:translate(calc(-1 * env(safe-area-inset-right,0px)),calc(-1 * env(safe-area-inset-bottom,0px)))}
+#stick{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media (max-height:520px){
+ #title .card{max-width:880px;padding:12px 18px}
+ #title h1{font-size:1.7rem}
+ #title .sub{font-size:.82rem;margin:4px 0 6px;line-height:1.4}
+ #title .card>p:not(.sub){font-size:.82rem;line-height:1.4;margin:0}
+ .diff{margin:8px 0 4px} .diff button{padding:6px 10px;min-width:120px} .diff button small{display:none}
+ #title .row{margin-top:8px}
+ #bResume{margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -1423,9 +1443,9 @@ hud(); tick();
     if(clipR){ g.save(); g.strokeStyle='rgba(226,178,87,.35)'; g.setLineDash([2,3]); g.beginPath(); g.arc(ox,oy,clipR*.5,0,7); g.stroke(); g.restore(); }
   }
   function openBig(){ if(big) return closeBig(); big=document.createElement('div'); big.id='mmapBig';
-    const W=Math.min(innerWidth*.94,900), H=Math.min(innerHeight*.84,700), c2=document.createElement('canvas'), dpr=Math.min(2,devicePixelRatio||1);
+    const W=Math.min(innerWidth*.94,900), H=Math.min(innerHeight*.8,700), c2=document.createElement('canvas'), dpr=Math.min(2,devicePixelRatio||1);
     c2.width=W*dpr; c2.height=H*dpr; c2.style.width=W+'px'; c2.style.height=H+'px'; big.appendChild(c2);
-    const cap=document.createElement('div'); cap.className='cap'; cap.textContent='금색 점: 아직 조사할 곳 · 파란 화살표: 나 · 닫기: M 또는 아무 곳이나 누르기'; big.appendChild(cap);
+    const cap=document.createElement('div'); cap.className='cap'; cap.textContent=matchMedia('(pointer:coarse)').matches?'금색 점: 아직 조사할 곳 · 파란 화살표: 나 · 아무 곳이나 누르면 닫힘':'금색 점: 아직 조사할 곳 · 파란 화살표: 나 · 닫기: M 또는 아무 곳이나 누르기'; big.appendChild(cap);
     big.onclick=closeBig; document.body.appendChild(big); big._c=c2; big._dpr=dpr; big._W=W; big._H=H; }
   function closeBig(){ if(big){ big.remove(); big=null; } try{ $('gl').focus(); }catch(e){} }
   window.toggleMap=openBig;
@@ -1434,7 +1454,8 @@ hud(); tick();
   function frame(now){ requestAnimationFrame(frame);
     const on=typeof started!=='undefined'&&started&&!cine&&!insp&&$('top')&&!$('top').hidden; cv.hidden=!on; if(!on){ if(big) closeBig(); return; }
     if(now-lastT<90) return; lastT=now;
-    const br=$('btns')&&!$('btns').hidden?$('btns').getBoundingClientRect():null; const sz=cv.clientWidth; if(br&&br.width) { cv.style.top=(br.bottom+10)+'px'; }
+    const br=$('btns')&&!$('btns').hidden?$('btns').getBoundingClientRect():null, tr=$('top')?$('top').getBoundingClientRect():null; const sz=cv.clientWidth;
+    let top=br&&br.width?br.bottom+10:100; if(tr&&tr.width&&tr.right>innerWidth-sz-20&&tr.bottom+8>top) top=tr.bottom+8; cv.style.top=top+'px';
     const dpr=Math.min(2,devicePixelRatio||1); if(cv.width!==sz*dpr){ cv.width=sz*dpr; cv.height=sz*dpr; }
     ctx.setTransform(dpr,0,0,dpr,0,0); draw(ctx,sz,sz,player.pos.x,player.pos.z,sz/56,sz/2-1,false);
     if(big){ const b=bounds(), c=big._c, g=c.getContext('2d'); g.setTransform(big._dpr,0,0,big._dpr,0,0);
