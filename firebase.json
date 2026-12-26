@@ -28,7 +28,7 @@
         ]
       },
       {
-        "source": "**/*.@(json|js|woff2|jpg)",
+        "source": "**/*.@(json|js|woff2|jpg|webp|glb|bin|hdr)",
         "headers": [
           {
             "key": "Cache-Control",

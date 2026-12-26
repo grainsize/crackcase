@@ -335,7 +335,10 @@ button,a{touch-action:manipulation}
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/real_pre.js"></script>
 <script src="js/GLTFLoader.js"></script>
+<script src="js/RGBELoader.js"></script>
+<script src="js/SkeletonUtils.js"></script>
 <script src="js/CopyShader.js"></script>
 <script src="js/LuminosityHighPassShader.js"></script>
 <script src="js/ACESFilmicToneMappingShader.js"></script>
@@ -967,7 +970,7 @@ function person(o){ const g=new T.Group(), body=new T.Group(); g.add(body);
   if(o.lantern){ const l=new T.Group(); cyl(.07,.07,.16,M(0xffd27a,{emissive:0xffa030,emissiveIntensity:2}),0,-.82,0,l,8); cyl(.085,.085,.03,mIron,0,-.72,0,l,8); L.armR.add(l); }
   g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } });
   return Object.assign(L,{g,body,head,ph:rnd()*6,ph0:rnd()*6,spd:0,air:0,amp:0,runB:0,airB:0}); }
-function animate(c,dt,t){ if(c.rig) return animRig(c,dt,t); const run=Math.min(1,c.spd/6.5); c.ph += dt*(3.5+c.spd*1.55)*(c.spd>.1?1:0);
+function animate(c,dt,t){ if(c.mix) return animReal(c,dt,t); if(c.rig) return animRig(c,dt,t); const run=Math.min(1,c.spd/6.5); c.ph += dt*(3.5+c.spd*1.55)*(c.spd>.1?1:0);
   const A = c.spd>.1 ? .45+run*.55 : 0, s=Math.sin(c.ph)*A, k=1-Math.pow(.001,dt);
   if(c.air>0){ c.legL.rotation.x += (.9-c.legL.rotation.x)*k; c.legR.rotation.x += (-.5-c.legR.rotation.x)*k; c.armR.rotation.x += (-2.2-c.armR.rotation.x)*k; if(!c.sling) c.armL.rotation.x += (-2.2-c.armL.rotation.x)*k; }
   else { c.legL.rotation.x=s; c.legR.rotation.x=-s; c.armR.rotation.x=s*.9; if(!c.sling) c.armL.rotation.x=-s*.9; }
@@ -992,7 +995,7 @@ function hatMesh(type,color){ const g=new T.Group(), mh=M(color);
   else if(type==='bonnet'){ const b=mesh(new T.SphereGeometry(.17,14,10,0,7,0,1.9),mh,0,-.12,-.03,g); b.scale.set(1.05,1,1.15); }
   else { const c=mesh(new T.SphereGeometry(.15,12,8,0,7,0,1.45),mh,0,-.1,0,g); box(.2,.02,.14,mh,0,-.08,.15,g); }
   g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); return g; }
-function upgrade(c, file, o={}){ loadGLB(file).then(gl=>{ const root=gl.scene, rigG=new T.Group(); rigG.add(root);
+function upgrade(c, file, o={}){ if(window.REAL){ if(window.upgradeReal) upgradeReal(c,file,o); else REAL_Q.push([c,file,o]); return; } loadGLB(file).then(gl=>{ const root=gl.scene, rigG=new T.Group(); rigG.add(root);
   root.traverse(m=>{ if(!m.isMesh) return; m.castShadow=true; m.frustumCulled=false; m.material=m.material.clone(); m.material.roughness=.8; m.material.metalness=0;
     const n=m.material.name, tag=(m.name+' '+(m.parent?m.parent.name:'')); let col=o.colors&&o.colors[n];
     if(o.parts) for(const k in o.parts) if(tag.includes(k)&&o.parts[k][n]!==undefined) col=o.parts[k][n];
@@ -1023,12 +1026,12 @@ function animRig(c,dt,t){ const R=c.rig, moving=c.spd>.1, run=Math.min(1,c.spd/6
   R.root.position.y = R.y0 + Math.abs(co)*.05*Math.min(1,A*2.5)*(.4+rb);
   if(c.hat){ c.g.updateMatrixWorld(true); R.headEnd.getWorldPosition(va); c.g.worldToLocal(va); va.y+=R.hatUp; va.z+=Math.min(1,A*2.5)*(.04+rb*.2)*R.hatUp; c.hat.position.copy(va); c.hat.rotation.x=Math.min(1,A*2.5)*(.04+rb*.2); } }
 function place(file,x,z,h,ry,r){ loadGLB(file).then(gl=>{ const o=gl.scene; o.updateMatrixWorld(true); const b=new T.Box3().setFromObject(o), s=h/(b.max.y-b.min.y); o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-b.min.y*s,z); o.rotation.y=ry||0;
-  o.traverse(m=>{ if(m.isMesh){ m.castShadow=m.receiveShadow=true; } }); scene.add(o); }).catch(()=>{}); if(r) col(x,z,r); }
-Promise.all([1,2,3,4,5].map(i=>loadGLB('CommonTree_'+i+'.glb'))).then(gs=>{ scene.remove(fallbackTrees); let sd=5; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  o.traverse(m=>{ if(m.isMesh){ m.castShadow=m.receiveShadow=true; } }); scene.add(o); if(window.RealGfx) RealGfx.prop(o); }).catch(()=>{}); if(r) col(x,z,r); }
+(window.REAL?Promise.reject():Promise.all([1,2,3,4,5].map(i=>loadGLB('CommonTree_'+i+'.glb')))).then(gs=>{ scene.remove(fallbackTrees); let sd=5; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const hs=gs.map(g=>{ g.scene.updateMatrixWorld(true); const b=new T.Box3().setFromObject(g.scene); return b.max.y-b.min.y; });
   for(let i=0;i<80;i++){ const j=i%5, o=gs[j].scene.clone(true), side=r()<.5?-1:1, x=side*(15+r()*26), z=-84+r()*168, s=(6+r()*5)/hs[j]; if(offNear(x,z,5)) continue; o.scale.multiplyScalar(s); o.position.set(x,gh(x,z)-.1,z); o.rotation.y=r()*6.28;
     o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=false; } }); scene.add(o); } }).catch(()=>{});
-{ let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<34;i++){ const side=r()<.5?-1:1, x=side*(10.5+r()*9), z=-70+r()*130; if(!offNear(x,z,2)) place(i%3?'Bush_1.glb':(i%2?'Rock_1.glb':'Rock_2.glb'),x,z,i%3?.9+r()*.9:.4+r()*.7,r()*6.28); } }
+{ let sd=21; const r=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<34;i++){ const side=r()<.5?-1:1, x=side*(10.5+r()*9), z=-70+r()*130; if(!window.REAL&&!offNear(x,z,2)) place(i%3?'Bush_1.glb':(i%2?'Rock_1.glb':'Rock_2.glb'),x,z,i%3?.9+r()*.9:.4+r()*.7,r()*6.28); } }
 place('Cart.glb',7.2,-26.5,1.5,.7,1.4); place('Barrel.glb',9.6,-18.6,.95,0,.5); place('Barrel.glb',10.3,-19.3,.95,1,.5); place('Crate.glb',9.2,-34.2,.8,.3,.6); place('Crate.glb',9.9,-35,.8,1.1,.6); place('Crate.glb',9.5,-34.6,.75,.6); place('Bags.glb',-7.6,-14.2,.7,2,.7); place('Crate.glb',-6.6,-22.4,.8,.2,.6); place('Barrel.glb',8.8,24.6,.95,0,.5); place('Bags.glb',-8.2,23.2,.7,.5,.7);
 
 const player = person({coat:0x2b3f66,pants:0x8d8676,hatType:'top',hat:0x15161a,sash:0xc9973a});
@@ -1402,7 +1405,7 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`뒤지는 중<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
   else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · 눌러서 조사</span>`; } else pr.hidden=true;
-  if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
+  if(window.realTick) realTick(dt,t); if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
 initPost();
 try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const pm=new T.PMREMGenerator(renderer), sc=new T.Scene(), eg=new T.SphereGeometry(50,24,12), ec=[], ep=eg.attributes.position, k=new T.Color();
@@ -1411,6 +1414,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
+<script src="js/real.js"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);
