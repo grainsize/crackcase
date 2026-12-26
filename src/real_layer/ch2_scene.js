@@ -18,18 +18,18 @@ new T.RGBELoader().setDataType(T.HalfFloatType).load(TX + 'env_winter.hdr', t =>
 for (const m of envMats) { m.envMap = null; m.needsUpdate = true; }
 R.helm = 0x5d5234;
 
-const SNOW = { amt: .62, macro: .45 }, LSN = { amt: .42, macro: .5 };
+const SNOW = { amt: .05, macro: .45 }, LSN = { amt: .03, macro: .5 };
 setM(mWood, 'walnut', { c: 0x9d8a72, s: 1.1, n: 1.3 }); setM(mIron, 'rock', { c: 0x4a4a4a, s: .9, n: .4, m: .4, r: .75, e: .8 }); tintLum(mIron, 1.9, .6); setM(mTyre, 'metal', { c: 0x9aa0a6, s: .5, n: .6, m: .95, r: .75, e: 1 }); setM(mFresh, 'metal', { c: 0xc4cacf, s: .4, n: .6, m: .95, r: .7, e: 1.1 });
 Object.assign(mBrass, { metalness: 1, roughness: .34, envMapIntensity: 1.1 }); mBrass.color.set(0xb98a3c).convertSRGBToLinear(); Object.assign(mCopper, { metalness: 1, roughness: .32 }); mCopper.color.set(0xc8744a).convertSRGBToLinear();
 setM(mCanvas, 'linen', { s: .8, n: 1.2 }); mCanvas.color.set(0xa9a48c); tintLum(mCanvas, .75, .8); setM(mCover, 'linen', { s: 1.1, n: 1.6 }); mCover.color.set(0x3e4a36); tintLum(mCover, .9, .8); setM(mRope, 'linen', { c: 0x6d5a40, s: .3, n: 2 }); setM(mChar, 'bark', { c: 0x3a3330, s: 1, e: .5 });
 setM(mRust, 'rust', { c: 0xffffff, s: 1.6, n: 1 }); setM(mConcB, 'conc', { c: 0xffffff, s: 1.4, n: 1 }); setM(mFrost, 'snow', { c: 0xffffff, s: 1.2, n: 1.2 });
-paint(mCrane, .44, { s: 2 }); paint(mHouse, .17, { s: 2.4 }); mHouse.color.multiplyScalar(.52); mCrane.color.multiplyScalar(.55);
+paint(mCrane, .16, { s: 2 }); paint(mHouse, .03, { s: 2.4 }); mHouse.color.multiplyScalar(.52); mCrane.color.multiplyScalar(.55);
 Object.assign(mGlass, { roughness: .06, metalness: 0, envMapIntensity: 1.4 }); mGlass.color.setRGB(.006, .009, .013);
 mLamp.emissive.setRGB(1, .66, .30); mLamp.emissiveIntensity = 7; mLit.emissive.setRGB(1, .50, .18); mLit.emissiveIntensity = 1.5; mLit.color.setRGB(.25, .18, .1);
 /* 외판: 용접 이음과 흘러내린 녹 */
-for (const m of [mHull, mBulw]) { m.color.set(m === mHull ? 0xffffff : 0xe4e8ea); setM(m, 'hull', { s: 0, n: 1.25, r: 1, m: .12, e: .85 }); m.side = T.DoubleSide; }
+for (const m of [mHull, mBulw]) { m.color.set(m === mHull ? 0xffffff : 0xe4e8ea); setM(m, 'hull', { s: 0, n: 1.25, r: 1, m: .12, e: .85 }); m.side = T.DoubleSide; m.color.set(m === mHull ? 0x9aa3a8 : 0xa4adb2); tintLum(m, 1.25, .5); }
 setM(mDeckM, 'deck', { c: 0xffffff, s: 0, n: 1.2, r: 1, m: .2, e: .9 });
-weather(mDeckM, { amt: .46, macro: .7 }); weather(mHull, { amt: .1, macro: .55 }); weather(mBulw, { amt: .55, macro: .5 });
+weather(mDeckM, { amt: .04, macro: .7 }); weather(mHull, { amt: .02, macro: .35 }); weather(mBulw, { amt: .03, macro: .3 });
 for (const m of [mCrane, mHouse, mCover, mIron, mCanvas]) weather(m, m === mCover ? { amt: .75, macro: .4 } : SNOW); weather(mWood, LSN); weather(mRust, LSN); weather(mConcB, LSN);
 const PT = .28, byCol = { 0x5b5f63: ['brick', { c: 0xa89a92, s: .95, n: 1.1, r: 1 }, 0, { amt: .3, macro: .75 }], 0x44484c: ['deck', { c: 0x9aa0a4, s: 5, n: 1 }, 0, { amt: .72, macro: .4 }], 0x3a3c3e: ['brick', { c: 0x8a7c74, s: .95, n: 1 }, 0, LSN],
   0x6b5238: ['plank', { c: 0xa3876a, s: 1.9, n: 1.4 }, 0, LSN], 0x3b3530: ['plank', { c: 0x6a625a, s: 1.9, n: 1.2 }, 0, { amt: .8, macro: .3 }], 0x2a2018: ['walnut', { c: 0x5d4a36, s: 1.3 }], 0x3a2d22: ['bark', { c: 0x7d6c5c, s: 1.1, n: 1.3 }, 0, LSN], 0x5a3a22: ['varnish', { c: 0xffd0a0, s: .7, r: .8 }],

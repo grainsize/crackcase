@@ -300,10 +300,10 @@ button,a{touch-action:manipulation}
 </style>
 </head>
 <body>
-<canvas id="gl" tabindex="0" aria-label="3D 사고 현장: 조선소 부두와 갈라진 화물선"></canvas>
+<canvas id="gl" tabindex="0" aria-label="3D 사고 현장: 조선소 부두와 갈라진 유조선"></canvas>
 
 <div class="hud" id="top" hidden>
-  <div class="eb">사건 02 · 1943년 1월 16일 밤 · 스완섬 의장 안벽</div>
+  <div class="eb">사건 02 · 1943년 1월 17일 아침 · 스완섬 의장 안벽</div>
   <h2>두 동강 난 스케넥터디호</h2>
   <div class="tline"><span id="timer">30:00</span><small>남은 시간 · 실수 <b id="miss">0</b></small></div>
   <div id="goal"></div>
@@ -335,15 +335,15 @@ button,a{touch-action:manipulation}
     <p class="sub">1943년 1월 16일 밤, 미국 오리건주 포틀랜드 스완섬 조선소.</p>
     <p>갑판 조각의 무늬로 균열의 출발점을 찾고, 강판 세 장을 여러 온도에서 충격 시험하고, 성분과 조직을 비교하고, 짐 없이도 배가 갈라진 힘을 계산하세요. 제한 시간은 30분. 마지막 청문회에서는 엉터리 주장마다 분석 결과를 내밀어 뒤집어야 합니다.</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="난이도"><button type="button" data-d="n" role="radio"><b>일반</b><small>그래프와 표에서 읽어 답합니다.</small></button><button type="button" data-d="e" role="radio"><b>공학도</b><small>결정립 번호와 임계 균열 길이를 계산합니다.</small></button></div>
-    <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="index.html">사건 목록</a></div>
+    <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="record.html?n=2">실제 기록</a><a class="btnlink ghost" href="index.html">사건 목록</a></div>
   </div>
 </div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -365,13 +365,13 @@ const $ = id => document.getElementById(id);
 const ENG = () => DIFF==='e';
 const ITEMS = {
   torch:{n:'손전등', d:'시험소 기사의 손전등. 어둠과 서리 속에서도 파단면을 비출 수 있다.'},
-  map:{n:'균열 지도', d:'갑판 조각들의 V자 무늬(셰브런)를 거꾸로 따라가면 62번 늑골, 화물창 입구 모서리에서 만난다. 균열은 갑판을 가로질러 양 옆판을 타고 내려가 바닥판 앞에서 멈췄다.'},
+  map:{n:'균열 지도', d:'갑판 조각들의 V자 무늬(셰브런)를 거꾸로 따라가면 62번 늑골, 갑판 보강판 모서리에서 만난다. 균열은 갑판을 가로질러 양 옆판을 타고 내려가 바닥판 앞에서 멈췄다.'},
   sketch:{n:'파단면 스케치', d:'셰브런 꼭짓점이 모두 시작점 쪽을 가리킨다. 면은 평평하고 결정면이 반짝이며 전단 립이 거의 없다. 휘지 않고 단번에 쪼개진 벽개 파괴다.'},
   charpy:{n:'충격 천이 곡선', d:'20 J(15 ft·lb) 기준 천이온도: 갑판 D-62 약 41 ℃, 옆판 S-58 약 17 ℃, 바닥판 K-60 약 −12 ℃. 그날 밤 −3 ℃에서 갑판과 옆판은 유리처럼 깨지는 쪽, 바닥판만 질긴 쪽이었다.', recon:true},
   cert:{n:'강재 성적서와 조직', d:'Mn/C 비가 낮고 페라이트 결정립이 굵을수록 천이온도가 높다. D-62는 Mn/C 2.0·ASTM 5번, S-58은 3.0·7번, K-60은 4.8·8번. 같은 규격 강재라도 판마다 달랐다.', recon:true},
-  kcalc:{n:'균열 끝 계산', d:'짐도 파도도 없었지만 선체 바탕 응력, 용접 잔류응력, 찬 갑판과 따뜻한 물의 온도 차, 각진 모서리가 겹쳐 결함 주변이 항복강도 가까이 당겨졌다. −3 ℃에서 임계 균열 길이는 약 5 mm, 화물창 모서리의 용접 결함은 10 mm였다.', recon:true},
+  kcalc:{n:'균열 끝 계산', d:'짐도 파도도 없었지만 선체 바탕 응력, 용접 잔류응력, 찬 갑판과 따뜻한 물의 온도 차, 각진 모서리가 겹쳐 결함 주변이 항복강도 가까이 당겨졌다. −3 ℃에서 임계 균열 길이는 약 5 mm, 보강판 모서리의 용접 결함은 10 mm였다.', recon:true},
   record:{n:'리벳선·겨울 기록', d:'같은 강재로 지은 리벳 이음 선박에서는 선체를 가로지르는 균열이 거의 없었다. 용접 선박의 큰 균열은 대부분 기온과 수온이 낮은 겨울에 일어났다.', recon:true},
-  design:{n:'대책 검토서', d:'화물창 모서리를 둥글게, 갑판과 옆판에 균열을 멈출 리벳 띠(크랙 어레스터), 강재는 낮은 온도에서 충격 시험으로 골라 쓴다.'}
+  design:{n:'대책 검토서', d:'보강판 모서리를 둥글게, 갑판과 옆판에 균열을 멈출 리벳 띠(크랙 어레스터), 강재는 낮은 온도에서 충격 시험으로 골라 쓴다.'}
 };
 const TOOLS=['torch'];
 const COMBOS={};
@@ -402,7 +402,7 @@ const STAGES = [
  ['weather', ()=>flags.weather, '항만 관리인에게 그날 밤 기온 기록을 받아 두세요.',
    ['시작한 곳 바로 뒤, 나무 관리소 앞에 있습니다.','기온과 물 온도는 뒤에서 충격 시험과 계산에 쓰입니다.']],
  ['map', ()=>has('map'), '갑판에 흩어진 균열 조각의 V자 무늬로 균열이 시작한 늑골을 찾으세요.',
-   ['갑판으로 올라가 갈라진 틈 앞 조각 더미를 조사하세요. V자(셰브런)의 꼭짓점은 균열이 온 쪽, 곧 시작점을 가리킵니다.','화살표를 모두 거꾸로 이으면 62번 늑골, 3번 화물창 입구 모서리에서 만납니다.']],
+   ['갑판으로 올라가 갈라진 틈 앞 조각 더미를 조사하세요. V자(셰브런)의 꼭짓점은 균열이 온 쪽, 곧 시작점을 가리킵니다.','화살표를 모두 거꾸로 이으면 62번 늑골, 갑판 보강판의 각진 모서리에서 만납니다.']],
  ['torch', ()=>has('torch')||flags.origin, '시험소 공구함에서 손전등을 꺼내세요. 번호는 균열이 시작한 늑골 번호입니다.',
    ['시험소는 벽돌 공장 앞의 눈 덮인 천막입니다.','균열 지도에서 찾은 늑골 번호 62.']],
  ['origin', ()=>flags.origin, '균열 시작부에서 잘라 온 시편을 손전등으로 비춰 보세요.',
@@ -413,7 +413,7 @@ const STAGES = [
    [()=>ENG()?'붉은 시험선(0.5 mm)과 만나는 결정립계 수를 세어 평균 절편 길이를 구하고, G = −6.64 log₁₀(ℓ/mm) − 3.29로 결정립 번호를 구하세요.':'결정립이 굵을수록, Mn/C 비가 낮을수록 천이온도가 높습니다.','D-62: Mn/C 2.0, 결정립 굵음(ASTM 5) → 가장 취약. K-60: Mn/C 4.8, 가장 고움(ASTM 8) → 가장 질김.']],
  ['chest', ()=>flags.chest, '갑판의 증거 서류함을 여세요. 가장 먼저 깨질 강판부터 차례로 누르면 열립니다.',
    ['충격 천이 곡선이나 성적서를 떠올리세요. 천이온도가 높은 판일수록 먼저 깨집니다.','갑판 D-62 → 옆판 S-58 → 바닥판 K-60.']],
- ['kcalc', ()=>has('kcalc'), '화물창 모서리의 용접 결함에서, 짐도 파도도 없는데 균열이 달린 이유를 계산하세요.',
+ ['kcalc', ()=>has('kcalc'), '보강판 모서리의 용접 결함에서, 짐도 파도도 없는데 균열이 달린 이유를 계산하세요.',
    [()=>ENG()?'임계 균열 길이 a_c = (1/π)(K_c / (Yσ))². Y=1.12, σ≈250 MPa, −3 ℃의 K_c≈35 MPa√m.':'그래프에서 −3 ℃의 임계 균열 길이를 읽고, 10 mm 용접 결함과 비교하세요.','a_c ≈ 5 mm < 10 mm. 추운 밤에는 이 결함만으로 균열이 달리기에 충분했습니다.']],
  ['design', ()=>has('design'), '늙은 리벳공의 균열 정지 모형으로 용접 선체와 리벳 선체를 비교하고 대책을 고르세요.',
    ['리벳 이음은 판과 판 사이에서 균열을 끊습니다. 용접 선체는 한 장짜리라 멈출 곳이 없습니다.','둥근 모서리, 크랙 어레스터 띠, 저온 충격 시험으로 고른 강재. 이 셋입니다.']],
@@ -505,7 +505,7 @@ function chevronMap(){
   let p=`<svg viewBox="0 0 600 200" class="chart" style="width:100%;max-width:600px" aria-label="갑판 도면"><rect x="30" y="40" width="${cw*12}" height="138" fill="#e9e1cb" stroke="${ink}"/>`;
   FRAMES.forEach((f,i)=>{ p+=`<text x="${X(i)+cw/2}" y="32" font-size="10" text-anchor="middle">${f}</text>`; if(i) p+=`<path d="M${X(i)} 40v138" stroke="${ink}" opacity=".2"/>`; });
   for(let j=1;j<3;j++) p+=`<path d="M30 ${Y(j)}h${cw*12}" stroke="${ink}" opacity=".2"/>`;
-  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">3번 화물창 입구</text>`;
+  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">보강판</text>`;
   CHEV.forEach(([i,j,r])=>{ const cx=X(i)+cw/2, cy=Y(j)+23; p+=`<g transform="translate(${cx} ${cy}) rotate(${r})" stroke="#8a2418" stroke-width="2" fill="none"><path d="M-10 -8 L-2 0 L-10 8M-2 -8 L6 0 L-2 8"/></g>`; });
   p+=`<g id="cells">`; FRAMES.forEach((f,i)=>{ for(let j=0;j<3;j++) p+=`<rect data-f="${f}" data-j="${j}" x="${X(i)}" y="${Y(j)}" width="${cw}" height="46" fill="transparent" style="cursor:pointer"/>`; }); p+=`</g></svg>`;
   openModal(`<div class="eb">갑판 위 · 균열 조각</div><h2>셰브런으로 시작점 찾기</h2><p>갈라진 갑판 조각마다 V자 무늬가 있다. 벽개 균열이 달릴 때 생기는 이 무늬의 꼭짓점은 균열이 <b>온 쪽</b>을 가리킨다. 조각들이 놓였던 자리를 도면에 옮겼다. 균열이 시작한 칸을 누르세요.</p>${p}<p id="lockmsg" class="src" role="status">틀리면 15초가 줄어듭니다. 숫자는 늑골 번호입니다.</p><div class="row"><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
@@ -575,12 +575,12 @@ function kcalcGame(){
   if(has('kcalc')) return say([['조사관','계산은 이미 마쳤다.',420]]);
   if(!has('torch')) return say([['조사관','모서리 용접부가 어둡고 서리로 덮여 결함이 안 보인다. 불빛이 필요하다.',420]]);
   if(!flags.weather) return say([['조사관','그날 밤 온도를 모르면 계산할 수 없다. 항만 관리인에게 기록부터 받자.',420]]);
-  const opts=[['선체 자체 무게와 부력 차이로 생긴 바탕 굽힘 응력 (약 68 MPa)',1],['용접이 식으며 남긴 잔류응력 (항복강도 가까이)',1],['찬 갑판과 4 ℃ 물에 잠긴 선체의 온도 차가 만든 열응력',1],['각진 화물창 모서리의 응력집중',1],['파도에 의한 굽힘',0],['화물 무게',0]];
+  const opts=[['선체 자체 무게와 부력 차이로 생긴 바탕 굽힘 응력 (약 68 MPa)',1],['용접이 식으며 남긴 잔류응력 (항복강도 가까이)',1],['찬 갑판과 4 ℃ 물에 잠긴 선체의 온도 차가 만든 열응력',1],['각진 보강판 모서리의 응력집중',1],['파도에 의한 굽힘',0],['화물 무게',0]];
   const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
   let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="임계 균열 길이와 온도"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
   ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">용접 결함 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62 강판의 임계 균열 길이(mm) — 온도(℃)</text></svg>`;
-  openModal(`<div class="eb">갑판 · 3번 화물창 모서리</div><h2>짐도 파도도 없는데 왜 달렸나</h2><p>손전등으로 비추자 모서리 용접 끝에 길이 약 <b>10 mm</b>의 균열 같은 결함(용입 불량)이 보인다. 그날 밤 배는 빈 채로 잔잔한 물에 묶여 있었다.</p>
+  openModal(`<div class="eb">갑판 · 보강판 모서리</div><h2>짐도 파도도 없는데 왜 달렸나</h2><p>손전등으로 비추자 모서리 용접 끝에 길이 약 <b>10 mm</b>의 균열 같은 결함(용입 불량)이 보인다. 그날 밤 배는 빈 채로 잔잔한 물에 묶여 있었다.</p>
    <fieldset><legend>균열 끝을 당긴 것을 모두 고르세요</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <div class="charts">${ENG()?'':ch}</div>
    ${ENG()?`<p class="hand">결함 주변 국부 응력 σ ≈ 250 MPa, 가장자리 균열 Y = 1.12. D-62의 파괴인성 K_c: −3 ℃에서 약 35 MPa√m, 천이온도를 넘긴 +50 ℃에서 약 95 MPa√m. 임계 균열 길이 a_c = (1/π)(K_c/(Yσ))².</p>`:''}
@@ -598,7 +598,7 @@ function arrestGame(){
   if(has('design')) return say([['늙은 리벳공','검토서는 이미 가져갔잖나.',220]]);
   if(!has('charpy')) return say([['늙은 리벳공','모형을 보여 주기 전에, 강판이 추위에 어떻게 변하는지부터 알아 오게. 시험소 충격 시험기 말이야.',220]]);
   const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'리벳 이음 선체':'용접 선체'}</text></svg>`;
-  const opts=[['화물창 입구 모서리를 둥글게 깎는다',1],['갑판과 옆판에 리벳으로 띠(크랙 어레스터)를 덧대 균열을 끊는다',1],['강재는 낮은 온도에서 충격 시험을 해 천이온도가 낮은 것을 쓴다(Mn/C↑, 결정립 미세화)',1],['인장 강도가 더 높은 강재로 바꾼다',0],['용접 비드를 더 두껍게 쌓는다',0],['겨울에는 배를 띄우지 않는다',0]];
+  const opts=[['갑판 보강판 모서리를 둥글게 깎는다',1],['갑판과 옆판에 리벳으로 띠(크랙 어레스터)를 덧대 균열을 끊는다',1],['강재는 낮은 온도에서 충격 시험을 해 천이온도가 낮은 것을 쓴다(Mn/C↑, 결정립 미세화)',1],['인장 강도가 더 높은 강재로 바꾼다',0],['용접 비드를 더 두껍게 쌓는다',0],['겨울에는 배를 띄우지 않는다',0]];
   openModal(`<div class="eb">늙은 리벳공의 모형</div><h2>균열은 어디서 멈추나</h2><p>"같은 강판이라도 리벳 이음은 판과 판 사이에서 균열이 끊기지. 용접한 배는 한 장짜리라 멈출 곳이 없어." 모형에 균열을 보내 보세요.</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">균열 보내기</button></div>
    <fieldset><legend>대책으로 알맞은 것을 모두 고르세요</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">대책 정하기</button><button class="ghost" data-close type="button">물러나기</button></div>`,'paper wide');
@@ -619,7 +619,7 @@ function verdict(){
     <div class="fb"><b>구조 · 멈출 곳이 없던 선체</b><br>용접 선체는 한 장짜리라 균열이 판 경계에서 끊기지 않습니다. 둥근 모서리, 크랙 어레스터, 저온 충격 시험 규격이 그 뒤의 해답이 되었습니다.</div>
     <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>교과서에서 흔히 '두 동강 난 스케넥터디호'이라고 소개하는 부두 사진의 주인공이 바로 스케넥터디호입니다. 리버티선과 같은 전시 비상 계획으로 같은 방식의 용접 선체로 지은 T2 유조선이라 함께 묶여 소개되곤 합니다. 스케넥터디호는 1943년 1월 16일 밤 포틀랜드 스완섬 부두에서 갑판부터 갈라져, 바닥판 하나로 꺾인 채 가운데가 물 위로 들렸습니다. 그 무렵 기온은 약 −3 ℃, 물은 약 4 ℃였습니다. 전시 비상 계획으로 지은 용접 상선 4,694척 가운데 970척이 균열 사고를 겪었습니다(1946년 조사위원회 최종 보고). 리버티선 존 P. 게인스호는 같은 해 11월 알래스카 앞바다에서 두 동강 나 10명이 숨졌습니다.</p><p>미국 국립표준국(NBS)의 Williams 연구진은 파손 선박에서 떼어 낸 강판을 샤르피 시험해, 균열이 시작한 판은 15 ft·lb 천이온도가 높고, 균열이 멈춘 판은 낮다는 것을 밝혔습니다. 이것이 오늘날 선박용 강재의 저온 충격 시험 규격으로 이어졌습니다.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>늑골 번호, 강판 번호, 성분·조직·시험값, 결함 크기와 계산값, 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
-    <div class="row"><a class="btnlink" href="ch3.html">다음 사건</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
+    <div class="row"><a class="btnlink" href="ch3.html">다음 사건</a><a class="btnlink ghost" href="record.html?n=2">실제 기록</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 2화 청문회 대본 (확장판) */
 const HEAR={
@@ -628,7 +628,7 @@ const HEAR={
   {who:'조선소 감독', p:250, sum:'몇 주 배운 용접공들이 대충 붙인 탓이오!',
    claim:[['조선소 감독','원인은 뻔하오. 몇 주 배운 용접공들이 대충 붙인 이음이 터진 거요.',250]],
    ok:['map','sketch'], no:'그게 용접공 탓이 아니라는 증거가 되오?',
-   win:{map:[['조사관','갑판 조각의 V자 무늬를 거슬러 올라가면 62번 늑골, 화물창 입구의 각진 모서리에서 만납니다. 균열은 그 뒤 용접선을 따라가지 않고 강판 한가운데를 가로질렀습니다.',420],['조사관','용접 결함은 방아쇠였을 뿐, 균열을 끝까지 달리게 한 건 강판 자체였습니다.',420],['조선소 감독','강판 한가운데를…',250]],
+   win:{map:[['조사관','갑판 조각의 V자 무늬를 거슬러 올라가면 62번 늑골, 갑판 보강판의 각진 모서리에서 만납니다. 균열은 그 뒤 용접선을 따라가지 않고 강판 한가운데를 가로질렀습니다.',420],['조사관','용접 결함은 방아쇠였을 뿐, 균열을 끝까지 달리게 한 건 강판 자체였습니다.',420],['조선소 감독','강판 한가운데를…',250]],
         sketch:[['조사관','파단면은 평평하고 반짝이며 전단 립이 거의 없습니다. 이음매가 벌어진 게 아니라 강판이 휘지도 않고 쪼개졌어요.',420],['조선소 감독','쪼개졌다고…',250]]}},
   {who:'선주 대리인', p:200, sum:'그날 짐을 무리하게 싣거나 큰 힘이 걸렸겠지.',
    claim:[['선주 대리인','배가 저절로 부러질 리 없소. 무언가 큰 힘이, 짐이든 너울이든 걸렸을 거요.',200]],
@@ -645,7 +645,7 @@ const HEAR={
   {who:'조선소 감독', p:250, sum:'그럼 용접을 버리고 리벳으로 돌아가면 되지 않소.',
    claim:[['조선소 감독','리벳선은 멀쩡했다면서요. 그럼 용접을 그만두고 리벳으로 돌아가면 끝 아니오?',250]],
    ok:['design','record'], no:'그건 용접을 계속해도 된다는 증거가 못 되오.',
-   win:{design:[['조사관','리벳이 좋았던 건 판 경계에서 균열을 끊었기 때문입니다. 용접 선체에도 리벳 띠, 크랙 어레스터를 덧대면 같은 효과를 얻습니다.',420],['조사관','여기에 화물창 모서리를 둥글게 하고, 강재를 저온 충격 시험으로 고르면 됩니다. 빨리 짓는 용접의 장점은 살리면서요.',420],['조선소 감독','띠를 덧댄다…',250]],
+   win:{design:[['조사관','리벳이 좋았던 건 판 경계에서 균열을 끊었기 때문입니다. 용접 선체에도 리벳 띠, 크랙 어레스터를 덧대면 같은 효과를 얻습니다.',420],['조사관','여기에 보강판 모서리를 둥글게 하고, 강재를 저온 충격 시험으로 고르면 됩니다. 빨리 짓는 용접의 장점은 살리면서요.',420],['조선소 감독','띠를 덧댄다…',250]],
         record:[['조사관','기록을 보면 리벳선도 같은 강재였습니다. 리벳선이 버틴 건 판 사이 이음매가 균열을 끊었기 때문이지, 용접이 원인이라서가 아닙니다. 끊을 곳을 만들어 주면 됩니다.',420],['조선소 감독','끊을 곳이라…',250]]}},
   {who:'조사위원', p:230, sum:'날씨 탓이라면 어쩔 수 없는 일 아니오?',
    claim:[['조사위원','마지막으로 묻겠소. 결국 추운 날씨 탓이라면, 사람이 막을 수 있는 일이 아니지 않소?',230]],
@@ -737,28 +737,28 @@ function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.wi
 function rope(a,b,r,m,p){ const d=new T.Vector3().subVectors(b,a), L=d.length(), o=cyl(r,r,L,m,0,0,0,p||scene,5); o.position.copy(a).addScaledVector(d,.5); o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), d.normalize()); o.castShadow=false; return o; }
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 
-/* ---------- 배의 모양: 두 동강 나 V자로 접힌 리버티선 ---------- */
-const ZB=10, PIVY=-4.6, TA=-.045, TF=.05, ZS=-68, ZF=66, BM=8.7, PIER=2.2;
+/* ---------- 배의 모양: 가운데가 치솟은 T2 유조선(뱃머리는 -z 쪽) ---------- */
+const ZB=10, PIVY=1.5, TA=-.07, TF=.09, ZS=-68, ZF=66, BM=8.7, PIER=2.2;
 const th=z=>z<ZB?TA:TF;
-function hb(z){ if(z>30){ const u=Math.min(1,(z-30)/(ZF-30)); return Math.max(.2,BM*(1-Math.pow(u,1.9))); } if(z<-40){ const u=Math.min(1,(-40-z)/(-40-ZS)); return BM*(1-.5*Math.pow(u,1.6)); } return BM; }
-function bot(z){ if(z>ZF-14) return Math.pow((z-(ZF-14))/14,1.6)*7.5; if(z<ZS+10) return Math.pow((ZS+10-z)/10,1.4)*5.5; return 0; }
-function dk(z){ const u=z/68; return 12+1.3*u*u+(z>0?1.0*u*u*u:0); }
+function hb(z){ if(z<-28){ const u=Math.min(1,(-28-z)/(-28-ZS)); return Math.max(.25,BM*(1-Math.pow(u,2.1))); } if(z>40){ const u=Math.min(1,(z-40)/(ZF-40)); return BM*(1-.5*Math.pow(u,1.7)); } return BM; }
+function bot(z){ if(z<ZS+14) return Math.pow((ZS+14-z)/14,1.6)*7.5; if(z>ZF-10) return Math.pow((z-(ZF-10))/10,1.4)*5.5; return 0; }
+function dk(z){ const u=z/68; return 12+1.0*u*u-(z<0?1.0*u*u*u:0); }
 function deckY(z){ const t=th(z); return PIVY+dk(z)*Math.cos(t)-(z-ZB)*Math.sin(t); }
 const shipZ=z=>z-12*Math.sin(th(z));            /* 세계 z를 배 기준 z로 */
 const worldZ=z=>z+dk(z)*Math.sin(th(z));        /* 배 기준 z를 세계 z로 */
-const HOUSE=[-9,5], HATCH=[[47,55],[31,41],[10.9,19.5],[-26,-17],[-44,-35]], MASTS=[43,25,-30.5];
-const GW0=-40, GW1=-26, GWX0=10.0, GWX1=11.4, GWY=deckY(-24.5);
+const HOUSE=[-9,5], AFT=[38,54], TANKH=[-46,-39,-19.5,16,23,31], MASTS=[-33,26.5];
+const GW0=-44, GW1=-26, GWX0=10.0, GWX1=11.4, GWY=deckY(-24.5);
 /* 걸을 수 있는 높이. null이면 물(또는 갈라진 틈)이다 */
 function groundAt(x,z){
   if(x>=GWX0&&x<=GWX1&&z>=GW0&&z<GW1) return PIER+(z-GW0)/(GW1-GW0)*(GWY-PIER);
   if(z>=GW1&&z<=-23&&x>=8.1&&x<=GWX1) return GWY;
   if(x>=9.6&&z>=-78&&z<=78) return x>=35.5?PIER+12:PIER;
-  if(z>ZB-.54&&z<ZB+.6) return null;
+  if(z>ZB-.95&&z<ZB+1.2) return null;
   const s=shipZ(z); if(s<ZS+3||s>ZF-4||Math.abs(x)>hb(s)-.35) return null;
   let y=deckY(s);
-  if(s<-57) y+=2.2; else if(s>55) y+=2.4;
+  if(s<-55) y+=2.4; else if(s>57) y+=2.2;
   else if(s>HOUSE[0]-.2&&s<HOUSE[1]+.2&&Math.abs(x)<6.5) y+=8;
-  else for(const h of HATCH) if(s>h[0]&&s<h[1]&&Math.abs(x)<4.5){ y+=1.05; break; }
+  else if(s>AFT[0]-.2&&s<AFT[1]+.2&&Math.abs(x)<6.2) y+=5.2;
   return y; }
 function gh(x,z){ const g=groundAt(x,z); return g===null?-.2:g; }
 
@@ -801,7 +801,7 @@ function hullHalf(z0,z1,grp,isAft){
   const capAt=(zc,dir,jag)=>{ const pts=sectionPts(zc), sh=new T.Shape();
     pts.forEach((p,i)=>{ i?sh.lineTo(p[0]*.97,p[1]):sh.moveTo(p[0]*.97,p[1]); }); sh.closePath();
     const cm=mesh(new T.ShapeGeometry(sh),jag?mDarkIn:mBulw,0,0,(zc-ZB)-dir*(jag?2.2:0),grp); if(dir<0) cm.rotation.y=Math.PI; cm.castShadow=false; return pts; };
-  if(isAft) capAt(z0,-1,false);
+  if(isAft) capAt(z0,-1,false); else capAt(z1,1,false);
   const pts=capAt(isAft?z1:z0, isAft?1:-1, true), dir=isAft?1:-1, zc=(isAft?z1:z0)-ZB;
   /* 찢어진 강판: 선체 껍질 두께(약 2.5 cm)만큼의 단면이 지그재그로 이어진다 */
   { let cx=0, cy=0; pts.forEach(p=>{ cx+=p[0]; cy+=p[1]; }); cx/=pts.length; cy/=pts.length;
@@ -826,36 +826,44 @@ hullHalf(ZS,ZB,HA,true); hullHalf(ZB,ZF,HF,false);
 /* 갑판 위 구조물 */
 const L3=(x,h,z)=>[x,dk(z)+h,z-ZB];
 function onDeck(o,x,h,z){ const p=L3(x,h,z); o.position.set(p[0],p[1],p[2]); grpOf(z).add(o); return o; }
-{ const zc=(HOUSE[0]+HOUSE[1])/2, len=HOUSE[1]-HOUSE[0], g=new T.Group(); onDeck(g,0,0,zc);
-  box(12.8,2.7,len,mHouse,0,1.35,0,g); box(11.6,2.6,len-3,mHouse,0,4.0,-.6,g); box(10,2.5,4.4,mHouse,0,6.55,len/2-3.2,g);
-  box(15.6,.16,1.8,mHouse,0,5.35,len/2-2.2,g); box(10.2,.25,4.6,M(0x4a4f52),0,7.9,len/2-3.2,g);
-  for(let i=0;i<7;i++) box(1.0,.85,.06,i%3===1?mLit:mGlass,-3.6+i*1.2,6.9,len/2-.98,g);
-  const im=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mGlass,80), im2=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mLit,40), d=new T.Object3D(); let a=0,b=0;
-  for(const s of[-1,1]) for(let i=0;i<8;i++) for(const [x,y] of[[6.42,1.6],[5.82,4.3]]){ d.position.set(s*x,y,-len/2+1+i*1.6); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); if(rnd()<.3&&b<40) im2.setMatrixAt(b++,d.matrix); else im.setMatrixAt(a++,d.matrix); }
-  im.count=a; im2.count=b; g.add(im,im2);
-  const fz=-4-zc; cyl(1.35,1.45,6.6,M(0x8a8f92,{roughness:.6}),0,5.3+3.3,fz,g,24); cyl(1.37,1.37,1.3,M(0x15171a),0,5.3+6.0,fz,g,24); mesh(new T.TorusGeometry(1.37,.06,6,24),mIron,0,5.3+6.65,fz,g).rotation.x=Math.PI/2;
-  for(const s of[-1,1]) for(const z of[-3.8,1.6]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.9,4.5,z,g); bt.scale.set(.85,.55,3.3);
-    for(const dz of[-2.4,2.4]){ rope(V(s*6.1,5.3,z+dz),V(s*6.8,7.0,z+dz),.07,mIron,g); rope(V(s*6.8,7.0,z+dz),V(s*7.0,5.2,z+dz),.05,mIron,g); } } }
-/* 화물창 */
-HATCH.forEach(([a,b],i)=>{ const zc=(a+b)/2, len=b-a, g=new T.Group(); onDeck(g,0,0,zc);
-  box(8.8,.9,len,mIron,0,.45,0,g); box(8.6,.16,len-.2,mCover,0,.97,0,g);
-  for(let k=0;k<5;k++) box(8.7,.06,.12,mIron,0,1.07,-len/2+.6+k*(len-1.2)/4,g);
-  for(let k=0;k<6;k++){ const f=box(rr(.5,1.4),.02,rr(.3,.9),M(0xc9d2d6,{roughness:.6}),rr(-3.8,3.8),1.07,rr(-len/2+.5,len/2-.5),g); f.castShadow=false; } });
+{ /* 앞이 둥근 흰 선교루: 갈라진 자리 바로 앞에 있다 */
+  const zc=(HOUSE[0]+HOUSE[1])/2, len=HOUSE[1]-HOUSE[0], g=new T.Group(); onDeck(g,0,0,zc);
+  const tier=(w,h,L,y,z,m)=>{ const sh=new T.Shape(), r=w*.36; sh.moveTo(-w/2,-L/2); sh.lineTo(w/2,-L/2); sh.lineTo(w/2,L/2-r); sh.bezierCurveTo(w/2,L/2-r*.3,w*.27,L/2,0,L/2); sh.bezierCurveTo(-w*.27,L/2,-w/2,L/2-r*.3,-w/2,L/2-r); sh.closePath(); const q=new T.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:14}); q.rotateX(-Math.PI/2); return mesh(q,m,0,y,z,g); };
+  tier(12.8,2.7,len,0,0,mHouse); tier(13.2,.14,len+.3,2.7,0,mHouse); tier(11.8,2.5,len-1.6,2.84,.2,mHouse); tier(12.6,.14,len-.8,5.34,.1,mHouse); tier(10.6,2.4,len-4.4,5.48,.1,mHouse); tier(11.6,.14,len-3.4,7.88,0,mHouse); tier(8.2,1.0,len-7,8.02,.2,mHouse);
+  box(17.0,.14,2.2,mHouse,0,5.36,-2.6,g); for(const s of[-1,1]) box(.08,1.0,2.2,mHouse,s*8.46,5.9,-2.6,g);
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mGlass,80), im2=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mLit,40), wi=new T.InstancedMesh(new T.BoxGeometry(.72,.8,.1),mGlass,40), d=new T.Object3D(); let a=0,b=0,c=0;
+  for(const s of[-1,1]) for(let i=0;i<6;i++) for(const [x,y] of[[6.4,1.6],[5.9,4.2]]){ d.position.set(s*x,y,-1.6+i*1.5); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); if(rnd()<.3&&b<40) im2.setMatrixAt(b++,d.matrix); else im.setMatrixAt(a++,d.matrix); }
+  const F=(w,L,z0,y,n,put)=>{ const r=w*.36, P=k=>{ const t=Math.abs(k), i=1-t, B=(p0,p1,p2,p3)=>t*t*t*p0+3*t*t*i*p1+3*t*i*i*p2+i*i*i*p3; return [Math.sign(k)*B(w/2,w/2,w*.27,0), z0-B(L/2-r,L/2-r*.3,L/2,L/2)]; }; for(let k=0;k<n;k++){ const u=-.96+1.92*k/(n-1), p=P(u), q=P(u+.01); d.position.set(p[0],y,p[1]); d.rotation.set(0,-Math.atan2(q[1]-p[1],q[0]-p[0]),0); d.updateMatrix(); put(d.matrix); } };
+  F(10.6,len-4.4,.1,6.9,13,m=>wi.setMatrixAt(c++,m)); F(11.8,len-1.6,.2,4.3,9,m=>wi.setMatrixAt(c++,m)); for(const s of[-1,1]) for(let i=0;i<3;i++){ d.position.set(s*5.3,6.9,-.6+i*1.3); d.rotation.set(0,Math.PI/2,0); d.updateMatrix(); wi.setMatrixAt(c++,d.matrix); }
+  im.count=a; im2.count=b; wi.count=c; g.add(im,im2,wi); cyl(.09,.13,6,M(0x8b9093),0,12,1.4,g,10); box(3,.1,.1,mIron,0,13.4,1.4,g);
+  for(const s of[-1,1]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.9,4.5,3.6,g); bt.scale.set(.85,.55,2.9); for(const dz of[-2.2,2.2]){ rope(V(s*6.1,5.3,3.6+dz),V(s*6.8,7.0,3.6+dz),.07,mIron,g); rope(V(s*6.8,7.0,3.6+dz),V(s*7.0,5.2,3.6+dz),.05,mIron,g); } } }
+{ /* 선미루와 굴뚝: 기관실은 배 뒤쪽에 있다 */
+  const zc=(AFT[0]+AFT[1])/2, len=AFT[1]-AFT[0], g=new T.Group(); onDeck(g,0,0,zc); box(12.4,2.6,len,mHouse,0,1.3,0,g); box(12.9,.14,len+.5,mHouse,0,2.67,0,g); box(10.4,2.4,len-3.6,mHouse,0,3.94,.4,g); box(11.2,.14,len-2.6,mHouse,0,5.2,.4,g);
+  const fn=cyl(1.35,1.65,5.6,M(0x8a8f92,{roughness:.6}),0,7.9,1.2,g,26); fn.scale.z=1.35; fn.rotation.x=.06; const ft=cyl(1.33,1.38,1.1,M(0x15171a),0,10.6,1.38,g,26); ft.scale.z=1.35; ft.rotation.x=.06;
+  for(const s of[-1,1]) for(const z of[-4.6,4.4]){ cyl(.22,.22,2.2,mHouse,s*3.4,6.3,z,g,12); const c=mesh(new T.SphereGeometry(.42,14,10,0,6.283,0,1.7),mHouse,s*3.4,7.5,z-.12,g); c.rotation.x=-1.2; }
+  for(const s of[-1,1]) for(const z of[-3.2,3.6]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.3,3.7,z,g); bt.scale.set(.8,.52,2.7); for(const dz of[-2,2]) rope(V(s*5.6,2.8,z+dz),V(s*6.4,5.8,z+dz),.07,mIron,g); }
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.18,.18,.08,12),mGlass,60), d=new T.Object3D(); let a=0; for(const s of[-1,1]) for(let i=0;i<9;i++) for(const [x,y] of[[6.2,1.5],[5.2,4.0]]){ if(y>3&&(i===0||i===8)) continue; d.position.set(s*x,y,-len/2+1.4+i*1.65); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); im.setMatrixAt(a++,d.matrix); } im.count=a; g.add(im); }
+/* 유조선 갑판: 배관, 배관 위 통로, 탱크 뚜껑 */
+{ const CX=1.5, run=(z0,z1,parent)=>{ const n=Math.max(1,Math.round((z1-z0)/4)), H=2.5; for(let k=0;k<n;k++){ const a=z0+(z1-z0)*k/n, b=z0+(z1-z0)*(k+1)/n, ya=dk(a), yb=dk(b); const P=(x,h,z)=>V(CX+x,dk(z)+h,z-ZB);
+      const bd=box(1.3,.08,Math.hypot(b-a,yb-ya),mWood,CX,(ya+yb)/2+H,(a+b)/2-ZB,parent); bd.rotation.x=-Math.atan2(yb-ya,b-a);
+      for(const s of[-.6,.6]){ rope(P(s,0,a),P(s,H+1,a),.045,mIron,parent); rope(P(s,H+1,a),P(s,H+1,b),.025,mIron,parent); rope(P(s,H+.5,a),P(s,H+.5,b),.02,mIron,parent); }
+      for(let q=0;q<4;q++) rope(P(-.48+q*.32,.42,a),P(-.48+q*.32,.42,b),.1,q%2?mRust:M(0x7c8285),parent); box(1.4,.14,.2,mIron,CX,ya+.24,a-ZB,parent); } };
+  run(-54,-9.2,HA); run(5.2,9.4,HA); run(10.8,38,HF);
+  for(const z of TANKH) for(const s of[-1,1]){ const g=new T.Group(); onDeck(g,s*4.4,0,z); cyl(.62,.66,.75,mBulw,0,.37,0,g,20); cyl(.7,.7,.09,mIron,0,.8,0,g,20); mesh(new T.TorusGeometry(.2,.025,6,16),mRust,0,.98,0,g).rotation.x=Math.PI/2; cyl(.03,.03,.2,mIron,0,.9,0,g,8); col(s*4.4,worldZ(z),.85); }
+  for(const z of[-20.6,21]) for(const s of[-1,1]){ const p=L3(CX+s*1.9,.5,z), q=cyl(.12,.12,2.4,mRust,p[0],p[1],p[2],grpOf(z),12); q.rotation.z=Math.PI/2; const w=mesh(new T.TorusGeometry(.26,.03,6,18),mRed,p[0],p[1]+.62,p[2],grpOf(z)); w.rotation.x=Math.PI/2; cyl(.04,.04,.6,mIron,p[0],p[1]+.32,p[2],grpOf(z),8); } }
 /* 돛대, 붐, 윈치 */
 MASTS.forEach(zm=>{ const g=new T.Group(); onDeck(g,0,0,zm);
   cyl(.3,.4,15,M(0x8b9093,{roughness:.6}),0,7.5,0,g,14); cyl(.14,.18,6,M(0x8b9093),0,17.5,0,g,10); box(4.2,.2,.3,mIron,0,13.5,0,g); box(.3,.2,2.2,mIron,0,13.5,0,g);
-  for(const dz of[-1,1]){ rope(V(0,1.4,dz*.4),V(rr(-1.2,1.2),9,dz*10),.16,M(0x7c8285),g); for(const s of[-1,1]){ const w=box(1.1,.8,1.2,M(0x4c5458),s*1.8,.4,dz*2.4,g); cyl(.3,.3,1.2,mIron,s*1.8,.9,dz*2.4,g,12).rotation.z=Math.PI/2; } }
+  for(const dz of[-1,1]){ rope(V(0,1.4,dz*.4),V(-.6,10.5,dz*5.5),.13,M(0x7c8285),g); for(const s of[-1,1]){ const w=box(1.1,.8,1.2,M(0x4c5458),s*1.8,.4,dz*2.4,g); cyl(.3,.3,1.2,mIron,s*1.8,.9,dz*2.4,g,12).rotation.z=Math.PI/2; } }
   for(const s of[-1,1]) for(let k=-1;k<=1;k++) rope(V(0,14,0),V(s*hb(zm)*.95,1.1,k*2.2),.035,mRope,g);
   rope(V(0,20.5,0),V(0,1.1,zm>0?14:-14),.03,mRope,g);
   col(0,worldZ(zm),.7); for(const s of[-1,1]) for(const dz of[-1,1]) col(s*1.8,worldZ(zm+dz*2.4),.75); });
 /* 선수루, 선미루, 포좌, 닻 */
-{ const pz=(-66-57)/2, pw=hb(-61)*2-.4, g=new T.Group(); onDeck(g,0,0,pz); box(pw,2.2,9,mBulw,0,1.1,0,g); box(pw+.1,.12,9.1,mDeckM,0,2.24,0,g);
-  const gt=lathe([[1.7,0],[1.75,1.1],[1.6,1.1],[1.55,.05]],M(0x8d9396),0,2.3,-.5,g,28); cyl(.5,.6,.8,mIron,0,2.7,-.5,g,14); const bar=cyl(.09,.11,3.4,mIron,0,3.0,1.0,g,10); bar.rotation.x=Math.PI/2.3; }
-{ const pz=(55+63)/2, g=new T.Group(); onDeck(g,0,0,pz); const w1=hb(56)*2-.4, w2=hb(62)*2-.2; box(w1,2.4,4,mBulw,0,1.2,-2,g); box(Math.max(1,w2),2.4,4,mBulw,0,1.2,2.2,g); box(w1+.1,.12,4.1,mDeckM,0,2.44,-2,g);
-  lathe([[1.4,0],[1.45,.9],[1.3,.9],[1.25,.05]],M(0x8d9396),0,2.5,-1.6,g,26); const bar=cyl(.07,.09,2.6,mIron,0,2.9,-.4,g,10); bar.rotation.x=Math.PI/2.3;
-  for(const s of[-1,1]){ const an=new T.Group(); box(.25,1.6,.25,mIron,0,0,0,an); box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=.4; box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=-.4; an.position.set(s*(hb(60)+.12),-1.5,60-ZB); an.rotation.y=s*.2; HF.add(an); } }
-/* 균열: 3번 화물창 왼쪽 뒤 모서리에서 갈라진 틈까지 */
-for(let i=0;i<6;i++){ const z=10.9-i*.09, x=-4.4-i*.05+rr(-.04,.04); const c=box(.08,.05,.18,mDarkIn,x,dk(z)+.03,z-ZB,HF); c.rotation.y=rr(-.6,.6); c.castShadow=false; }
+{ const pz=(57+65.6)/2, pw=hb(63)*2-.3, g=new T.Group(); onDeck(g,0,0,pz); box(pw,2.2,8.4,mBulw,0,1.1,0,g); box(pw+.1,.12,8.5,mDeckM,0,2.24,0,g); lathe([[1.7,0],[1.75,1.1],[1.6,1.1],[1.55,.05]],M(0x8d9396),0,2.3,.5,g,28); }
+{ const pz=-59, g=new T.Group(); onDeck(g,0,0,pz); const w1=hb(-57)*2-.4, w2=hb(-62)*2-.2; box(w1,2.4,4,mBulw,0,1.2,2,g); box(Math.max(1,w2),2.4,4,mBulw,0,1.2,-2.2,g); box(w1+.1,.12,4.1,mDeckM,0,2.44,2,g); for(const s of[-1,1]) cyl(.4,.4,.7,mIron,s*1.1,2.8,2,g,14);
+  for(const s of[-1,1]){ const an=new T.Group(); box(.25,1.6,.25,mIron,0,0,0,an); box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=.4; box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=-.4; an.position.set(s*(hb(-58)+.12),9.6,-58-ZB); an.rotation.y=-s*.5; HA.add(an); } }
+/* 균열: 보강판 모서리에서 갈라진 틈까지 */
+for(let i=0;i<9;i++){ const z=8.62+i*.15, x=-5.2+i*.06+rr(-.05,.05); const c=box(.07,.05,.2,mDarkIn,x,dk(z)+.03,z-ZB,HA); c.rotation.y=rr(-.6,.6); c.castShadow=false; } /* 각진 보강판: 결함이 있던 모서리 */ { const z=7.9, g=new T.Group(); onDeck(g,-5.7,0,z); box(1.0,.5,.05,mBulw,0,.25,.66,g); box(.05,.5,1.3,mBulw,.5,.25,0,g); }
 /* 용접 이음 (용접부 검사 단서) */
 { const zw=8.3; box(15.6,.035,.07,M(0xa8adb0,{metalness:.5,roughness:.4}),0,dk(zw)+.02,zw-ZB,HA); box(.07,.035,4.2,M(0xa8adb0,{metalness:.5,roughness:.4}),-5.2,dk(zw)+.02,7.2-ZB,HA);
   for(let i=0;i<9;i++){ const p=box(.09,.04,.09,M(0x3a2e25),-7+i*1.5+rr(-.3,.3),dk(zw)+.03,zw-ZB+rr(-.03,.03),HA); p.castShadow=false; } }
@@ -876,7 +884,7 @@ const waterN=(()=>{ const N=256, c=document.createElement('canvas'); c.width=c.h
 const mWater=new T.MeshStandardMaterial({color:0x101a20,roughness:.22,metalness:0,normalMap:waterN,normalScale:new T.Vector2(.4,.4)}); envMats.push(mWater);
 { const w=new T.Mesh(new T.PlaneGeometry(900,900),mWater); w.rotation.x=-Math.PI/2; w.position.y=0; w.receiveShadow=true; scene.add(w); }
 /* 유빙 */
-const floes=[]; for(let i=0;i<46;i++){ const sh=new T.Shape(), n=7, R=rr(.8,3.2); for(let k=0;k<n;k++){ const a=k/n*6.283, r=R*rr(.6,1.1); k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r); }
+const floes=[]; for(let i=0;i<0;i++){ const sh=new T.Shape(), n=7, R=rr(.8,3.2); for(let k=0;k<n;k++){ const a=k/n*6.283, r=R*rr(.6,1.1); k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r); }
   const g=new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:true,bevelThickness:.08,bevelSize:.12,bevelSegments:1}); g.rotateX(-Math.PI/2);
   const z=rr(-95,95), x=rr(-70,-11), f=mesh(g,M(0xdde8ee,{roughness:.6}),x,.02,z,scene); f.rotation.y=rr(0,6); floes.push(f); }
 /* 강물 위 해무 */
@@ -893,7 +901,7 @@ const concTex=canvasTex(512,512,(x,w,h)=>{ x.fillStyle='#8e8c87'; x.fillRect(0,0
 { const p=box(39,5.4,160,new T.MeshStandardMaterial({map:concTex,roughness:.95}),29.1,PIER-2.7,0,scene); p.castShadow=false;
   const im=new T.InstancedMesh(new T.CylinderGeometry(.22,.24,4.6,8),M(0x3a2d22,{roughness:1}),64), d=new T.Object3D(); for(let i=0;i<64;i++){ d.position.set(9.42,.4,-78+i*2.5); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } im.castShadow=true; scene.add(im);
   box(.3,.4,158,M(0x3a2d22),9.35,1.7,0,scene); for(const x of[13,23]) box(.22,.1,158,mIron,x,PIER+.05,0,scene);
-  for(let z=-72;z<=72;z+=12){ if(z>-42&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
+  for(let z=-72;z<=72;z+=12){ if(z>-47&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
 /* 계류줄 */
 for(const z of[-60,-36,30,48]){ const sz=z, a=V(10.25,PIER+.4,z), dz=z<0?6:-6, b=V(hb(sz)-.2,deckY(sz+dz)+1.1,worldZ(sz+dz)); rope(a,b,.05,mRope); }
 /* 겐트리 크레인 */
@@ -1147,7 +1155,7 @@ const OBJS=[
  {id:'charpy', t:'충격 시험기', who:'시험소의 진자 충격 시험기', verb:'시험하기', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
  {id:'tensile', t:'인장 시험기', who:'시험소의 인장 시험기', verb:'시험하기', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
  {id:'cert', t:'성적서·조직 사진', who:'시험소 책상', verb:'비교하기', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
- {id:'kcalc', t:'화물창 모서리', who:'3번 화물창 모서리 용접부', verb:'결함 재기', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'kcalc', t:'보강판 모서리', who:'보강판 모서리 용접부', verb:'결함 재기', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
  {id:'rivet', t:'늙은 리벳공', who:'은퇴한 리벳공', verb:'모형 보기', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
  {id:'boss', t:'조선소 감독', who:'조선소 감독', verb:'이야기하기', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
   act(){ say([['조선소 감독','뻔하지 않소. 몇 주 배운 용접공들이 대충 붙인 탓이오. 다 갈아 치워야 하오.',250],['조사관','균열이 어디서 시작했는지는 확인하셨습니까?',420],
@@ -1187,10 +1195,10 @@ $('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.
 
 /* ================= 도입 연출 ================= */
 const SHOTS=[
- {d:6, p0:[-72,24,-48], p1:[-50,17,-14], l0:[0,4,6], l1:[2,5,10], s:'1943년 1월, 미국 서부의 한 조선소. 새벽 기온은 영하였다.'},
- {d:6, p0:[-30,2.6,-6], p1:[-22,4,3], l0:[0,5,10], l1:[0,6,10], s:'의장 공사 중이던 새 화물선이 잔잔한 물 위에서 거의 두 동강 났다.'},
- {d:6, p0:[-1,11.8,-1], p1:[-2.6,9.6,6.4], l0:[-4.4,7.3,10.9], l1:[-4.4,7.4,10.9], s:'당직 선원은 대포 소리 같은 굉음을 들었다고 했다. 예고는 없었다.'},
- {d:5.5, p0:[16,4.4,-51], p1:[15,4.6,-49], l0:[14,3.4,-44], l1:[12,4,-34], s:'제한 시간은 30분. 강판이 왜 유리처럼 깨졌는지 밝혀라.'}];
+ {d:6, p0:[-78,16,-62], p1:[-52,8,-40], l0:[0,6,2], l1:[1,6,12], s:'1943년 1월, 미국 서부의 한 조선소. 새벽 기온은 영하였다.'},
+ {d:6, p0:[-40,2.2,-14], p1:[-25,3.4,2], l0:[0,6,10], l1:[0,7,10], s:'의장 공사 중이던 새 유조선이 잔잔한 물 위에서 거의 두 동강 났다.'},
+ {d:6, p0:[-8.2,17.4,1], p1:[-7.6,15.6,4.6], l0:[-4.6,13,9.4], l1:[-4.6,13.2,9.6], s:'당직 선원은 대포 소리 같은 굉음을 들었다고 했다. 예고는 없었다.'},
+ {d:5.5, p0:[16,4.4,-54], p1:[15,4.6,-51], l0:[14,3.4,-44], l1:[12,4,-34], s:'제한 시간은 30분. 강판이 왜 유리처럼 깨졌는지 밝혀라.'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
 function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
@@ -1478,7 +1486,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=02da044d"></script>
+<script src="js/real2.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);

@@ -330,15 +330,15 @@ button,a{touch-action:manipulation}
     <p class="sub">1842年5月8日、パリへ戻る列車の先頭機関車の車軸が折れました。翌日の明け方、あなたは政府調査委員会の調査官として現場に到着しました。</p>
     <p>乗客の証言と運行表から事故列車を突き止め、施錠された駅務室と金庫を開け、真っ暗な証拠倉庫で折れた車軸を自分の手で合わせてみましょう。制限時間は30分。最後の聴聞会では、でたらめな主張ごとに集めた証拠を突きつけて覆さなければなりません。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="難易度"><button type="button" data-d="n" role="radio"><b>一般</b><small>換算表と係数が与えられます。初めての方へ。</small></button><button type="button" data-d="e" role="radio"><b>工学徒</b><small>自分で計算しグラフを読みます。質問が多めです。</small></button></div>
-    <div class="row"><button id="bStart" type="button">現場に入る</button><a class="btnlink ghost" href="index.ja.html">事件一覧</a></div>
+    <div class="row"><button id="bStart" type="button">現場に入る</button><a class="btnlink ghost" href="record.html?n=1">実際の記録</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a></div>
   </div>
 </div>
 <div id="dark"></div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -608,7 +608,7 @@ function verdict(){
     <div class="fb"><b>対策 · 形と管理</b><br>角を大きな曲線に削れば、角の応力は疲労限度より下がります。より硬い鉄だけでは足りません。走行距離を記録して決まった時期に交換すれば、き裂が危険な大きさになる前に防げます。</div>
     <h3 style="margin-top:16px">実際はどうなったか</h3><p>当時は金属疲労という概念がありませんでした。多くの技術者は、振動が鉄を「結晶化」させると信じていました。しかし鉄をはじめとする金属は、もともと小さな結晶粒の集まった結晶質です。折れた面が光ったのは、最後に一気に切れた所で結晶面が現れたからです。1843年、ウィリアム・ランキンは、き裂がジャーナル首部の鋭い角から始まり中心へ少しずつ進むと説明し、肩を大きな曲線にするよう提案しました。</p><p>1850年代末から1870年までにアウグスト・ヴェーラーが発表した車軸試験の結果から、今日のS-N曲線（ヴェーラー曲線）と「疲労限度」の概念が生まれ、応力集中係数Ktのグラフは20世紀に整理されました。ゲーム内のグラフは、その考えを1842年の現場に持ち込んで分かりやすく描いたものです。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>列車番号、運行表、帳簿の数字、試験記録の値、錠と台詞はゲームのために作ったものです。資料：<a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
-    <div class="row"><a class="btnlink" href="ch2.ja.html">次の事件</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a><button id="again" type="button" class="ghost">最初からやり直す</button></div>`,'paper');
+    <div class="row"><a class="btnlink" href="ch2.ja.html">次の事件</a><a class="btnlink ghost" href="record.html?n=1">実際の記録</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a><button id="again" type="button" class="ghost">最初からやり直す</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
 const HEAR={
@@ -1434,7 +1434,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('環境反射を省略',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=02da044d"></script>
+<script src="js/real.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地図 (M)'; cv.setAttribute('aria-label','大きな地図を開く'); document.body.appendChild(cv);

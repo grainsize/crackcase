@@ -331,15 +331,15 @@ button,a{touch-action:manipulation}
     <p class="sub">On May 8, 1842, the axle of the lead locomotive on a train returning to Paris snapped. At dawn the next day, you arrived on site as an investigator for the government commission.</p>
     <p>Identify the wrecked train from passenger testimony and the timetable, open the locked station office and safe, and fit the broken axle together yourself in the pitch-dark evidence shed. Time limit: 30 minutes. At the final hearing, overturn every false claim with the evidence you’ve gathered.</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="Difficulty"><button type="button" data-d="n" role="radio"><b>Standard</b><small>Conversion tables and coefficients provided. For newcomers.</small></button><button type="button" data-d="e" role="radio"><b>Engineer</b><small>You calculate and read graphs yourself. More questions.</small></button></div>
-    <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="index.en.html">Case list</a></div>
+    <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="record.html?n=1">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a></div>
   </div>
 </div>
 <div id="dark"></div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -609,7 +609,7 @@ function verdict(){
     <div class="fb"><b>Remedy · Shape and maintenance</b><br>Cut the corner to a large curve and the corner stress drops below the endurance limit. Harder iron alone is not enough. Log the distance run and replace axles on schedule, and cracks are caught before they grow dangerous.</div>
     <h3 style="margin-top:16px">What actually happened</h3><p>There was no concept of metal fatigue then. Many engineers believed vibration made iron “crystallize.” But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>The axle tests August Wöhler published from the late 1850s to 1870 gave rise to today’s S-N curve (Wöhler curve) and the concept of the “endurance limit (fatigue limit),” while stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Train numbers, timetable, ledger figures, test record values, locks and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
-    <div class="row"><a class="btnlink" href="ch2.en.html">Next case</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
+    <div class="row"><a class="btnlink" href="ch2.en.html">Next case</a><a class="btnlink ghost" href="record.html?n=1">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
 const HEAR={
@@ -1435,7 +1435,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=02da044d"></script>
+<script src="js/real.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='Map (M)'; cv.setAttribute('aria-label','Open large map'); document.body.appendChild(cv);

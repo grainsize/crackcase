@@ -56,18 +56,18 @@ new T.RGBELoader().setDataType(T.HalfFloatType).load(TX + 'env_winter.hdr', t =>
 for (const m of envMats) { m.envMap = null; m.needsUpdate = true; }
 R.helm = 0x5d5234;
 
-const SNOW = { amt: .62, macro: .45 }, LSN = { amt: .42, macro: .5 };
+const SNOW = { amt: .05, macro: .45 }, LSN = { amt: .03, macro: .5 };
 setM(mWood, 'walnut', { c: 0x9d8a72, s: 1.1, n: 1.3 }); setM(mIron, 'rock', { c: 0x4a4a4a, s: .9, n: .4, m: .4, r: .75, e: .8 }); tintLum(mIron, 1.9, .6); setM(mTyre, 'metal', { c: 0x9aa0a6, s: .5, n: .6, m: .95, r: .75, e: 1 }); setM(mFresh, 'metal', { c: 0xc4cacf, s: .4, n: .6, m: .95, r: .7, e: 1.1 });
 Object.assign(mBrass, { metalness: 1, roughness: .34, envMapIntensity: 1.1 }); mBrass.color.set(0xb98a3c).convertSRGBToLinear(); Object.assign(mCopper, { metalness: 1, roughness: .32 }); mCopper.color.set(0xc8744a).convertSRGBToLinear();
 setM(mCanvas, 'linen', { s: .8, n: 1.2 }); mCanvas.color.set(0xa9a48c); tintLum(mCanvas, .75, .8); setM(mCover, 'linen', { s: 1.1, n: 1.6 }); mCover.color.set(0x3e4a36); tintLum(mCover, .9, .8); setM(mRope, 'linen', { c: 0x6d5a40, s: .3, n: 2 }); setM(mChar, 'bark', { c: 0x3a3330, s: 1, e: .5 });
 setM(mRust, 'rust', { c: 0xffffff, s: 1.6, n: 1 }); setM(mConcB, 'conc', { c: 0xffffff, s: 1.4, n: 1 }); setM(mFrost, 'snow', { c: 0xffffff, s: 1.2, n: 1.2 });
-paint(mCrane, .44, { s: 2 }); paint(mHouse, .17, { s: 2.4 }); mHouse.color.multiplyScalar(.52); mCrane.color.multiplyScalar(.55);
+paint(mCrane, .16, { s: 2 }); paint(mHouse, .03, { s: 2.4 }); mHouse.color.multiplyScalar(.52); mCrane.color.multiplyScalar(.55);
 Object.assign(mGlass, { roughness: .06, metalness: 0, envMapIntensity: 1.4 }); mGlass.color.setRGB(.006, .009, .013);
 mLamp.emissive.setRGB(1, .66, .30); mLamp.emissiveIntensity = 7; mLit.emissive.setRGB(1, .50, .18); mLit.emissiveIntensity = 1.5; mLit.color.setRGB(.25, .18, .1);
 /* 외판: 용접 이음과 흘러내린 녹 */
-for (const m of [mHull, mBulw]) { m.color.set(m === mHull ? 0xffffff : 0xe4e8ea); setM(m, 'hull', { s: 0, n: 1.25, r: 1, m: .12, e: .85 }); m.side = T.DoubleSide; }
+for (const m of [mHull, mBulw]) { m.color.set(m === mHull ? 0xffffff : 0xe4e8ea); setM(m, 'hull', { s: 0, n: 1.25, r: 1, m: .12, e: .85 }); m.side = T.DoubleSide; m.color.set(m === mHull ? 0x9aa3a8 : 0xa4adb2); tintLum(m, 1.25, .5); }
 setM(mDeckM, 'deck', { c: 0xffffff, s: 0, n: 1.2, r: 1, m: .2, e: .9 });
-weather(mDeckM, { amt: .46, macro: .7 }); weather(mHull, { amt: .1, macro: .55 }); weather(mBulw, { amt: .55, macro: .5 });
+weather(mDeckM, { amt: .04, macro: .7 }); weather(mHull, { amt: .02, macro: .35 }); weather(mBulw, { amt: .03, macro: .3 });
 for (const m of [mCrane, mHouse, mCover, mIron, mCanvas]) weather(m, m === mCover ? { amt: .75, macro: .4 } : SNOW); weather(mWood, LSN); weather(mRust, LSN); weather(mConcB, LSN);
 const PT = .28, byCol = { 0x5b5f63: ['brick', { c: 0xa89a92, s: .95, n: 1.1, r: 1 }, 0, { amt: .3, macro: .75 }], 0x44484c: ['deck', { c: 0x9aa0a4, s: 5, n: 1 }, 0, { amt: .72, macro: .4 }], 0x3a3c3e: ['brick', { c: 0x8a7c74, s: .95, n: 1 }, 0, LSN],
   0x6b5238: ['plank', { c: 0xa3876a, s: 1.9, n: 1.4 }, 0, LSN], 0x3b3530: ['plank', { c: 0x6a625a, s: 1.9, n: 1.2 }, 0, { amt: .8, macro: .3 }], 0x2a2018: ['walnut', { c: 0x5d4a36, s: 1.3 }], 0x3a2d22: ['bark', { c: 0x7d6c5c, s: 1.1, n: 1.3 }, 0, LSN], 0x5a3a22: ['varnish', { c: 0xffd0a0, s: .7, r: .8 }],
@@ -124,7 +124,7 @@ let pier = null; scene.traverse(o => { if (o.isMesh && o.material.map === concTe
       vec2 j=abs(fract(wq/vec2(6.,5.))-.5)*vec2(6.,5.); float jt=smoothstep(.035,.012,min(3.-j.x,2.5-j.y)); c*=1.-.28*jt*smoothstep(.25,.6,texture2D(wN,wq*.11).g);
       float n1=texture2D(wN,wq*.018).r, n2=texture2D(wN,wq*.06+.2).g, n3=texture2D(wN,wq*.5).b, n4=texture2D(wN,wq*.21+.6).g;
       float lane=min(min(abs(wq.x-20.5),abs(wq.x-16.)*.8),abs(wq.x-26.)); float edge=smoothstep(2.2,5.,lane)*.16+smoothstep(12.3,10.,wq.x)*.14+smoothstep(32.,35.5,wq.x)*.3;
-      float h=n1*.42+n2*.28+n3*.10+n4*.20+edge*1.3; sS=smoothstep(.60,.67,h); float sl=smoothstep(.46,.60,h)*(1.-sS); sW=smoothstep(.46,.26,n1*.55+n2*.45+edge)*(1.-sS);
+      float h=n1*.42+n2*.28+n3*.10+n4*.20+edge*1.3; sS=smoothstep(.88,.98,h)*.7; float sl=smoothstep(.74,.92,h)*(1.-sS); sW=smoothstep(.46,.26,n1*.55+n2*.45+edge)*(1.-sS);
       c=mix(c,vec3(.33,.36,.40)*(.7+.6*n3),sl*.55); c*=1.-.45*sW; vec3 sc=vec3(.74,.80,.90)*(.80+.42*n3); c=mix(c,sc,sS); diffuseColor.rgb*=c;`)
      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.88,.16,sW*smoothstep(.75,.35,n2+n3*.2)),.85,sS);')
      .replace('#include <normal_fragment_maps>', `vec3 na=texture2D(normalMap,wq*.31).xyz*2.-1.; na.xy*=1.4*(1.-sW*.8); vec3 ns=texture2D(wM,wq*.55).xyz*2.-1.+(texture2D(dN,wq*.8).xyz*2.-1.)*.8; vec3 mN=mix(na,ns,sS); float e=.02; vec2 gs=vec2(dFdx(sS),dFdy(sS)); normal=perturbNormal2Arb(-vViewPosition,normal,mN,faceDirection); normal=normalize(normal+vec3(-gs*.35,0.));`); });
@@ -132,10 +132,10 @@ let pier = null; scene.traverse(o => { if (o.isMesh && o.material.map === concTe
   pier.material = weather(setM(new T.MeshStandardMaterial(), 'conc', { c: 0xb4b4b0, s: 3, n: 1.3 }), { amt: .1, macro: .8 }); }
 /* 선로 양옆 흠과 눈, 가장자리 눈 무더기 */
 { const mt = setM(new T.MeshStandardMaterial(), 'snow', { c: 0xe6edf5, s: 1.5, n: 1.5, r: .9 }); const pile = (x, z, w, d, h) => { const g = new T.SphereGeometry(1, 28, 10, 0, 6.2832, 0, Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), q = 1 + (fbm(a * 1.7 + x, c * 1.7 + z) - .5) * .9; p.setXYZ(i, a * w * q, Math.pow(b, 1.5) * h * (.6 + fbm(a * 3 + z, c * 3) * .9), c * d * q); } g.computeVertexNormals(); realUV(g, 1.5); const m = new T.Mesh(g, mt); m.position.set(x, PIER - .02, z); m.receiveShadow = true; m.castShadow = true; scene.add(deco(m)); };
-  for (let z = -76; z < 76; z += rg(4, 9)) pile(rg(34.6, 35.6), z, rg(.7, 1.5), rg(1.6, 3.6), rg(.22, .6)); for (const [x, z] of [[28.4, -34.4], [28.3, -27.8], [23.4, -35.2], [32.2, -13], [32, -9], [18, -23.8], [22.6, 12], [32.4, 33.6], [19.6, -53.2], [23, -48.4], [10.3, -66], [10.2, 21], [10.3, 66]]) pile(x + rg(-.3, .3), z, rg(.5, .9), rg(.6, 1.2), rg(.14, .3)); }
+  if (0) for (let z = -76; z < 76; z += rg(4, 9)) pile(rg(34.6, 35.6), z, rg(.7, 1.5), rg(1.6, 3.6), rg(.22, .6)); if (0) for (const [x, z] of [[28.4, -34.4], [28.3, -27.8], [23.4, -35.2], [32.2, -13], [32, -9], [18, -23.8], [22.6, 12], [32.4, 33.6], [19.6, -53.2], [23, -48.4], [10.3, -66], [10.2, 21], [10.3, 66]]) pile(x + rg(-.3, .3), z, rg(.5, .9), rg(.6, 1.2), rg(.14, .3)); }
 
 /* ---------- 물: 두 겹 잔물결, 하늘 반사, 배 옆 그늘 ---------- */
-{ mWater.color.setRGB(.012, .017, .017); mWater.roughness = .13; mWater.metalness = 0; mWater.envMap = null; mWater.envMapIntensity = .95; scene.traverse(o => { if (o.material === mWater) o.scale.set(3.2, 3.2, 1); }); mWater.normalScale.set(.17, .17); mWater.userData.uv = 0;
+{ mWater.color.setRGB(.012, .017, .017); mWater.roughness = .13; mWater.metalness = 0; mWater.envMap = null; mWater.envMapIntensity = .95; scene.traverse(o => { if (o.material === mWater) o.scale.set(3.2, 3.2, 1); }); mWater.normalScale.set(.055, .055); mWater.userData.uv = 0;
   addC(mWater, 'wat', sh => { sh.uniforms.wT = { value: 0 }; R.tick.push((d, t) => sh.uniforms.wT.value = t); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wT;')
     .replace('#include <normal_fragment_maps>', `vec2 q=(cameraPosition+vFogW).xz; vec3 a=texture2D(normalMap,q*.21+wT*vec2(.012,.007)).xyz*2.-1., b=texture2D(normalMap,q*.057-wT*vec2(.004,.006)).xyz*2.-1., c=texture2D(normalMap,q*.71+wT*vec2(-.02,.03)).xyz*2.-1.; float ds=length(vFogW); vec3 mN=vec3((a.xy+b.xy*1.1+c.xy*.5*smoothstep(60.,5.,ds))*normalScale*mix(1.,.28,smoothstep(20.,220.,ds)),1.); normal=normalize((viewMatrix*vec4(normalize(vec3(mN.x,1.,mN.y)),0.)).xyz);
      float hs=smoothstep(16.,8.7,abs(q.x))*smoothstep(76.,60.,abs(q.y)); `)
@@ -157,7 +157,7 @@ scene.traverse(o => { if (o.isMesh && o.material === mCanvas && o.geometry.type 
 lampLights.forEach(l => { l.color.setRGB(1, .60, .26); l.intensity = 3.4; l.distance = 24; l.position.y = PIER + 5.9; });
 
 /* ---------- 눈·연기·불·해무 ---------- */
-snow.material.map = glowTex('rgba(255,255,255,.9)', 'rgba(255,255,255,0)'); snow.material.size = .055; snow.material.opacity = .8; snow.material.color.setRGB(.9, .95, 1);
+snow.visible = false; snow.material.map = glowTex('rgba(255,255,255,.9)', 'rgba(255,255,255,0)'); snow.material.size = .055; snow.material.opacity = .8; snow.material.color.setRGB(.9, .95, 1);
 smoke.material.map = pf; smoke.material.color.setRGB(.13, .13, .14); smoke.material.opacity = .32; smoke.material.size = 8; smoke.material.needsUpdate = true; embers.material.size = .055; embers.material.color.setRGB(3, 1.6, .6);
 mists.forEach((m, i) => { m.material.map = pf; m.material.color.setRGB(.50, .55, .64); const h = rg(4, 7), o0 = .12 + (i % 3) * .04; m.scale.set(rg(22, 36), h, 1); m.position.y = h * .42; m.material.needsUpdate = true; R.tick.push(() => { const f = Math.min(1, Math.max(0, (-26 - m.position.x) / 14)); m.material.opacity = o0 * f; m.visible = f > .01; }); });
 fires.forEach(f => { f.s.material.map = R.fireT || (R.fireT = fireTex()); f.s.material.color.setRGB(2, 1.3, .9); f.s.position.y -= .1; });

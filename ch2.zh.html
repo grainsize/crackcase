@@ -299,10 +299,10 @@ button,a{touch-action:manipulation}
 </style>
 </head>
 <body>
-<canvas id="gl" tabindex="0" aria-label="3D事故现场：造船厂码头与断裂的货船"></canvas>
+<canvas id="gl" tabindex="0" aria-label="3D事故现场：造船厂码头与断裂的油轮"></canvas>
 
 <div class="hud" id="top" hidden>
-  <div class="eb">案件02 · 1943年1月16日夜 · 斯旺岛舾装码头</div>
+  <div class="eb">案件02 · 1943年1月17日早晨 · 斯旺岛舾装码头</div>
   <h2>断成两截的斯克内克塔迪号</h2>
   <div class="tline"><span id="timer">30:00</span><small>剩余时间 · 失误 <b id="miss">0</b></small></div>
   <div id="goal"></div>
@@ -334,15 +334,15 @@ button,a{touch-action:manipulation}
     <p class="sub">1943年1月16日夜，美国俄勒冈州波特兰，斯旺岛造船厂。</p>
     <p>根据甲板碎片上的纹路找出裂纹的起点，在不同温度下对三块钢板做冲击试验，比较成分和组织，并计算空载的船为何会断裂。限时30分钟。在最后的听证会上，要用分析结果逐一驳倒错误的说法。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="难度"><button type="button" data-d="n" role="radio"><b>普通</b><small>读图表作答。</small></button><button type="button" data-d="e" role="radio"><b>工科生</b><small>计算晶粒度级别与临界裂纹长度。</small></button></div>
-    <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
+    <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="record.html?n=2">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
   </div>
 </div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -364,13 +364,13 @@ const $ = id => document.getElementById(id);
 const ENG = () => DIFF==='e';
 const ITEMS = {
   torch:{n:'手电筒', d:'试验所技师的手电筒。在黑暗和冰霜中也能照亮断口。'},
-  map:{n:'裂纹地图', d:'沿着甲板碎片上的V形人字纹倒推，会汇聚到62号肋骨、货舱口转角处。裂纹横穿甲板，顺着两侧舷侧板向下延伸，在底板前停住。'},
+  map:{n:'裂纹地图', d:'沿着甲板碎片上的V形人字纹倒推，会汇聚到62号肋骨、甲板加强板转角处。裂纹横穿甲板，顺着两侧舷侧板向下延伸，在底板前停住。'},
   sketch:{n:'断口草图', d:'人字纹的尖端全都指向起点。断面平整，晶面闪亮，几乎没有剪切唇。这是没有弯曲、一下子劈开的解理断裂。'},
   charpy:{n:'冲击转变曲线', d:'以20 J（15 ft·lb）为准的转变温度：甲板D-62约41 ℃，舷侧板S-58约17 ℃，底板K-60约−12 ℃。那晚−3 ℃时，甲板和舷侧板处于像玻璃一样脆断的一侧，只有底板是韧的。', recon:true},
   cert:{n:'钢材质量证明书与组织', d:'Mn/C 比越低、铁素体晶粒越粗，转变温度越高。D-62 为 Mn/C 2.0·ASTM 5级，S-58 为 3.0·7级，K-60 为 4.8·8级。同一规格的钢材，每块板却各不相同。', recon:true},
-  kcalc:{n:'裂纹尖端计算', d:'既无货物也无风浪，但船体基础应力、焊接残余应力、冰冷甲板与较暖河水的温差，再加上尖角，叠加在一起，使缺陷周围的应力逼近屈服强度。−3 ℃时临界裂纹长度约为5 mm，而货舱角部的焊接缺陷有10 mm。', recon:true},
+  kcalc:{n:'裂纹尖端计算', d:'既无货物也无风浪，但船体基础应力、焊接残余应力、冰冷甲板与较暖河水的温差，再加上尖角，叠加在一起，使缺陷周围的应力逼近屈服强度。−3 ℃时临界裂纹长度约为5 mm，而加强板角部的焊接缺陷有10 mm。', recon:true},
   record:{n:'铆接船 · 冬季记录', d:'用同样钢材建造的铆接船几乎没有横贯船体的裂纹。焊接船的大裂纹大多发生在气温和水温都低的冬季。', recon:true},
-  design:{n:'对策审查报告', d:'把货舱口拐角改圆，在甲板和舷侧加装能阻止裂纹的铆接带（止裂带），钢材用低温冲击试验来挑选。'}
+  design:{n:'对策审查报告', d:'把加强板拐角改圆，在甲板和舷侧加装能阻止裂纹的铆接带（止裂带），钢材用低温冲击试验来挑选。'}
 };
 const TOOLS=['torch'];
 const COMBOS={};
@@ -401,7 +401,7 @@ const STAGES = [
  ['weather', ()=>flags.weather, '向港务管理员要那天晚上的气温记录。',
    ['就在起点后面，木制管理处门前。','气温和水温会在后面的冲击试验和计算中用到。']],
  ['map', ()=>has('map'), '根据散落在甲板上的裂纹碎片上的V字纹，找出裂纹起始的肋骨。',
-   ['登上甲板，调查裂口前的碎片堆。V字（人字纹）的尖端指向裂纹传来的方向，即裂纹源。','把所有箭头反向连起来，就交汇于62号肋骨、3号货舱口拐角。']],
+   ['登上甲板，调查裂口前的碎片堆。V字（人字纹）的尖端指向裂纹传来的方向，即裂纹源。','把所有箭头反向连起来，就交汇于62号肋骨、加强板拐角。']],
  ['torch', ()=>has('torch')||flags.origin, '从试验所工具箱里取出手电筒。密码是裂纹起始处的肋骨编号。',
    ['试验所在砖厂前面积雪的帐篷里。','在裂纹地图上找到的肋骨编号62。']],
  ['origin', ()=>flags.origin, '用手电筒照一照从裂纹起始处切下的试样。',
@@ -412,7 +412,7 @@ const STAGES = [
    [()=>ENG()?'数出与红色测试线（0.5 mm）相交的晶界数，求平均截距长度，再用 G = −6.64 log₁₀(ℓ/mm) − 3.29 求晶粒度级别。':'晶粒越粗、Mn/C比越低，转变温度越高。','D-62：Mn/C 2.0，晶粒粗大（ASTM 5）→ 最脆。K-60：Mn/C 4.8，晶粒最细（ASTM 8）→ 最韧。']],
  ['chest', ()=>flags.chest, '打开甲板上的证据文件柜。从最先断裂的钢板开始依次按下即可打开。',
    ['想想冲击转变曲线或质量证明书。转变温度越高的钢板越先断裂。','甲板D-62 → 舷侧板S-58 → 底板K-60。']],
- ['kcalc', ()=>has('kcalc'), '计算一下：货舱口拐角的焊接缺陷处，既无货物也无风浪，裂纹为何会扩展。',
+ ['kcalc', ()=>has('kcalc'), '计算一下：加强板拐角的焊接缺陷处，既无货物也无风浪，裂纹为何会扩展。',
    [()=>ENG()?'临界裂纹长度 a_c = (1/π)(K_c / (Yσ))²。Y=1.12，σ≈250 MPa，−3 ℃时 K_c≈35 MPa√m。':'从图中读出−3 ℃时的临界裂纹长度，并与10 mm的焊接缺陷比较。','a_c ≈ 5 mm < 10 mm。在寒冷的夜里,仅这个缺陷就足以让裂纹疾驰而过。']],
  ['design', ()=>has('design'), '用老铆工的止裂模型比较焊接船体与铆接船体，并选择对策。',
    ['铆接接头会在板与板之间截断裂纹。焊接船体是一整块，没有停下的地方。','圆角、止裂带，以及通过低温冲击试验挑选的钢材。就这三项。']],
@@ -504,7 +504,7 @@ function chevronMap(){
   let p=`<svg viewBox="0 0 600 200" class="chart" style="width:100%;max-width:600px" aria-label="甲板图"><rect x="30" y="40" width="${cw*12}" height="138" fill="#e9e1cb" stroke="${ink}"/>`;
   FRAMES.forEach((f,i)=>{ p+=`<text x="${X(i)+cw/2}" y="32" font-size="10" text-anchor="middle">${f}</text>`; if(i) p+=`<path d="M${X(i)} 40v138" stroke="${ink}" opacity=".2"/>`; });
   for(let j=1;j<3;j++) p+=`<path d="M30 ${Y(j)}h${cw*12}" stroke="${ink}" opacity=".2"/>`;
-  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">3号货舱口</text>`;
+  p+=`<rect x="${X(6)+4}" y="${Y(0)+52}" width="${cw*2-8}" height="34" fill="none" stroke="${ink}" stroke-dasharray="3 2"/><text x="${X(7)}" y="${Y(2)+40}" font-size="9" text-anchor="middle">加强板</text>`;
   CHEV.forEach(([i,j,r])=>{ const cx=X(i)+cw/2, cy=Y(j)+23; p+=`<g transform="translate(${cx} ${cy}) rotate(${r})" stroke="#8a2418" stroke-width="2" fill="none"><path d="M-10 -8 L-2 0 L-10 8M-2 -8 L6 0 L-2 8"/></g>`; });
   p+=`<g id="cells">`; FRAMES.forEach((f,i)=>{ for(let j=0;j<3;j++) p+=`<rect data-f="${f}" data-j="${j}" x="${X(i)}" y="${Y(j)}" width="${cw}" height="46" fill="transparent" style="cursor:pointer"/>`; }); p+=`</g></svg>`;
   openModal(`<div class="eb">甲板上 · 裂纹碎片</div><h2>用人字纹找裂纹源</h2><p>每块裂开的甲板碎片上都有V字形花纹。这种花纹在解理裂纹扩展时形成，其顶点指向裂纹<b>传来的方向</b>。碎片原本的位置已标到图纸上。请点击裂纹起始的格子。</p>${p}<p id="lockmsg" class="src" role="status">答错扣15秒。数字是肋骨编号。</p><div class="row"><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
@@ -574,12 +574,12 @@ function kcalcGame(){
   if(has('kcalc')) return say([['调查员','计算已经做完了。',420]]);
   if(!has('torch')) return say([['调查员','拐角焊缝昏暗且覆着霜，看不见缺陷。需要光亮。',420]]);
   if(!flags.weather) return say([['调查员','不知道那晚的温度就没法计算。先找港务管理员要记录吧。',420]]);
-  const opts=[['由船体自重与浮力之差产生的基础弯曲应力（约68 MPa）',1],['焊缝冷却时留下的残余应力（接近屈服强度）',1],['冰冷的甲板与浸在4 ℃水中的船体之间温差造成的热应力',1],['方形货舱口转角处的应力集中',1],['波浪引起的弯曲',0],['货物重量',0]];
+  const opts=[['由船体自重与浮力之差产生的基础弯曲应力（约68 MPa）',1],['焊缝冷却时留下的残余应力（接近屈服强度）',1],['冰冷的甲板与浸在4 ℃水中的船体之间温差造成的热应力',1],['方形加强板转角处的应力集中',1],['波浪引起的弯曲',0],['货物重量',0]];
   const ac=T=>{ const u=Math.max(0,Math.min(1,(T-30)/20)), Kc=35+60*u*u*(3-2*u); return 1000/Math.PI*Math.pow(Kc/(1.12*250),2); };
   let ch=`<svg viewBox="0 0 330 210" class="chart" aria-label="临界裂纹长度与温度"><path d="M40 20V190H320" stroke="${ink}" fill="none"/>`;
   const X=t=>40+(t+10)*4, Y=a=>190-a*3.4; [-10,0,10,20,30,40,50,60].forEach(t=>ch+=`<text x="${X(t)}" y="204" font-size="9" text-anchor="middle">${t}</text>`); [0,10,20,30,40,50].forEach(a=>ch+=`<text x="34" y="${Y(a)+3}" font-size="9" text-anchor="end">${a}</text>`);
   ch+=`<path d="M${[-10,-3,0,10,20,30,35,40,45,50,55,60].map(t=>X(t)+' '+Y(Math.min(50,ac(t)))).join(' L')}" stroke="#8a2418" stroke-width="2" fill="none"/><path d="M40 ${Y(10)}H320" stroke="#2e86c1" stroke-dasharray="4 3"/><text x="316" y="${Y(10)-4}" font-size="9" fill="#2e86c1" text-anchor="end">焊接缺陷 10 mm</text><text x="180" y="13" font-size="10" text-anchor="middle">D-62钢板的临界裂纹长度（mm）— 温度（℃）</text></svg>`;
-  openModal(`<div class="eb">甲板 · 3号货舱口拐角</div><h2>没货没浪，裂纹为何会扩展？</h2><p>用手电筒一照，可见拐角焊缝末端有一处长约<b>10 mm</b>的类裂纹缺陷（未焊透）。那天晚上，船空载系泊在平静的水面上。</p>
+  openModal(`<div class="eb">甲板 · 加强板拐角</div><h2>没货没浪，裂纹为何会扩展？</h2><p>用手电筒一照，可见拐角焊缝末端有一处长约<b>10 mm</b>的类裂纹缺陷（未焊透）。那天晚上，船空载系泊在平静的水面上。</p>
    <fieldset><legend>选出所有拉扯裂纹尖端的因素</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="kc${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <div class="charts">${ENG()?'':ch}</div>
    ${ENG()?`<p class="hand">缺陷附近局部应力σ ≈ 250 MPa，边缘裂纹Y = 1.12。D-62的断裂韧性K_c：−3 ℃时约35 MPa√m，超过转变温度的+50 ℃时约95 MPa√m。临界裂纹长度a_c = (1/π)(K_c/(Yσ))²。</p>`:''}
@@ -597,7 +597,7 @@ function arrestGame(){
   if(has('design')) return say([['老铆工','审查报告你不是已经拿走了吗。',220]]);
   if(!has('charpy')) return say([['老铆工','给你看模型之前，先去弄清钢板遇冷会怎样变化。我说的是试验所那台冲击试验机。',220]]);
   const sv=mode=>`<svg viewBox="0 0 220 150" width="210" aria-hidden="true"><path d="M20 20h180v110H20z" fill="#7c8790" stroke="#1d2328"/>${mode?[60,100,140,180].map(x=>`<path d="M${x} 20v110" stroke="#1d2328" stroke-width="2"/>${[30,50,70,90,110].map(y=>`<circle cx="${x}" cy="${y}" r="2" fill="#1d2328"/>`).join('')}`).join(''):''}<path id="crk${mode}" d="M110 20 L106 45 L114 70 L108 95 L112 128" stroke="#e04a3a" stroke-width="3" fill="none" stroke-dasharray="140" stroke-dashoffset="140"/><text x="110" y="145" font-size="10" text-anchor="middle" fill="#f1ece2">${mode?'铆接船体':'焊接船体'}</text></svg>`;
-  const opts=[['把货舱口拐角磨圆',1],['在甲板和舷侧板上用铆钉加装钢带（止裂带）以截断裂纹',1],['钢材须在低温下做冲击试验，选用转变温度低的（Mn/C↑，晶粒细化）',1],['换成抗拉强度更高的钢材',0],['把焊道堆得更厚',0],['冬天不让船下水',0]];
+  const opts=[['把加强板拐角磨圆',1],['在甲板和舷侧板上用铆钉加装钢带（止裂带）以截断裂纹',1],['钢材须在低温下做冲击试验，选用转变温度低的（Mn/C↑，晶粒细化）',1],['换成抗拉强度更高的钢材',0],['把焊道堆得更厚',0],['冬天不让船下水',0]];
   openModal(`<div class="eb">老铆工的模型</div><h2>裂纹在哪里止住</h2><p>“即使钢板一样，铆接也能让裂纹在板与板之间断开。焊接的船是一整块，裂纹无处可停。”让裂纹在模型上传播看看。</p><div class="match">${sv(0)}${sv(1)}</div><div class="row" style="justify-content:center"><button type="button" class="ghost" id="arGo">发送裂纹</button></div>
    <fieldset><legend>请选出所有合适的对策</legend>${opts.map((o,i)=>`<label style="display:block;margin:3px 0"><input type="checkbox" id="ar${i}"> ${o[0]}</label>`).join('')}</fieldset>
    <p id="lockmsg" class="src" role="status"></p><div class="row"><button type="button" id="arOk">确定对策</button><button class="ghost" data-close type="button">后退</button></div>`,'paper wide');
@@ -618,7 +618,7 @@ function verdict(){
     <div class="fb"><b>结构 · 无处止裂的船体</b><br>焊接船体是一整块，裂纹不会在板与板的边界停下。圆角、止裂带和低温冲击试验标准成了之后的答案。</div>
     <h3 style="margin-top:16px">实际结果如何</h3><p>教科书中常以“断成两截的斯克内克塔迪号”为题介绍的那张码头照片，主角正是斯克内克塔迪号。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。</p><p>美国国家标准局（NBS）的Williams团队对从失事船只上切下的钢板进行夏比试验，发现裂纹起始的钢板15 ft·lb转变温度高,而裂纹止住的钢板转变温度低。这直接促成了今天船用钢材的低温冲击试验标准。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>肋骨编号、钢板编号、成分·组织·试验值、缺陷尺寸与计算值以及台词均为游戏而设。资料：<a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
-    <div class="row"><a class="btnlink" href="ch3.zh.html">下一个案件</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
+    <div class="row"><a class="btnlink" href="ch3.zh.html">下一个案件</a><a class="btnlink ghost" href="record.html?n=2">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 2화 청문회 대본 (확장판) */
 const HEAR={
@@ -627,7 +627,7 @@ const HEAR={
   {who:'造船厂监工', p:250, sum:'都怪只学了几周的焊工草草了事！',
    claim:[['造船厂监工','原因明摆着。只学了几周的焊工草草焊上的接头裂开了。',250]],
    ok:['map','sketch'], no:'那就能证明不是焊工的错吗？',
-   win:{map:[['调查员','顺着甲板碎片上的V形纹路往回追，会汇聚到62号肋骨处货舱口的方角。此后裂纹没有沿焊缝走，而是横穿钢板中部。',420],['调查员','焊接缺陷只是导火索，让裂纹一路贯穿的是钢板本身。',420],['造船厂监工','钢板正中间……',250]],
+   win:{map:[['调查员','顺着甲板碎片上的V形纹路往回追，会汇聚到62号肋骨处甲板加强板的方角。此后裂纹没有沿焊缝走，而是横穿钢板中部。',420],['调查员','焊接缺陷只是导火索，让裂纹一路贯穿的是钢板本身。',420],['造船厂监工','钢板正中间……',250]],
         sketch:[['调查员','断口平整发亮，几乎没有剪切唇。不是接缝裂开，而是钢板没有弯曲就直接劈开了。',420],['造船厂监工','劈开了……',250]]}},
   {who:'船东代理人', p:200, sum:'那天想必是超载了，或者受了很大的力。',
    claim:[['船东代理人','船不可能自己断开。一定是受了什么大力，不是货物就是涌浪。',200]],
@@ -644,7 +644,7 @@ const HEAR={
   {who:'造船厂监工', p:250, sum:'那干脆不用焊接，改回铆接不就行了？',
    claim:[['造船厂监工','你说铆接船都完好无损。那停止焊接、改回铆接不就完了？',250]],
    ok:['design','record'], no:'这证明不了焊接可以继续用。',
-   win:{design:[['调查员','铆钉的好处在于能在板与板的边界截断裂纹。在焊接船体上加装铆接带，也就是止裂带，也能得到同样效果。',420],['调查员','再把货舱口拐角改圆，用低温冲击试验挑选钢材就行。同时保留焊接造得快的优点。',420],['造船厂监工','加装铆接带……',250]],
+   win:{design:[['调查员','铆钉的好处在于能在板与板的边界截断裂纹。在焊接船体上加装铆接带，也就是止裂带，也能得到同样效果。',420],['调查员','再把加强板拐角改圆，用低温冲击试验挑选钢材就行。同时保留焊接造得快的优点。',420],['造船厂监工','加装铆接带……',250]],
         record:[['调查员','记录显示铆接船用的也是同样的钢材。铆接船撑住了，是因为板间接缝截断了裂纹，并不是焊接本身出了问题。只要给裂纹设好截断的地方就行。',420],['造船厂监工','截断的地方……',250]]}},
   {who:'调查委员', p:230, sum:'如果是天气所致，那也无可奈何，不是吗？',
    claim:[['调查委员','最后问一句。如果归根结底是天冷的缘故，那就不是人能阻止的事了，不是吗？',230]],
@@ -736,28 +736,28 @@ function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.wi
 function rope(a,b,r,m,p){ const d=new T.Vector3().subVectors(b,a), L=d.length(), o=cyl(r,r,L,m,0,0,0,p||scene,5); o.position.copy(a).addScaledVector(d,.5); o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), d.normalize()); o.castShadow=false; return o; }
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 
-/* ---------- 배의 모양: 두 동강 나 V자로 접힌 리버티선 ---------- */
-const ZB=10, PIVY=-4.6, TA=-.045, TF=.05, ZS=-68, ZF=66, BM=8.7, PIER=2.2;
+/* ---------- 배의 모양: 가운데가 치솟은 T2 유조선(뱃머리는 -z 쪽) ---------- */
+const ZB=10, PIVY=1.5, TA=-.07, TF=.09, ZS=-68, ZF=66, BM=8.7, PIER=2.2;
 const th=z=>z<ZB?TA:TF;
-function hb(z){ if(z>30){ const u=Math.min(1,(z-30)/(ZF-30)); return Math.max(.2,BM*(1-Math.pow(u,1.9))); } if(z<-40){ const u=Math.min(1,(-40-z)/(-40-ZS)); return BM*(1-.5*Math.pow(u,1.6)); } return BM; }
-function bot(z){ if(z>ZF-14) return Math.pow((z-(ZF-14))/14,1.6)*7.5; if(z<ZS+10) return Math.pow((ZS+10-z)/10,1.4)*5.5; return 0; }
-function dk(z){ const u=z/68; return 12+1.3*u*u+(z>0?1.0*u*u*u:0); }
+function hb(z){ if(z<-28){ const u=Math.min(1,(-28-z)/(-28-ZS)); return Math.max(.25,BM*(1-Math.pow(u,2.1))); } if(z>40){ const u=Math.min(1,(z-40)/(ZF-40)); return BM*(1-.5*Math.pow(u,1.7)); } return BM; }
+function bot(z){ if(z<ZS+14) return Math.pow((ZS+14-z)/14,1.6)*7.5; if(z>ZF-10) return Math.pow((z-(ZF-10))/10,1.4)*5.5; return 0; }
+function dk(z){ const u=z/68; return 12+1.0*u*u-(z<0?1.0*u*u*u:0); }
 function deckY(z){ const t=th(z); return PIVY+dk(z)*Math.cos(t)-(z-ZB)*Math.sin(t); }
 const shipZ=z=>z-12*Math.sin(th(z));            /* 세계 z를 배 기준 z로 */
 const worldZ=z=>z+dk(z)*Math.sin(th(z));        /* 배 기준 z를 세계 z로 */
-const HOUSE=[-9,5], HATCH=[[47,55],[31,41],[10.9,19.5],[-26,-17],[-44,-35]], MASTS=[43,25,-30.5];
-const GW0=-40, GW1=-26, GWX0=10.0, GWX1=11.4, GWY=deckY(-24.5);
+const HOUSE=[-9,5], AFT=[38,54], TANKH=[-46,-39,-19.5,16,23,31], MASTS=[-33,26.5];
+const GW0=-44, GW1=-26, GWX0=10.0, GWX1=11.4, GWY=deckY(-24.5);
 /* 걸을 수 있는 높이. null이면 물(또는 갈라진 틈)이다 */
 function groundAt(x,z){
   if(x>=GWX0&&x<=GWX1&&z>=GW0&&z<GW1) return PIER+(z-GW0)/(GW1-GW0)*(GWY-PIER);
   if(z>=GW1&&z<=-23&&x>=8.1&&x<=GWX1) return GWY;
   if(x>=9.6&&z>=-78&&z<=78) return x>=35.5?PIER+12:PIER;
-  if(z>ZB-.54&&z<ZB+.6) return null;
+  if(z>ZB-.95&&z<ZB+1.2) return null;
   const s=shipZ(z); if(s<ZS+3||s>ZF-4||Math.abs(x)>hb(s)-.35) return null;
   let y=deckY(s);
-  if(s<-57) y+=2.2; else if(s>55) y+=2.4;
+  if(s<-55) y+=2.4; else if(s>57) y+=2.2;
   else if(s>HOUSE[0]-.2&&s<HOUSE[1]+.2&&Math.abs(x)<6.5) y+=8;
-  else for(const h of HATCH) if(s>h[0]&&s<h[1]&&Math.abs(x)<4.5){ y+=1.05; break; }
+  else if(s>AFT[0]-.2&&s<AFT[1]+.2&&Math.abs(x)<6.2) y+=5.2;
   return y; }
 function gh(x,z){ const g=groundAt(x,z); return g===null?-.2:g; }
 
@@ -800,7 +800,7 @@ function hullHalf(z0,z1,grp,isAft){
   const capAt=(zc,dir,jag)=>{ const pts=sectionPts(zc), sh=new T.Shape();
     pts.forEach((p,i)=>{ i?sh.lineTo(p[0]*.97,p[1]):sh.moveTo(p[0]*.97,p[1]); }); sh.closePath();
     const cm=mesh(new T.ShapeGeometry(sh),jag?mDarkIn:mBulw,0,0,(zc-ZB)-dir*(jag?2.2:0),grp); if(dir<0) cm.rotation.y=Math.PI; cm.castShadow=false; return pts; };
-  if(isAft) capAt(z0,-1,false);
+  if(isAft) capAt(z0,-1,false); else capAt(z1,1,false);
   const pts=capAt(isAft?z1:z0, isAft?1:-1, true), dir=isAft?1:-1, zc=(isAft?z1:z0)-ZB;
   /* 찢어진 강판: 선체 껍질 두께(약 2.5 cm)만큼의 단면이 지그재그로 이어진다 */
   { let cx=0, cy=0; pts.forEach(p=>{ cx+=p[0]; cy+=p[1]; }); cx/=pts.length; cy/=pts.length;
@@ -825,36 +825,44 @@ hullHalf(ZS,ZB,HA,true); hullHalf(ZB,ZF,HF,false);
 /* 갑판 위 구조물 */
 const L3=(x,h,z)=>[x,dk(z)+h,z-ZB];
 function onDeck(o,x,h,z){ const p=L3(x,h,z); o.position.set(p[0],p[1],p[2]); grpOf(z).add(o); return o; }
-{ const zc=(HOUSE[0]+HOUSE[1])/2, len=HOUSE[1]-HOUSE[0], g=new T.Group(); onDeck(g,0,0,zc);
-  box(12.8,2.7,len,mHouse,0,1.35,0,g); box(11.6,2.6,len-3,mHouse,0,4.0,-.6,g); box(10,2.5,4.4,mHouse,0,6.55,len/2-3.2,g);
-  box(15.6,.16,1.8,mHouse,0,5.35,len/2-2.2,g); box(10.2,.25,4.6,M(0x4a4f52),0,7.9,len/2-3.2,g);
-  for(let i=0;i<7;i++) box(1.0,.85,.06,i%3===1?mLit:mGlass,-3.6+i*1.2,6.9,len/2-.98,g);
-  const im=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mGlass,80), im2=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mLit,40), d=new T.Object3D(); let a=0,b=0;
-  for(const s of[-1,1]) for(let i=0;i<8;i++) for(const [x,y] of[[6.42,1.6],[5.82,4.3]]){ d.position.set(s*x,y,-len/2+1+i*1.6); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); if(rnd()<.3&&b<40) im2.setMatrixAt(b++,d.matrix); else im.setMatrixAt(a++,d.matrix); }
-  im.count=a; im2.count=b; g.add(im,im2);
-  const fz=-4-zc; cyl(1.35,1.45,6.6,M(0x8a8f92,{roughness:.6}),0,5.3+3.3,fz,g,24); cyl(1.37,1.37,1.3,M(0x15171a),0,5.3+6.0,fz,g,24); mesh(new T.TorusGeometry(1.37,.06,6,24),mIron,0,5.3+6.65,fz,g).rotation.x=Math.PI/2;
-  for(const s of[-1,1]) for(const z of[-3.8,1.6]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.9,4.5,z,g); bt.scale.set(.85,.55,3.3);
-    for(const dz of[-2.4,2.4]){ rope(V(s*6.1,5.3,z+dz),V(s*6.8,7.0,z+dz),.07,mIron,g); rope(V(s*6.8,7.0,z+dz),V(s*7.0,5.2,z+dz),.05,mIron,g); } } }
-/* 화물창 */
-HATCH.forEach(([a,b],i)=>{ const zc=(a+b)/2, len=b-a, g=new T.Group(); onDeck(g,0,0,zc);
-  box(8.8,.9,len,mIron,0,.45,0,g); box(8.6,.16,len-.2,mCover,0,.97,0,g);
-  for(let k=0;k<5;k++) box(8.7,.06,.12,mIron,0,1.07,-len/2+.6+k*(len-1.2)/4,g);
-  for(let k=0;k<6;k++){ const f=box(rr(.5,1.4),.02,rr(.3,.9),M(0xc9d2d6,{roughness:.6}),rr(-3.8,3.8),1.07,rr(-len/2+.5,len/2-.5),g); f.castShadow=false; } });
+{ /* 앞이 둥근 흰 선교루: 갈라진 자리 바로 앞에 있다 */
+  const zc=(HOUSE[0]+HOUSE[1])/2, len=HOUSE[1]-HOUSE[0], g=new T.Group(); onDeck(g,0,0,zc);
+  const tier=(w,h,L,y,z,m)=>{ const sh=new T.Shape(), r=w*.36; sh.moveTo(-w/2,-L/2); sh.lineTo(w/2,-L/2); sh.lineTo(w/2,L/2-r); sh.bezierCurveTo(w/2,L/2-r*.3,w*.27,L/2,0,L/2); sh.bezierCurveTo(-w*.27,L/2,-w/2,L/2-r*.3,-w/2,L/2-r); sh.closePath(); const q=new T.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:14}); q.rotateX(-Math.PI/2); return mesh(q,m,0,y,z,g); };
+  tier(12.8,2.7,len,0,0,mHouse); tier(13.2,.14,len+.3,2.7,0,mHouse); tier(11.8,2.5,len-1.6,2.84,.2,mHouse); tier(12.6,.14,len-.8,5.34,.1,mHouse); tier(10.6,2.4,len-4.4,5.48,.1,mHouse); tier(11.6,.14,len-3.4,7.88,0,mHouse); tier(8.2,1.0,len-7,8.02,.2,mHouse);
+  box(17.0,.14,2.2,mHouse,0,5.36,-2.6,g); for(const s of[-1,1]) box(.08,1.0,2.2,mHouse,s*8.46,5.9,-2.6,g);
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mGlass,80), im2=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.08,12),mLit,40), wi=new T.InstancedMesh(new T.BoxGeometry(.72,.8,.1),mGlass,40), d=new T.Object3D(); let a=0,b=0,c=0;
+  for(const s of[-1,1]) for(let i=0;i<6;i++) for(const [x,y] of[[6.4,1.6],[5.9,4.2]]){ d.position.set(s*x,y,-1.6+i*1.5); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); if(rnd()<.3&&b<40) im2.setMatrixAt(b++,d.matrix); else im.setMatrixAt(a++,d.matrix); }
+  const F=(w,L,z0,y,n,put)=>{ const r=w*.36, P=k=>{ const t=Math.abs(k), i=1-t, B=(p0,p1,p2,p3)=>t*t*t*p0+3*t*t*i*p1+3*t*i*i*p2+i*i*i*p3; return [Math.sign(k)*B(w/2,w/2,w*.27,0), z0-B(L/2-r,L/2-r*.3,L/2,L/2)]; }; for(let k=0;k<n;k++){ const u=-.96+1.92*k/(n-1), p=P(u), q=P(u+.01); d.position.set(p[0],y,p[1]); d.rotation.set(0,-Math.atan2(q[1]-p[1],q[0]-p[0]),0); d.updateMatrix(); put(d.matrix); } };
+  F(10.6,len-4.4,.1,6.9,13,m=>wi.setMatrixAt(c++,m)); F(11.8,len-1.6,.2,4.3,9,m=>wi.setMatrixAt(c++,m)); for(const s of[-1,1]) for(let i=0;i<3;i++){ d.position.set(s*5.3,6.9,-.6+i*1.3); d.rotation.set(0,Math.PI/2,0); d.updateMatrix(); wi.setMatrixAt(c++,d.matrix); }
+  im.count=a; im2.count=b; wi.count=c; g.add(im,im2,wi); cyl(.09,.13,6,M(0x8b9093),0,12,1.4,g,10); box(3,.1,.1,mIron,0,13.4,1.4,g);
+  for(const s of[-1,1]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.9,4.5,3.6,g); bt.scale.set(.85,.55,2.9); for(const dz of[-2.2,2.2]){ rope(V(s*6.1,5.3,3.6+dz),V(s*6.8,7.0,3.6+dz),.07,mIron,g); rope(V(s*6.8,7.0,3.6+dz),V(s*7.0,5.2,3.6+dz),.05,mIron,g); } } }
+{ /* 선미루와 굴뚝: 기관실은 배 뒤쪽에 있다 */
+  const zc=(AFT[0]+AFT[1])/2, len=AFT[1]-AFT[0], g=new T.Group(); onDeck(g,0,0,zc); box(12.4,2.6,len,mHouse,0,1.3,0,g); box(12.9,.14,len+.5,mHouse,0,2.67,0,g); box(10.4,2.4,len-3.6,mHouse,0,3.94,.4,g); box(11.2,.14,len-2.6,mHouse,0,5.2,.4,g);
+  const fn=cyl(1.35,1.65,5.6,M(0x8a8f92,{roughness:.6}),0,7.9,1.2,g,26); fn.scale.z=1.35; fn.rotation.x=.06; const ft=cyl(1.33,1.38,1.1,M(0x15171a),0,10.6,1.38,g,26); ft.scale.z=1.35; ft.rotation.x=.06;
+  for(const s of[-1,1]) for(const z of[-4.6,4.4]){ cyl(.22,.22,2.2,mHouse,s*3.4,6.3,z,g,12); const c=mesh(new T.SphereGeometry(.42,14,10,0,6.283,0,1.7),mHouse,s*3.4,7.5,z-.12,g); c.rotation.x=-1.2; }
+  for(const s of[-1,1]) for(const z of[-3.2,3.6]){ const bt=mesh(new T.SphereGeometry(1,16,10),M(0xe2e4e0,{roughness:.5}),s*6.3,3.7,z,g); bt.scale.set(.8,.52,2.7); for(const dz of[-2,2]) rope(V(s*5.6,2.8,z+dz),V(s*6.4,5.8,z+dz),.07,mIron,g); }
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.18,.18,.08,12),mGlass,60), d=new T.Object3D(); let a=0; for(const s of[-1,1]) for(let i=0;i<9;i++) for(const [x,y] of[[6.2,1.5],[5.2,4.0]]){ if(y>3&&(i===0||i===8)) continue; d.position.set(s*x,y,-len/2+1.4+i*1.65); d.rotation.set(0,0,Math.PI/2); d.updateMatrix(); im.setMatrixAt(a++,d.matrix); } im.count=a; g.add(im); }
+/* 유조선 갑판: 배관, 배관 위 통로, 탱크 뚜껑 */
+{ const CX=1.5, run=(z0,z1,parent)=>{ const n=Math.max(1,Math.round((z1-z0)/4)), H=2.5; for(let k=0;k<n;k++){ const a=z0+(z1-z0)*k/n, b=z0+(z1-z0)*(k+1)/n, ya=dk(a), yb=dk(b); const P=(x,h,z)=>V(CX+x,dk(z)+h,z-ZB);
+      const bd=box(1.3,.08,Math.hypot(b-a,yb-ya),mWood,CX,(ya+yb)/2+H,(a+b)/2-ZB,parent); bd.rotation.x=-Math.atan2(yb-ya,b-a);
+      for(const s of[-.6,.6]){ rope(P(s,0,a),P(s,H+1,a),.045,mIron,parent); rope(P(s,H+1,a),P(s,H+1,b),.025,mIron,parent); rope(P(s,H+.5,a),P(s,H+.5,b),.02,mIron,parent); }
+      for(let q=0;q<4;q++) rope(P(-.48+q*.32,.42,a),P(-.48+q*.32,.42,b),.1,q%2?mRust:M(0x7c8285),parent); box(1.4,.14,.2,mIron,CX,ya+.24,a-ZB,parent); } };
+  run(-54,-9.2,HA); run(5.2,9.4,HA); run(10.8,38,HF);
+  for(const z of TANKH) for(const s of[-1,1]){ const g=new T.Group(); onDeck(g,s*4.4,0,z); cyl(.62,.66,.75,mBulw,0,.37,0,g,20); cyl(.7,.7,.09,mIron,0,.8,0,g,20); mesh(new T.TorusGeometry(.2,.025,6,16),mRust,0,.98,0,g).rotation.x=Math.PI/2; cyl(.03,.03,.2,mIron,0,.9,0,g,8); col(s*4.4,worldZ(z),.85); }
+  for(const z of[-20.6,21]) for(const s of[-1,1]){ const p=L3(CX+s*1.9,.5,z), q=cyl(.12,.12,2.4,mRust,p[0],p[1],p[2],grpOf(z),12); q.rotation.z=Math.PI/2; const w=mesh(new T.TorusGeometry(.26,.03,6,18),mRed,p[0],p[1]+.62,p[2],grpOf(z)); w.rotation.x=Math.PI/2; cyl(.04,.04,.6,mIron,p[0],p[1]+.32,p[2],grpOf(z),8); } }
 /* 돛대, 붐, 윈치 */
 MASTS.forEach(zm=>{ const g=new T.Group(); onDeck(g,0,0,zm);
   cyl(.3,.4,15,M(0x8b9093,{roughness:.6}),0,7.5,0,g,14); cyl(.14,.18,6,M(0x8b9093),0,17.5,0,g,10); box(4.2,.2,.3,mIron,0,13.5,0,g); box(.3,.2,2.2,mIron,0,13.5,0,g);
-  for(const dz of[-1,1]){ rope(V(0,1.4,dz*.4),V(rr(-1.2,1.2),9,dz*10),.16,M(0x7c8285),g); for(const s of[-1,1]){ const w=box(1.1,.8,1.2,M(0x4c5458),s*1.8,.4,dz*2.4,g); cyl(.3,.3,1.2,mIron,s*1.8,.9,dz*2.4,g,12).rotation.z=Math.PI/2; } }
+  for(const dz of[-1,1]){ rope(V(0,1.4,dz*.4),V(-.6,10.5,dz*5.5),.13,M(0x7c8285),g); for(const s of[-1,1]){ const w=box(1.1,.8,1.2,M(0x4c5458),s*1.8,.4,dz*2.4,g); cyl(.3,.3,1.2,mIron,s*1.8,.9,dz*2.4,g,12).rotation.z=Math.PI/2; } }
   for(const s of[-1,1]) for(let k=-1;k<=1;k++) rope(V(0,14,0),V(s*hb(zm)*.95,1.1,k*2.2),.035,mRope,g);
   rope(V(0,20.5,0),V(0,1.1,zm>0?14:-14),.03,mRope,g);
   col(0,worldZ(zm),.7); for(const s of[-1,1]) for(const dz of[-1,1]) col(s*1.8,worldZ(zm+dz*2.4),.75); });
 /* 선수루, 선미루, 포좌, 닻 */
-{ const pz=(-66-57)/2, pw=hb(-61)*2-.4, g=new T.Group(); onDeck(g,0,0,pz); box(pw,2.2,9,mBulw,0,1.1,0,g); box(pw+.1,.12,9.1,mDeckM,0,2.24,0,g);
-  const gt=lathe([[1.7,0],[1.75,1.1],[1.6,1.1],[1.55,.05]],M(0x8d9396),0,2.3,-.5,g,28); cyl(.5,.6,.8,mIron,0,2.7,-.5,g,14); const bar=cyl(.09,.11,3.4,mIron,0,3.0,1.0,g,10); bar.rotation.x=Math.PI/2.3; }
-{ const pz=(55+63)/2, g=new T.Group(); onDeck(g,0,0,pz); const w1=hb(56)*2-.4, w2=hb(62)*2-.2; box(w1,2.4,4,mBulw,0,1.2,-2,g); box(Math.max(1,w2),2.4,4,mBulw,0,1.2,2.2,g); box(w1+.1,.12,4.1,mDeckM,0,2.44,-2,g);
-  lathe([[1.4,0],[1.45,.9],[1.3,.9],[1.25,.05]],M(0x8d9396),0,2.5,-1.6,g,26); const bar=cyl(.07,.09,2.6,mIron,0,2.9,-.4,g,10); bar.rotation.x=Math.PI/2.3;
-  for(const s of[-1,1]){ const an=new T.Group(); box(.25,1.6,.25,mIron,0,0,0,an); box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=.4; box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=-.4; an.position.set(s*(hb(60)+.12),-1.5,60-ZB); an.rotation.y=s*.2; HF.add(an); } }
+{ const pz=(57+65.6)/2, pw=hb(63)*2-.3, g=new T.Group(); onDeck(g,0,0,pz); box(pw,2.2,8.4,mBulw,0,1.1,0,g); box(pw+.1,.12,8.5,mDeckM,0,2.24,0,g); lathe([[1.7,0],[1.75,1.1],[1.6,1.1],[1.55,.05]],M(0x8d9396),0,2.3,.5,g,28); }
+{ const pz=-59, g=new T.Group(); onDeck(g,0,0,pz); const w1=hb(-57)*2-.4, w2=hb(-62)*2-.2; box(w1,2.4,4,mBulw,0,1.2,2,g); box(Math.max(1,w2),2.4,4,mBulw,0,1.2,-2.2,g); box(w1+.1,.12,4.1,mDeckM,0,2.44,2,g); for(const s of[-1,1]) cyl(.4,.4,.7,mIron,s*1.1,2.8,2,g,14);
+  for(const s of[-1,1]){ const an=new T.Group(); box(.25,1.6,.25,mIron,0,0,0,an); box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=.4; box(1.2,.2,.25,mIron,0,-.75,0,an).rotation.z=-.4; an.position.set(s*(hb(-58)+.12),9.6,-58-ZB); an.rotation.y=-s*.5; HA.add(an); } }
 /* 균열: 3번 화물창 왼쪽 뒤 모서리에서 갈라진 틈까지 */
-for(let i=0;i<6;i++){ const z=10.9-i*.09, x=-4.4-i*.05+rr(-.04,.04); const c=box(.08,.05,.18,mDarkIn,x,dk(z)+.03,z-ZB,HF); c.rotation.y=rr(-.6,.6); c.castShadow=false; }
+for(let i=0;i<9;i++){ const z=8.62+i*.15, x=-5.2+i*.06+rr(-.05,.05); const c=box(.07,.05,.2,mDarkIn,x,dk(z)+.03,z-ZB,HA); c.rotation.y=rr(-.6,.6); c.castShadow=false; } /* 각진 보강판: 결함이 있던 모서리 */ { const z=7.9, g=new T.Group(); onDeck(g,-5.7,0,z); box(1.0,.5,.05,mBulw,0,.25,.66,g); box(.05,.5,1.3,mBulw,.5,.25,0,g); }
 /* 용접 이음 (용접부 검사 단서) */
 { const zw=8.3; box(15.6,.035,.07,M(0xa8adb0,{metalness:.5,roughness:.4}),0,dk(zw)+.02,zw-ZB,HA); box(.07,.035,4.2,M(0xa8adb0,{metalness:.5,roughness:.4}),-5.2,dk(zw)+.02,7.2-ZB,HA);
   for(let i=0;i<9;i++){ const p=box(.09,.04,.09,M(0x3a2e25),-7+i*1.5+rr(-.3,.3),dk(zw)+.03,zw-ZB+rr(-.03,.03),HA); p.castShadow=false; } }
@@ -875,7 +883,7 @@ const waterN=(()=>{ const N=256, c=document.createElement('canvas'); c.width=c.h
 const mWater=new T.MeshStandardMaterial({color:0x101a20,roughness:.22,metalness:0,normalMap:waterN,normalScale:new T.Vector2(.4,.4)}); envMats.push(mWater);
 { const w=new T.Mesh(new T.PlaneGeometry(900,900),mWater); w.rotation.x=-Math.PI/2; w.position.y=0; w.receiveShadow=true; scene.add(w); }
 /* 유빙 */
-const floes=[]; for(let i=0;i<46;i++){ const sh=new T.Shape(), n=7, R=rr(.8,3.2); for(let k=0;k<n;k++){ const a=k/n*6.283, r=R*rr(.6,1.1); k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r); }
+const floes=[]; for(let i=0;i<0;i++){ const sh=new T.Shape(), n=7, R=rr(.8,3.2); for(let k=0;k<n;k++){ const a=k/n*6.283, r=R*rr(.6,1.1); k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r); }
   const g=new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:true,bevelThickness:.08,bevelSize:.12,bevelSegments:1}); g.rotateX(-Math.PI/2);
   const z=rr(-95,95), x=rr(-70,-11), f=mesh(g,M(0xdde8ee,{roughness:.6}),x,.02,z,scene); f.rotation.y=rr(0,6); floes.push(f); }
 /* 강물 위 해무 */
@@ -892,7 +900,7 @@ const concTex=canvasTex(512,512,(x,w,h)=>{ x.fillStyle='#8e8c87'; x.fillRect(0,0
 { const p=box(39,5.4,160,new T.MeshStandardMaterial({map:concTex,roughness:.95}),29.1,PIER-2.7,0,scene); p.castShadow=false;
   const im=new T.InstancedMesh(new T.CylinderGeometry(.22,.24,4.6,8),M(0x3a2d22,{roughness:1}),64), d=new T.Object3D(); for(let i=0;i<64;i++){ d.position.set(9.42,.4,-78+i*2.5); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } im.castShadow=true; scene.add(im);
   box(.3,.4,158,M(0x3a2d22),9.35,1.7,0,scene); for(const x of[13,23]) box(.22,.1,158,mIron,x,PIER+.05,0,scene);
-  for(let z=-72;z<=72;z+=12){ if(z>-42&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
+  for(let z=-72;z<=72;z+=12){ if(z>-47&&z<-22) continue; lathe([[.28,0],[.24,.35],[.32,.45],[.32,.55],[0,.56]],mIron,10.25,PIER,z,scene,14); col(10.25,z,.4); } }
 /* 계류줄 */
 for(const z of[-60,-36,30,48]){ const sz=z, a=V(10.25,PIER+.4,z), dz=z<0?6:-6, b=V(hb(sz)-.2,deckY(sz+dz)+1.1,worldZ(sz+dz)); rope(a,b,.05,mRope); }
 /* 겐트리 크레인 */
@@ -1146,7 +1154,7 @@ const OBJS=[
  {id:'charpy', t:'冲击试验机', who:'试验所的摆锤冲击试验机', verb:'试验', pos:[26.2,-9.4], show:()=>true, done:()=>has('charpy'), act(){ charpyGame(); }},
  {id:'tensile', t:'拉伸试验机', who:'试验所的拉伸试验机', verb:'试验', pos:[26.2,-17.8], show:()=>true, done:()=>flags.tensile, act(){ tensileTest(); }},
  {id:'cert', t:'质量证明书·组织照片', who:'试验所书桌', verb:'比较', pos:[23.4,-15.6], show:()=>true, done:()=>has('cert'), act(){ certDoc(); }},
- {id:'kcalc', t:'货舱口拐角', who:'3号货舱口拐角焊缝', verb:'测量缺陷', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
+ {id:'kcalc', t:'加强板拐角', who:'加强板拐角焊缝', verb:'测量缺陷', pos:[-5.4,7.6], show:()=>true, done:()=>has('kcalc'), act(){ kcalcGame(); }},
  {id:'rivet', t:'老铆工', who:'退休的铆工', verb:'查看模型', pos:[17.6,25.4], show:()=>true, done:()=>has('design'), act(){ arrestGame(); }},
  {id:'boss', t:'造船厂监工', who:'造船厂监工', verb:'交谈', pos:[5.4,-11.6], show:()=>true, done:()=>flags.boss,
   act(){ say([['造船厂监工','这不明摆着嘛。只学了几周的焊工随便焊的。全都得换掉。',250],['调查员','您确认过裂纹从哪里开始了吗？',420],
@@ -1186,10 +1194,10 @@ $('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.
 
 /* ================= 도입 연출 ================= */
 const SHOTS=[
- {d:6, p0:[-72,24,-48], p1:[-50,17,-14], l0:[0,4,6], l1:[2,5,10], s:'1943年1月，美国西海岸的一家造船厂。黎明时气温在零度以下。'},
- {d:6, p0:[-30,2.6,-6], p1:[-22,4,3], l0:[0,5,10], l1:[0,6,10], s:'一艘仍在舾装的新货轮，在平静的水面上几乎断成两截。'},
- {d:6, p0:[-1,11.8,-1], p1:[-2.6,9.6,6.4], l0:[-4.4,7.3,10.9], l1:[-4.4,7.4,10.9], s:'值班船员说听到了像炮声一样的巨响。事先毫无预兆。'},
- {d:5.5, p0:[16,4.4,-51], p1:[15,4.6,-49], l0:[14,3.4,-44], l1:[12,4,-34], s:'限时30分钟。查明钢板为何像玻璃一样碎裂。'}];
+ {d:6, p0:[-78,16,-62], p1:[-52,8,-40], l0:[0,6,2], l1:[1,6,12], s:'1943年1月，美国西海岸的一家造船厂。黎明时气温在零度以下。'},
+ {d:6, p0:[-40,2.2,-14], p1:[-25,3.4,2], l0:[0,6,10], l1:[0,7,10], s:'一艘仍在舾装的新货轮，在平静的水面上几乎断成两截。'},
+ {d:6, p0:[-8.2,17.4,1], p1:[-7.6,15.6,4.6], l0:[-4.6,13,9.4], l1:[-4.6,13.2,9.6], s:'值班船员说听到了像炮声一样的巨响。事先毫无预兆。'},
+ {d:5.5, p0:[16,4.4,-54], p1:[15,4.6,-51], l0:[14,3.4,-44], l1:[12,4,-34], s:'限时30分钟。查明钢板为何像玻璃一样碎裂。'}];
 let cine=null;
 function cineSub(){ $('sub').textContent=SHOTS[cine.i].s; $('sub').hidden=false; subT=0; }
 function startCine(){ cine={i:0,t:0}; paused=true; document.body.classList.add('cine'); ['lbT','lbB','skip'].forEach(i=>$(i).hidden=false); cineSub(); }
@@ -1477,7 +1485,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=02da044d"></script>
+<script src="js/real2.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);

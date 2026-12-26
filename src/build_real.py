@@ -16,3 +16,12 @@ for f in glob.glob('ch[0-9]*.html'):
     n=re.sub(r'<script>window\.REAL_VER="\w+"</script>\n','',n); n=n.replace('<script src="js/real_pre.js','<script>window.REAL_VER="'+v+'"</script>\n<script src="js/real_pre.js',1)
     if n!=s: open(f,'w',encoding='utf-8').write(n)
 print('판',v)
+
+# 첫 화면과 판정 화면에 '실제 기록'(record.html) 단추를 넣는다
+LB={'':'실제 기록','en':'The record','zh':'真实记录','ja':'実際の記録'}
+for f in glob.glob('ch[0-9]*.html'):
+    m=re.match(r'ch(\d+)(?:\.(\w+))?\.html',f); l=m[2] or ''; s=open(f,encoding='utf-8').read()
+    n=re.sub(r'<a class="btnlink ghost" href="record\.html[^>]*>[^<]*</a>','',s)
+    n,k=re.subn(r'(<a class="btnlink ghost" href="index(?:\.\w+)?\.html">[^<]*</a>)',lambda q:f'<a class="btnlink ghost" href="record.html?n={m[1]}">{LB[l]}</a>'+q[1],n)
+    if k!=2: print('기록 단추 수 확인',f,k)
+    if n!=s: open(f,'w',encoding='utf-8').write(n)

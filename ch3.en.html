@@ -335,15 +335,15 @@ button,a{touch-action:manipulation}
     <p class="sub">On the night of April 14, 1912, the Titanic, on her maiden voyage, grazed an iceberg in the North Atlantic. She sank in 2 hours 40 minutes, and more than 1,500 people died. From the bow on the seabed and the debris field, you must find out why she flooded so fast.</p>
     <p>About 3,800 m down. Map the mud-buried hull plates with sonar, calculate how much water came through small openings, count slag in recovered rivets under the microscope, and impact-test the hull steel beside modern steel. Time limit: 30 minutes. At the final remote hearing, counter each false claim with your analysis. This case is still debated today.</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="Difficulty"><button type="button" data-d="n" role="radio"><b>Standard</b><small>Answer by reading the graphs and tables.</small></button><button type="button" data-d="e" role="radio"><b>Engineer</b><small>Calculate inflow, point count and Mn/S yourself.</small></button></div>
-    <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="index.en.html">Case list</a></div>
+    <div class="row"><button id="bStart" type="button">Enter the scene</button><a class="btnlink ghost" href="record.html?n=3">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a></div>
   </div>
 </div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.120,.030,.017]}</script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -620,7 +620,7 @@ function verdict(){
     <div class="fb"><b>Lesson · Materials and design together</b><br>A design that held only four flooded compartments, bulkheads that didn’t reach the top, uneven rivet quality and ignorance of low-temperature toughness all overlapped. Rather than a single “culprit”, it was the overlap of many weaknesses that made the tragedy.</div>
     <h3 style="margin-top:16px">What actually happened</h3><p>Found on the seabed in 1985, the wreck was surveyed by sonar in 1996: the damage to the starboard bow plating was not a long gash but six narrow openings along the seams, with a combined area close to the roughly 12 ft² (1.1 m²) that designer Wilding estimated in 1912. In 1998 a University of Missouri–Rolla team reported the hull plate had a low Mn/S ratio of 6.8 and about 4 J of impact energy at −2 ℃, and T. Foecke of NIST reported that the wrought iron rivets were slag-rich, with the grain turning at the head. The rivet hypothesis is still debated.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>The size of each opening, the depth and coefficient in the inflow calculation, the shape of the impact curves, the slag photos, and the dialogue were created for the game. Sources: <a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
-    <div class="row"><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
+    <div class="row"><a class="btnlink ghost" href="record.html?n=3">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 3화 청문회 대본 (확장판) */
 const HEAR={
@@ -1406,7 +1406,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
 hud(); tick();
 </script>
-<script src="js/real3.js?v=02da044d"></script>
+<script src="js/real3.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='Map (M)'; cv.setAttribute('aria-label','Open large map'); document.body.appendChild(cv);

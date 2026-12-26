@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재료 탐정 · 실제 기록</title>
+<meta name="description" content="재료 탐정의 사건 현장을 그때의 신문 기사, 실제 사진과 나란히 놓고 비교합니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="재료 탐정 · 실제 기록"><meta property="og:description" content="사건 현장을 그때의 신문 기사, 실제 사진과 나란히 놓고 비교합니다."><meta property="og:image" content="https://crackcase.web.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;src:url(fonts/PretendardVariable.woff2) format("woff2-variations")}
+:root{--bg:#0f1418;--panel:#171e24;--ink:#f1ece2;--muted:#a9b0b2;--line:rgba(241,236,226,.16);--brass:#e2b257;--blue:#8fc0ea;--display:"Noto Serif KR","Pretendard",serif;--body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:26px clamp(16px,4vw,36px) 60px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.eb{font-size:.86rem;color:var(--brass);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.2;margin:14px 0 4px;text-wrap:balance}
+h2{font-size:1.05rem;margin:34px 0 10px}
+.meta{color:var(--muted)}
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;border-radius:4px;border:1px solid var(--brass);background:var(--brass);color:#1b1408;padding:8px 16px}
+.btn.ghost{background:transparent;color:var(--brass)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;align-items:start}
+figure{margin:0}
+.pic{display:grid;place-items:center;aspect-ratio:16/10;background:#070a0c;border:1px solid var(--line);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic.game img{object-fit:cover}
+.pic p{margin:0;padding:20px;color:var(--muted);text-align:center}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+figcaption b{display:block;color:var(--ink);font-size:.98rem}
+a{color:var(--blue)}
+.news{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:1fr;gap:20px;padding:20px 22px}
+.news.img{grid-template-columns:minmax(180px,300px) 1fr;align-items:center}
+.news img{width:100%;display:block;border:1px solid var(--line)}
+.news blockquote{margin:0 0 6px;font-family:var(--display);font-weight:900;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.3}
+.news .ko{margin:0 0 10px}
+.news .src{margin:0;color:var(--muted);font-size:.9rem}
+.news .note{margin:12px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px}
+ul{margin:0;padding-left:1.15em}li{margin:5px 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.nav a{min-width:42px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.nav a[aria-current]{background:var(--brass);border-color:var(--brass);color:#1b1408;font-weight:700}
+.foot{color:var(--muted);font-size:.85rem;margin-top:16px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){.pair,.two,.news.img{grid-template-columns:1fr}.news.img img{max-width:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="eb" id="eb"></span><span><a class="btn ghost" id="toList"></a> <a class="btn" id="toGame"></a></span></div>
+  <h1 id="ti"></h1><div class="meta" id="me"></div>
+  <div class="pair"><figure><div class="pic" id="rp"></div><figcaption id="rc"></figcaption></figure><figure><div class="pic game"><img id="gi" alt=""></div><figcaption id="gc"></figcaption></figure></div>
+  <h2 id="hN"></h2><div class="news" id="nw"></div>
+  <div class="two"><section><h2 id="hS"></h2><ul id="sa"></ul></section><section><h2 id="hD"></h2><ul id="di"></ul></section></div>
+  <nav class="nav" id="nav"></nav>
+  <p class="foot" id="ft"></p>
+</div>
+<script>
+const W='https://commons.wikimedia.org/wiki/File:', T='https://thumb.wikimedia.org/wikipedia/commons/thumb/', U='https://upload.wikimedia.org/wikipedia/commons/';
+const UI={
+ ko:{eb:n=>`재료 탐정 · 사건 ${n} · 실제 기록`,list:'사건 목록',game:'현장으로 들어가기',real:'실제 사진',draw:'당시 그림',play:'게임 화면',news:'그때의 신문',same:'실제와 맞춘 점',diff:'다르게 만든 점',src:'원문 보기',photo:'사진 출처',fail:'사진을 불러오지 못했습니다. 아래 출처에서 볼 수 있습니다.',pd:'퍼블릭 도메인',foot:'기사 제목은 원문 그대로 옮겼고, 사진은 위키미디어 공용에서 불러옵니다. 게임 현장은 조사할 거리를 한곳에 모으려고 실제보다 좁게 만들었습니다.',nav:'화별 실제 기록'},
+ en:{eb:n=>`Material Detective · Case ${n} · The record`,list:'Case list',game:'Enter the scene',real:'Real photograph',draw:'Drawing from the time',play:'In the game',news:'In the papers',same:'What we matched',diff:'What we changed',src:'Read the original',photo:'Image source',fail:'The image could not be loaded. You can see it at the source below.',pd:'public domain',foot:'Headlines are quoted as printed. Photographs load from Wikimedia Commons. The game scene is more compact than the real site so that everything you investigate is close at hand.',nav:'Records by case'},
+ zh:{eb:n=>`材料侦探 · 案件 ${n} · 真实记录`,list:'案件列表',game:'进入现场',real:'真实照片',draw:'当时的画',play:'游戏画面',news:'当时的报纸',same:'与史实一致之处',diff:'有所改动之处',src:'查看原文',photo:'图片来源',fail:'图片无法载入，可在下方来源查看。',pd:'公有领域',foot:'报纸标题按原文引用，照片从维基共享资源载入。为了把调查地点集中在一起，游戏现场比真实现场更紧凑。',nav:'各案件真实记录'},
+ ja:{eb:n=>`材料探偵 · 事件 ${n} · 実際の記録`,list:'事件一覧',game:'現場に入る',real:'実際の写真',draw:'当時の絵',play:'ゲーム画面',news:'当時の新聞',same:'史実に合わせた点',diff:'変えた点',src:'原文を見る',photo:'画像の出典',fail:'画像を読み込めませんでした。下の出典で見られます。',pd:'パブリックドメイン',foot:'記事の見出しは原文のまま引用し、写真はウィキメディア・コモンズから読み込みます。調べる場所を近くに集めるため、ゲームの現場は実際より狭く作っています。',nav:'事件別の記録'}};
+/* p: 사진 [주소, 공용 파일 이름, 저작권 표시]  n: 기사 [원문 제목, 매체, 링크, 지면 사진] */
+const D=[
+{p:[T+'3/3f/Meudon_1842.jpg/960px-Meudon_1842.jpg','Meudon_1842.jpg','pd'],draw:1,n:['FRIGHTFUL RAILWAY ACCIDENT.','Nelson Examiner','https://dynamic-rsnz.natlib.govt.nz/newspapers/NENZC18421015.2.11'],
+ ko:{t:'베르사유의 차축',m:'1842년 5월 8일 · 프랑스 뫼동',c:'불타는 객차를 그린 1842년 그림',g:'사고 이튿날 새벽의 뫼동 선로',h:'끔찍한 철도 사고',d:'1842년 10월 15일 · 뉴질랜드',x:'소식이 배를 타고 지구 반대편에 닿기까지 다섯 달이 걸렸습니다.',s:['양쪽이 비탈인 좁은 선로','앞에서 끌던 기관차 두 대와 그 위로 올라탄 객차','나무 객차가 타고 바퀴와 차대만 남은 모습','5월의 푸른 나무'],f:['그림은 불이 난 저녁, 게임은 이튿날 새벽','객차 수를 줄이고 구경꾼과 희생자는 그리지 않음','창고와 역무실은 게임을 위해 넣음']},
+ en:{t:'The Versailles Axle',m:'8 May 1842 · Meudon, France',c:'An 1842 drawing of the burning carriages',g:'The line at Meudon, dawn of the next day',h:'',d:'15 October 1842 · New Zealand',x:'The news took five months to reach the other side of the world by ship.',s:['A narrow line between two banks','Two locomotives in front, with carriages piled on top','Wooden bodies burnt away, wheels and frames left','Green May trees'],f:['The drawing shows the evening fire; the game is set the next dawn','Fewer carriages, and no crowds or victims shown','The storehouse and station office were added for the game']},
+ zh:{t:'凡尔赛的车轴',m:'1842年5月8日 · 法国默东',c:'1842年描绘车厢起火的画',g:'事故次日清晨的默东铁路',h:'可怕的铁路事故',d:'1842年10月15日 · 新西兰',x:'消息乘船传到地球另一端，花了五个月。',s:['两侧是土坡的狭窄线路','前方两台机车与压在上面的车厢','木车厢烧毁，只剩车轮与底架','五月的绿树'],f:['画中是起火的傍晚，游戏是次日清晨','减少了车厢数量，没有画围观者和遇难者','仓库和站务室是为游戏添加的']},
+ ja:{t:'ベルサイユの車軸',m:'1842年5月8日 · フランス・ムードン',c:'燃える客車を描いた1842年の絵',g:'事故翌日の夜明けのムードンの線路',h:'恐ろしい鉄道事故',d:'1842年10月15日 · ニュージーランド',x:'知らせが船で地球の反対側に届くまで五か月かかりました。',s:['両側が斜面の狭い線路','先頭の機関車二両と、その上に乗り上げた客車','木の客車が燃え、車輪と台枠だけが残った様子','五月の緑の木'],f:['絵は火災の夕方、ゲームは翌日の夜明け','客車の数を減らし、見物人と犠牲者は描いていない','倉庫と駅務室はゲームのために追加']}},
+{p:[U+'4/47/TankerSchenectady.jpg','TankerSchenectady.jpg','pd'],n:['NEW U.S. TANKER','Grey River Argus','https://paperspast.natlib.govt.nz/newspapers/GRA19430120.2.19'],
+ ko:{t:'두 동강 난 스케넥터디호',m:'1943년 1월 16일 · 미국 포틀랜드',c:'부두에서 부러진 유조선 스케넥터디호',g:'같은 방향에서 본 게임 속 배',h:'미국의 새 유조선',d:'1943년 1월 20일 2면 · 뉴질랜드',x:'작은 제목은 “Mystery of sinking(침몰의 수수께끼)”입니다. 처음에는 원인을 아무도 몰랐습니다.',s:['T2 유조선의 모양: 가운데 앞쪽 흰 선교, 뒤쪽 굴뚝','선교 바로 뒤에서 갑판부터 배 밑까지 갈라진 틈','가운데가 물 위로 솟고 앞뒤가 처진 모습','잔잔한 물, 눈과 얼음 없는 부두'],f:['진수한 지 얼마 안 된 배라 녹은 조금만','부두 건물과 크레인 배치는 상상으로 채움','갑판에 올라 균열을 조사하는 장면은 게임을 위해 만듦']},
+ en:{t:'The Schenectady Broken in Two',m:'16 January 1943 · Portland, USA',c:'The tanker Schenectady, broken at the dock',g:'The ship in the game from the same side',h:'',d:'20 January 1943, page 2 · New Zealand',x:'The second line reads “Mystery of sinking”. At first nobody knew the cause.',s:['A T2 tanker: white bridge forward of midships, funnel at the stern','The split just behind the bridge, from deck to bottom','Middle lifted out of the water, both ends down','Calm water, a dock with no snow or ice'],f:['Only light rust, because the ship was new','The dock buildings and cranes are imagined','Climbing on deck to inspect the crack was made for the game']},
+ zh:{t:'断成两截的斯克内克塔迪号',m:'1943年1月16日 · 美国波特兰',c:'在码头断裂的油轮斯克内克塔迪号',g:'从同一侧看到的游戏中的船',h:'美国新油轮',d:'1943年1月20日第2版 · 新西兰',x:'副标题是“Mystery of sinking（沉没之谜）”。起初没有人知道原因。',s:['T2油轮的外形：白色舰桥偏前，烟囱在船尾','舰桥正后方从甲板裂到船底','船体中部拱出水面，首尾下沉','水面平静，码头没有冰雪'],f:['船很新，所以只有少量锈迹','码头建筑和起重机为想象','登上甲板检查裂缝是为游戏设计的']},
+ ja:{t:'真っ二つのスケネクタディ号',m:'1943年1月16日 · アメリカ・ポートランド',c:'岸壁で折れたタンカー、スケネクタディ号',g:'同じ側から見たゲームの船',h:'アメリカの新しいタンカー',d:'1943年1月20日2面 · ニュージーランド',x:'小見出しは「Mystery of sinking（沈没の謎）」。最初は誰も原因を知りませんでした。',s:['T2タンカーの形：中央より前の白い船橋、船尾の煙突','船橋のすぐ後ろで甲板から船底まで割れた裂け目','中央が水面から持ち上がり、前後が下がった姿','静かな水面、雪も氷もない岸壁'],f:['新しい船なので錆は少しだけ','岸壁の建物とクレーンは想像','甲板に上がって亀裂を調べる場面はゲームのために作成']}},
+{p:[T+'9/9c/Titanic_wreck_bow.jpg/960px-Titanic_wreck_bow.jpg','Titanic_wreck_bow.jpg','NOAA / IFE / URI · pd'],n:['TITANIC SINKS FOUR HOURS AFTER HITTING ICEBERG','The New York Times',W+'Titanic-NYT.jpg',T+'0/04/Titanic-NYT.jpg/960px-Titanic-NYT.jpg'],
+ ko:{t:'타이타닉의 이음매',m:'1912년 4월 15일 · 북대서양',c:'2004년 무인 잠수정이 찍은 뱃머리',g:'게임 속 뱃머리와 난간',h:'타이타닉, 빙산에 부딪힌 지 네 시간 만에 침몰',d:'1912년 4월 16일 1면 · 미국',x:'첫 보도는 네 시간이라고 했지만, 뒤에 밝혀진 시간은 약 2시간 40분입니다.',s:['뱃머리가 진흙에 박힌 채 똑바로 선 모습','난간과 옆판에 매달린 녹 고드름','판을 잇는 여러 줄의 리벳','빛이 닿는 곳만 보이는 깊은 바다'],f:['수심 약 3,800 m에서는 사람이 걸을 수 없음. 잠수복 차림의 조사관은 게임의 설정','사진보다 물빛을 조금 밝게 함','잔해밭의 물건을 한곳에 모음']},
+ en:{t:"The Titanic's Seams",m:'15 April 1912 · North Atlantic',c:'The bow, photographed by a robot submersible in 2004',g:'The bow and its railing in the game',h:'',d:'16 April 1912, front page · USA',x:'The first report said four hours. The time later established was about 2 hours 40 minutes.',s:['The bow standing upright in the mud','Rusticles hanging from the railing and side plates','Rows of rivets joining the plates','Deep water, visible only where the lamps reach'],f:['Nobody can walk at about 3,800 m. The investigator in a diving suit is part of the fiction','The water is a little brighter than in the photograph','Objects from the debris field are gathered in one place']},
+ zh:{t:'泰坦尼克号的接缝',m:'1912年4月15日 · 北大西洋',c:'2004年无人潜水器拍摄的船首',g:'游戏中的船首与栏杆',h:'泰坦尼克号撞上冰山四小时后沉没',d:'1912年4月16日头版 · 美国',x:'最初报道说是四小时，后来查明约为2小时40分钟。',s:['船首直立插在淤泥中','栏杆和侧板上垂下的锈柱','连接钢板的一排排铆钉','只有灯光照到之处才看得见的深海'],f:['约3,800米深处人无法行走，穿潜水服的调查员是游戏设定','水色比照片稍亮','把残骸区的物品集中在一处']},
+ ja:{t:'タイタニックの継ぎ目',m:'1912年4月15日 · 北大西洋',c:'2004年に無人潜水機が撮った船首',g:'ゲームの船首と手すり',h:'タイタニック、氷山衝突の四時間後に沈没',d:'1912年4月16日1面 · アメリカ',x:'第一報は四時間としましたが、後に分かった時間は約2時間40分です。',s:['船首が泥に刺さったまままっすぐ立つ姿','手すりと側板から下がる錆のつらら','板をつなぐ何列ものリベット','灯りの届く所だけが見える深海'],f:['水深約3,800 mを人は歩けない。潜水服の調査官はゲームの設定','写真より水の色を少し明るくした','残骸の品物を一か所に集めた']}},
+{p:[T+'7/71/Boston_1919_molasses_disaster_-_el_train_structure.jpg/960px-Boston_1919_molasses_disaster_-_el_train_structure.jpg','Boston_1919_molasses_disaster_-_el_train_structure.jpg','pd'],n:['HUGE MOLASSES TANK EXPLODES IN NORTH END','The Boston Post',W+'Boston_post-January_16,_1919,.jpg',T+'0/0a/Boston_post-January_16%2C_1919%2C.jpg/960px-Boston_post-January_16%2C_1919%2C.jpg'],
+ ko:{t:'보스턴 당밀 탱크',m:'1919년 1월 15일 · 미국 보스턴',c:'당밀에 밀려 휜 고가 철도',g:'게임 속 탱크 자리와 휜 고가 철도',h:'노스엔드의 거대한 당밀 탱크 폭발',d:'1919년 1월 16일 1면 · 미국',x:'첫날 지면은 사망 11명으로 전했고, 나중에 확인된 희생자는 21명입니다.',s:['기둥이 꺾여 내려앉은 고가 철도','리벳 구멍을 따라 찢어진 탱크 강판','길에 널린 나무 잔해와 갈색 당밀','눈이 없고 비교적 따뜻했던 날씨'],f:['건물 수와 거리 폭을 줄임','시험대와 천막은 게임을 위해 넣음','희생자와 말은 그리지 않음']}},
+{p:[U+'9/98/Comet_G-ALYU_escape_hatch_failure.png','Comet_G-ALYU_escape_hatch_failure.png','HM Stationery Office · CC BY-SA 4.0'],n:['COMET FLIGHTS RESUME','The Press','https://paperspast.natlib.govt.nz/newspapers/CHP19540325.2.104'],
+ ko:{t:'코멧 여객기',m:'1954년 · 지중해와 영국 판버러',c:'수조 시험에서 찢어진 동체. 안쪽에서 찍은 조사 보고서 사진',g:'같은 자리를 바깥에서 본 게임 화면',h:'코멧, 비행을 다시 시작하다',d:'1954년 3월 25일 · 뉴질랜드',x:'원인을 모른 채 다시 날았고, 두 주 뒤인 4월 8일 두 번째 코멧이 떨어졌습니다.',s:['비상 탈출구 아래 모서리를 지나는 길고 좁은 틈','동체를 통째로 담근 수조와 밖으로 나온 날개','바다에서 건진 조각을 뼈대에 붙여 맞춘 동체','흰 지붕과 은빛 몸통'],f:['수조와 조각 맞춤 격납고를 한곳에 붙여 놓음','잘 보이도록 틈을 실제보다 조금 넓게 함','조각의 번호와 배치는 단순하게 만듦']}},
+{p:[T+'3/30/F-111A_428th_TFS_bombed_up_at_Takhli_RTAFB_1968.jpg/960px-F-111A_428th_TFS_bombed_up_at_Takhli_RTAFB_1968.jpg','F-111A_428th_TFS_bombed_up_at_Takhli_RTAFB_1968.jpg','USAF · pd'],n:['F111 Stays Grounded','The Press','https://paperspast.natlib.govt.nz/newspapers/CHP19700131.2.77'],
+ ko:{t:'F-111',m:'1969년 12월 22일 · 미국 네바다',c:'같은 기종 F-111A. 1968년 촬영이며 사고기는 아님',g:'게임 속 격납고의 F-111',h:'F-111, 계속 비행 금지',d:'1970년 1월 31일 11면 · 뉴질랜드',x:'왼쪽 날개 회전축의 결함이 드러나 모든 기체가 땅에 묶였습니다.',s:['녹색과 갈색 위장 무늬, 어두운 배','높은 수직꼬리날개 하나와 나란한 엔진 두 개','떨어져 나간 왼쪽 날개와 회전축','사막의 기지'],f:['실제 기체는 추락해 부서짐. 게임은 조사하기 쉽게 형태를 남김','격납고 안 배치는 상상으로 채움','사고기의 공개 사진을 찾지 못해 같은 기종과 비교']}},
+{p:[U+'2/2d/Silver_Bridge_collapsed%2C_Ohio_side.jpg','Silver_Bridge_collapsed,_Ohio_side.jpg','pd'],n:['Pt. Pleasant Span Collapses, 70 Vehicles Plunge Into River','Charleston Gazette','https://archive.wvculture.org/history/disasters/silverbridge04.html'],
+ ko:{t:'실버 브리지',m:'1967년 12월 15일 · 미국 오하이오강',c:'오하이오주 쪽에 쓰러진 다리',g:'게임 속 강가와 인양 현장',h:'포인트 플레전트 다리 붕괴, 차량 70대 강으로 추락',d:'1967년 12월 16일 · 미국',x:'첫날 기사의 숫자는 어림이었습니다. 뒤의 조사에서 다리와 함께 떨어진 차는 31대로 확인되었습니다.',s:['교각과 진입부만 남고 사라진 가운데 다리','은빛으로 칠한 트러스가 휘고 뒤엉킨 모습','핀으로 이은 아이바를 땅에 늘어놓고 맞춘 조사','잎이 진 겨울 강가'],f:['붕괴 현장과 부재를 맞추던 들판을 한곳에 붙여 놓음','다리 길이와 강폭을 줄임','차와 희생자는 그리지 않음']}},
+{p:[T+'3/3e/'+encodeURIComponent('1994성수대교_붕괴_사고17.jpg')+'/960px-'+encodeURIComponent('1994성수대교_붕괴_사고17.jpg'),'1994성수대교_붕괴_사고17.jpg','최광모 · CC BY-SA 4.0'],n:['출근길버스 등 6대 추락','서울신문','https://www.seoul.co.kr/news/1994/10/22/19941022001002'],
+ ko:{t:'성수대교',m:'1994년 10월 21일 · 서울',c:'강으로 떨어진 상판과 구조 작업',g:'비슷한 방향에서 본 게임 속 다리',h:'',d:'1994년 10월 22일 1면',x:'첫 보도에는 5·6번 교각 사이로 나왔으나, 떨어진 곳은 10·11번 교각 사이입니다.',s:['하늘색 트러스와 교각 쪽이 깊은 다리 모양','아치 구멍이 있는 갈색 교각','수면에 납작하게 떠 있는 상판과 차선','흐린 하늘, 녹갈색 강물, 둘러싼 구조 보트'],f:['떨어진 버스와 승용차, 희생자는 그리지 않음','조사용 부재와 시험대를 강가에 모아 놓음','다리 전체 가운데 사고 구간만 만듦']}},
+{p:[U+'7/7a/Ice_eschede_1.jpg','Ice_eschede_1.jpg','Nils Fretwurst · pd'],n:['사고지점 6㎞ 前 객차 1량 탈선','서울신문','https://www.seoul.co.kr/news/1998/06/05/19980605011001'],
+ ko:{t:'ICE 에셰데',m:'1998년 6월 3일 · 독일 에셰데',c:'다리 앞에 겹겹이 부딪힌 객차',g:'게임 속 무너진 다리와 객차',h:'',d:'1998년 6월 5일',x:'다리보다 약 6 km 앞에서 이미 탈선이 시작됐다는 조사 내용이 이틀 만에 전해졌습니다.',s:['붉은 띠를 두른 흰 객차','객차 위로 내려앉은 콘크리트 도로 다리','다리를 지나 멈춘 앞쪽 객차와 뒤에 쌓인 객차','6월의 푸른 숲'],f:['객차 수를 줄이고 부서진 정도를 실제보다 약하게 함','구조대와 희생자는 그리지 않음','바퀴 시험실을 현장 옆에 붙여 놓음']}},
+{p:[U+'1/1e/Aloha_Airlines_Flight_243_fuselage.png','Aloha_Airlines_Flight_243_fuselage.png','NTSB · pd'],n:['The Plane Was Disintegrating','TIME','https://content.time.com/time/magazine/article/0,9171,967323,00.html'],
+ ko:{t:'알로하 243편',m:'1988년 4월 28일 · 미국 하와이',c:'마우이에 착륙한 사고기',g:'같은 쪽에서 본 게임 속 비행기',h:'비행기가 부서지고 있었다',d:'1988년 5월 · 미국 시사 주간지',x:'신문 지면 가운데 제목을 확인한 것이 없어 주간지 기사로 대신했습니다.',s:['앞문 바로 뒤에서 날개 앞까지 사라진 지붕','드러난 객실 좌석과 뜯긴 외판','흰 동체의 주황·빨강 띠','열린 왼쪽 앞문과 활주로에 선 모습'],f:['항공사 이름과 상표는 넣지 않음','조사용 발판과 천막은 게임을 위해 넣음','다친 승객과 승무원은 그리지 않음']}}];
+const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, $=i=>document.getElementById(i), q=new URLSearchParams(location.search);
+const n=Math.min(D.length,Math.max(1,parseInt(q.get('n'))||1)), d=D[n-1]; let L=q.get('l')||get('mt-lang')||'ko'; if(!UI[L]) L='ko'; const E=L!=='ko'; if(!d[L]) L='ko';
+const u=UI[L], t=d[L], sfx=L==='ko'?'':'.'+L, lic=x=>x.replace(/\bpd\b/,u.pd), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'), out='target="_blank" rel="noopener"';
+document.documentElement.lang=L; document.title=u.eb(n)+' · '+t.t;
+$('eb').textContent=u.eb(n); $('toList').textContent=u.list; $('toList').href='index'+sfx+'.html'; $('toGame').textContent=u.game; $('toGame').href='ch'+n+(n<4?sfx:'')+'.html';
+$('ti').textContent=t.t; $('me').textContent=t.m;
+const pic=(box,src,alt)=>{ const i=new Image(); i.alt=alt; i.onerror=()=>{ box.innerHTML='<p>'+u.fail+'</p>'; }; i.src=src; box.appendChild(i); };
+pic($('rp'),d.p[0],t.c); $('rc').innerHTML=`<b>${d.draw?u.draw:u.real}</b>${esc(t.c)}<br><a href="${W+encodeURIComponent(d.p[1])}" ${out}>${u.photo}</a> · ${lic(esc(d.p[2]))}`;
+$('gi').src='img/r'+n+'.jpg'; $('gi').alt=t.g; $('gc').innerHTML=`<b>${u.play}</b>${esc(t.g)}`;
+$('hN').textContent=u.news; const nw=$('nw'); nw.innerHTML=`<div><blockquote>${esc(d.n[0])}</blockquote>${t.h?`<p class="ko">${esc(t.h)}</p>`:''}<p class="src">${esc(d.n[1])} · ${esc(t.d)} · <a href="${d.n[2]}" ${out}>${u.src}</a></p><p class="note">${esc(t.x)}</p></div>`;
+if(d.n[3]){ nw.classList.add('img'); const a=document.createElement('a'); a.href=d.n[2]; a.target='_blank'; a.rel='noopener'; const i=new Image(); i.alt=d.n[1]+', '+t.d; i.onerror=()=>{ a.remove(); nw.classList.remove('img'); }; i.src=d.n[3]; a.appendChild(i); nw.prepend(a); }
+$('hS').textContent=u.same; $('hD').textContent=u.diff; $('sa').innerHTML=t.s.map(x=>'<li>'+esc(x)+'</li>').join(''); $('di').innerHTML=t.f.map(x=>'<li>'+esc(x)+'</li>').join('');
+$('nav').setAttribute('aria-label',u.nav); $('nav').innerHTML=D.map((x,i)=>E&&!x[L]?'':`<a href="record.html?n=${i+1}"${i+1===n?' aria-current="page"':''} title="${esc((x[L]||x.ko).t)}">${i+1}</a>`).join('');
+$('ft').textContent=u.foot;
+</script>
+</body>
+</html>

@@ -335,15 +335,15 @@ button,a{touch-action:manipulation}
     <p class="sub">1912년 4월 14일 밤, 첫 항해에 나선 타이타닉호가 북대서양에서 빙산을 스쳤습니다. 배는 2시간 40분 만에 가라앉았고, 1,500명 넘는 사람이 목숨을 잃었습니다. 당신은 해저에 잠든 선수부와 잔해밭에서 배가 왜 그렇게 빨리 물에 잠겼는지 밝혀야 합니다.</p>
     <p>해저 약 3,800 m. 진흙에 묻힌 옆판을 음파로 재고, 작은 틈으로 들어온 물의 양을 계산하고, 회수한 리벳의 슬래그를 현미경으로 세고, 선체 강판을 오늘날 강과 나란히 충격 시험하세요. 제한 시간은 30분. 마지막 원격 청문회에서는 엉터리 주장마다 분석 결과를 내밀어 뒤집어야 합니다. 이 사건은 지금도 논쟁이 이어지는 사건입니다.</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="난이도"><button type="button" data-d="n" role="radio"><b>일반</b><small>그래프와 표에서 읽어 답합니다.</small></button><button type="button" data-d="e" role="radio"><b>공학도</b><small>유입량, 점 계수, Mn/S를 직접 계산합니다.</small></button></div>
-    <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="index.html">사건 목록</a></div>
+    <div class="row"><button id="bStart" type="button">현장으로 들어가기</button><a class="btnlink ghost" href="record.html?n=3">실제 기록</a><a class="btnlink ghost" href="index.html">사건 목록</a></div>
   </div>
 </div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.120,.030,.017]}</script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -620,7 +620,7 @@ function verdict(){
     <div class="fb"><b>교훈 · 재료와 설계를 함께</b><br>네 구획까지만 버티게 한 설계, 맨 위까지 닿지 않은 칸막이벽, 고르지 않은 리벳 품질, 저온 인성에 대한 무지가 겹쳤습니다. 하나의 '범인'보다 여러 약점의 겹침이 비극을 만들었습니다.</div>
     <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>1985년 해저에서 발견된 뒤, 1996년 음파 조사로 선수 오른쪽 옆판의 손상이 길게 찢긴 상처가 아니라 이음매를 따라 난 여섯 개의 좁은 틈이며, 합친 면적이 1912년 설계자 와일딩이 추정한 약 12 ft²(1.1 m²)와 비슷하다는 것이 확인되었습니다. 1998년 미주리 대학 롤라 캠퍼스 연구진은 선체 강판의 Mn/S 비가 6.8로 낮고 −2 ℃에서 충격 에너지가 약 4 J임을, 미국 국립표준기술연구소(NIST)의 포크(T. Foecke)는 연철 리벳의 슬래그가 많고 머리에서 방향이 꺾여 있음을 보고했습니다. 리벳 가설은 지금도 논쟁이 이어지고 있습니다.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>틈 하나하나의 크기, 유입 계산의 깊이와 계수, 충격 곡선의 모양, 슬래그 사진, 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
-    <div class="row"><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
+    <div class="row"><a class="btnlink ghost" href="record.html?n=3">실제 기록</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 3화 청문회 대본 (확장판) */
 const HEAR={
@@ -1406,7 +1406,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real3.js?v=02da044d"></script>
+<script src="js/real3.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);

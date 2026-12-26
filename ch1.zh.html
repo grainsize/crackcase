@@ -330,15 +330,15 @@ button,a{touch-action:manipulation}
     <p class="sub">1842年5月8日，一列返回巴黎的列车，领头机车的车轴断了。次日拂晓，你作为政府调查委员会的调查员抵达现场。</p>
     <p>根据乘客证词和时刻表找出肇事列车，打开上锁的站务室和保险箱，在漆黑的证物仓库里亲手拼合断裂的车轴。限时30分钟。在最后的听证会上，要用收集到的证据逐一驳倒错误主张。</p>
     <div class="diff" id="diff" role="radiogroup" aria-label="难度"><button type="button" data-d="n" role="radio"><b>普通</b><small>提供换算表和系数。适合初次游玩。</small></button><button type="button" data-d="e" role="radio"><b>工科生</b><small>亲自计算、读图。问题更多。</small></button></div>
-    <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
+    <div class="row"><button id="bStart" type="button">进入现场</button><a class="btnlink ghost" href="record.html?n=1">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a></div>
   </div>
 </div>
 <div id="dark"></div>
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="02da044d"</script>
-<script src="js/real_pre.js?v=02da044d"></script>
+<script>window.REAL_VER="6794ca7a"</script>
+<script src="js/real_pre.js?v=6794ca7a"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -608,7 +608,7 @@ function verdict(){
     <div class="fb"><b>对策 · 形状与维护</b><br>把拐角加工成大圆弧，拐角应力就降到疲劳极限以下。仅靠更硬的铁不够。记录行驶里程并按期更换，就能在裂纹长到危险尺寸前加以阻止。</div>
     <h3 style="margin-top:16px">实际结果如何</h3><p>当时还没有金属疲劳的概念。许多技术人员认为振动会使铁“结晶化”。然而铁等金属本来就是由细小晶粒组成的晶体。断面闪亮，是因为最后一下子断开的地方露出了晶面。1843年，威廉·兰金解释说，裂纹从轴颈根部的尖角开始，慢慢向中心推进，并建议把轴肩做成大圆弧。</p><p>奥古斯特·沃勒在1850年代末至1870年间发表的车轴试验结果，催生了今天的S-N曲线（沃勒曲线）和“疲劳极限”概念；应力集中系数Kt图表则是在20世纪整理出来的。游戏中的图表是把这一思路带回1842年现场并简化绘制的。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>列车编号、时刻表、账簿数字、试验记录数值、锁和台词均为游戏而创作。资料：<a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
-    <div class="row"><a class="btnlink" href="ch2.zh.html">下一个案件</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
+    <div class="row"><a class="btnlink" href="ch2.zh.html">下一个案件</a><a class="btnlink ghost" href="record.html?n=1">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 1화 청문회 대본 (확장판) */
 const HEAR={
@@ -1434,7 +1434,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=02da044d"></script>
+<script src="js/real.js?v=6794ca7a"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);
