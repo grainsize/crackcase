@@ -252,7 +252,7 @@ function mkMats() { const U = v => ({ value: v }); return {
     vec3 dx=abs(a.z-p.z)<abs(p.z-b.z)?a-p:p-b, dy=abs(c.z-p.z)<abs(p.z-e.z)?c-p:p-e; vec3 n=normalize(cross(dx,dy));
     float r=.55, s=r*pr/(-p.z), an=(mod(floor(gl_FragCoord.x),4.)*4.+mod(floor(gl_FragCoord.y)*7.+floor(gl_FragCoord.x)*2.,4.))/16.*6.283, o=0.; s=min(s,.16);
     for(int i=0;i<12;i++){float f=(float(i)+.5)/12.; float t=an+float(i)*2.39996; vec2 u=v+vec2(cos(t),sin(t)*px.y/px.x)*s*f; vec3 q=vp(u)-p; float l=length(q); o+=max(dot(q/max(l,1e-4),n)-.12,0.)*smoothstep(r*1.6,r*.2,l);}
-    gl_FragColor=vec4(vec3(clamp(1.-o/12.*2.4,0.,1.)),1.);}`, { d: U(null), ip: U(new T.Matrix4()), px: U(new T.Vector2()), pr: U(1) }),
+    gl_FragColor=vec4(vec3(mix(clamp(1.-o/12.*2.4,0.,1.),1.,smoothstep(45.,110.,-p.z))),1.);}`, { d: U(null), ip: U(new T.Matrix4()), px: U(new T.Vector2()), pr: U(1) }),
   aob: sm(`varying vec2 v;uniform sampler2D t,d;uniform vec2 px;uniform vec2 nf;float L(vec2 u){float z=texture2D(d,u).x;return nf.x*nf.y/(nf.y-z*(nf.y-nf.x));}
    void main(){float c=L(v),s=0.,w=0.;for(int x=-2;x<=1;x++)for(int y=-2;y<=1;y++){vec2 u=v+(vec2(float(x),float(y))+.5)*px;float k=exp(-abs(L(u)-c)*9./max(c*.1,.2));s+=texture2D(t,u).r*k;w+=k;}gl_FragColor=vec4(vec3(s/max(w,1e-3)),1.);}`, { t: U(null), d: U(null), px: U(new T.Vector2()), nf: U(new T.Vector2()) }),
   ray0: sm(`varying vec2 v;uniform sampler2D t,d;void main(){float z=texture2D(d,v).x;vec3 c=min(texture2D(t,v).rgb,vec3(4.));gl_FragColor=vec4(z>.9999?max(c-.75,0.):vec3(0.),1.);}`, { t: U(null), d: U(null) }),
