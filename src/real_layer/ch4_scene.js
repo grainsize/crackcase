@@ -15,7 +15,7 @@ new T.RGBELoader().setDataType(T.HalfFloatType).load(TX + 'env_winter.hdr', t =>
 for (const m of envMats) { m.envMap = null; m.needsUpdate = true; }
 R.helm = 0x15161a;
 /* 당밀: 일정 높이 아래는 갈색으로 젖어 번들거리고, 위쪽 가장자리는 흘러내린 자국 */
-const MOLS = '#include <lights_fragment_end>\n reflectedLight.indirectSpecular*=mix(vec3(1.),vec3(.50,.345,.235),mK); reflectedLight.directSpecular*=mix(vec3(1.),vec3(.60,.45,.32),mK);';
+const MOLS = '#include <lights_fragment_end>\n reflectedLight.indirectSpecular*=mix(vec3(1.),vec3(.36,.215,.125),mK); reflectedLight.directSpecular*=mix(vec3(1.),vec3(.60,.45,.32),mK);';
 function molasses(m, o = {}) { if (!m || !m.isMeshStandardMaterial || m.userData.mol) return m; m.userData.mol = 1; return addC(m, 'mol' + (o.h || 1), sh => { if (!sh.uniforms.wN) { sh.uniforms.wN = { value: tex('noise') }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D wN;'); }
   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nfloat mK;').replace('#include <lights_fragment_end>', MOLS);
   sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_fragment>', `

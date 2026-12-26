@@ -2,7 +2,7 @@
 
 성효경TV 연재용 교육 게임. 역사 속 피로·파괴·응력 부식 균열 사고 현장에 조사관으로 들어가 원인을 밝혀내는 3D 웹 게임입니다.
 
-- 시즌 1: 15개 사건 중 1~3화 공개 (베르사유의 차축, 두 동강 난 리버티선, 타이타닉의 이음매)
+- 시즌 1: 15개 사건 중 1~5화 공개 (베르사유의 차축, 두 동강 난 리버티선, 타이타닉의 이음매, 보스턴 당밀 탱크, 코멧 여객기). 4·5화는 지금 한국어만
 - 빌드 과정 없음: 저장소 루트를 그대로 정적 사이트로 배포하면 됩니다 (`index.html`이 사건 목록 첫 화면).
 
 ## 구성
@@ -32,3 +32,5 @@ firebase deploy --only hosting --project crackcase
 - 소재: `real/` (출처: `real/CREDITS.md`), 변환 도구: `src/real_tools/`
 - 화를 다시 빌드하면 build_chN → build_i18n → `src/patch_real.py chN*.html` → `src/build_real.py` 순서로 실행
 - 주소 옵션: `?real=0` 예전 그래픽, `?q=low` 저사양, `?auto=0` 자동 해상도 끔
+
+- 4·5화는 `src/ch4`, `src/ch5` 를 고친 뒤 `python3 src/build_ch45.py 4 5 && python3 src/build_real.py` 로 다시 만든다(틀은 ch2.html).

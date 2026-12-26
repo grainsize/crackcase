@@ -22,7 +22,7 @@ for k in range(3):
         for i in range(n//P): dot((x+off)%n,i*P+P/2)
 sx=np.exp(-((xx*n-0)/1.6)**2)+np.exp(-((xx*n-n)/1.6)**2); sy=np.exp(-(yy*n/1.6)**2)+np.exp(-((yy*n-n/2)/1.6)**2)+np.exp(-((yy*n-n)/1.6)**2); seam=np.maximum(sx,sy)
 wav=np.sin(xx*3*np.pi)**2*np.sin(yy*4*np.pi)**2; H=R1*1.4-seam*2+wav*5+mid*1.2; tone=np.where(yy<.5,.0,.03)
-c=np.array([.62,.635,.645])*(.86+.22*mid[...,None]+tone[...,None]); c*=1-.45*np.clip(seam,0,1)[...,None]-.18*np.clip(-R1,0,1)[...,None]; scr=(pn(n,6,3)>.62)*np.clip(fine-.62,0,1)*1.2; c=c-scr[...,None]*.3; sv('alu',c,nrm(H,.8),.34+.22*mid+.12*fine,82,1024)
+c=np.array([.62,.635,.645])*(.92+.09*mid[...,None]+tone[...,None]); c*=1-.45*np.clip(seam,0,1)[...,None]-.18*np.clip(-R1,0,1)[...,None]; scr=(pn(n,6,3)>.62)*np.clip(fine-.62,0,1)*1.2; c=c-scr[...,None]*.3; sv('alu',c,nrm(H,.8),.36+.12*mid+.12*fine,82,1024)
 S=Image.new('RGB',(1000,500))
 for i,k in enumerate(['cobble','alu']): S.paste(Image.open(O+k+'_c.webp').resize((496,496)),(i*500,0))
 S.save('tx3.jpg')

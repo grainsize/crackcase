@@ -11,5 +11,5 @@
 ["'손전등으로 비춘 파단면'","'확대경으로 본 맨홀 위 균열'"],
 ["조수 르블랑의 쪽지","조수의 쪽지"],
 ["V자 꼭짓점이 어느 쪽을 가리키는지 다시 보자.","V자의 꼭짓점을 따라 내려가 보자."],
-["give('sketch')","give('origin')"]],
+["torch.visible=!has('torch')","torch.visible=!has('loupe')"],["give('sketch')","give('origin')"]],
 "restore":"if(flags.toolbox){ openToolbox(); toolLid.userData.torch.visible=false; } if(flags.chest){ chestOpenT=0; chestLid.userData.lock.visible=false; }"}
