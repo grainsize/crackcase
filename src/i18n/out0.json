@@ -409,10 +409,10 @@
 "zh": "约1,000 ft²（长100 m的伤口）",
 "ja": "約1,000 ft²（長さ100 mの傷）"
 },
-"공구함은 부서진 기관차 오른쪽 옆에 있습니다.": {
-"en": "The toolbox is on the right side of the wrecked locomotive.",
-"zh": "工具箱在损毁机车的右侧。",
-"ja": "工具箱は壊れた機関車の右側にあります。"
+"공구함은 부서진 기관차 바로 옆 바닥에 있습니다.": {
+"en": "The toolbox is on the ground right beside the wrecked locomotive.",
+"zh": "工具箱就在损毁机车旁边的地上。",
+"ja": "工具箱は壊れた機関車のすぐ横の地面にあります。"
 },
 "3D 사고 현장: 조선소 부두와 갈라진 화물선": {
 "en": "3D scene: shipyard pier and the cracked cargo ship",

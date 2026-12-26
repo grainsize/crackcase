@@ -6,7 +6,7 @@
 "eng":"여압 동체의 후프 응력과 응력 집중 계수를 직접 계산합니다.",
 "insp":"const INSP_D=1.15, INSP_SW=.7, INSP_V=.4;",
 "rep":[["<div class=\"eb\">청문회 · ${hearIdx","<div class=\"eb\">조사 법정 · ${hearIdx"],["청문회: 증거 제시 =","조사 법정: 증거 제시 ="],
-["player.pos.x=Math.max(-14,Math.min(35.4,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));","player.pos.x=Math.max(-34,Math.min(34,player.pos.x)); player.pos.z=Math.max(-43,Math.min(36,player.pos.z)); if(player.pos.z>-3.2) player.pos.x=Math.max(-26.9,Math.min(26.9,player.pos.x));"],
+["player.pos.x=Math.max(-14,Math.min(34.9,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));","player.pos.x=Math.max(-34,Math.min(34,player.pos.x)); player.pos.z=Math.max(-43,Math.min(36,player.pos.z)); if(player.pos.z>-3.2) player.pos.x=Math.max(-26.9,Math.min(26.9,player.pos.x));"],
 ["footstep(player.pos.x<9.6||(player.pos.x<11.5&&player.pos.z>-40&&player.pos.z<-23))","footstep(false)"],
 ["camPos.set(Math.sin(a)*62+8,20+Math.sin(t*.2)*2,ZB+Math.cos(a)*62); look.set(0,5,ZB);","camPos.set(12+Math.sin(a)*9,5.2+Math.sin(t*.2),-36+Math.cos(a)*4); look.set(-6,2.4,-14);"],
 ["'손전등으로 비춘 파단면'","'확대경으로 본 창 모서리'"],

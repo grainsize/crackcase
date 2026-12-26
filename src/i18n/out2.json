@@ -199,10 +199,10 @@
 "zh": "那为什么船底板撑住了?都是同一规格的。要是钢材的问题,整条船早该碎成渣了。",
 "ja": "では、なぜ底板は持ちこたえたのだ?みな同じ規格だ。鋼材のせいなら船全体が粉々になっていたはずだ。"
 },
-"철도 기술자는 선로 뒤쪽 끝에 있습니다. 그가 확대경을 어디서 떨어뜨렸는지 들어 보세요.": {
+"철도 기술자는 선로를 따라 앞으로 끝까지 가면 있습니다. 그가 확대경을 어디서 떨어뜨렸는지 들어 보세요.": {
 "en": "The railway engineer is at the far end of the track. Ask him where he dropped his magnifier.",
 "zh": "铁路技师在轨道后端。听听他把放大镜掉在哪儿了。",
-"ja": "鉄道技師は線路の奥の端にいます。拡大鏡をどこで落としたか聞いてみてください。"
+"ja": "鉄道技師は線路に沿って一番奥まで進んだところにいます。拡大鏡をどこで落としたか聞いてみてください。"
 },
 "시험소 책상의 강재 성적서와 조직 사진을 비교해, 왜 판마다 천이온도가 다른지 밝히세요.": {
 "en": "Compare the steel test certificates and micrographs on the lab desk to find out why each plate's transition temperature differs.",

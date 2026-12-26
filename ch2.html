@@ -267,7 +267,10 @@ body.cine #sub{bottom:calc(11vh + 16px)}
  .btab{padding:5px 10px!important;font-size:.82rem}
  .book .page{padding:12px;min-height:0}
 }
-#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}</style>
+#prompt{pointer-events:auto;cursor:pointer} #prompt:hover{background:rgba(226,178,87,.18)} #prompt .pclk{color:var(--muted);font-weight:400} @media (pointer:coarse){#prompt .k2,#prompt .pclk{display:none}}/* 한두 글자만 다음 줄로 넘어가지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+#prompt,#goal{text-wrap:balance} #prompt{width:max-content}
+</style>
 <style>
 #mmap{position:fixed;right:14px;top:100px;width:150px;height:150px;border-radius:50%;z-index:6;cursor:pointer;
  background:rgba(14,18,22,.72);box-shadow:0 0 0 2px rgba(226,178,87,.75),0 4px 16px rgba(0,0,0,.45)}
@@ -339,8 +342,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="2e294d73"</script>
-<script src="js/real_pre.js?v=2e294d73"></script>
+<script>window.REAL_VER="02da044d"</script>
+<script src="js/real_pre.js?v=02da044d"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -397,11 +400,11 @@ const STAGES = [
  ['witness', ()=>flags.witness, '부두의 당직 선원에게 그날 밤 이야기를 들어 보세요.',
    ['현문 사다리 아래, 부두에 서 있는 선원입니다.','노란 표식 가까이 가서 E 또는 [조사].']],
  ['weather', ()=>flags.weather, '항만 관리인에게 그날 밤 기온 기록을 받아 두세요.',
-   ['부두 남쪽 끝 관리소 앞에 있습니다.','기온과 물 온도는 뒤에서 충격 시험과 계산에 쓰입니다.']],
+   ['시작한 곳 바로 뒤, 나무 관리소 앞에 있습니다.','기온과 물 온도는 뒤에서 충격 시험과 계산에 쓰입니다.']],
  ['map', ()=>has('map'), '갑판에 흩어진 균열 조각의 V자 무늬로 균열이 시작한 늑골을 찾으세요.',
    ['갑판으로 올라가 갈라진 틈 앞 조각 더미를 조사하세요. V자(셰브런)의 꼭짓점은 균열이 온 쪽, 곧 시작점을 가리킵니다.','화살표를 모두 거꾸로 이으면 62번 늑골, 3번 화물창 입구 모서리에서 만납니다.']],
  ['torch', ()=>has('torch')||flags.origin, '시험소 공구함에서 손전등을 꺼내세요. 번호는 균열이 시작한 늑골 번호입니다.',
-   ['시험소는 부두 동쪽 천막입니다.','균열 지도에서 찾은 늑골 번호 62.']],
+   ['시험소는 벽돌 공장 앞의 눈 덮인 천막입니다.','균열 지도에서 찾은 늑골 번호 62.']],
  ['origin', ()=>flags.origin, '균열 시작부에서 잘라 온 시편을 손전등으로 비춰 보세요.',
    ['시편은 선수 쪽 부두 끝 작업대에 있습니다.','V자 꼭짓점이 가리키는 끝이 시작점입니다.']],
  ['charpy', ()=>has('charpy'), '시험소 충격 시험기로 세 강판을 여러 온도에서 쳐서 천이온도를 구하세요.',
@@ -1161,7 +1164,7 @@ const spots = OBJS.map(o=>{ const [x,z]=o.pos, y=gh(x,z), g=new T.Group();
   g.position.set(x,y,z); scene.add(g); const el=document.createElement('div'); el.className='lbl'; $('labels').appendChild(el); return {o,g,d,r,m,el,x,z}; });
 
 /* ================= 입력 ================= */
-let keys = {}, camYaw = Math.PI, camPitch = .2, camDist = 5.2, lastDrag = -9e9, joy = {x:0,y:0}, near = null;
+const lblW={}; let keys = {}, camYaw = Math.PI, camPitch = .2, camDist = 5.2, lastDrag = -9e9, joy = {x:0,y:0}, near = null;
 addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(e.code==='Escape' && !$('modal').hidden){ closeModal(); return; }
   if(cine){ if(['KeyE','Enter','Space','Escape'].includes(e.code)){ endCine(); e.preventDefault(); } return; }
   if(insp){ if(e.code==='Escape') endInspect(); return; }
@@ -1240,7 +1243,17 @@ function navBuild(){ const N=NAV; N.w=new Uint8Array(N.nx*N.nz);
   for(let j=0;j<N.nz;j++) for(let i=0;i<N.nx;i++){ const x=N.x0+(i+.5)*N.cs, z=N.z0+(j+.5)*N.cs; let ok=1;
     if(typeof groundAt==='function'&&(groundAt(x,z)===null||groundAt(x,z)===undefined)) ok=0;
     else { const y=floorY(x,z); if(boxHit(x,z,y)) ok=0; else { const a=floorY(x+N.cs,z), b=floorY(x,z+N.cs); if(Math.abs(a-y)>.38||Math.abs(b-y)>.38) ok=0; } }
-    N.w[j*N.nx+i]=ok; } N.dirty=false; }
+    N.w[j*N.nx+i]=ok; }
+  /* 이어진 칸끼리 번호를 매긴다: 벽을 뚫고 다른 칸으로 넘어갔는지 확인할 때 쓴다 */
+  const C=N.c=new Int32Array(N.nx*N.nz); let id=0; const st=[]; for(let k=0;k<C.length;k++){ if(!N.w[k]||C[k]) continue; C[k]=++id; st.push(k); while(st.length){ const c=st.pop(), i=c%N.nx; if(i>0&&N.w[c-1]&&!C[c-1]){ C[c-1]=id; st.push(c-1); } if(i<N.nx-1&&N.w[c+1]&&!C[c+1]){ C[c+1]=id; st.push(c+1); } if(N.w[c-N.nx]&&!C[c-N.nx]){ C[c-N.nx]=id; st.push(c-N.nx); } if(N.w[c+N.nx]&&!C[c+N.nx]){ C[c+N.nx]=id; st.push(c+N.nx); } } }
+  N.gen=(N.gen||0)+1; N.dirty=false; }
+const navComp=(x,z)=>{ const c=navCell(x,z); return navOK(c[0],c[1])?NAV.c[c[1]*NAV.nx+c[0]]:0; };
+/* 벽을 뚫고 막힌 곳으로 들어가면 바로 앞 자리로 되돌린다 */
+let safeP=null;
+function wallGuard(){ if(bcState!==2) return; if(NAV.dirty||!NAV.c) navBuild(); const x=player.pos.x, z=player.pos.z, c=navComp(x,z); if(!c){ if(!safeP||safeP.gen!==NAV.gen) return; const q=navCell(x,z); for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++) if(navOK(q[0]+i,q[1]+j)&&NAV.c[(q[1]+j)*NAV.nx+q[0]+i]===safeP.c) return; if(player.air||Math.hypot(x-safeP.x,z-safeP.z)>6) return; player.pos.x=safeP.x; player.pos.z=safeP.z; player.pos.y=Math.max(player.pos.y,floorY(safeP.x,safeP.z)); return; }
+  if(safeP&&safeP.gen===NAV.gen&&safeP.c!==c){ const L=Math.hypot(x-safeP.x,z-safeP.z), n=Math.ceil(L/.15); let solid=false; if(L<6) for(let k=0;k<=n&&!solid;k++){ const qx=safeP.x+(x-safeP.x)*k/n, qz=safeP.z+(z-safeP.z)*k/n; if(boxHit(qx,qz,floorY(qx,qz)+.8)) solid=true; }
+    if(solid){ player.pos.x=safeP.x; player.pos.z=safeP.z; player.pos.y=Math.max(player.pos.y,floorY(safeP.x,safeP.z)); return; } }
+  if(!safeP) safeP={}; safeP.x=x; safeP.z=z; safeP.c=c; safeP.gen=NAV.gen; }
 const navCell=(x,z)=>[Math.floor((x-NAV.x0)/NAV.cs),Math.floor((z-NAV.z0)/NAV.cs)];
 const navOK=(i,j)=>i>=0&&j>=0&&i<NAV.nx&&j<NAV.nz&&NAV.w[j*NAV.nx+i]===1;
 const navXZ=(i,j)=>[NAV.x0+(i+.5)*NAV.cs,NAV.z0+(j+.5)*NAV.cs];
@@ -1262,7 +1275,7 @@ function navPath(sx,sz,tx,tz){ if(NAV.dirty) navBuild(); const s0=navNearest(...
 /* 목적지 표시 */
 const tapMark=new T.Mesh(new T.RingGeometry(.22,.34,28),new T.MeshBasicMaterial({color:0xe2b257,transparent:true,opacity:.95,depthWrite:false,side:T.DoubleSide})); tapMark.rotation.x=-Math.PI/2; tapMark.visible=false; scene.add(tapMark);
 let PATH=null;
-function goTo(x,z,spot){ const p=navPath(player.pos.x,player.pos.z,x,z); if(!p){ if(spot) { near=spot; interact(); } return; }
+function goTo(x,z,spot){ const p=navPath(player.pos.x,player.pos.z,x,z); if(!p){ if(spot){ if(Math.hypot(spot.x-player.pos.x,spot.z-player.pos.z)<3){ near=spot; interact(); } else try{ sub({en:'The way there is blocked.',ja:'そこへ行く道がふさがっている。',zh:'去那里的路被堵住了。'}[document.documentElement.lang.slice(0,2)]||'그쪽으로 가는 길이 막혀 있다.',''); }catch(e){} } return; }
   const e=p[p.length-1]; let len=0, px=player.pos.x, pz=player.pos.z; for(const q of p){ len+=Math.hypot(q[0]-px,q[1]-pz); px=q[0]; pz=q[1]; }
   PATH={pts:p,i:0,spot:spot||null,len,chk:0,cx:player.pos.x,cz:player.pos.z,retry:0,tx:x,tz:z}; tapMark.position.set(e[0],floorY(e[0],e[1])+.06,e[1]); tapMark.visible=true; tapMark.scale.set(1.6,1.6,1); }
 function pathStep(dt){ if(!PATH) return null;
@@ -1311,6 +1324,8 @@ function fadeOccluders(){
   if(--fadeT>0) return; fadeT=3;
   const hits=new Set(); for(const hy of [.5,1.3]){ _hd.set(player.pos.x,player.pos.y+hy,player.pos.z); _dir.subVectors(camPos,_hd); const L=_dir.length(); if(L<.1) continue; _dir.divideScalar(L); _rc.set(_hd,_dir); _rc.near=.25; _rc.far=L; for(const h of _rc.intersectObjects(fadeList,false)) hits.add(h.object); }
   for(const o of [...faded]) if(!hits.has(o)){ o.material=o.userData.fadeOrig; faded.delete(o); }
+  /* 한 덩어리로 묶인 물체는 함께 흐려진다(못이나 종이만 떠 보이지 않게) */
+  for(const o of [...hits]){ const p=o.parent; if(!p||p===scene) continue; let k=p.userData.fadeKids; if(k===undefined){ k=[]; p.traverse(q=>{ if(q.isMesh&&!q.isSkinnedMesh&&q.material&&!Array.isArray(q.material)&&q.material.depthWrite!==false) k.push(q); }); const bs=new T.Box3().setFromObject(p).getSize(new T.Vector3()); if(k.length>80||Math.max(bs.x,bs.z)>14) k=null; p.userData.fadeKids=k; } if(k) for(const q of k) hits.add(q); }
   for(const o of hits) if(!faded.has(o)){ o.userData.fadeOrig=o.material; let fm=fadeMats.get(o.material); if(!fm){ fm=o.material.clone(); fm.transparent=true; fm.opacity=.18; fm.depthWrite=false; fadeMats.set(o.material,fm); } o.material=fm; faded.add(o); } }
 addEventListener('keydown',e=>{ if(!started||paused) return; if(e.code==='KeyQ') qvRot(-1); if(e.code==='KeyE'&&false) qvRot(1); if(e.code==='KeyR') qvRot(1); });
 
@@ -1340,7 +1355,7 @@ function buildBoxCols(){
     const bx={cx,cz,hx,hz,ca,sa,y0,y1,o}; boxCols.push(bx);
     const r=Math.hypot(hx,hz); for(let gx=Math.floor((cx-r)/BC);gx<=Math.floor((cx+r)/BC);gx++) for(let gz=Math.floor((cz-r)/BC);gz<=Math.floor((cz+r)/BC);gz++){ const k=gx+','+gz; if(!bGrid.has(k)) bGrid.set(k,[]); bGrid.get(k).push(bx); } });
 }
-function boxHit(px,pz,py){ const L=bGrid.get(Math.floor(px/BC)+','+Math.floor(pz/BC)); if(!L) return false;
+function boxHit(px,pz,py){ const L=bGrid.get(Math.floor(px/BC)+','+Math.floor(pz/BC))||[];
   for(const b of L){ if(py+1.6<b.y0||py+.45>b.y1) continue; const dx=px-b.cx, dz=pz-b.cz, lx=dx*b.ca+dz*b.sa, lz=-dx*b.sa+dz*b.ca;
     if(Math.abs(lx)<b.hx+PR&&Math.abs(lz)<b.hz+PR){ const qx=Math.max(-b.hx,Math.min(b.hx,lx)), qz=Math.max(-b.hz,Math.min(b.hz,lz)); if((lx-qx)**2+(lz-qz)**2<PR*PR) return true; } }
   for(const c of colliders) if(Math.hypot(px-c.x,pz-c.z)<c.r+.3) return true; return false; }
@@ -1360,7 +1375,7 @@ function boxPush(dt,moving){
   if(moving){ stuckT+=dt; if(stuckT>1.5){ const mv=Math.hypot(player.pos.x-stuckP.x,player.pos.z-stuckP.z); if(mv<.12&&boxHit(player.pos.x,player.pos.z,py)) unstick(); stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
   else { stuckT=0; stuckP.x=player.pos.x; stuckP.z=player.pos.z; } }
 function unstick(){ for(let r=.6;r<=5;r+=.4) for(let a=0;a<16;a++){ const x=player.pos.x+Math.cos(a/16*6.283)*r, z=player.pos.z+Math.sin(a/16*6.283)*r, y=floorY(x,z);
-    if(y===null||y===undefined||Math.abs(y-player.pos.y)>1.2) continue; if(typeof groundAt==='function'&&groundAt(x,z)===null) continue; if(!boxHit(x,z,y)){ player.pos.set(x,y,z); return; } } }
+    if(y===null||y===undefined||Math.abs(y-player.pos.y)>1.2) continue; if(typeof groundAt==='function'&&groundAt(x,z)===null) continue; if(safeP&&NAV.c&&!NAV.dirty&&safeP.gen===NAV.gen&&navComp(x,z)!==safeP.c) continue; if(!boxHit(x,z,y)){ player.pos.set(x,y,z); return; } } }
 
 
 let fp=false, joyMode=false;
@@ -1393,8 +1408,8 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
   const pv=(!paused&&!fp)?pathStep(dt):null; const ml=Math.hypot(mx,mz), running=(pv&&pv[3])||keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.92; let spd=0;
   const kx=QV?((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)):0, kz=QV?((keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)):0, jx=joy.x+kx, jy=joy.y-kz; joyMode=!fp&&!paused&&(Math.hypot(jx,jy)>.15||!!pv); if(joyMode){ const fw=-jy, rt=jx, cs=Math.cos(camYaw), sn=Math.sin(camYaw); let wx=pv?pv[0]:-sn*fw+cs*rt, wz=pv?pv[1]:-cs*fw-sn*rt; const wl=Math.hypot(wx,wz)||1; wx/=wl; wz/=wl; let d=Math.atan2(wx,wz)-player.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); player.yaw+=d*Math.min(1,dt*10); } else if(Math.abs(mx)>.15) player.yaw-=mx*2.6*dt; if(joyMode||Math.abs(mz)>.15){ const n=joyMode?(pv?pv[2]:Math.min(1,Math.hypot(jx,jy))):Math.min(1,Math.abs(mz)); spd=((joyMode||mz>0)?(running?7.2:3.4):3.4*.6)*n; const sg=joyMode?1:Math.sign(mz), dx=Math.sin(player.yaw)*sg, dz=Math.cos(player.yaw)*sg;
     const nx=player.pos.x+dx*spd*dt, nz=player.pos.z+dz*spd*dt; if(can(nx,nz)){ player.pos.x=nx; player.pos.z=nz; } else if(can(nx,player.pos.z)) player.pos.x=nx; else if(can(player.pos.x,nz)) player.pos.z=nz;  }
-  for(const c of colliders){ const dx=player.pos.x-c.x, dz=player.pos.z-c.z, d=Math.hypot(dx,dz), r=c.r+.3; if(d<r&&d>1e-4){ player.pos.x=c.x+dx/d*r; player.pos.z=c.z+dz/d*r; } } boxPush(dt,!paused&&(Math.abs(mx)>.15||Math.abs(mz)>.15));
-  player.pos.x=Math.max(-14,Math.min(35.4,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));
+  for(const c of colliders){ const dx=player.pos.x-c.x, dz=player.pos.z-c.z, d=Math.hypot(dx,dz), r=c.r+.3; if(d<r&&d>1e-4){ player.pos.x=c.x+dx/d*r; player.pos.z=c.z+dz/d*r; } } boxPush(dt,!paused&&(Math.abs(mx)>.15||Math.abs(mz)>.15)); wallGuard();
+  player.pos.x=Math.max(-14,Math.min(34.9,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));
   const gg=groundAt(player.pos.x,player.pos.z), ground=gg===null?-60:gg; if(!paused&&keys.Space&&player.air===0){ player.vy=5.6; player.air=1; }
   player.vy-=16*dt; player.pos.y+=player.vy*dt; if(player.pos.y<=ground){ player.pos.y=ground; player.vy=0; player.air=0; } else if(player.air===0&&player.pos.y-ground<.35&&player.vy<=0){ player.pos.y=ground; player.vy=0; }
   if(player.pos.y<-2.5) splashRespawn();
@@ -1447,6 +1462,11 @@ function tick(){ const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
     if(show){ const lx=(v3.x+1)/2*innerWidth, ly=(1-v3.y)/2*innerHeight, now=performance.now(); if(!window._hrT||now-_hrT>400){ window._hrT=now; window._hr=['top','btns','tbtn','stick','mmap'].map(i=>{ const e=$(i); const r=e&&!e.hidden?e.getBoundingClientRect():null; return r&&r.width>0?r:null; }).filter(Boolean); }
       if(lx<36||lx>innerWidth-36||ly<24||_hr.some(r=>lx>r.left-30&&lx<r.right+30&&ly>r.top-6&&ly<r.bottom+26)) show=false; }
     s.el.hidden=!show; if(show){ s.el.style.left=((v3.x+1)/2*innerWidth)+'px'; s.el.style.top=((1-v3.y)/2*innerHeight)+'px'; s.el.className='lbl'+(isDone?' done':''); s.el.textContent=(isDone?'✓ ':'')+o.t; } }
+  /* 이름표가 겹치면 가까운 것만 남긴다 */
+  { const rc=[]; const box=(el,x,y)=>{ const k=el.textContent; const w=(lblW[k]||(lblW[k]=el.offsetWidth||60)); return [x-w/2-3,y-28,x+w/2+3,y+3]; }, hit=b=>rc.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
+    for(const c of npcs) if(c.bub&&!c.bub.hidden) rc.push(box(c.bub,parseFloat(c.bub.style.left),parseFloat(c.bub.style.top)));
+    const vis=spots.filter(s=>!s.el.hidden).map(s=>[Math.hypot(player.pos.x-s.x,player.pos.z-s.z)-(s.lk?1.5:0),s]).sort((a,b)=>a[0]-b[0]); for(const s of spots) s.lk=false;
+    for(const [,s] of vis){ const x=parseFloat(s.el.style.left); let y=parseFloat(s.el.style.top), b=box(s.el,x,y); if(hit(b)){ y+=30; b=box(s.el,x,y); if(hit(b)){ s.el.hidden=true; continue; } s.el.style.top=y+'px'; } s.lk=true; rc.push(b); } }
   const pr=$('prompt'); if(searching){ pr.hidden=false; pr.innerHTML=`뒤지는 중<span class="bar"><i style="width:${Math.min(100,searching.t/1.4*100)}%"></i></span>`; }
   else if(near&&!paused){ pr.hidden=false; pr.innerHTML=`<kbd>E</kbd><kbd class="k2">Enter</kbd>${near.o.who} · ${near.o.verb}<span class="pclk"> · 눌러서 조사</span>`; } else pr.hidden=true;
   if(window.realTick) realTick(dt,t); if(composer) composer.render(); else renderer.render(scene,camera); requestAnimationFrame(tick); }
@@ -1458,7 +1478,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=2e294d73"></script>
+<script src="js/real2.js?v=02da044d"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);

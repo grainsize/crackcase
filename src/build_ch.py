@@ -20,7 +20,7 @@ def build(n):
     s=between(s,"place('Barrel.glb',12.6",'const spots = OBJS',L('people.js')+S['PEOPLE'])
     s=between(s,'const SHOTS=[','let cine=null;',S['SHOTS']); s=between(s,'const OBS=[','const INSP_D=',S['OBS']); s=re.sub(r'const INSP_D=.*?;\n','const INSP_D=1.15, INSP_SW=.7, INSP_V=.4;\n',s,count=1)
     s=one(s,'<div class="eb">청문회 · ${hearIdx','<div class="eb">'+m['court']+' · ${hearIdx')
-    s=one(s,"player.pos.x=Math.max(-14,Math.min(35.4,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));",'CLAMP(player.pos);')
+    s=one(s,"player.pos.x=Math.max(-14,Math.min(34.9,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));",'CLAMP(player.pos);')
     s=one(s,"footstep(player.pos.x<9.6||(player.pos.x<11.5&&player.pos.z>-40&&player.pos.z<-23))",'footstep(false)')
     s=one(s,"camPos.set(Math.sin(a)*62+8,20+Math.sin(t*.2)*2,ZB+Math.cos(a)*62); look.set(0,5,ZB);",'ORBIT(a,t);')
     s=one(s,"'손전등으로 비춘 파단면'","'"+m['insT']+"'"); s=s.replace('조수 르블랑의 쪽지','조수의 쪽지'); s=one(s,'V자 꼭짓점이 어느 쪽을 가리키는지 다시 보자.',m['insH']); s=one(s,"torch.visible=!has('torch')","torch.visible=!has('loupe')"); s=one(s,"give('sketch')","give('origin')")

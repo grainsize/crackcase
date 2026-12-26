@@ -334,10 +334,10 @@
 "zh": "又暗又结了霜，什么都看不见。得有灯光才行。",
 "ja": "暗くて霜まで付いて何も見えない。明かりが必要だ。"
 },
-"증거 창고는 선로 왼쪽, 불탄 객차 뒤편의 나무 창고입니다.": {
-"en": "The evidence shed is the wooden shed left of the tracks, behind the burnt carriages.",
-"zh": "证物仓库是铁轨左侧、烧毁车厢后面的木棚。",
-"ja": "証拠倉庫は線路の左、焼けた客車の裏手にある木造の倉庫です。"
+"역무실을 지나 선로를 따라 앞으로 가면 오른쪽에 나무 창고가 있습니다.": {
+"en": "Follow the tracks ahead past the station office. The wooden shed is on your right.",
+"zh": "经过站务室沿铁轨往前走，右边就是木制仓库。",
+"ja": "駅務室を過ぎて線路沿いに進むと、右側に木造の倉庫があります。"
 },
 "숫자: 뱃머리부터 센 방수 구획 번호 · 가로줄: 판 이음매": {
 "en": "Number: watertight compartment counted from the bow · Horizontal line: plate seam",
@@ -519,10 +519,10 @@
 "zh": "密码设为肇事列车的编号。",
 "ja": "事故列車の番号に合わせてある。"
 },
-"시험소는 부두 동쪽 천막입니다.": {
-"en": "The test lab is the tent east of the pier.",
-"zh": "试验所在码头东边的帐篷里。",
-"ja": "試験所は埠頭東側のテントです。"
+"시험소는 벽돌 공장 앞의 눈 덮인 천막입니다.": {
+"en": "The test lab is the snow-covered tent in front of the brick factory.",
+"zh": "试验所在砖厂前面积雪的帐篷里。",
+"ja": "試験所はれんが工場の前にある雪をかぶったテントです。"
 },
 "약 12 ft² (1.1 m²)": {
 "en": "About 12 ft² (1.1 m²)",

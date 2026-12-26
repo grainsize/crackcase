@@ -5,7 +5,7 @@
 "lead":"휘어진 강판의 두께를 재고, 당밀이 벽을 얼마나 세게 밀었는지 계산하고, 맨홀 위에서 시작된 균열을 읽고, 같은 강판을 차갑게 해서 굽혀 보세요. 제한 시간은 30분. 마지막 심리에서는 회사 측 주장마다 알맞은 증거를 내밀어 뒤집어야 합니다.",
 "eng":"후프 응력, 필요한 두께, 위치 에너지를 직접 계산합니다.",
 "insp":"const INSP_D=1.15, INSP_SW=.7, INSP_V=.4;",
-"rep":[["<div class=\"eb\">청문회 · ${hearIdx","<div class=\"eb\">심리 · ${hearIdx"],["청문회: 증거 제시 =","심리: 증거 제시 ="],["player.pos.x=Math.max(-14,Math.min(35.4,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));","player.pos.x=Math.max(-31,Math.min(32.6,player.pos.x)); player.pos.z=Math.max(-44,Math.min(42,player.pos.z));"],
+"rep":[["<div class=\"eb\">청문회 · ${hearIdx","<div class=\"eb\">심리 · ${hearIdx"],["청문회: 증거 제시 =","심리: 증거 제시 ="],["player.pos.x=Math.max(-14,Math.min(34.9,player.pos.x)); player.pos.z=Math.max(-76,Math.min(76,player.pos.z));","player.pos.x=Math.max(-31,Math.min(32.6,player.pos.x)); player.pos.z=Math.max(-44,Math.min(42,player.pos.z));"],
 ["footstep(player.pos.x<9.6||(player.pos.x<11.5&&player.pos.z>-40&&player.pos.z<-23))","footstep(false)"],
 ["camPos.set(Math.sin(a)*62+8,20+Math.sin(t*.2)*2,ZB+Math.cos(a)*62); look.set(0,5,ZB);","camPos.set(Math.sin(a)*30+2,11+Math.sin(t*.2)*1.5,Math.cos(a)*34); look.set(4,1.5,4);"],
 ["'손전등으로 비춘 파단면'","'확대경으로 본 맨홀 위 균열'"],
