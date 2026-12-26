@@ -42,4 +42,5 @@ def build(n):
     open(f'ch{n}.html','w',encoding='utf-8').write(s); print(f'ch{n}.html',len(s))
 def m_js(D,k):
     t=R(D+'text.js'); i=t.index('/*'+k+'*/')+len(k)+4; j=t.find('/*END*/',i); return t[i:j].strip()+'\n'
-for x in sys.argv[1:]: build(int(x))
+if __name__=="__main__":
+    for x in sys.argv[1:]: build(int(x))
