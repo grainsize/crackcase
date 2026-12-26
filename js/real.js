@@ -11,6 +11,7 @@ let sd = 77; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rg 
 const deco = o => { o.traverse(m => { m.userData.nocol = true; m.raycast = () => {}; }); return o; };
 
 const wind = { value: 0 };
+const VER = '?v=' + (window.REAL_VER || '1');
 /* ---------- 재질 ---------- */
 const setM = (m, n, o = {}) => { if (!m) return m; const c = o.c; m.map = tex(n + '_c', true); m.normalMap = tex(n + '_n'); m.normalScale = new T.Vector2(o.n || 1, o.n || 1); m.roughnessMap = tex(n + '_r'); m.roughness = o.r === undefined ? 1 : o.r; m.metalness = o.m || 0; m.envMapIntensity = o.e === undefined ? .75 : o.e;
   if (c !== undefined) m.color.set(c); m.userData.uv = o.s === undefined ? 1 : o.s; m.userData.grain = o.g; m.flatShading = false; m.needsUpdate = true; return m; };
@@ -141,7 +142,7 @@ function sway(m, amp, tag) { const pr = m.onBeforeCompile; m.onBeforeCompile = s
   const fr = new T.Frustum(), pm = new T.Matrix4(); R.tick.push(() => { camera.updateMatrixWorld(); fr.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert())); const cp = camera.position; for (const o of list) { const ds = Math.hypot(o.sp.center.x - cp.x, o.sp.center.z - cp.z), k = ds < 16 ? 1 : ds < 60 ? Math.max(.22, 1 - (ds - 16) / 40) : 0; o.im.visible = k > 0 && fr.intersectsSphere(o.sp); o.im.count = Math.ceil(o.n * k * (R.q === 0 && !LOW ? .6 : 1)); } }); }
 
 /* ---------- 나무 ---------- */
-R.trees = Promise.all([fetch('real/trees.json').then(r => r.json()), fetch('real/trees.bin').then(r => r.arrayBuffer())]).then(([J, B]) => {
+R.trees = Promise.all([fetch('real/trees.json' + VER).then(r => r.json()), fetch('real/trees.bin' + VER).then(r => r.arrayBuffer())]).then(([J, B]) => {
   const geo = (e, H) => { const g = new T.BufferGeometry(), P = new Float32Array(e.nv * 3), q = new Int16Array(B, e.p, e.nv * 3), f = e.S / 32767 / H; for (let i = 0; i < P.length; i++) P[i] = q[i] * f; g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(B, e.n, e.nv * 3), 3, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(B, e.u, e.nv * 2), 2)); g.setIndex(new T.BufferAttribute(e.i32 ? new Uint32Array(B, e.i, e.ni) : new Uint16Array(B, e.i, e.ni), 1)); return g; };
   const bark = setM(new T.MeshStandardMaterial(), 'bark', { c: 0xb8a690, n: 1.4 }); bark.map.repeat.set(1, 1);
   const K = {}; for (const [k, lf, hue] of [['oak', 'oak', 0x7d9446], ['ash', 'ash', 0x86994c], ['aspen', 'aspen', 0x9aa04c], ['bush', 'ash', 0x6f8a40]]) { const H = J[k].l.h, lm = new T.MeshStandardMaterial({ map: tl.load(TX + 'leaf_' + lf + '.webp'), alphaTest: .45, side: T.DoubleSide, color: hue, roughness: 1, envMapIntensity: .6 }); lm.map.encoding = T.sRGBEncoding; lm.map.anisotropy = 4;
@@ -180,7 +181,7 @@ let cyc = 0; const WK = ['vest', 'gard', 'shirt', 'hood', 'vest', 'kni'], CAPC =
 function castOf(c, file, o) { if (c === player) return ['inv', 'top']; if (o.hat === 'kepi') return ['gen', null]; if (/WomanMed/.test(file)) return ['lady', 'bonnet']; if (/Suit/.test(file)) return [o.colors && o.colors.Hair === 0x8a8a8a ? 'eng' : 'com', 'top']; if (c.sling) return ['kni', 'cap']; return [WK[cyc++ % WK.length], 'cap']; }
 /* ---------- 인물 ---------- */
 const gl = new T.GLTFLoader(), CHR = {}; let MO = null, META = null;
-const moP = Promise.all([fetch('real/motion.json').then(r => r.json()), fetch('real/motion.bin').then(r => r.arrayBuffer()), fetch('real/ch/meta.json').then(r => r.json())]).then(([j, b, m]) => { for (const k in j) { const c = j[k]; c.Q = new Int16Array(b, c.q, c.n * c.bones.length * 4); c.P = new Float32Array(b, c.p, c.n * 3); c.dur = c.n / c.fps; } MO = j; META = m; });
+const moP = Promise.all([fetch('real/motion.json' + VER).then(r => r.json()), fetch('real/motion.bin' + VER).then(r => r.arrayBuffer()), fetch('real/ch/meta.json' + VER).then(r => r.json())]).then(([j, b, m]) => { for (const k in j) { const c = j[k]; c.Q = new Int16Array(b, c.q, c.n * c.bones.length * 4); c.P = new Float32Array(b, c.p, c.n * 3); c.dur = c.n / c.fps; } MO = j; META = m; });
 function chr(key) { const [k, tint] = key.split('#'); return CHR[key] || (CHR[key] = moP.then(() => new Promise((res, rej) => gl.load('real/ch/' + k + '.glb', g => { const ct = (n, s) => { const t = tl.load('real/ch/' + k + n + '.webp'); t.flipY = false; if (s) t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
   const body = new T.MeshStandardMaterial({ map: ct('_b', 1), normalMap: ct('_bn'), roughness: .86, envMapIntensity: .7 }), head = new T.MeshStandardMaterial({ map: ct('_h', 1), normalMap: ct('_hn'), roughness: .58, envMapIntensity: .7 }), cc = META[k].coat;
   const op = META[k].op ? new T.MeshStandardMaterial({ map: ct('_o', 1), alphaTest: k === 'gen' ? 0 : .35, side: T.DoubleSide, roughness: .7, envMapIntensity: .6 }) : head; if (k === 'gen') op.color.set(0x332820);

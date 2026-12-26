@@ -11,3 +11,4 @@ let sd = 77; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rg 
 const deco = o => { o.traverse(m => { m.userData.nocol = true; m.raycast = () => {}; }); return o; };
 
 const wind = { value: 0 };
+const VER = '?v=' + (window.REAL_VER || '1');

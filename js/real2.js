@@ -11,6 +11,7 @@ let sd = 77; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rg 
 const deco = o => { o.traverse(m => { m.userData.nocol = true; m.raycast = () => {}; }); return o; };
 
 const wind = { value: 0 };
+const VER = '?v=' + (window.REAL_VER || '1');
 /* ---------- 재질 ---------- */
 const setM = (m, n, o = {}) => { if (!m) return m; const c = o.c; m.map = tex(n + '_c', true); m.normalMap = tex(n + '_n'); m.normalScale = new T.Vector2(o.n || 1, o.n || 1); m.roughnessMap = tex(n + '_r'); m.roughness = o.r === undefined ? 1 : o.r; m.metalness = o.m || 0; m.envMapIntensity = o.e === undefined ? .75 : o.e;
   if (c !== undefined) m.color.set(c); m.userData.uv = o.s === undefined ? 1 : o.s; m.userData.grain = o.g; m.flatShading = false; m.needsUpdate = true; return m; };
@@ -168,7 +169,7 @@ const CAST = [['inv#4a3b2b', 'fedora', 0x2f271d], ['cov#141b2b', 'knit', 0x14161
 function castOf(c) { return c === player ? CAST[0] : CAST[1 + (castN++) % 13]; }
 /* ---------- 인물 ---------- */
 const gl = new T.GLTFLoader(), CHR = {}; let MO = null, META = null;
-const moP = Promise.all([fetch('real/motion.json').then(r => r.json()), fetch('real/motion.bin').then(r => r.arrayBuffer()), fetch('real/ch/meta.json').then(r => r.json())]).then(([j, b, m]) => { for (const k in j) { const c = j[k]; c.Q = new Int16Array(b, c.q, c.n * c.bones.length * 4); c.P = new Float32Array(b, c.p, c.n * 3); c.dur = c.n / c.fps; } MO = j; META = m; });
+const moP = Promise.all([fetch('real/motion.json' + VER).then(r => r.json()), fetch('real/motion.bin' + VER).then(r => r.arrayBuffer()), fetch('real/ch/meta.json' + VER).then(r => r.json())]).then(([j, b, m]) => { for (const k in j) { const c = j[k]; c.Q = new Int16Array(b, c.q, c.n * c.bones.length * 4); c.P = new Float32Array(b, c.p, c.n * 3); c.dur = c.n / c.fps; } MO = j; META = m; });
 function chr(key) { const [k, tint] = key.split('#'); return CHR[key] || (CHR[key] = moP.then(() => new Promise((res, rej) => gl.load('real/ch/' + k + '.glb', g => { const ct = (n, s) => { const t = tl.load('real/ch/' + k + n + '.webp'); t.flipY = false; if (s) t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
   const body = new T.MeshStandardMaterial({ map: ct('_b', 1), normalMap: ct('_bn'), roughness: .86, envMapIntensity: .7 }), head = new T.MeshStandardMaterial({ map: ct('_h', 1), normalMap: ct('_hn'), roughness: .58, envMapIntensity: .7 }), cc = META[k].coat;
   const op = META[k].op ? new T.MeshStandardMaterial({ map: ct('_o', 1), alphaTest: k === 'gen' ? 0 : .35, side: T.DoubleSide, roughness: .7, envMapIntensity: .6 }) : head; if (k === 'gen') op.color.set(0x332820);

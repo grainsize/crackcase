@@ -335,7 +335,8 @@ button,a{touch-action:manipulation}
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/real_pre.js"></script>
+<script>window.REAL_VER="c3de1790"</script>
+<script src="js/real_pre.js?v=c3de1790"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -1414,7 +1415,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('環境反射を省略',e); }
 hud(); tick();
 </script>
-<script src="js/real.js"></script>
+<script src="js/real.js?v=c3de1790"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地図 (M)'; cv.setAttribute('aria-label','大きな地図を開く'); document.body.appendChild(cv);

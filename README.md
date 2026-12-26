@@ -30,5 +30,5 @@ firebase deploy --only hosting --project crackcase
 
 - 소스 조각: `src/real_layer/` (a~g 공용, `chN_*` 화별). 고친 뒤 `python3 src/build_real.py` 로 `js/real.js`(1화), `js/real2.js`, `js/real3.js` 를 만든다. js 파일을 직접 고치지 않는다.
 - 소재: `real/` (출처: `real/CREDITS.md`), 변환 도구: `src/real_tools/`
-- 화를 다시 빌드하면 build_chN → build_i18n → `src/patch_real.py chN*.html` 순서로 실행
+- 화를 다시 빌드하면 build_chN → build_i18n → `src/patch_real.py chN*.html` → `src/build_real.py` 순서로 실행
 - 주소 옵션: `?real=0` 예전 그래픽, `?q=low` 저사양, `?auto=0` 자동 해상도 끔

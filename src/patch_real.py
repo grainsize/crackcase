@@ -4,7 +4,7 @@ CFG={'2':'\n<script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mis
      '3':'\n<script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.050,.015,.012]}</script>'}
 def patch(p):
     s=open(p,encoding='utf-8').read()
-    if 'real_pre.js' in s: return 'skip'
+    if 'real_pre.js' in s: return 'skip'  # 판 번호는 build_real.py가 붙인다
     def rep(a,b,n=1):
         nonlocal s
         assert s.count(a)>=1,(p,a[:60]); s=s.replace(a,b,n)
