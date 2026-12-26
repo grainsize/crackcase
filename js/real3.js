@@ -40,7 +40,7 @@ function weather(m, o) { if (!m || !m.isMeshStandardMaterial || m.userData.wea) 
 const cfgSun = new T.Vector3(0, 1, 0);
 R.grade = { wob: 1, aoFar: 34, ex: 1.18, sat: .98, rk: 0, ray: [0, 0, 0], sh: [-.012, .002, .016], hi: [.010, .006, -.010] };
 scene.fog.color.setRGB(.0060, .0300, .0440); scene.fog.density = .034; renderer.setClearColor(0x000000);
-skyMat.uniforms.lin.value = 1; skyMat.fragmentShader = 'varying vec3 d;uniform vec3 sun;uniform float lin;void main(){float y=normalize(d).y;gl_FragColor=vec4(mix(vec3(.0042,.0125,.0170),vec3(.0018,.0080,.0150),smoothstep(-.05,.7,y)),1.);}'; skyMat.needsUpdate = true;
+skyMat.uniforms.lin.value = 1; skyMat.fragmentShader = 'varying vec3 d;uniform vec3 sun;uniform float lin;void main(){float y=normalize(d).y;gl_FragColor=vec4(mix(vec3(.0042,.0125,.0170),vec3(.0018,.0080,.0150),smoothstep(.25,1.,y)*.8),1.);}'; skyMat.needsUpdate = true;
 scene.traverse(o => { if (o.isHemisphereLight) { o.intensity = .55; o.color.setRGB(.14, .26, .32); o.groundColor.setRGB(.03, .05, .055); } });
 sun.color.setRGB(.25, .55, .70); sun.intensity = .16;
 { const sc = new T.Scene(), g = new T.SphereGeometry(20, 24, 16), p = g.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 20, z = p.getZ(i) / 20, x = p.getX(i) / 20, l = Math.pow(Math.max(0, x * .5 + y * .55 + z * .66), 14) * 3; c.push(.010 + .03 * Math.max(0, y) + l, .030 + .07 * Math.max(0, y) + l, .042 + .09 * Math.max(0, y) + l); } g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); sc.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0, 1, 100).texture; pm.dispose(); }
