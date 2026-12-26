@@ -19,6 +19,7 @@ if (window.REAL) (function () {
    #endif
     float fS=max(dot(fR,normalize(${v(C.sun)})),0.);
     vec3 fC=mix(fogColor,${v(C.sunFog)}*1.5,pow(fS,5.)*.75)+${v(C.sunFog)}*pow(fS,40.)*.9;
+    ${C.deep ? 'gl_FragColor.rgb*=exp(-fD*' + v(C.deep) + ');' : ''}
     gl_FragColor.rgb=mix(gl_FragColor.rgb,fC,clamp(fogFactor,0.,1.));
    #endif`;
 })();

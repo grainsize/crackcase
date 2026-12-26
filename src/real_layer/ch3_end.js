@@ -1,0 +1,2 @@
+let hemi3 = null, cineK = 0; scene.traverse(o => { if (o.isHemisphereLight) hemi3 = o; });
+const envK = 1; R.tick.push(dt => { head.intensity = insp ? 1.2 : 5; inspLight.intensity = 1.6; head.target.position.y += 1.5; head.target.updateMatrixWorld(); headBeam.lookAt(head.target.position); cineK += ((cine || !started ? 1 : 0) - cineK) * Math.min(1, dt * 3); hemi3.intensity = .75 + cineK * 2.6; scene.fog.density = .026 - cineK * .012; });

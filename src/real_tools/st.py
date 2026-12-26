@@ -19,7 +19,7 @@ async def main():
     for i,v in enumerate(V or ['']):
       if v!='-': 
         r=await pg.evaluate(v or '0'); 
-        if r: print(i,str(r)[:900])
+        if r: print(i,str(r)[:4000])
       for _ in range(6): await pg.evaluate("__step(12)")
       await pg.evaluate("__cb.splice(0).forEach(f=>f(performance.now()))"); d=await pg.evaluate("document.getElementById('gl').toDataURL('image/jpeg',.9)") if False else None
       await pg.screenshot(path=f'{OUT}_{i}.png'); print('shot',i,round(time.time()-t0))

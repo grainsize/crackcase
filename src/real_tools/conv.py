@@ -2,7 +2,7 @@ import bpy,sys,math,json,os
 import numpy as np
 from mathutils import Vector
 R='/home/claude/w/av/Assets/Avatars/'; OUT='/home/claude/w/out/'; os.makedirs(OUT,exist_ok=True)
-CH={'inv':('Professions/Business_Male_02','frock'),'com':('Professions/Business_Male_03','frock'),'eng':('Adults/Male_Adult_03','frock'),'vest':('Professions/Business_Male_04',None),'gard':('Professions/Gardener_Male_01',None),'kni':('Adults/Male_Adult_02',None),'gen':('Professions/Police_Male_01','frock'),'shirt':('Adults/Male_Adult_14',None),'hood':('Adults/Male_Adult_20',None),'lady':('Adults/Female_Adult_11','dress')}
+CH={'inv':('Professions/Business_Male_02','frock'),'com':('Professions/Business_Male_03','frock'),'eng':('Adults/Male_Adult_03','frock'),'vest':('Professions/Business_Male_04',None),'gard':('Professions/Gardener_Male_01',None),'kni':('Adults/Male_Adult_02',None),'gen':('Professions/Police_Male_01','frock'),'shirt':('Adults/Male_Adult_14',None),'hood':('Adults/Male_Adult_20',None),'lady':('Adults/Female_Adult_11','dress'),'cov':('Professions/Construction_Male_02',None),'weld':('Professions/Construction_Female_01',None),'lab':('Professions/Medical_Male_03',None)}
 only=sys.argv[1:] 
 for k,(p,mod) in CH.items():
     if only and k not in only: continue
