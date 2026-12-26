@@ -13,7 +13,7 @@ let pier = null; scene.traverse(o => { if (o.isMesh && o.material.map === concTe
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D wN,wM,dN,dC; float sS,sW; vec2 wq;')
      .replace('#include <map_fragment>', `wq=(cameraPosition+vFogW).xz; float up=step(.5,abs(vFogW.y+cameraPosition.y-2.2)<.03?1.:0.);
       vec3 ca=mapTexelToLinear(texture2D(map,wq*.31)).rgb, cb=mapTexelToLinear(texture2D(map,wq*.083+.4)).rgb; vec3 c=mix(ca,cb,.4)*1.35;
-      vec2 j=abs(fract(wq/vec2(6.,5.))-.5)*vec2(6.,5.); float jt=smoothstep(.035,.012,min(3.-j.x,2.5-j.y)); c*=1.-.6*jt;
+      vec2 j=abs(fract(wq/vec2(6.,5.))-.5)*vec2(6.,5.); float jt=smoothstep(.035,.012,min(3.-j.x,2.5-j.y)); c*=1.-.28*jt*smoothstep(.25,.6,texture2D(wN,wq*.11).g);
       float n1=texture2D(wN,wq*.018).r, n2=texture2D(wN,wq*.06+.2).g, n3=texture2D(wN,wq*.5).b, n4=texture2D(wN,wq*.21+.6).g;
       float lane=min(min(abs(wq.x-20.5),abs(wq.x-16.)*.8),abs(wq.x-26.)); float edge=smoothstep(2.2,5.,lane)*.16+smoothstep(12.3,10.,wq.x)*.14+smoothstep(32.,35.5,wq.x)*.3;
       float h=n1*.42+n2*.28+n3*.10+n4*.20+edge*1.3; sS=smoothstep(.60,.67,h); float sl=smoothstep(.46,.60,h)*(1.-sS); sW=smoothstep(.46,.26,n1*.55+n2*.45+edge)*(1.-sS);

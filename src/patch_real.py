@@ -1,7 +1,7 @@
 """완성된 chN(.lang).html 에 실사 그래픽 층을 연결한다. 여러 번 돌려도 같은 결과."""
 import sys,re,glob,os
 CFG={'2':'\n<script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>',
-     '3':'\n<script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.050,.015,.012]}</script>'}
+     '3':'\n<script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.120,.030,.017]}</script>'}
 def patch(p):
     s=open(p,encoding='utf-8').read()
     if 'real_pre.js' in s: return 'skip'  # 판 번호는 build_real.py가 붙인다
