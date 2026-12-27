@@ -26,12 +26,8 @@ let pier = null; scene.traverse(o => { if (o.isMesh && o.material.map === concTe
 { const mt = setM(new T.MeshStandardMaterial(), 'snow', { c: 0xe6edf5, s: 1.5, n: 1.5, r: .9 }); const pile = (x, z, w, d, h) => { const g = new T.SphereGeometry(1, 28, 10, 0, 6.2832, 0, Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), q = 1 + (fbm(a * 1.7 + x, c * 1.7 + z) - .5) * .9; p.setXYZ(i, a * w * q, Math.pow(b, 1.5) * h * (.6 + fbm(a * 3 + z, c * 3) * .9), c * d * q); } g.computeVertexNormals(); realUV(g, 1.5); const m = new T.Mesh(g, mt); m.position.set(x, PIER - .02, z); m.receiveShadow = true; m.castShadow = true; scene.add(deco(m)); };
   if (0) for (let z = -76; z < 76; z += rg(4, 9)) pile(rg(34.6, 35.6), z, rg(.7, 1.5), rg(1.6, 3.6), rg(.22, .6)); if (0) for (const [x, z] of [[28.4, -34.4], [28.3, -27.8], [23.4, -35.2], [32.2, -13], [32, -9], [18, -23.8], [22.6, 12], [32.4, 33.6], [19.6, -53.2], [23, -48.4], [10.3, -66], [10.2, 21], [10.3, 66]]) pile(x + rg(-.3, .3), z, rg(.5, .9), rg(.6, 1.2), rg(.14, .3)); }
 
-/* ---------- 물: 두 겹 잔물결, 하늘 반사, 배 옆 그늘 ---------- */
-{ mWater.color.setRGB(.012, .017, .017); mWater.roughness = .13; mWater.metalness = 0; mWater.envMap = null; mWater.envMapIntensity = .95; scene.traverse(o => { if (o.material === mWater) o.scale.set(3.2, 3.2, 1); }); mWater.normalScale.set(.055, .055); mWater.userData.uv = 0;
-  addC(mWater, 'wat', sh => { sh.uniforms.wT = { value: 0 }; R.tick.push((d, t) => sh.uniforms.wT.value = t); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wT;')
-    .replace('#include <normal_fragment_maps>', `vec2 q=(cameraPosition+vFogW).xz; vec3 a=texture2D(normalMap,q*.21+wT*vec2(.012,.007)).xyz*2.-1., b=texture2D(normalMap,q*.057-wT*vec2(.004,.006)).xyz*2.-1., c=texture2D(normalMap,q*.71+wT*vec2(-.02,.03)).xyz*2.-1.; float ds=length(vFogW); vec3 mN=vec3((a.xy+b.xy*1.1+c.xy*.5*smoothstep(60.,5.,ds))*normalScale*mix(1.,.28,smoothstep(20.,220.,ds)),1.); normal=normalize((viewMatrix*vec4(normalize(vec3(mN.x,1.,mN.y)),0.)).xyz);
-     float hs=smoothstep(16.,8.7,abs(q.x))*smoothstep(76.,60.,abs(q.y)); `)
-    .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.indirectSpecular*=1.-.72*hs;'); }); }
+/* ---------- 물: 윌래밋강의 잔잔한 아침 물 ---------- */
+{ const L = []; scene.traverse(o => { if (o.material === mWater) { o.scale.set(3.2, 3.2, 1); L.push(o); } }); for (const o of L) waterReal(o, { c: [.034, .042, .036], amp: [.007, .022], glint: .8 }); }
 /* 유빙은 가장자리가 부서진 판으로 */
 floes.forEach((f, i) => { const g = f.geometry, p = g.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k), z = p.getZ(k), y = p.getY(k); if (y > .1) p.setY(k, y + (fbm(x * 1.5 + i, z * 1.5) - .4) * .12); } g.computeVertexNormals(); });
 /* 강 건너: 뾰족한 도형 산을 능선 두 겹으로 */

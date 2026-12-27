@@ -7,6 +7,7 @@
 | 겨울 하늘·환경광 (`sky_winter`, `env_winter`) | Poly Haven "Winter Lake 01" (지평선의 현대식 건물을 지움) | CC0 |
 | 눈·벽돌·콘크리트 질감 (`snow_*`, `brick_*`, `conc_*`) | ambientCG, Poly Haven | CC0 |
 | 외판·리벳 외판·녹·갑판 질감 (`hull_*`, `rivet_*`, `rust_*`, `deck_*`, `noise`) | 이 게임을 위해 코드로 만듦 (`src/real_tools/mats2.py`) | 자체 제작 |
+| 물결 질감 (`water_s`) | 이 게임을 위해 바람 스펙트럼으로 계산 (`src/real_tools/water.py`) | 자체 제작 |
 | 땅·나무·벽·천 질감 (`tx/`) | Poly Haven, ambientCG | CC0 |
 | 나무 모양·잎·풀밭 바닥 질감 (`trees.*`, `leaf_*`, `grass_*`, `mud_*`) | EZ-Tree, github.com/dgreenheck/ez-tree | MIT |
 | RGBELoader, SkeletonUtils | three.js r128 | MIT |
