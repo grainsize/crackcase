@@ -338,8 +338,8 @@ button,a{touch-action:manipulation}
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="c8e8b001"</script>
-<script src="js/real_pre.js?v=c8e8b001"></script>
+<script>window.REAL_VER="96bde23e"</script>
+<script src="js/real_pre.js?v=96bde23e"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -456,7 +456,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     if(flags.eng) facts.push(['기술자의 주장','진동 때문에 쇠가 \'결정화\'됐다고 한다. 정말일까?']);
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>아직 붙인 단서가 없습니다.</p>'}</div>`;
   } else {
-    body=`<p class="hand">1842년 5월 8일 저녁, 베르사유에서 파리로 가던 축제 열차. 선두 기관차의 앞 차축이 부러져 열차가 주저앉고 불이 났다. 객실 문은 밖에서 잠겨 있었다.</p><p class="hand">지금 할 일: <b>${goalText()}</b></p><p class="src">난이도: ${ENG()?'공학도':'일반'} · 실수 ${miss}번 · 힌트 ${hints}번</p>`;
+    body=`<p class="hand">1842년 5월 8일 저녁, 베르사유에서 파리로 가던 축제 열차. 선두 기관차의 차축이 부러져 열차가 주저앉고 불이 났다. 객실 문은 밖에서 잠겨 있었다.</p><p class="hand">지금 할 일: <b>${goalText()}</b></p><p class="src">난이도: ${ENG()?'공학도':'일반'} · 실수 ${miss}번 · 힌트 ${hints}번</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="수첩 닫기">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -607,7 +607,7 @@ function verdict(){
     <div class="fb"><b>원인 · 피로</b><br>매끈한 면의 물결 줄무늬(비치 마크)는 균열이 오랜 시간 조금씩 자란 흔적이고, 거친 면은 남은 단면이 버티지 못해 한 번에 끊어진 자리입니다. 최종 파단부가 작을수록 걸린 힘은 작고 반복은 길었다는 뜻입니다.</div>
     <div class="fb"><b>시작점 · 저널 어깨 모서리</b><br>지름이 갑자기 바뀌는 모서리에는 응력이 몰립니다(응력집중). 회전 굽힘에서는 표면 응력이 가장 크므로 균열은 표면에서 시작해 안으로 자랍니다.</div>
     <div class="fb"><b>대책 · 모양과 관리</b><br>모서리를 큰 곡선으로 깎으면 모서리 응력이 견딤 한계 아래로 내려옵니다. 더 단단한 쇠만으로는 부족합니다. 달린 거리를 기록해 정해진 때 바꾸면 균열이 위험한 크기로 자라기 전에 막을 수 있습니다.</div>
-    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>당시에는 금속 피로라는 개념이 없었습니다. 많은 기술자가 진동이 쇠를 '결정화'시킨다고 믿었습니다. 그러나 쇠를 비롯한 금속은 처음부터 작은 결정립이 모인 결정질입니다. 부러진 면이 반짝인 것은 마지막에 한꺼번에 끊어진 자리에서 결정면이 드러났기 때문입니다. 1843년 윌리엄 랭킨은 균열이 저널 목 둘레의 날카로운 모서리에서 시작해 중심으로 서서히 파고든다고 설명하고, 어깨를 큰 곡선으로 만들라고 제안했습니다.</p><p>1850년대 말부터 1870년까지 아우구스트 뵐러가 발표한 차축 시험 결과에서 오늘날의 S-N 곡선(뵐러 곡선)과 '견딤 한계(피로 한도)' 개념이 나왔고, 응력집중계수 Kt 그래프는 20세기에 정리되었습니다. 게임 속 그래프는 그 생각을 1842년 현장으로 가져와 쉽게 그린 것입니다.</p>
+    <h3 style="margin-top:16px">실제로는 어떻게 되었나</h3><p>1837년에 알베르트가 반복 하중 시험을 발표했지만, 당시 철도 현장에서는 금속 피로가 거의 알려지지 않았습니다. 많은 기술자가 진동이 쇠를 '결정화'시킨다고 믿었습니다. 그러나 쇠를 비롯한 금속은 처음부터 작은 결정립이 모인 결정질입니다. 부러진 면이 반짝인 것은 마지막에 한꺼번에 끊어진 자리에서 결정면이 드러났기 때문입니다. 1843년 윌리엄 랭킨은 균열이 저널 목 둘레의 날카로운 모서리에서 시작해 중심으로 서서히 파고든다고 설명하고, 어깨를 큰 곡선으로 만들라고 제안했습니다.</p><p>1850년대 말부터 1870년까지 아우구스트 뵐러가 발표한 차축 시험 결과에서 오늘날의 S-N 곡선(뵐러 곡선)과 '견딤 한계(피로 한도)' 개념이 나왔고, 응력집중계수 Kt 그래프는 20세기에 정리되었습니다. 게임 속 그래프는 그 생각을 1842년 현장으로 가져와 쉽게 그린 것입니다.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">재구성</span>열차 번호, 운행표, 장부 숫자, 시험 기록의 값, 자물쇠와 대사는 게임을 위해 만든 것입니다. 자료: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.html">다음 사건</a><a class="btnlink ghost" href="record.html?n=1">실제 기록</a><a class="btnlink ghost" href="index.html">사건 목록</a><button id="again" type="button" class="ghost">처음부터 다시</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1435,7 +1435,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=c8e8b001"></script>
+<script src="js/real.js?v=96bde23e"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);

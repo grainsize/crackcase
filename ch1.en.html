@@ -338,8 +338,8 @@ button,a{touch-action:manipulation}
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="c8e8b001"</script>
-<script src="js/real_pre.js?v=c8e8b001"></script>
+<script>window.REAL_VER="96bde23e"</script>
+<script src="js/real_pre.js?v=96bde23e"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -456,7 +456,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     if(flags.eng) facts.push(['The engineer’s claim','He says vibration “crystallized” the iron. Is that really so?']);
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>No clues linked yet.</p>'}</div>`;
   } else {
-    body=`<p class="hand">Evening of May 8, 1842: a festival train from Versailles to Paris. The lead locomotive’s front axle broke; the train piled up and caught fire. The carriage doors were locked from outside.</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
+    body=`<p class="hand">Evening of May 8, 1842: a festival train from Versailles to Paris. The lead locomotive’s axle broke; the train piled up and caught fire. The carriage doors were locked from outside.</p><p class="hand">To do now: <b>${goalText()}</b></p><p class="src">Difficulty: ${ENG()?'Engineer':'Standard'} · Mistakes ${miss} · Hints ${hints}</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="Close notebook">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -607,7 +607,7 @@ function verdict(){
     <div class="fb"><b>Cause · fatigue</b><br>The ripple lines on the smooth area (beach marks) show the crack grew little by little over a long time; the rough area is where the remaining section couldn’t hold and broke at once. The smaller the final fracture zone, the smaller the load and the longer the cycling.</div>
     <div class="fb"><b>Crack origin · journal shoulder corner</b><br>Stress gathers at a corner where the diameter changes abruptly (stress concentration). In rotating bending the surface stress is highest, so cracks start at the surface and grow inward.</div>
     <div class="fb"><b>Remedy · Shape and maintenance</b><br>Cut the corner to a large curve and the corner stress drops below the endurance limit. Harder iron alone is not enough. Log the distance run and replace axles on schedule, and cracks are caught before they grow dangerous.</div>
-    <h3 style="margin-top:16px">What actually happened</h3><p>There was no concept of metal fatigue then. Many engineers believed vibration made iron “crystallize.” But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>The axle tests August Wöhler published from the late 1850s to 1870 gave rise to today’s S-N curve (Wöhler curve) and the concept of the “endurance limit (fatigue limit),” while stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
+    <h3 style="margin-top:16px">What actually happened</h3><p>Albert had published repeated-load tests in 1837, but metal fatigue was still hardly known in railway practice. Many engineers believed vibration made iron “crystallize.” But iron and other metals are crystalline from the start, made of tiny grains. The broken face sparkled because crystal facets were exposed where it finally snapped all at once. In 1843 William Rankine explained that the crack starts at the sharp corner around the journal neck and creeps toward the center, and proposed a large curve at the shoulder.</p><p>The axle tests August Wöhler published from the late 1850s to 1870 gave rise to today’s S-N curve (Wöhler curve) and the concept of the “endurance limit (fatigue limit),” while stress concentration factor Kt charts were compiled in the 20th century. The in-game chart brings that idea back to the 1842 scene in simplified form.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Train numbers, timetable, ledger figures, test record values, locks and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.en.html">Next case</a><a class="btnlink ghost" href="record.html?n=1">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1435,7 +1435,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=c8e8b001"></script>
+<script src="js/real.js?v=96bde23e"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='Map (M)'; cv.setAttribute('aria-label','Open large map'); document.body.appendChild(cv);

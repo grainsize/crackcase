@@ -337,8 +337,8 @@ button,a{touch-action:manipulation}
 <div class="scrim" id="modal" hidden><div class="card" id="mcard"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.REAL_VER="c8e8b001"</script>
-<script src="js/real_pre.js?v=c8e8b001"></script>
+<script>window.REAL_VER="96bde23e"</script>
+<script src="js/real_pre.js?v=96bde23e"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -455,7 +455,7 @@ function showNote(tab){ if(tab) noteTab=tab; noteSel=[];
     if(flags.eng) facts.push(['技师的主张','据说振动使铁“结晶化”了。真的吗？']);
     body=`<div class="pins">${facts.concat(cl.map(k=>[ITEMS[k].n,ITEMS[k].d])).map((f,i)=>`<div class="pin" style="--r:${((i*37)%7-3)*.6}deg"><b>${f[0]}</b><br>${f[1]}</div>`).join('')||'<p>还没有贴上任何线索。</p>'}</div>`;
   } else {
-    body=`<p class="hand">1842年5月8日傍晚，一列从凡尔赛开往巴黎的节日列车。领头机车的前轴断裂，列车倾覆起火。车厢门是从外面锁上的。</p><p class="hand">现在要做的：<b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
+    body=`<p class="hand">1842年5月8日傍晚，一列从凡尔赛开往巴黎的节日列车。领头机车的车轴断裂，列车倾覆起火。车厢门是从外面锁上的。</p><p class="hand">现在要做的：<b>${goalText()}</b></p><p class="src">难度：${ENG()?'工科生':'普通'} · 失误 ${miss}次 · 提示 ${hints}次</p>`;
   }
   openModal(`<div class="btabs">${tabs.map(([k,n])=>`<button type="button" class="btab${noteTab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}<button type="button" class="btab x" data-close aria-label="合上笔记本">✕</button></div><div class="page">${body}</div>`,'book');
   $('mcard').querySelectorAll('.btab[data-tab]').forEach(b=>b.onclick=()=>showNote(b.dataset.tab));
@@ -606,7 +606,7 @@ function verdict(){
     <div class="fb"><b>原因 · 疲劳</b><br>光滑面上的波浪状条纹（贝壳纹）是裂纹长期一点点扩展的痕迹，粗糙面则是剩余截面撑不住而一次性断开的地方。瞬断区越小，说明载荷越小、循环越久。</div>
     <div class="fb"><b>裂纹源 · 轴颈的轴肩拐角</b><br>直径突变的拐角处应力会集中（应力集中）。旋转弯曲时表面应力最大，因此裂纹从表面萌生并向内扩展。</div>
     <div class="fb"><b>对策 · 形状与维护</b><br>把拐角加工成大圆弧，拐角应力就降到疲劳极限以下。仅靠更硬的铁不够。记录行驶里程并按期更换，就能在裂纹长到危险尺寸前加以阻止。</div>
-    <h3 style="margin-top:16px">实际结果如何</h3><p>当时还没有金属疲劳的概念。许多技术人员认为振动会使铁“结晶化”。然而铁等金属本来就是由细小晶粒组成的晶体。断面闪亮，是因为最后一下子断开的地方露出了晶面。1843年，威廉·兰金解释说，裂纹从轴颈根部的尖角开始，慢慢向中心推进，并建议把轴肩做成大圆弧。</p><p>奥古斯特·沃勒在1850年代末至1870年间发表的车轴试验结果，催生了今天的S-N曲线（沃勒曲线）和“疲劳极限”概念；应力集中系数Kt图表则是在20世纪整理出来的。游戏中的图表是把这一思路带回1842年现场并简化绘制的。</p>
+    <h3 style="margin-top:16px">实际结果如何</h3><p>1837年阿尔贝特已发表重复载荷试验，但当时的铁路现场几乎无人了解金属疲劳。许多技术人员认为振动会使铁“结晶化”。然而铁等金属本来就是由细小晶粒组成的晶体。断面闪亮，是因为最后一下子断开的地方露出了晶面。1843年，威廉·兰金解释说，裂纹从轴颈根部的尖角开始，慢慢向中心推进，并建议把轴肩做成大圆弧。</p><p>奥古斯特·沃勒在1850年代末至1870年间发表的车轴试验结果，催生了今天的S-N曲线（沃勒曲线）和“疲劳极限”概念；应力集中系数Kt图表则是在20世纪整理出来的。游戏中的图表是把这一思路带回1842年现场并简化绘制的。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>列车编号、时刻表、账簿数字、试验记录数值、锁和台词均为游戏而创作。资料：<a href="https://en.wikipedia.org/wiki/Versailles_rail_accident">Wikipedia, Versailles rail accident</a> · Rankine (1843), Minutes of the Institution of Civil Engineers · Schütz (1996), A history of fatigue</p>
     <div class="row"><a class="btnlink" href="ch2.zh.html">下一个案件</a><a class="btnlink ghost" href="record.html?n=1">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1434,7 +1434,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of[mBrass,mCopper,mTyre,mIron]){ m.envMap=env; m.envMapIntensity=.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
 </script>
-<script src="js/real.js?v=c8e8b001"></script>
+<script src="js/real.js?v=96bde23e"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);

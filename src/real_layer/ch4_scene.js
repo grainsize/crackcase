@@ -20,7 +20,7 @@ function molasses(m, o = {}) { if (!m || !m.isMeshStandardMaterial || m.userData
   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nfloat mK; float mU=0.;').replace('#include <lights_fragment_end>', MOLS);
   sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_fragment>', `
    #ifdef USE_FOG
-   { vec3 p=cameraPosition+vFogW, wn=inverseTransformDirection(normal,viewMatrix); float a=texture2D(wN,vec2(p.x+p.z*.7,p.z-p.x*.4)*.05).r, b=texture2D(wN,vec2((p.x+p.z)*.55,p.y*.05)).g, c=mix(texture2D(wN,p.xz*.5).b,texture2D(wN,vec2((p.x-p.z)*1.7,p.y*.12)).b,step(abs(wn.y),.6)); mK=0.; float dt=length(p.xz-vec2(6.,8.)); float H=(${(o.h || 1).toFixed(2)})*(.35+a*1.7+b*.75*step(abs(wn.y),.6)+c*.35)*(1.1-smoothstep(20.,60.,dt)*.45); float k=smoothstep(H+.05,H-.05,p.y); k*=1.-smoothstep(.86,.96,c)*.6; float th=smoothstep(H,H-.5,p.y);
+   { vec3 p=cameraPosition+vFogW, wn=inverseTransformDirection(normal,viewMatrix); float a=texture2D(wN,vec2(p.x+p.z*.7,p.z-p.x*.4)*.05).r, b=texture2D(wN,vec2((p.x+p.z)*.55,p.y*.05)).g, c=mix(texture2D(wN,p.xz*.5).b,texture2D(wN,vec2((p.x-p.z)*1.7,p.y*.12)).b,step(abs(wn.y),.6)); mK=0.; float dt=length(p.xz-vec2(6.,8.)); float H=(${(o.h || 1).toFixed(2)})*(.35+a*1.7+b*.75*step(abs(wn.y),.6)+c*.35)*(1.1-smoothstep(20.,60.,dt)*.45); float k=smoothstep(H+.05,H-.05,p.y); k*=1.-smoothstep(.72,1.1,c)*.25; float th=smoothstep(H,H-.5,p.y);
      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.050,.019,.007),vec3(.014,.0055,.002),th),k*.94); roughnessFactor=mix(roughnessFactor,.09+.08*c,k); metalnessFactor*=1.-k; normal=normalize(mix(normal,normalize(vNormal)*faceDirection,k*.75)); mK=k; mU=wn.y; }
    #endif
    #include <lights_physical_fragment>`); }); }
