@@ -1,0 +1,34 @@
+# play.py N id,id,... : 정답으로 처음부터 끝까지 자동 진행. 일반/공학도 두 번
+import asyncio,re,sys
+n=sys.argv[1]; ids=None; a=sys.argv; src=open('/home/claude/t/st.py').read(); INIT=re.search(r'INIT="""(.*?)"""',src,re.S).group(1)
+from playwright.async_api import async_playwright
+JS=r"""async ()=>{ const log=[]; const W=ms=>new Promise(r=>setTimeout(r,ms)); let D=null; const d0=digitLock; window.digitLock=(...x)=>{D=x;d0(...x)}; const m=()=>!$('modal').hidden, vis=e=>e&&!e.hidden&&!e.closest('[hidden]'); const S={gm:2,gn:1,gw:0,cpS0:6,cpS1:3,cpS2:0,cpE:1,ce0:0,ce1:0,ceT:0,ceG:0,kcA:0,kcB:2,sA:1,sB:1,fA:1,fB:1,fC:1,fD:0,gA:1,gB:1,gC:1,gP:1,lA:2,lB:1,lC:1,lM:0,pA:0,pB:1}, C={kc:[1,1,1,1,0,0],ar:[1,1,1,0,0,0]}, used=new Set(); let last='';
+ const drain=async()=>{ for(let i=0;i<500;i++){ await W(15); if(insp){ if(typeof IQ!=='undefined'){ if(insp.q<IQ.length) inspClick(IQ[insp.q][2][0]); else $('idone').click(); } else if(insp.phase===1){ inspClick(0);inspClick(1);inspClick(2);$('idone').click(); } else if(insp.phase===2&&!flags.origin) inspClick(3+PICK_OK); else $('idone').click(); continue; }
+   if(dq){ advance(); continue; } if(!m()){ await W(1000); if(!dq&&!m()&&!insp){ for(let q=0;q<12&&!dq&&!m()&&!insp;q++){ __step(30); await W(40); } if(!dq&&!m()&&!insp) return true; } continue; }
+   const mc=$('mcard'), mi=miss, h=(mc.querySelector('h2')||{}).textContent; const chk=async t=>{ await W(t||40); if(miss>mi){ log.push('MISS '+h+' : '+(($('lockmsg')||{}).textContent||'')); return true; } };
+   if(mc.querySelector('.score')){ log.push('VERDICT '+mc.querySelector('.score').textContent); return 'end'; }
+   if($('evid')&&typeof HEAR!=='undefined'){ const r=HEAR.rounds[hearIdx], b=r.ok.map(k=>$('evid').querySelector('[data-k="'+k+'"]')).find(Boolean); if(!b){ log.push('NO EVID '+r.ok); return 'bad'; } b.click(); if(await chk(900)) return 'bad'; continue; }
+   if($('lkOpen')){ const v=D[3]; for(let k=0;k<v.length;k++) for(let c=0;c<+v[k];c++) $('dials').querySelector('[data-i="'+k+'"][data-d="1"]').click(); $('lkOpen').click(); if(await chk(900)) return 'bad'; continue; }
+   if($('tiles')){ for(const b of [...$('tiles').querySelectorAll('.tile')].sort((a,b)=>a.dataset.k-b.dataset.k)) b.click(); if(await chk(500)) return 'bad'; continue; }
+   if($('mOk')&&$('mL')){ let ok=false; for(let k=0;k<16&&!ok;k++){ const g=[...mc.querySelectorAll('svg g[id]')].map(x=>(x.getAttribute('transform')||'')+(x.style.transform||'')); if(k===0) log.push('축 '+g.join('/')); const t=g[1]||g[0]||''; const mm=t.match(/rotate\((-?[\d.]+)/); const ang=mm?((+mm[1]%360)+360)%360:0; const flip=/scale\(-1/.test(t); if(ang){ $('mR').click(); } else if(flip&&$('mF')) $('mF').click(); else { $('mOk').click(); ok=true; } await W(20); } if(await chk(1000)) return 'bad'; continue; }
+   if($('cTurn')){ $('cTurn').click(); for(let k=0;k<120&&!$('cQ').innerHTML;k++){ __step(2); await W(50); } const b=$('cQ').querySelector('[data-a="1"]'); if(!b){ log.push('crank stuck'); return 'bad'; } b.click(); await W(50); const c=$('cQ')&&$('cQ').querySelector('[data-b="1"]'); if(m()&&c) c.click(); if(await chk(200)) return 'bad'; continue; }
+   if($('eq')){ $('eq').querySelector('[data-a="1"]').click(); if(await chk(300)) return 'bad'; continue; } if($('dz')){ $('dz').querySelector('[data-i="2"]').click(); if(await chk(300)) return 'bad'; continue; } if($('cells')){ $('cells').querySelector('rect[data-f="62"]').dispatchEvent(new MouseEvent('click',{bubbles:true})); if(await chk(700)) return 'bad'; continue; }
+   for(const p of ['cp','lp']) if($(p+'Hit')){ for(const b of $(p+'Pl').querySelectorAll('button').length?[...$(p+'Pl').querySelectorAll('button')].map(b=>b.dataset.p):[]){ $(p+'Pl').querySelector('[data-p="'+b+'"]').click(); for(let k=0;k<11;k++) $(p+'Dn').click(); for(let k=0;k<11;k++){ $(p+'Hit').click(); $(p+'Up').click(); } } }
+   if($('sweepR')){ const z=$('sweepR'); for(let k=0;k<=100;k+=10){ z.value=k; z.dispatchEvent(new Event('input',{bubbles:true})); } } let any=0; for(const k in S) if($(k)&&$(k).tagName==='SELECT'){ $(k).value=S[k]; any=1; if($(k).value!==String(S[k])) log.push('no opt '+k); } for(const k in C) C[k].forEach((v,i)=>{ if($(k+i)&&$(k+i).type==='checkbox'){ $(k+i).checked=!!v; any=1; } });
+   const okb=['gOk','cpOk','ceOk','kcOk','arOk','sOk','fOk','lOk','pOk'].map($).find(vis); if(okb&&any){ okb.click(); if(await chk(80)) return 'bad'; if(m()&&(mc.querySelector('h2')||{}).textContent===h&&$('lockmsg')&&++used.n>5) {} if(last===h&&m()){ log.push('안 넘어감 '+h+' '+(($('lockmsg')||{}).textContent||'')); return 'bad'; } last=h; continue; } last='';
+   const c=mc.querySelector('[data-close]')||mc.querySelector('button'); if(c){ c.click(); continue; } log.push('stuck '+h); return 'bad'; } log.push('loop'); return 'bad'; };
+ for(let round=0;round<12;round++){ let ch=0; for(const s of spots.slice()){ const o=s.o; if(o.id==='final'||o.done()||(o.show&&!o.show())) continue; const st=STAGES.filter(x=>x[1]()).length, iv=inv.length; o.act(); const r=await drain(); if(r==='bad') return {log,inv,miss};
+     for(const k in COMBOS){ const p=k.split('+'); if(p.every(has)&&!has(COMBOS[k])){ showNote('inv'); for(const q of p) $('slots').querySelector('.slot[data-k="'+q+'"]').click(); if($('nCombine')) $('nCombine').click(); await drain(); } }
+     if(o.done()){ ch++; log.push(o.id); } else if(STAGES.filter(x=>x[1]()).length>st||inv.length!==iv) ch++; }
+   const left=STAGES.findIndex(x=>!x[1]()); if(left===STAGES.length-1) break; if(!ch){ log.push('막힘 단계 '+left+' '+spots.filter(s=>!s.o.done()).map(s=>s.o.id)); return {log,inv,miss}; } }
+ const f=spots.find(s=>s.o.id==='final'); f.o.act(); const r=await drain(); return {log:log.join(' '),r,miss,hints,finished,missing:STAGES.filter(x=>!x[1]()).length}; }"""
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    for d in 'ne':
+      pg=await b.new_page(viewport={'width':480,'height':270}); pg.set_default_timeout(170000); er=[]; pg.on('pageerror',lambda e:er.append(str(e)[:300]))
+      await pg.route('**/three.min.js', lambda r: r.fulfill(path='/home/claude/w/x_three-0.128.0/package/build/three.min.js', content_type='application/javascript')); await pg.route('**/*google*/**', lambda r: r.abort()); await pg.route('**/*jsdelivr*/**', lambda r: r.abort())
+      await pg.add_init_script(INIT+f"localStorage.setItem('mt-diff','{d}');"); await pg.goto(f'http://localhost:8765/{n}?auto=0&real=0'); await pg.wait_for_timeout(2500)
+      await pg.evaluate("document.getElementById('bStart').click();try{endCine()}catch(e){};__step(20);try{endCine()}catch(e){};0"); print(d,await pg.evaluate(JS),er); await pg.close()
+    await b.close()
+asyncio.run(main())
