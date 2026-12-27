@@ -25,3 +25,9 @@ for f in glob.glob('ch[0-9]*.html'):
     n,k=re.subn(r'(<a class="btnlink ghost" href="index(?:\.\w+)?\.html">[^<]*</a>)',lambda q:f'<a class="btnlink ghost" href="record.html?n={m[1]}">{LB[l]}</a>'+q[1],n)
     if k!=2: print('기록 단추 수 확인',f,k)
     if n!=s: open(f,'w',encoding='utf-8').write(n)
+
+# 그림 주소에도 판 번호를 붙인다
+iv=hashlib.md5(b''.join(open(f,'rb').read() for f in sorted(glob.glob('img/*.jpg')))).hexdigest()[:8]
+s=open('record.html',encoding='utf-8').read(); s=re.sub(r"const IV='\w+'","const IV='"+iv+"'",s); open('record.html','w',encoding='utf-8').write(s)
+for f in glob.glob('index*.html'):
+    s=open(f,encoding='utf-8').read(); s=re.sub(r"(['\"/])(c\d+\.jpg)(\?v=\w+)?",r"\1\2?v="+iv,s); open(f,'w',encoding='utf-8').write(s)
