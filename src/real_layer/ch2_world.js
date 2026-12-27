@@ -10,17 +10,17 @@ addC(mHull, 'wl', sh => { sh.fragmentShader = sh.fragmentShader.replace('#includ
 let pier = null; scene.traverse(o => { if (o.isMesh && o.material.map === concTex) pier = o; });
 { const m = setM(new T.MeshStandardMaterial(), 'conc', { c: 0xffffff, s: 0, n: 1.1, r: 1, e: .9 }), top = new T.PlaneGeometry(39, 160, 1, 1); top.rotateX(-Math.PI / 2);
   addC(m, 'pier', sh => { Object.assign(sh.uniforms, { wN: { value: tex('noise') }, wM: { value: tex('snow_n') }, dN: { value: tex('dirt_n') }, dC: { value: tex('dirt_c', true) } });
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D wN,wM,dN,dC; float sS,sW; vec2 wq;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D wN,wM,dN,dC; float sS,sW,pud; vec2 wq;')
      .replace('#include <map_fragment>', `wq=(cameraPosition+vFogW).xz; float up=step(.5,abs(vFogW.y+cameraPosition.y-2.2)<.03?1.:0.);
       vec3 ca=mapTexelToLinear(texture2D(map,wq*.31)).rgb, cb=mapTexelToLinear(texture2D(map,wq*.083+.4)).rgb; vec3 c=mix(ca,cb,.4)*1.35;
       vec2 j=abs(fract(wq/vec2(6.,5.))-.5)*vec2(6.,5.); float jt=smoothstep(.035,.012,min(3.-j.x,2.5-j.y)); c*=1.-.28*jt*smoothstep(.25,.6,texture2D(wN,wq*.11).g);
       float n1=texture2D(wN,wq*.018).r, n2=texture2D(wN,wq*.06+.2).g, n3=texture2D(wN,wq*.5).b, n4=texture2D(wN,wq*.21+.6).g;
       float lane=min(min(abs(wq.x-20.5),abs(wq.x-16.)*.8),abs(wq.x-26.)); float edge=smoothstep(2.2,5.,lane)*.16+smoothstep(12.3,10.,wq.x)*.14+smoothstep(32.,35.5,wq.x)*.3;
       float h=n1*.42+n2*.28+n3*.10+n4*.20+edge*1.3; sS=smoothstep(.88,.98,h)*.7; float sl=smoothstep(.74,.92,h)*(1.-sS); sW=smoothstep(.46,.26,n1*.55+n2*.45+edge)*(1.-sS);
-      c=mix(c,vec3(.33,.36,.40)*(.7+.6*n3),sl*.55); c*=1.-.45*sW; vec3 sc=vec3(.74,.80,.90)*(.80+.42*n3); c=mix(c,sc,sS); diffuseColor.rgb*=c;`)
-     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.88,.16,sW*smoothstep(.75,.35,n2+n3*.2)),.85,sS);')
-     .replace('#include <normal_fragment_maps>', `vec3 na=texture2D(normalMap,wq*.31).xyz*2.-1.; na.xy*=1.4*(1.-sW*.8); vec3 ns=texture2D(wM,wq*.55).xyz*2.-1.+(texture2D(dN,wq*.8).xyz*2.-1.)*.8; vec3 mN=mix(na,ns,sS); float e=.02; vec2 gs=vec2(dFdx(sS),dFdy(sS)); normal=perturbNormal2Arb(-vViewPosition,normal,mN,faceDirection); normal=normalize(normal+vec3(-gs*.35,0.));`); });
-  const t = new T.Mesh(top, m); t.position.set(29.1, PIER + .001, 0); t.receiveShadow = true; const u = top.attributes.uv, p = top.attributes.position; for (let i = 0; i < p.count; i++) u.setXY(i, (p.getX(i) + 29.1) * .31, p.getZ(i) * .31); scene.add(deco(t));
+      pud=smoothstep(.62,.80,sW+(n3-.5)*.12)*(1.-sS); c=mix(c,vec3(.33,.36,.40)*(.7+.6*n3),sl*.55); c*=(1.-.45*sW)*(1.-.30*pud); vec3 sc=vec3(.74,.80,.90)*(.80+.42*n3); c=mix(c,sc,sS); diffuseColor.rgb*=c;`)
+     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(mix(.88,.45,sW),.08,pud),.85,sS);')
+     .replace('#include <normal_fragment_maps>', `vec3 na=texture2D(normalMap,wq*.31).xyz*2.-1.; na.xy*=1.4*(1.-sW*.5)*(1.-pud*.95); vec3 ns=texture2D(wM,wq*.55).xyz*2.-1.+(texture2D(dN,wq*.8).xyz*2.-1.)*.8; vec3 mN=mix(na,ns,sS); float e=.02; vec2 gs=vec2(dFdx(sS),dFdy(sS)); normal=perturbNormal2Arb(-vViewPosition,normal,mN,faceDirection); normal=normalize(normal+vec3(-gs*.35,0.));`); puddle(sh, null, 2.201, 'sW*(1.-sS)*.7'); });
+  const t = new T.Mesh(top, m); t.position.set(29.1, PIER + .001, 0); GF.y = 2.201; GF.set.add(t); GF.set.add(pier); t.receiveShadow = true; const u = top.attributes.uv, p = top.attributes.position; for (let i = 0; i < p.count; i++) u.setXY(i, (p.getX(i) + 29.1) * .31, p.getZ(i) * .31); scene.add(deco(t));
   pier.material = weather(setM(new T.MeshStandardMaterial(), 'conc', { c: 0xb4b4b0, s: 3, n: 1.3 }), { amt: .1, macro: .8 }); }
 /* 선로 양옆 흠과 눈, 가장자리 눈 무더기 */
 { const mt = setM(new T.MeshStandardMaterial(), 'snow', { c: 0xe6edf5, s: 1.5, n: 1.5, r: .9 }); const pile = (x, z, w, d, h) => { const g = new T.SphereGeometry(1, 28, 10, 0, 6.2832, 0, Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), q = 1 + (fbm(a * 1.7 + x, c * 1.7 + z) - .5) * .9; p.setXYZ(i, a * w * q, Math.pow(b, 1.5) * h * (.6 + fbm(a * 3 + z, c * 3) * .9), c * d * q); } g.computeVertexNormals(); realUV(g, 1.5); const m = new T.Mesh(g, mt); m.position.set(x, PIER - .02, z); m.receiveShadow = true; m.castShadow = true; scene.add(deco(m)); };
