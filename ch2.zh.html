@@ -341,8 +341,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -374,7 +374,7 @@ const ITEMS = {
 };
 const TOOLS=['torch'];
 const COMBOS={};
-const CASE_TEXT='1943年1月16日晚11点左右，美国俄勒冈州波特兰的斯旺岛船厂。完成试航后系泊在码头的T2油轮斯克内克塔迪号一声巨响，从甲板起断成两截。没有装货，水面平静。教科书上常以“断成两截的斯克内克塔迪号”为题刊登的那张照片，拍的正是这艘船。它与自由轮同属战时应急计划，采用同样的焊接船体建造。';
+const CASE_TEXT='1943年1月16日晚11点左右，美国俄勒冈州波特兰的斯旺岛船厂。完成试航后系泊在码头的T2油轮斯克内克塔迪号一声巨响，从甲板起断成两截。没有装货，水面平静。有些教科书误标为“断成两截的自由轮”的那张照片，拍的正是这艘船。它与自由轮同属战时应急计划，采用同样的焊接船体建造。';
 const HELP_MOVE='<p><b>移动</b>：WASD或方向键移动，Shift奔跑，Space跳跃。手机使用左下角摇杆。靠近黄色标记时按E·Enter，或点击屏幕下方提示（手机点[调查]）。</p><p><b>视角</b>：拖动屏幕可旋转视角。从码头的舷梯登上甲板。</p>';
 function noteFacts(){ const f=[];
   if(flags.witness) f.push(['值班船员的证词','晚上11点左右，一声炮响般的巨响。没有货物，没有风浪。船中部被抬起，只靠一块底板弯折着撑住。']);
@@ -616,7 +616,7 @@ function verdict(){
     <div class="fb"><b>材料 · 成分与晶粒</b><br>高碳低锰（Mn/C低）的沸腾钢和粗大的铁素体晶粒会提高转变温度。即使是通过同一拉伸规格的钢板，冲击韧性也大不相同。</div>
     <div class="fb"><b>载荷 · 不装货也足够大的力</b><br>船体基础应力、焊接残余应力、温差热应力和尖角应力集中叠加之处，有一个10 mm的焊接缺陷。寒冷的夜里，那块钢板的临界裂纹长度比它还小。</div>
     <div class="fb"><b>结构 · 无处止裂的船体</b><br>焊接船体是一整块，裂纹不会在板与板的边界停下。圆角、止裂带和低温冲击试验标准成了之后的答案。</div>
-    <h3 style="margin-top:16px">实际结果如何</h3><p>教科书中常以“断成两截的斯克内克塔迪号”为题介绍的那张码头照片，主角正是斯克内克塔迪号。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。</p><p>美国国家标准局（NBS）的Williams团队对从失事船只上切下的钢板进行夏比试验，发现裂纹起始的钢板15 ft·lb转变温度高,而裂纹止住的钢板转变温度低。这直接促成了今天船用钢材的低温冲击试验标准。</p>
+    <h3 style="margin-top:16px">实际结果如何</h3><p>有些教科书标为“断成两截的自由轮”的那张码头照片，拍的正是斯克内克塔迪号，它并不是自由轮。它是与自由轮同属战时紧急造船计划、同样采用全焊接船体的T2油轮，因此常被一并介绍。1943年1月16日夜，它在波特兰斯旺岛码头从甲板开始裂开，仅靠一块底板弯折相连，船体中部翘出水面。当时气温约−3 ℃，水温约4 ℃。战时紧急计划建造的4,694艘焊接商船中，有970艘发生裂纹事故（1946年调查委员会最终报告）。同年11月，自由轮约翰·P·盖恩斯号在阿拉斯加外海断成两截，10人遇难。</p><p>美国国家标准局（NBS）的Williams团队对从失事船只上切下的钢板进行夏比试验，发现裂纹起始的钢板15 ft·lb转变温度高,而裂纹止住的钢板转变温度低。这直接促成了今天船用钢材的低温冲击试验标准。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>肋骨编号、钢板编号、成分·组织·试验值、缺陷尺寸与计算值以及台词均为游戏而设。资料：<a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.zh.html">下一个案件</a><a class="btnlink ghost" href="record.html?n=2">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1195,7 +1195,7 @@ $('bStart').onclick = ()=>{ hud(); $('title').hidden=true; started=true; canvas.
 /* ================= 도입 연출 ================= */
 const SHOTS=[
  {d:6, p0:[-78,16,-62], p1:[-52,8,-40], l0:[0,6,2], l1:[1,6,12], s:'1943年1月，美国西海岸的一家造船厂。黎明时气温在零度以下。'},
- {d:6, p0:[-40,2.2,-14], p1:[-25,3.4,2], l0:[0,6,10], l1:[0,7,10], s:'一艘仍在舾装的新货轮，在平静的水面上几乎断成两截。'},
+ {d:6, p0:[-40,2.2,-14], p1:[-25,3.4,2], l0:[0,6,10], l1:[0,7,10], s:'一艘仍在舾装的新油轮，在平静的水面上几乎断成两截。'},
  {d:6, p0:[-8.2,17.4,1], p1:[-7.6,15.6,4.6], l0:[-4.6,13,9.4], l1:[-4.6,13.2,9.6], s:'值班船员说听到了像炮声一样的巨响。事先毫无预兆。'},
  {d:5.5, p0:[16,4.4,-54], p1:[15,4.6,-51], l0:[14,3.4,-44], l1:[12,4,-34], s:'限时30分钟。查明钢板为何像玻璃一样碎裂。'}];
 let cine=null;
@@ -1485,7 +1485,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=dfd864a4"></script>
+<script src="js/real2.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);

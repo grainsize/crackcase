@@ -341,8 +341,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={"sun": [0.62, 0.24, -0.74], "sunFog": [0.92, 0.76, 0.6], "mist": 0.005, "mistTop": 3}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -409,7 +409,7 @@ const CASE_TEXT='1967년 12월 15일, 성탄절 선물을 싣고 집으로 돌�
 function noteFacts(){ const f=[];
   if(flags.sister) f.push(['쌍둥이 다리','같은 도면으로 지은 다리가 상류의 세인트메리스에 있다. 사고 직후 통행이 멈췄다.']);
   if(flags.silver) f.push(['은빛 칠','알루미늄 가루를 섞은 은색 칠 때문에 실버 브리지로 불렸다. 핀 이음의 틈 안쪽은 다시 칠할 수 없었다.']);
-  if(flags.wind) f.push(['그날의 날씨','바람은 약했고 기온은 0 ℃에 가까웠다. 신호등 고장으로 차가 다리 위에 늘어서 있었다.']);
+  if(flags.wind) f.push(['그날의 날씨','바람은 약했고 기온은 0 ℃에 가까웠다. 퇴근 시간이라 차가 다리 위에 늘어서 있었다.']);
   return f; }
 const STAGES = [
  ['brief', ()=>has('brief'), '강변에서 기다리는 보안관에게 그날의 이야기를 들으세요.', ['시작한 곳 바로 앞에 서 있습니다.','노란 표식 가까이에서 E나 Enter.']],
@@ -507,7 +507,7 @@ function verdict(){
 const Isay=t=>['조사관',t,420];
 function loadGame(){ if(has('load')) return say([Isay('차는 무거워졌지만, 막대를 단번에 끊을 만큼은 아니었다.')]);
   const bar=(x,h,c,t,v)=>`<rect x="${x}" y="${104-h}" width="30" height="${h}" fill="${c}" stroke="${ink}"/><text x="${x+15}" y="${98-h}" font-size="10" text-anchor="middle">${v}</text><text x="${x+15}" y="118" font-size="9" text-anchor="middle">${t}</text>`;
-  quiz({eb:'교통 조사 탁자',h:'다리가 지던 짐',body:P('개통할 때와 무너질 때의 차 무게를 비교했다. 다리는 하루 4천 대가 건넜고, 그날 저녁에는 신호가 막혀 차가 다리 위에 줄지어 서 있었다.')+`<div class="charts"><svg viewBox="0 0 250 124" class="chart" role="img" aria-label="차 무게 비교"><path d="M10 104H240" stroke="${ink}"/>${bar(20,6,'#8fa6b4','1928','0.7 t')}${bar(60,14,'#2f6f9f','1967','1.8 t')}${bar(140,30,'#8fa6b4','1928','9 t')}${bar(180,84,'#2f6f9f','1967','27 t')}<text x="55" y="14" font-size="10" text-anchor="middle">승용차</text><text x="175" y="14" font-size="10" text-anchor="middle">트럭</text></svg>${tbl(0,[['개통','1928년'],['막대가 받을 수 있는 힘','설계 하중의 약 2배'],['무너질 때의 힘','설계 하중보다 작음']])}</div>`,
+  quiz({eb:'교통 조사 탁자',h:'다리가 지던 짐',body:P('개통할 때와 무너질 때의 차 무게를 비교했다. 다리는 하루 4천 대가 건넜고, 그날 저녁에는 퇴근길 차들이 다리 위에 줄지어 서 있었다.')+`<div class="charts"><svg viewBox="0 0 250 124" class="chart" role="img" aria-label="차 무게 비교"><path d="M10 104H240" stroke="${ink}"/>${bar(20,6,'#8fa6b4','1928','0.7 t')}${bar(60,14,'#2f6f9f','1967','1.8 t')}${bar(140,30,'#8fa6b4','1928','9 t')}${bar(180,84,'#2f6f9f','1967','27 t')}<text x="55" y="14" font-size="10" text-anchor="middle">승용차</text><text x="175" y="14" font-size="10" text-anchor="middle">트럭</text></svg>${tbl(0,[['개통','1928년'],['막대가 받을 수 있는 힘','설계 하중의 약 2배'],['무너질 때의 힘','설계 하중보다 작음']])}</div>`,
    qs:[['a','무너진 순간 막대에 걸린 힘은?',['끊어질 힘을 넘었다','설계 하중보다 작았다'],1],['b','그런데도 끊어졌다면 의심할 것은?',['막대 어딘가가 처음보다 약해져 있었다','차가 너무 느리게 갔다'],0]],hint:{a:'표의 마지막 줄입니다. (20초 줄어듦)'},note:RC+'하중 비율은 조사 결과를 단순하게 나타낸 것입니다.',ok(){ give('load'); }}); }
 function redunGame(){ if(has('redun')) return say([Isay('한 마디에 막대 두 개. 하나가 끊어지면 다리 전체가 끝난다.')]);
   const eb=(x1,x2,y,c)=>`<g stroke="${ink}" fill="${c}"><circle cx="${x1}" cy="${y}" r="17"/><circle cx="${x2}" cy="${y}" r="17"/><rect x="${x1+12}" y="${y-7}" width="${x2-x1-24}" height="14"/></g>`, pin=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><circle r="8" fill="#5a646c" stroke="${ink}"/></g>`;
@@ -1176,7 +1176,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real6.js?v=dfd864a4"></script>
+<script src="js/real6.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);

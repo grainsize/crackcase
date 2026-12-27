@@ -341,8 +341,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -374,7 +374,7 @@ const ITEMS = {
 };
 const TOOLS=['torch'];
 const COMBOS={};
-const CASE_TEXT='1943年1月16日夜11時ごろ、米国オレゴン州ポートランドのスワン島造船所。試運転を終え岸壁に係留されていたT2タンカー、スケネクタディ号が轟音とともに甲板から真っ二つに折れた。積荷もなく、海も穏やかだった。教科書に「真っ二つのスケネクタディ号」としてよく載る、あの写真の船だ。リバティ船と同じ戦時緊急計画で、同じ方式の溶接船体で建造された。';
+const CASE_TEXT='1943年1月16日夜11時ごろ、米国オレゴン州ポートランドのスワン島造船所。試運転を終え岸壁に係留されていたT2タンカー、スケネクタディ号が轟音とともに甲板から真っ二つに折れた。積荷もなく、海も穏やかだった。教科書によっては「真っ二つのリバティ船」と誤って紹介される、あの写真の船だ。リバティ船と同じ戦時緊急計画で、同じ方式の溶接船体で建造された。';
 const HELP_MOVE='<p><b>移動</b>：WASDまたは方向キー、Shiftでダッシュ、Spaceでジャンプ。スマホは左下のジョイスティック。黄色いマーカーの近くでE・Enterを押すか、画面下の案内をクリック（スマホは[調べる]）。</p><p><b>視点</b>：画面をドラッグすると回転します。甲板へは岸壁の舷梯から上がります。</p>';
 function noteFacts(){ const f=[];
   if(flags.witness) f.push(['当直船員の証言','夜11時ごろ、大砲のような轟音が一度。積荷も風も波もなかった。船の中央が持ち上がり、船底板一枚で折れ曲がったまま持ちこたえた。']);
@@ -616,7 +616,7 @@ function verdict(){
     <div class="fb"><b>材料 · 成分と結晶粒</b><br>炭素が多くマンガンが少ない(Mn/Cが低い)リムド鋼や粗いフェライト結晶粒は遷移温度を押し上げます。同じ引張規格を通った板でも、衝撃靱性は大きく異なりました。</div>
     <div class="fb"><b>荷重 · 積荷なしでも十分だった力</b><br>船体の基本応力、溶接残留応力、温度差による熱応力、角張った隅の応力集中が重なる所に10 mmの溶接欠陥がありました。寒い夜、その鋼板の限界き裂長さはそれより小さかったのです。</div>
     <div class="fb"><b>構造 · 止まる場所のない船体</b><br>溶接船体は一枚続きなので、き裂は板の境目で止まりません。丸い角、き裂アレスタ、低温衝撃試験の規格がその後の答えになりました。</div>
-    <h3 style="margin-top:16px">実際はどうなったか</h3><p>教科書でよく「真っ二つのスケネクタディ号」と紹介される岸壁の写真の主役こそ、スケネクタディ号です。リバティ船と同じ戦時緊急計画のもと、同じ全溶接船体で建造されたT2タンカーなので、一緒に紹介されがちです。1943年1月16日夜、ポートランドのスワン島の岸壁で甲板から裂け、船底板1枚でつながったまま折れ曲がり、船体中央が水面から持ち上がりました。当時の気温は約−3 ℃、水温は約4 ℃。戦時緊急計画で建造された溶接商船4,694隻のうち970隻がき裂事故を起こしました（1946年調査委員会最終報告）。リバティ船ジョン・P・ゲインズ号は同年11月、アラスカ沖で真っ二つになり10名が死亡しました。</p><p>米国国立標準局(NBS)のWilliamsらは、破損船から切り出した鋼板をシャルピー試験し、き裂が始まった板は15 ft·lb遷移温度が高く、き裂が止まった板は低いことを明らかにしました。これが今日の船舶用鋼材の低温衝撃試験規格につながりました。</p>
+    <h3 style="margin-top:16px">実際はどうなったか</h3><p>教科書によっては「真っ二つのリバティ船」と紹介される岸壁の写真の船が、スケネクタディ号です。リバティ船ではありません。リバティ船と同じ戦時緊急計画のもと、同じ全溶接船体で建造されたT2タンカーなので、一緒に紹介されがちです。1943年1月16日夜、ポートランドのスワン島の岸壁で甲板から裂け、船底板1枚でつながったまま折れ曲がり、船体中央が水面から持ち上がりました。当時の気温は約−3 ℃、水温は約4 ℃。戦時緊急計画で建造された溶接商船4,694隻のうち970隻がき裂事故を起こしました（1946年調査委員会最終報告）。リバティ船ジョン・P・ゲインズ号は同年11月、アラスカ沖で真っ二つになり10名が死亡しました。</p><p>米国国立標準局(NBS)のWilliamsらは、破損船から切り出した鋼板をシャルピー試験し、き裂が始まった板は15 ft·lb遷移温度が高く、き裂が止まった板は低いことを明らかにしました。これが今日の船舶用鋼材の低温衝撃試験規格につながりました。</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">再構成</span>フレーム番号、鋼板番号、成分・組織・試験値、欠陥寸法と計算値、台詞はゲームのために作成したものです。資料：<a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.ja.html">次の事件</a><a class="btnlink ghost" href="record.html?n=2">実際の記録</a><a class="btnlink ghost" href="index.ja.html">事件一覧</a><button id="again" type="button" class="ghost">最初からやり直す</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1485,7 +1485,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('環境反射を省略',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=dfd864a4"></script>
+<script src="js/real2.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地図 (M)'; cv.setAttribute('aria-label','大きな地図を開く'); document.body.appendChild(cv);

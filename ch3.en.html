@@ -342,8 +342,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.120,.030,.017]}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -383,7 +383,7 @@ const ITEMS = {
   flood:{n:'Flooding calculation', d:'Water entering through a 1.1 m² gap about 6 m below the surface starts at ~400 t per minute. Even averaging ~330 t/min as the inside and outside levels close, 2 h 40 min until sinking makes ~53,000 t, on the scale of the ship’s own weight (displacement ~52,000 t) (sinking does not require exactly this much).', recon:true},
   compart:{n:'Compartment design', d:'Of 16 watertight compartments, she was designed to float with the first four flooded. Six were opened. The bulkheads rose only to D/E deck, so as the bow sank, water spilled over them.'},
   chem:{n:'Rivet slag analysis', d:'Good wrought iron has 2–3 % slag. Some rivets recovered from the bow had about 9 %, three to four times as much. In the head, the slag lines lie at right angles to the shank, so a force pulling on the head splits it easily along those lines. The curved bow plates were out of the machines’ reach, so hand-driven wrought iron rivets were used there.', recon:true},
-  charpy:{n:'Plate impact curves', d:'Titanic hull plate: 20 J transition temperature about +32 ℃; modern A36 steel about −27 ℃. In −2 ℃ seawater that night, the hull plate sat on the side that breaks like glass at about 4 J.', recon:true},
+  charpy:{n:'Plate impact curves', d:'Titanic hull plate: 20 J transition temperature about +32 ℃ along the rolling direction (about +56 ℃ across it); modern A36 steel about −27 ℃. In −2 ℃ seawater that night, the hull plate sat on the side that breaks like glass at about 4 J.', recon:true},
   steel:{n:'Plate composition analysis', d:'Hull plate S 0.069 %, P 0.045 %, Mn/S ratio about 6.8 (modern A36: about 15). High sulfur leaves rows of flat MnS inclusions, and the grains and pearlite are coarse. Still, it was ordinary good ship plate by 1911 standards.'},
   plate:{n:'Hull fragment record', d:'The broken edge of the hull section in the debris field is flat, with almost no bending. But this piece broke not when it hit the iceberg, but as the ship sank, the stern lifted, and the hull snapped from the top down.'}
 };
@@ -495,7 +495,7 @@ function digitLock(title, desc, n, ok, onOpen){
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'Clunk. It won’t open. (−20 s)'); }; }
 /* ===== 음파 탐사: 틈 여섯 개와 면적 ===== */
-const SLITS=[[1,14,1.5],[2,20,2],[3,12,1.5],[4,18,2],[5,9,1.5],[6,10,1.5]];
+const SLITS=[[1,5,1.5],[2,17,1],[3,24,1.5],[4,25,1.5],[5,21,1.5],[6,15,1]];
 function sonarGame(){
   if(has('sonar')) return say([['Investigator','Already swept. Six gaps, totaling about 12 ft².',420]]);
   const BH=[262,226,190,154,118,82,46], SL=[[268,58,16],[236,86,18],[198,58,20],[164,86,14],[126,58,18],[92,86,16]];
@@ -619,7 +619,7 @@ function verdict(){
     <div class="fb"><b>Plates · Brittle in icy water</b><br>The hull plate was high in sulfur with a low Mn/S ratio, giving a high transition temperature; in −2 ℃ seawater it broke at about 4 J. Still, it was good ordinary plate by the standards of the day, and this brittleness showed mainly when the hull broke apart in the final moments of sinking.</div>
     <div class="fb"><b>Lesson · Materials and design together</b><br>A design that held only four flooded compartments, bulkheads that didn’t reach the top, uneven rivet quality and ignorance of low-temperature toughness all overlapped. Rather than a single “culprit”, it was the overlap of many weaknesses that made the tragedy.</div>
     <h3 style="margin-top:16px">What actually happened</h3><p>Found on the seabed in 1985, the wreck was surveyed by sonar in 1996: the damage to the starboard bow plating was not a long gash but six narrow openings along the seams, with a combined area close to the roughly 12 ft² (1.1 m²) that designer Wilding estimated in 1912. In 1998 a University of Missouri–Rolla team reported the hull plate had a low Mn/S ratio of 6.8 and about 4 J of impact energy at −2 ℃, and T. Foecke of NIST reported that the wrought iron rivets were slag-rich, with the grain turning at the head. The rivet hypothesis is still debated.</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>The size of each opening, the depth and coefficient in the inflow calculation, the shape of the impact curves, the slag photos, and the dialogue were created for the game. Sources: <a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>The length and width of each opening (the share per compartment follows Hackett and Bedford’s estimate), the depth and coefficient in the inflow calculation, the shape of the impact curves, the slag photos, and the dialogue were created for the game. Sources: <a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
     <div class="row"><a class="btnlink ghost" href="record.html?n=3">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 3화 청문회 대본 (확장판) */
@@ -1406,7 +1406,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
 hud(); tick();
 </script>
-<script src="js/real3.js?v=dfd864a4"></script>
+<script src="js/real3.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='Map (M)'; cv.setAttribute('aria-label','Open large map'); document.body.appendChild(cv);

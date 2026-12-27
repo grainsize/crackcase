@@ -342,8 +342,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.62,.17,-.77],sunFog:[.80,.58,.46],mist:.010,mistTop:4}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -375,7 +375,7 @@ const ITEMS = {
 };
 const TOOLS=['torch'];
 const COMBOS={};
-const CASE_TEXT='Around 11 p.m. on January 16, 1943, Swan Island shipyard, Portland, Oregon. Moored at the pier after her sea trials, the T2 tanker SS Schenectady broke in two from the deck up with a roar. No cargo, calm water. She is the ship in the photo so often reprinted in textbooks as “the SS Schenectady broken in two.” She was built under the same wartime emergency program as the Liberty ships, with the same welded hull.';
+const CASE_TEXT='Around 11 p.m. on January 16, 1943, Swan Island shipyard, Portland, Oregon. Moored at the pier after her sea trials, the T2 tanker SS Schenectady broke in two from the deck up with a roar. No cargo, calm water. She is the ship in the well-known photo that some textbooks mislabel as “a Liberty ship broken in two.” She was built under the same wartime emergency program as the Liberty ships, with the same welded hull.';
 const HELP_MOVE='<p><b>Move</b>: WASD or arrow keys, Shift to run, Space to jump. On phones, use the joystick at bottom left. Near a yellow marker press E/Enter or click the prompt at the bottom of the screen ([Examine] on phones).</p><p><b>View</b>: drag the screen to rotate. Climb to the deck by the gangway ladder on the pier.</p>';
 function noteFacts(){ const f=[];
   if(flags.witness) f.push(['Watchman’s account','Around 11 p.m., a single bang like a cannon. No cargo, no wind, no waves. The middle of the ship lifted up and she held, bent, on a single bottom plate.']);
@@ -617,7 +617,7 @@ function verdict(){
     <div class="fb"><b>Material · Composition and grains</b><br>High-carbon, low-manganese (low Mn/C) rimmed steel and coarse ferrite grains raise the transition temperature. Even plates passing the same tensile spec differed greatly in impact toughness.</div>
     <div class="fb"><b>Load · Enough force even without cargo</b><br>A 10 mm weld defect sat where hull background stress, weld residual stress, thermal stress from temperature differences and stress concentration at a sharp corner overlapped. That cold night, the plate’s critical crack length was smaller than that.</div>
     <div class="fb"><b>Structure · A hull with nowhere to stop</b><br>A welded hull is one continuous piece, so a crack is not stopped at plate edges. Rounded corners, crack arresters and low-temperature impact standards became the answer.</div>
-    <h3 style="margin-top:16px">What actually happened</h3><p>The SS Schenectady is the ship in the pier photo that textbooks so often present as “the SS Schenectady broken in two.” A T2 tanker built under the same wartime emergency program with the same all-welded hull, she is often grouped with the Liberty ships. On the night of January 16, 1943, at the Swan Island pier in Portland, she split open from the deck down and hinged on a single bottom plate, her midsection lifted out of the water. The air was about −3 ℃, the water about 4 ℃. Of the 4,694 welded merchant ships built under the emergency program, 970 suffered cracking (1946 Board of Investigation final report). That November the Liberty ship John P. Gaines broke in two off Alaska; 10 died.</p><p>Williams’s team at the U.S. National Bureau of Standards (NBS) Charpy-tested plates cut from failed ships: plates where cracks started had a high 15 ft·lb transition temperature, while plates where cracks stopped had a low one. This led to today’s low-temperature impact test standards for ship steel.</p>
+    <h3 style="margin-top:16px">What actually happened</h3><p>The SS Schenectady is the ship in the pier photo that some textbooks present as “a Liberty ship broken in two.” She was not a Liberty ship. A T2 tanker built under the same wartime emergency program with the same all-welded hull, she is often grouped with the Liberty ships. On the night of January 16, 1943, at the Swan Island pier in Portland, she split open from the deck down and hinged on a single bottom plate, her midsection lifted out of the water. The air was about −3 ℃, the water about 4 ℃. Of the 4,694 welded merchant ships built under the emergency program, 970 suffered cracking (1946 Board of Investigation final report). That November the Liberty ship John P. Gaines broke in two off Alaska; 10 died.</p><p>Williams’s team at the U.S. National Bureau of Standards (NBS) Charpy-tested plates cut from failed ships: plates where cracks started had a high 15 ft·lb transition temperature, while plates where cracks stopped had a low one. This led to today’s low-temperature impact test standards for ship steel.</p>
     <p class="src"><span class="tag" style="margin:0 6px 0 0">Reconstructed</span>Frame numbers, plate numbers, composition/microstructure/test values, defect sizes and calculations, and dialogue were created for the game. Sources: <a href="https://en.wikipedia.org/wiki/SS_Schenectady">Wikipedia, SS Schenectady</a> · <a href="https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker">TWI, Schenectady T2 tanker</a> · <a href="https://en.wikipedia.org/wiki/SS_John_P._Gaines">Wikipedia, SS John P. Gaines</a> · Williams, M. L. (1954), Analysis of brittle behavior in ship plates, ASTM STP 158</p>
     <div class="row"><a class="btnlink" href="ch3.en.html">Next case</a><a class="btnlink ghost" href="record.html?n=2">The record</a><a class="btnlink ghost" href="index.en.html">Case list</a><button id="again" type="button" class="ghost">Start over</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
@@ -1486,7 +1486,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('Env. reflections off',e); }
 hud(); tick();
 </script>
-<script src="js/real2.js?v=dfd864a4"></script>
+<script src="js/real2.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='Map (M)'; cv.setAttribute('aria-label','Open large map'); document.body.appendChild(cv);

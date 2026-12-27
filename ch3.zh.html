@@ -341,8 +341,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[0,1,0],sunFog:[0,0,0],mist:0,mistTop:3,deep:[.120,.030,.017]}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -382,7 +382,7 @@ const ITEMS = {
   flood:{n:'进水计算', d:'1.1 m²的缝隙位于水面下约6 m，起初每分钟进水约400 t。随着内外水位差缩小，即使按平均约330 t/分计算，到沉没的2小时40分钟内也约有5.3万t，与船自身重量（排水量约5.2万t）相当（沉没并不一定需要这么多）。', recon:true},
   compart:{n:'舱室设计', d:'16个水密舱中，设计上前四个进水仍能漂浮。结果有六个舱进了水。舱壁只升到D·E甲板，船首一下沉，水就漫过舱壁。'},
   chem:{n:'铆钉熔渣分析', d:'优质熟铁的熔渣为2~3 %。回收的部分船首铆钉约为9 %，高出三四倍。在铆钉头处，熔渣条纹与钉身垂直排列，一旦有力拉扯铆钉头，就很容易沿条纹裂开。船首的弯曲板材机器够不着，只能使用手工打入的熟铁铆钉。', recon:true},
-  charpy:{n:'钢板冲击曲线', d:'泰坦尼克号船体钢板的20 J转变温度约+32 ℃，如今的A36钢约−27 ℃。那晚在−2 ℃海水中，船体钢板仅约4 J，属于像玻璃一样碎裂的一侧。', recon:true},
+  charpy:{n:'钢板冲击曲线', d:'泰坦尼克号船体钢板的20 J转变温度沿轧制方向约+32 ℃（垂直方向约+56 ℃），如今的A36钢约−27 ℃。那晚在−2 ℃海水中，船体钢板仅约4 J，属于像玻璃一样碎裂的一侧。', recon:true},
   steel:{n:'钢板成分分析', d:'船体钢板 S 0.069 %，P 0.045 %，Mn/S 比约 6.8（如今的 A36 约为 15）。含硫多，扁平的 MnS 夹杂物成排分布，晶粒和珠光体也粗大。但按1911年的标准，它仍是一般的优质船用钢板。'},
   plate:{n:'船体碎片记录', d:'残骸区船体碎片的断裂边缘平整，几乎没有弯曲痕迹。但这块碎片并非在撞上冰山时断裂，而是在沉没时船尾翘起、船体从上部断开时碎裂的。'}
 };
@@ -494,7 +494,7 @@ function digitLock(title, desc, n, ok, onOpen){
   addEventListener('keydown',kd);
   $('lkOpen').onclick=()=>{ if(v.join('')===ok){ removeEventListener('keydown',kd); blip(520,.08,'square',.1); blip(780,.25,'sine',.15,.08); closeModal(); onOpen(); } else penalty(20,'咔哒。打不开。（减20秒）'); }; }
 /* ===== 음파 탐사: 틈 여섯 개와 면적 ===== */
-const SLITS=[[1,14,1.5],[2,20,2],[3,12,1.5],[4,18,2],[5,9,1.5],[6,10,1.5]];
+const SLITS=[[1,5,1.5],[2,17,1],[3,24,1.5],[4,25,1.5],[5,21,1.5],[6,15,1]];
 function sonarGame(){
   if(has('sonar')) return say([['调查员','已经扫描过了。六道缝隙，合计约12 ft²。',420]]);
   const BH=[262,226,190,154,118,82,46], SL=[[268,58,16],[236,86,18],[198,58,20],[164,86,14],[126,58,18],[92,86,16]];
@@ -618,7 +618,7 @@ function verdict(){
     <div class="fb"><b>钢板 · 冰水中的脆性</b><br>船体钢板含硫高、Mn/S低，转变温度偏高，在−2 ℃海水中约4 J就会断裂。不过按当时标准，它是普通的优质钢板，这种脆性主要在沉没末期船体断裂时才显现出来。</div>
     <div class="fb"><b>教训 · 材料与设计并重</b><br>只能承受四个舱进水的设计、没有通到顶部的舱壁、参差不齐的铆钉质量、对低温韧性的无知，这些叠加在一起。与其说是某个单一的“元凶”，不如说是多重弱点的叠加酿成了悲剧。</div>
     <h3 style="margin-top:16px">实际结果如何</h3><p>1985年在海底发现残骸后，1996年的声呐调查证实：船首右舷侧板的损伤并非一道长长的裂口，而是沿接缝分布的六条窄缝，总面积与设计师Wilding在1912年估算的约12 ft²（1.1 m²）相近。1998年，密苏里大学罗拉分校研究团队报告船体钢板Mn/S比仅为6.8，−2 ℃时冲击能量约4 J；美国国家标准与技术研究院（NIST）的T. Foecke则报告熟铁铆钉熔渣含量高，且在铆钉头处方向发生转折。铆钉假说至今仍有争议。</p>
-    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>每条缝隙的大小、进水计算中的深度和系数、冲击曲线的形状、熔渣照片以及对白均为游戏而设。资料：<a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
+    <p class="src"><span class="tag" style="margin:0 6px 0 0">重构</span>每条缝隙的长度和宽度（各舱面积比例依据Hackett与Bedford的估算）、进水计算中的深度和系数、冲击曲线的形状、熔渣照片以及对白均为游戏而设。资料：<a href="https://tms.org/pubs/journals/jom/9801/felkins-9801.html">Felkins, Leighly, Jankovic (1998), JOM 50(1)</a> · <a href="https://www.nist.gov/node/607356">Foecke (1998), NISTIR 6118</a> · McCarty & Foecke (2008), What Really Sank the Titanic</p>
     <div class="row"><a class="btnlink ghost" href="record.html?n=3">真实记录</a><a class="btnlink ghost" href="index.zh.html">案件列表</a><button id="again" type="button" class="ghost">从头再来</button></div>`,'paper');
   $('again').onclick=()=>location.reload(); }
 /* 3화 청문회 대본 (확장판) */
@@ -642,7 +642,7 @@ const HEAR={
    claim:[['造船厂代表','你说钢板在冰水里像玻璃一样碎。那就是供应劣质钢板的钢厂的责任。',250]],
    ok:['steel','charpy'], no:'这证明不了钢板是次品。',
    win:{steel:[['调查员','从成分看，含硫多，Mn/S 低至 6.8，晶粒也粗，转变温度偏高。但按1911年的标准，它是一般的优质船用钢板。',420],['调查员','不是次品，而是当时没人知道低温脆性。',420],['造船厂代表','没人知道……',250]],
-        charpy:[['调查员','钢板的20 J转变温度约+32 ℃，远高于今天钢材的−27 ℃。但这是当时所有钢材的局限，规范也没有对此作出要求。',420],['造船厂代表','那个年代的钢板都……',250]]}},
+        charpy:[['调查员','钢板的20 J转变温度沿轧制方向约+32 ℃（垂直方向约+56 ℃），远高于今天钢材的−27 ℃。但这是当时所有钢材的局限，规范也没有对此作出要求。',420],['造船厂代表','那个年代的钢板都……',250]]}},
   {who:'支援船 · 调查负责人', p:230, sum:'既然钢板像玻璃一样碎了，那不就是冰山把舷侧钢板撞得粉碎了吗？',
    claim:[['支援船 · 调查负责人','我只问一点。钢板若真那么脆，撞上冰山时舷侧板难道不会碎成片吗？',230]],
    ok:['plate','sonar'], no:'光凭这个，证明不了它没有碎成片。',
@@ -1405,7 +1405,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('省略环境反射',e); }
 hud(); tick();
 </script>
-<script src="js/real3.js?v=dfd864a4"></script>
+<script src="js/real3.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='地图 (M)'; cv.setAttribute('aria-label','打开大地图'); document.body.appendChild(cv);

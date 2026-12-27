@@ -341,8 +341,8 @@ button,a{touch-action:manipulation}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.REAL_CFG={sun:[.80,.27,-.46],sunFog:[.95,.74,.55],mist:.006,mistTop:3}</script>
-<script>window.REAL_VER="dfd864a4"</script>
-<script src="js/real_pre.js?v=dfd864a4"></script>
+<script>window.REAL_VER="c8e8b001"</script>
+<script src="js/real_pre.js?v=c8e8b001"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/RGBELoader.js"></script>
 <script src="js/SkeletonUtils.js"></script>
@@ -655,7 +655,7 @@ scene.add(new T.HemisphereLight(0xc6d2e4, 0x4a3c30, 0.7));
 const sun = new T.DirectionalLight(0xffe0ba, 1.9); sun.castShadow = true; sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
 Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:190}); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.05; scene.add(sun, sun.target);
 const mIron=M(0x2f3133,{metalness:.7,roughness:.5}), mWood=M(0x5b4530), mBrass=M(0xc9973a,{metalness:.8,roughness:.35}), mTyre=M(0x70757c,{metalness:.9,roughness:.32}), mCanvas=M(0xcfc6b0,{side:T.DoubleSide}),
-  mBrick=M(0x7a4030,{roughness:.95}), mStoneB=M(0x9a9488,{roughness:.95}), mGlassD=M(0x141a20,{roughness:.12,metalness:.5}), mTank=M(0x4a3220,{roughness:.6,metalness:.25,side:T.DoubleSide}), mTankIn=M(0x33302c,{roughness:.6,metalness:.4,side:T.DoubleSide}), mEdge=M(0xb4b0a8,{roughness:.35,metalness:.7,side:T.DoubleSide}),
+  mBrick=M(0x7a4030,{roughness:.95}), mBrick2=M(0x5c3a30,{roughness:.95}), mBrick3=M(0x94604a,{roughness:.95}), mBrick4=M(0x8c8474,{roughness:.95}), mSash=M(0xd8d2c0,{roughness:.8}), mShut=M(0x26352c,{roughness:.8}), mStoneB=M(0x9a9488,{roughness:.95}), mGlassD=M(0x141a20,{roughness:.12,metalness:.5}), mTank=M(0x4a3220,{roughness:.6,metalness:.25,side:T.DoubleSide}), mTankIn=M(0x33302c,{roughness:.6,metalness:.4,side:T.DoubleSide}), mEdge=M(0xb4b0a8,{roughness:.35,metalness:.7,side:T.DoubleSide}),
   mMol=M(0x2a1206,{roughness:.08,metalness:0}), mPlk=M(0x6b5238,{roughness:.95}), mPaper=M(0xefe6cf), mDarkIn=M(0x0c0a08,{roughness:1}), mWater=M(0x14181a,{roughness:.15}), mLamp=M(0xfff0c8,{emissive:0xffd890,emissiveIntensity:1.4});
 const envMats=[mBrass,mTyre,mIron,mGlassD,mMol,mWater];
 const colliders=[]; const col=(x,z,r)=>colliders.push({x,z,r}); let fracFace=null;
@@ -674,7 +674,7 @@ const mGround=M(0x4a3a2c,{roughness:.55});
   for(let z=-46;z<=44;z+=15) lathe([[.24,0],[.2,.35],[.28,.45],[.28,.55],[0,.56]],mIron,32.6,0,z,scene,14); }
 /* ---------- 탱크 ---------- */
 { const g=new T.Group(); g.position.set(TC[0],0,TC[1]); scene.add(g); g.userData.nocol=true; cyl(TR+.6,TR+.9,STAGEH-.02,mStoneB,0,(STAGEH-.02)/2,0,g,72); const f=mesh(new T.CircleGeometry(TR,72),mTankIn,0,STAGEH,0,g); f.rotation.x=-Math.PI/2; f.castShadow=false;
-  for(let i=0;i<9;i++){ const p=mesh(new T.CircleGeometry(rr(1,3.4),26),mMol,rr(-8,8),STAGEH+.012+i*.001,rr(-8,8),g); p.rotation.x=-Math.PI/2; p.scale.y=rr(.4,.9); p.castShadow=false; } }
+  for(let i=0;i<9;i++){ const p=mesh(new T.CircleGeometry(rr(1,3.4),26),mMol,rr(-8,8),STAGEH+.012+i*.001,rr(-8,8),g); p.rotation.x=-Math.PI/2; p.scale.y=rr(.4,.9); p.castShadow=false; p.userData.puddle=true; } }
 /* 휘어진 탱크 강판: 안팎 면과 찢긴 가장자리가 있는 두꺼운 껍질 */
 function shell(h,arc,seed0,mOut,rings){ const g=new T.Group(), nx=Math.max(10,Math.round(TR*arc/.35)), ny=Math.max(4,Math.round(h/.35)), jag=(k,s)=>Math.sin(k*2.1+seed0+s*5)*.35+Math.sin(k*5.3+seed0*2+s)*.18, P=[],Q=[],I=[],U=[]; const th=.04;
   const at=(i,j,off)=>{ const v=j/ny, a0=-arc/2+jag(v*h,0)/TR, a1=arc/2+jag(v*h,1)/TR, a=a0+(a1-a0)*i/nx, r=TR+off; return [Math.sin(a)*r, v*h-h/2, Math.cos(a)*r-TR, a*TR, v*h]; };
@@ -716,11 +716,28 @@ manTex.wrapS=manTex.wrapT=T.ClampToEdgeWrapping;
   const deck=(z0,z1,y0,y1)=>{ const L=Math.hypot(z1-z0,y1-y0), g=new T.Group(); g.position.set(X0,(y0+y1)/2,(z0+z1)/2); g.rotation.x=-Math.atan2(y1-y0,z1-z0); scene.add(g); for(const s of[-1,1]){ box(.28,.95,L,mIron,s*2.3,.2,0,g); box(.5,.05,L,mIron,s*2.3,.68,0,g); box(.5,.05,L,mIron,s*2.3,-.28,0,g); } const n=Math.floor(L/.62), im=new T.InstancedMesh(new T.BoxGeometry(5.6,.18,.22),mWood,n), d=new T.Object3D(); for(let i=0;i<n;i++){ d.position.set(0,.79,-L/2+.3+i*.62); d.updateMatrix(); im.setMatrixAt(i,d.matrix); } im.castShadow=true; g.add(im); for(const r of[-1.9,-.5,.5,1.9]) box(.07,.13,L,mTyre,r,.94,0,g); };
   deck(-54,10,6.8,6.8); deck(10,24,6.8,2.6); deck(24,34,2.6,6.8); deck(34,52,6.8,6.8); col(X0+3.4,17,.6); }
 /* ---------- 건물 ---------- */
-function facade(x,z,w,h,ry,fl,shop){ const g=new T.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g); box(w,h,9,mBrick,0,h/2,-4.5,g); box(w+.5,.5,.7,mStoneB,0,h-.15,.1,g); box(w+.3,.22,.4,mStoneB,0,3.6,.1,g);
-  const n=Math.floor(w/2.4), fh=(h-4.4)/fl, gl=[], fr=[]; for(let f=0;f<fl;f++) for(let i=0;i<n;i++){ const wx=-w/2+w/n*(i+.5), wy=4.4+fh*f+fh*.46; gl.push([wx,wy]); }
-  const d=new T.Object3D(), A=new T.InstancedMesh(new T.BoxGeometry(1.05,1.75,.08),mGlassD,gl.length), B=new T.InstancedMesh(new T.BoxGeometry(1.35,.16,.24),mStoneB,gl.length*2), C=new T.InstancedMesh(new T.BoxGeometry(1.05,.07,.05),mPaper,gl.length*3); let b=0,c=0; gl.forEach(([wx,wy],i)=>{ d.rotation.set(0,0,0); d.position.set(wx,wy,.02); d.updateMatrix(); A.setMatrixAt(i,d.matrix); for(const s of[-1,1]){ d.position.set(wx,wy+s*.95,.08); d.updateMatrix(); B.setMatrixAt(b++,d.matrix); } for(const s of[-.84,0,.84]){ d.position.set(wx,wy+s,.075); d.updateMatrix(); C.setMatrixAt(c++,d.matrix); } }); for(const o of[A,B,C]){ o.receiveShadow=true; g.add(o); }
-  for(let i=0;i<n;i++){ const wx=-w/2+w/n*(i+.5); if(i%3===1) box(1.1,2.5,.12,mPlk,wx,1.25,.03,g); else { box(w/n-.7,2.0,.08,mGlassD,wx,1.75,.02,g); box(w/n-.6,.7,.14,mPlk,wx,.38,.04,g); } }
-  if(shop){ const t=canvasTex(1024,96,(x2,W,H)=>{ x2.fillStyle='#24302a'; x2.fillRect(0,0,W,H); x2.fillStyle='#d9c58a'; x2.font='bold 58px serif'; x2.textAlign='center'; x2.fillText(shop,W/2,68); }); const s=mesh(new T.PlaneGeometry(Math.min(w*.8,9),.85),new T.MeshStandardMaterial({map:t,roughness:.7}),0,3.15,.12,g); s.castShadow=false; } return g; }
+let facN=0; const mBricks=[mBrick,mBrick2,mBrick3,mBrick,mBrick4,mBrick2,mBrick3];
+/* 건물마다 벽돌 색, 창 모양, 비상계단·짐 올리는 문·지붕 물건이 다르다. 배치 난수를 건드리지 않게 따로 만든 난수를 쓴다 */
+function facade(x,z,w,h,ry,fl,shop){ const id=facN++; let sd=(id+3)*7919; const fr=(a,b)=>{ sd=(sd*16807)%2147483647; return a+(b-a)*sd/2147483647; }; const kind=[0,1,2,1,0,2,2,1,0,1,2,0][id%12], mB=mBricks[id%mBricks.length];
+  const g=new T.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g); const body=box(w,h,9,mB,0,h/2,-4.5,g); body.userData.bld=id; const d=new T.Object3D(), L={}; const put=(k,geo,m,px,py,pz,sx,sy,sz,rz,rx)=>{ const q=L[k]||(L[k]={geo,m,M:[]}); d.position.set(px,py,pz); d.rotation.set(rx||0,0,rz||0); d.scale.set(sx,sy,sz); d.updateMatrix(); q.M.push(d.matrix.clone()); }, U=new T.BoxGeometry(1,1,1), bx=(m,px,py,pz,sx,sy,sz,rz,rx)=>put('b'+m.uuid,U,m,px,py,pz,sx,sy,sz,rz,rx);
+  /* 처마 */ if(kind===0){ bx(mStoneB,0,h-.15,.12,w+.5,.42,.8); bx(mStoneB,0,h-.62,.06,w+.2,.16,.4); for(let i=0;i<w/.8;i++) bx(mStoneB,-w/2+.4+i*.8,h-.45,.2,.16,.34,.5); } else if(kind===1){ bx(mB,0,h+.25,-.12,w,.9,.35); bx(mStoneB,0,h+.74,-.1,w+.12,.12,.5); for(let i=0;i<w/.42;i++) bx(mB,-w/2+.21+i*.42,h-.5,.05,.2,.34,.12); bx(mB,0,h-.24,.06,w,.18,.16); } else { bx(mPlk,0,h-.05,.2,w+.4,.22,.9); bx(mB,0,h-.42,.05,w,.24,.14); bx(mB,0,h+.75,-.1,w*.32,1.5,.4); bx(mStoneB,0,h+1.54,-.1,w*.34,.12,.55); }
+  bx(kind===2?mPlk:mStoneB,0,3.6,.1,w+.12,kind===2?.3:.22,.32); for(const s of[-1,1]) if(kind!==2) for(let y=.3;y<h-.8;y+=.62) bx(mStoneB,s*(w/2-.2),y,.0,((y/.62|0)%2?.62:.4),.5,.1);
+  /* 창 */ const pit=[2.4,2.0,3.0][kind], n=Math.floor(w/pit), fh=(h-4.4)/fl, ww=[1.05,.9,1.2][kind], wh=Math.min(fh-.9,[1.75,1.85,1.45][kind]), arch=new T.TorusGeometry(ww*.5+.09,.11,4,10,Math.PI), gal=new T.CircleGeometry(ww*.5,14,0,Math.PI), bay=kind===2?Math.floor(n/2):-1, fe=kind!==2&&n>4?(id%2?1:n-3):-9;
+  for(let f=0;f<fl;f++) for(let i=0;i<n;i++){ const wx=-w/2+w/n*(i+.5), wy=4.4+fh*f+fh*.46, q=fr(0,1);
+    if(i===bay){ bx(mPlk,wx-.42,wy-.1,.03,.78,fh*.78,.1); bx(mPlk,wx+.42,wy-.1,.03,.78,fh*.78,.1); bx(mIron,wx,wy-.1-fh*.4,.35,1.9,.1,.75); bx(mStoneB,wx,wy+fh*.33,.06,2.0,.2,.2); continue; }
+    bx(mDarkIn,wx,wy,.012,ww+.1,wh+.1,.03); bx(mGlassD,wx,wy,.02,ww,wh,.05); if(q<.62){ const bh=wh*fr(.16,.62); bx(mPaper,wx,wy+wh/2-bh/2,.048,ww-.1,bh,.012); } else if(q<.70) bx(mPlk,wx,wy,.06,ww-.02,wh*.96,.04);
+    for(const s of[-1,0,1]) bx(mSash,wx,wy+s*(wh/2-.03),.07,ww,.07,.05); for(const s of[-1,1]) bx(mSash,wx+s*(ww/2-.03),wy,.07,.06,wh,.05); if(kind!==1) bx(mSash,wx,wy,.066,.03,wh,.03);
+    bx(mStoneB,wx,wy-wh/2-.09,.09,ww+.3,.14,.26); if(kind===1){ put('ar',arch,mB,wx,wy+wh/2,.05,1,.46,1); put('gl',gal,mGlassD,wx,wy+wh/2,.03,1,.42,1); } else bx(kind?mB:mStoneB,wx,wy+wh/2+.12,.06,ww+.3,.24,.14);
+    if(kind===2) for(const s of[-1,1]) if(fr(0,1)<.8) bx(mShut,wx+s*(ww*.75+.04),wy+fr(-.03,.03),.07,ww*.48,wh,.05,fr(-.02,.02)); }
+  /* 비상계단 */ if(fe>=0) for(let f=0;f<fl;f++){ const x0=-w/2+w/n*(fe+.5), x1=x0+w/n, cx=(x0+x1)/2, lw=x1-x0+1.5, y=4.4+fh*f+fh*.46-wh/2-.25; bx(mIron,cx,y,.68,lw,.05,1.15); for(const yy of[.5,1.0]){ bx(mIron,cx,y+yy,1.24,lw,.035,.035); for(const s of[-1,1]) bx(mIron,cx+s*lw/2,y+yy,.68,.035,.035,1.15); } for(let k=0;k<=lw/.28;k++) bx(mIron,cx-lw/2+k*.28,y+.5,1.24,.018,1,.018); for(const s of[-1,1]) bx(mIron,cx+s*lw*.42,y-.42,.55,.05,1.15,.05,0,.85);
+      if(f<fl-1){ const s=f%2?1:-1, a=Math.atan2(fh,lw*.62), len=Math.hypot(fh,lw*.62); for(const zz of[.5,.95]) bx(mIron,cx,y+fh/2,zz,len,.10,.03,s*a); for(let k=1;k<fh/.26;k++){ const t=k/(fh/.26)-.5; bx(mIron,cx+s*t*lw*.62,y+fh/2+t*fh,.725,.2,.025,.45); } } }
+  /* 짐 올리는 들보, 빗물관, 굴뚝, 물탱크 */ if(kind===2){ const wx=-w/2+w/n*(bay+.5); bx(mPlk,wx,h-.1,1.1,.26,.3,2.4); bx(mIron,wx,h-.55,2.05,.12,.55,.12); bx(mIron,wx,h-2.2,2.05,.02,3.2,.02); } for(const s of kind===1?[-1]:[-1,1]) { bx(mIron,s*(w/2-.55),h/2,.12,.11,h-.6,.11); for(let y=1.4;y<h-1;y+=2.6) bx(mIron,s*(w/2-.55),y,.1,.2,.07,.16); }
+  for(let i=0,k=2+(id%3);i<k;i++){ const cx=-w/2+w*(i+.5)/k+fr(-1,1), cz=-fr(1.6,6.5), ch=fr(1.4,2.6); bx(mB,cx,h+ch/2,cz,fr(.8,1.5),ch,.7); bx(mStoneB,cx,h+ch,cz,1.3,.14,.95); put('pot',new T.CylinderGeometry(.13,.16,.5,8),mTank,cx-.2,h+ch+.3,cz,1,1,1); }
+  if(id%4===1){ const tx=w*.24, tz=-4; put('tk',new T.CylinderGeometry(1.35,1.45,2.7,18),mPlk,tx,h+3.4,tz,1,1,1); put('tc',new T.ConeGeometry(1.6,.9,18),mIron,tx,h+5.2,tz,1,1,1); for(const a of[-1,1]) for(const b of[-1,1]) bx(mIron,tx+a*.9,h+1.0,tz+b*.9,.12,2.1,.12); }
+  /* 1층 */ for(let i=0;i<n;i++){ const wx=-w/2+w/n*(i+.5), wd=w/n; if(i%3===1){ bx(mPlk,wx,1.25,.03,1.1,2.5,.12); bx(mDarkIn,wx,2.72,.03,1.1,.36,.08); } else if(kind===2){ bx(mShut,wx,1.4,.05,wd-.5,2.7,.12); for(const y of[.6,2.2]) bx(mIron,wx,y,.12,wd-.6,.08,.03); } else { bx(mGlassD,wx,1.75,.02,wd-.7,2.0,.08); bx(mPlk,wx,.38,.04,wd-.6,.7,.14); for(const s of[-1,1]) bx(mSash,wx+s*(wd-.7)/2,1.75,.06,.09,2.05,.08); bx(mSash,wx,2.35,.06,wd-.7,.05,.06); } }
+  for(const k in L){ const q=L[k], im=new T.InstancedMesh(q.geo,q.m,q.M.length); q.M.forEach((m,i)=>im.setMatrixAt(i,m)); im.castShadow=q.m===mIron||q.m===mStoneB; im.receiveShadow=true; im.userData.bld=id; g.add(im); }
+  /* 벽에 그린 옛 광고 */ if(id%5===2){ const T2=['COAL · WOOD · ICE','MOLASSES  &  RUM','SHIP STORES'][id%3], t=canvasTex(1024,256,(x2,W,H)=>{ x2.clearRect(0,0,W,H); x2.fillStyle='rgba(232,224,204,.55)'; x2.font='bold 92px serif'; x2.textAlign='center'; x2.fillText(T2,W/2,160,W-40); x2.globalCompositeOperation='destination-out'; for(let i=0;i<900;i++){ x2.fillStyle=`rgba(0,0,0,${fr(.1,.6)})`; x2.fillRect(fr(0,W),fr(0,H),fr(1,26),fr(1,3)); } }); const s=mesh(new T.PlaneGeometry(w*.8,1.0),new T.MeshStandardMaterial({map:t,transparent:true,roughness:1,depthWrite:false}),0,3.98,.03,g); s.castShadow=false; }
+  if(shop){ const t=canvasTex(1024,96,(x2,W,H)=>{ x2.fillStyle=['#24302a','#3a1d18','#1e2734'][id%3]; x2.fillRect(0,0,W,H); x2.fillStyle='#d9c58a'; x2.font='bold 58px serif'; x2.textAlign='center'; x2.fillText(shop,W/2,68); }); const s=mesh(new T.PlaneGeometry(Math.min(w*.8,9),.85),new T.MeshStandardMaterial({map:t,roughness:.7}),0,3.15,.14,g); s.castShadow=false; } return g; }
 [[-51,-40,17,15,4],[-51,-22,16,13,3,'MACARONI  &  OLIVE OIL'],[-51,-5,15,16,4],[-51,12,17,14,3,'SHIP CHANDLERY'],[-51,30,16,15,4],[-51,46,14,13,3]].forEach(([x,z,w,h,f,s])=>facade(x+4.5,z,w,h,Math.PI/2,f,s));
 [[-24,-58,20,14,3,'FREIGHT  HOUSE'],[-2,-58,21,12,2],[20,-58,20,10,2,'CITY PAVING YARD']].forEach(([x,z,w,h,f,s])=>facade(x,z,w,h,0,f,s)); [[-26,54,18,13,3],[-6,54,19,15,4,'BAY STATE STABLES'],[15,54,20,11,2]].forEach(([x,z,w,h,f,s])=>facade(x,z,w,h,Math.PI,f,s));
 for(const [x,z] of[[-29,-40],[-29,-14],[-29,8],[-10,-44],[14,-45]]){ cyl(.06,.1,3.6,mIron,x,1.8,z,scene,10); lathe([[.05,0],[.17,.06],[.2,.42],[.12,.52],[0,.6]],mLamp,x,3.6,z,scene,10).castShadow=false; col(x,z,.25); }
@@ -1202,7 +1219,7 @@ try{ /* 금속에만 은은한 하늘 반사를 준다 */
   const env=pm.fromScene(sc,0,1,200).texture; pm.dispose(); for(const m of envMats){ m.envMap=env; m.envMapIntensity=m===mWater?1.3:.9; m.needsUpdate=true; } }catch(e){ console.warn('환경 반사 생략',e); }
 hud(); tick();
 </script>
-<script src="js/real4.js?v=dfd864a4"></script>
+<script src="js/real4.js?v=c8e8b001"></script>
 <script>
 (function(){
   const cv=document.createElement('canvas'); cv.id='mmap'; cv.hidden=true; cv.title='지도 (M)'; cv.setAttribute('aria-label','지도 크게 보기'); document.body.appendChild(cv);
